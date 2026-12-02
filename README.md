@@ -1,6 +1,6 @@
 # summerville-labs-web
 
-The website for [summervillelabs.com](https://summervillelabs.com): the Summerville Labs homepage and the privacy policy for Summerville Labs Assistant, a private assistant that is not offered to the public.
+The website for [summervillelabs.com](https://summervillelabs.com): the Summerville Labs homepage and the privacy policy for Summerville Labs Assistant, an internal tool that is not offered to the public.
 
 Plain HTML and one stylesheet, published with GitHub Pages from the `main` branch. No JavaScript, trackers, analytics, external fonts or CDNs.
 
