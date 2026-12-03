@@ -1302,7 +1302,8 @@ section {
   margin-top: 0.5rem;
 }
 
-.fw-cards .card h3 {
+.fw main .fw-cards .card h3 {
+  margin: 0 0 0.6rem;
   font-size: 1.15rem;
 }
 

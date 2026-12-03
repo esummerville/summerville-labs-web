@@ -1,0 +1,213 @@
+{
+ "slug": "ai-readiness-scorecard",
+ "url_path": "/frameworks/ai-readiness-scorecard",
+ "page_files": [
+  "frameworks/ai-readiness-scorecard.html"
+ ],
+ "name": "AI workflow readiness scorecard",
+ "purpose": "Decide whether a workflow should get an AI agent, and how much that agent should be allowed to do.",
+ "card_purpose": "Whether a workflow should get an agent, and how much it may do",
+ "best_for": "operations leaders weighing AI",
+ "when_to_use": "Before you buy a tool, start a pilot, or build an agent.",
+ "who": "The workflow owner, someone who does the work every week, and whoever approves data access.",
+ "format": "12 questions scored 0 to 2, plus the action ladder.",
+ "aws_domains": [
+  "Strategy and value",
+  "Readiness and transformation"
+ ],
+ "cta_subject": "AI readiness",
+ "how_to_use": [
+  "Pick one workflow. Score it, not the whole department.",
+  "Score each question 0, 1, or 2. When unsure, score lower.",
+  "Total the score, then apply the stop rules.",
+  "If you build, start at the lowest rung of the action ladder that still delivers value."
+ ],
+ "structure": [],
+ "stage_label": "Tier or phase",
+ "items_title": "The questions",
+ "items_note": "For each question, the Evidence column holds the scoring anchors: 0 / 1 / 2.",
+ "lenses": [
+  {
+   "name": "Value",
+   "items": [
+    {
+     "id": "VA1",
+     "check": "How often does the work happen?",
+     "evidence": "0: monthly or less · 1: weekly · 2: daily or more",
+     "owner": "Workflow owner",
+     "gate": "Scored",
+     "stage": "All"
+    },
+    {
+     "id": "VA2",
+     "check": "Is the value at stake measured?",
+     "evidence": "0: nobody has measured it · 1: estimated · 2: measured, and someone owns the number",
+     "owner": "Workflow owner",
+     "gate": "Scored",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "People",
+   "items": [
+    {
+     "id": "PE1",
+     "check": "Does an owner want this?",
+     "evidence": "0: no owner · 1: an owner, but a skeptical team · 2: an owner and a team asking for it",
+     "owner": "Workflow owner",
+     "gate": "Scored",
+     "stage": "All"
+    },
+    {
+     "id": "PE2",
+     "check": "Is someone available to review outputs in the first month?",
+     "evidence": "0: no · 1: part-time, informally · 2: a named reviewer with time set aside",
+     "owner": "Workflow owner",
+     "gate": "Scored",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "Process",
+   "items": [
+    {
+     "id": "PR1",
+     "check": "Is the process written down?",
+     "evidence": "0: it lives in someone's head · 1: partly documented · 2: documented and followed",
+     "owner": "Workflow owner",
+     "gate": "Scored",
+     "stage": "All"
+    },
+    {
+     "id": "PR2",
+     "check": "How stable is it?",
+     "evidence": "0: it changes often, or exceptions are the norm · 1: some exceptions · 2: stable, with rare and known exceptions",
+     "owner": "Workflow owner",
+     "gate": "Scored",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "Data",
+   "items": [
+    {
+     "id": "DA1",
+     "check": "Can a system reach the inputs?",
+     "evidence": "0: paper, screenshots, or memory · 1: exports or email · 2: API or database access",
+     "owner": "Data owner",
+     "gate": "Scored",
+     "stage": "All"
+    },
+    {
+     "id": "DA2",
+     "check": "Is use of this data cleared?",
+     "evidence": "0: sensitive or regulated data with no approval path · 1: sensitive, with a known approval path · 2: cleared, or low sensitivity",
+     "owner": "Data owner",
+     "gate": "Stop rule",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "Architecture",
+   "items": [
+    {
+     "id": "AR1",
+     "check": "Can actions happen through APIs instead of screen clicks?",
+     "evidence": "0: screen only · 1: partly · 2: fully through APIs",
+     "owner": "Builder",
+     "gate": "Scored",
+     "stage": "All"
+    },
+    {
+     "id": "AR2",
+     "check": "Can a mistake be caught or undone?",
+     "evidence": "0: irreversible and unreviewed · 1: reversible with effort · 2: drafts or an approval step before anything lands",
+     "owner": "Builder",
+     "gate": "Stop rule",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "Technology",
+   "items": [
+    {
+     "id": "TE1",
+     "check": "Do you have an approved platform and accounts to run it?",
+     "evidence": "0: nothing approved · 1: tools exist but are not approved for this data · 2: approved and provisioned",
+     "owner": "IT or security owner",
+     "gate": "Scored",
+     "stage": "All"
+    },
+    {
+     "id": "TE2",
+     "check": "Can you see what it did?",
+     "evidence": "0: no logs · 1: partial logs · 2: a full audit trail",
+     "owner": "IT or security owner",
+     "gate": "Scored",
+     "stage": "All"
+    }
+   ]
+  }
+ ],
+ "decision": {
+  "title": "Scoring",
+  "rules": [
+   {
+    "label": "18 to 24 · Build",
+    "text": "start with drafts and human approval."
+   },
+   {
+    "label": "11 to 17 · Fix first",
+    "text": "close every 0 before you build."
+   },
+   {
+    "label": "0 to 10 · Not yet",
+    "text": "document and stabilize the process. Automating it now encodes the mess."
+   },
+   {
+    "label": "Stop rules",
+    "text": "a 0 on DA2 or AR2 means stop, whatever the total."
+   }
+  ],
+  "notes": []
+ },
+ "ladder": {
+  "title": "The action ladder",
+  "rungs": [
+   {
+    "label": "Read",
+    "text": "look things up and summarize."
+   },
+   {
+    "label": "Draft",
+    "text": "prepare work that a person reviews and sends."
+   },
+   {
+    "label": "Write",
+    "text": "change records in a system."
+   },
+   {
+    "label": "Send",
+    "text": "communicate outside the team."
+   },
+   {
+    "label": "Spend",
+    "text": "commit money or resources."
+   }
+  ],
+  "rule": "Start at the lowest rung that delivers value. Above Draft, a person approves every action until the agent has earned promotion. Promotion criteria (for example, a run of approved actions with no edits) are agreed with the owner in advance, and promotion can be revoked."
+ },
+ "prompt": "Score this workflow with the attached scorecard: [describe the workflow, who does it, how often, and which systems and data it touches]. Ask me up to five questions where you lack information. Then score each item 0 to 2 with a one-line reason, total the score, apply the stop rules, and recommend the lowest rung on the action ladder that still delivers value. Score lower when you are unsure.",
+ "comes_from": "The same gates I apply before I let an agent take any action in the systems I build.",
+ "further_reading": [
+  {
+   "label": "NIST AI Risk Management Framework",
+   "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+  }
+ ]
+}

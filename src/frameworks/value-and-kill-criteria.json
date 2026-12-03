@@ -1,0 +1,225 @@
+{
+ "slug": "value-and-kill-criteria",
+ "url_path": "/frameworks/value-and-kill-criteria",
+ "page_files": [
+  "frameworks/value-and-kill-criteria.html"
+ ],
+ "name": "Value and kill criteria worksheet",
+ "purpose": "Write down what success is worth, and when you will stop, before you build.",
+ "card_purpose": "What success is worth, and when to stop, decided before you build",
+ "best_for": "anyone starting something new",
+ "when_to_use": "At the start of any initiative, pilot, or automation, and again at every review date.",
+ "who": "The decision owner, the builder, and one reviewer with nothing riding on the outcome.",
+ "format": "A one-page worksheet, 12 checks, and the net value formula.",
+ "aws_domains": [
+  "Strategy and value"
+ ],
+ "cta_subject": "Value and kill criteria",
+ "how_to_use": [
+  "Fill in the worksheet before work starts. Date it.",
+  "Measure the baseline before you change anything.",
+  "At the review date, compare results with the thresholds you wrote.",
+  "If the kill criteria trigger, stop or change the bet. Do not move the threshold."
+ ],
+ "structure": [
+  {
+   "type": "worksheet",
+   "title": "The worksheet",
+   "lines": [
+    {
+     "label": "The bet",
+     "text": "We believe doing [X] for [who] will produce [result]."
+    },
+    {
+     "label": "Value at stake",
+     "text": "What success is worth per month, in hours, money, or risk. Show the math."
+    },
+    {
+     "label": "Success metric",
+     "text": "What you will measure, where the data comes from, and who reads it."
+    },
+    {
+     "label": "Baseline",
+     "text": "The value today, measured before the change."
+    },
+    {
+     "label": "Minimum evidence",
+     "text": "How much data or time before you decide."
+    },
+    {
+     "label": "Kill criteria",
+     "text": "The result that ends or rolls back the work, written now."
+    },
+    {
+     "label": "Cost ceiling",
+     "text": "The money and time you will spend before the first review."
+    },
+    {
+     "label": "Review date and decision owner",
+     "text": ""
+    },
+    {
+     "label": "Sunk cost check, asked at every review",
+     "text": "If we were starting today, knowing what we know, would we start this?"
+    }
+   ]
+  },
+  {
+   "type": "formula",
+   "title": "Net value formula",
+   "formula": "Net value = hours saved minus (review hours plus rework hours) minus (run cost divided by loaded hourly rate)",
+   "example_label": "Worked example, illustrative only",
+   "example": "An automation saves 20 hours a month. Review takes 4 hours and rework takes 2. Run cost is $150 a month at a loaded rate of $75 an hour, which is 2 hours. Net value is 20 minus 6 minus 2, which is 12 hours a month. Keep it only while net value stays above the threshold in your kill criteria."
+  }
+ ],
+ "stage_label": "Tier or phase",
+ "lenses": [
+  {
+   "name": "Value",
+   "items": [
+    {
+     "id": "VA1",
+     "check": "The bet is written in one sentence",
+     "evidence": "Completed line 1",
+     "owner": "Decision owner",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "VA2",
+     "check": "The value at stake shows its math",
+     "evidence": "Completed line 2 with inputs",
+     "owner": "Decision owner",
+     "gate": "Blocker",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "People",
+   "items": [
+    {
+     "id": "PE1",
+     "check": "One decision owner is named",
+     "evidence": "Completed line 8",
+     "owner": "Decision owner",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "PE2",
+     "check": "Results are reviewed by someone with nothing riding on the outcome",
+     "evidence": "Reviewer named on the worksheet",
+     "owner": "Decision owner",
+     "gate": "Advisory",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "Process",
+   "items": [
+    {
+     "id": "PR1",
+     "check": "Kill criteria are written and dated before work starts",
+     "evidence": "Dated line 6",
+     "owner": "Decision owner",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "PR2",
+     "check": "The review date is on the calendar",
+     "evidence": "Calendar hold",
+     "owner": "Decision owner",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "PR3",
+     "check": "Changing a threshold requires a new, dated worksheet",
+     "evidence": "Worksheet version history",
+     "owner": "Decision owner",
+     "gate": "Advisory",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "Data",
+   "items": [
+    {
+     "id": "DA1",
+     "check": "The baseline is measured before the change",
+     "evidence": "Baseline value with its date and source",
+     "owner": "Builder",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "DA2",
+     "check": "The metric's data source is trusted by the decision owner",
+     "evidence": "Source named, with a sample pulled",
+     "owner": "Builder",
+     "gate": "Blocker",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "Architecture",
+   "items": [
+    {
+     "id": "AR1",
+     "check": "The work can be turned off cleanly if killed",
+     "evidence": "Off switch or rollback path described",
+     "owner": "Builder",
+     "gate": "Advisory",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "Technology",
+   "items": [
+    {
+     "id": "TE1",
+     "check": "Measurement is automated, or at least repeatable by someone else",
+     "evidence": "Query, report, or written method",
+     "owner": "Builder",
+     "gate": "Advisory",
+     "stage": "All"
+    },
+    {
+     "id": "TE2",
+     "check": "Spend is tracked against the cost ceiling",
+     "evidence": "Budget alert or a cost report",
+     "owner": "Builder",
+     "gate": "Advisory",
+     "stage": "All"
+    }
+   ]
+  }
+ ],
+ "decision": {
+  "title": "Decision rule",
+  "rules": [
+   {
+    "label": "KEEP",
+    "text": "the success metric is met and net value is above the threshold."
+   },
+   {
+    "label": "CHANGE THE BET",
+    "text": "results are mixed. Write a new worksheet with a new date; do not edit the old one."
+   },
+   {
+    "label": "STOP",
+    "text": "the kill criteria trigger. Turn it off, record what you learned, and move on."
+   }
+  ],
+  "notes": []
+ },
+ "prompt": "Help me fill in the attached worksheet for this idea: [describe the idea, who it serves, and what you expect it to change]. Push back on vague metrics. Make me set kill criteria with numbers and a date. Calculate net value from my estimates and show the math. If my bet cannot be measured, say so.",
+ "comes_from": "The discipline behind my own research and builds: success and stop criteria are written down before the first result comes in.",
+ "further_reading": []
+}

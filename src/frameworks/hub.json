@@ -32,6 +32,10 @@
  "close_link": "Start a conversation.",
  "cta_subject": "Frameworks",
  "order": [
-  "launch-gate-checklist"
+  "launch-gate-checklist",
+  "ai-readiness-scorecard",
+  "ma-integration-checklist",
+  "operating-cadence",
+  "value-and-kill-criteria"
  ]
 }

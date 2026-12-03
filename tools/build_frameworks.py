@@ -232,9 +232,10 @@ def structure_html(fw: dict) -> list[str]:
         elif s["type"] == "worksheet":
             body = []
             for n, line in enumerate(s["lines"], 1):
+                label = t(line["label"]) + (":" if line["text"] else "")
                 text = f" {t(line['text'])}" if line["text"] else ""
                 body.append(
-                    f'<tr><td class="fw-n">{n}</td><td class="fw-line"><strong>{t(line["label"])}</strong>{text}</td>'
+                    f'<tr><td class="fw-n">{n}</td><td class="fw-line"><strong>{label}</strong>{text}</td>'
                     f'<td class="fw-blank" data-label="Your answer"></td></tr>'
                 )
             inner = (
@@ -365,7 +366,7 @@ def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_
         tag = f'\n<p class="aws-line">{aws_tag(fw["aws_domains"])}</p>' if fw["aws_domains"] else ""
         cards.append(
             '<li class="card">\n'
-            f'<h3><a href="{a(fw["url_path"])}">{t(fw["name"])} {ARROW_R}</a></h3>\n'
+            f'<h3><a href="{a(fw["url_path"])}">{t(fw["name"])}&nbsp;{ARROW_R}</a></h3>\n'
             f'<p>{t(fw["card_purpose"])}</p>\n'
             f'<ul class="tags"><li>Best for: {t(fw["best_for"])}</li></ul>{tag}\n'
             "</li>"
@@ -430,7 +431,8 @@ def framework_md(fw: dict) -> str:
             out += ["| # | Line | Your answer |", "|---|---|---|"]
             for n, line in enumerate(s["lines"], 1):
                 text = f" {line['text']}" if line["text"] else ""
-                out.append(f"| {n} | **{cell(line['label'])}**{cell(text)} | |")
+                label = line["label"] + (":" if line["text"] else "")
+                out.append(f"| {n} | **{cell(label)}**{cell(text)} | |")
         elif s["type"] == "formula":
             out += [f"> {s['formula']}", "", f"**{s['example_label']}:** {s['example']}"]
         out.append("")

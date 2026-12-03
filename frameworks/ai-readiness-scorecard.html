@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI workflow readiness scorecard | Summerville Labs</title>
+<meta name="description" content="Decide whether a workflow should get an AI agent, and how much that agent should be allowed to do.">
+<meta name="author" content="Evan Summerville">
+<meta name="theme-color" content="#0a111e">
+<link rel="canonical" href="https://summervillelabs.com/frameworks/ai-readiness-scorecard">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Summerville Labs">
+<meta property="og:title" content="AI workflow readiness scorecard | Summerville Labs">
+<meta property="og:description" content="Decide whether a workflow should get an AI agent, and how much that agent should be allowed to do.">
+<meta property="og:url" content="https://summervillelabs.com/frameworks/ai-readiness-scorecard">
+<meta property="og:image" content="https://summervillelabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI workflow readiness scorecard | Summerville Labs">
+<meta name="twitter:description" content="Decide whether a workflow should get an AI agent, and how much that agent should be allowed to do.">
+<meta name="twitter:image" content="https://summervillelabs.com/og.png">
+<meta name="twitter:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="landing fw fw-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+<div class="wrap">
+<a class="wordmark" href="/">SUMMERVILLE LABS</a>
+<nav class="nav-desktop" aria-label="Sections">
+<ul>
+<li><a href="/#mission">Mission</a></li>
+<li><a href="/#method">Method</a></li>
+<li><a href="/#build">How I build</a></li>
+<li><a href="/#work">Work</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/#faq">FAQ</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+</nav>
+<a class="btn btn-primary btn-small header-cta" href="mailto:evan.p.summerville@gmail.com">Start a conversation</a>
+<details class="nav-mobile">
+<summary>Menu</summary>
+<nav class="panel" aria-label="Sections">
+<ul>
+<li><a href="/#mission">Mission</a></li>
+<li><a href="/#method">Method</a></li>
+<li><a href="/#build">How I build</a></li>
+<li><a href="/#work">Work</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/#faq">FAQ</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<a class="btn btn-primary btn-small" href="mailto:evan.p.summerville@gmail.com">Start a conversation</a>
+</nav>
+</details>
+</div>
+</header>
+
+<main id="main">
+<div class="wrap fw-wrap">
+<div class="fw-head" id="top">
+<p class="eyebrow">Free framework</p>
+<h1>AI workflow readiness scorecard</h1>
+<p class="lede">Decide whether a workflow should get an AI agent, and how much that agent should be allowed to do.</p>
+<dl class="fw-meta">
+<div><dt>When to use</dt><dd>Before you buy a tool, start a pilot, or build an agent.</dd></div>
+<div><dt>Who is in the room</dt><dd>The workflow owner, someone who does the work every week, and whoever approves data access.</dd></div>
+<div><dt>Format</dt><dd>12 questions scored 0 to 2, plus the action ladder.</dd></div>
+<div><dt>Aligned with</dt><dd><span class="aws-tag">AWS AI Business Strategist domains: Strategy and value · Readiness and transformation</span></dd></div>
+</dl>
+</div>
+
+<section class="fw-block" id="how" aria-labelledby="how-title">
+<h2 id="how-title">How to use it</h2>
+<ol class="fw-steps">
+<li>Pick one workflow. Score it, not the whole department.</li>
+<li>Score each question 0, 1, or 2. When unsure, score lower.</li>
+<li>Total the score, then apply the stop rules.</li>
+<li>If you build, start at the lowest rung of the action ladder that still delivers value.</li>
+</ol>
+</section>
+
+<section class="fw-block" id="checks" aria-labelledby="checks-title">
+<h2 id="checks-title">The questions</h2>
+<p class="fw-note">The checkboxes are for your own use on this page: nothing is saved or sent.</p>
+<p class="fw-note">For each question, the Evidence column holds the scoring anchors: 0 / 1 / 2.</p>
+<h3 id="lens-value">Value</h3>
+<table class="fw-table fw-items" aria-labelledby="lens-value">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier or phase</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-VA1"><span class="fw-box" aria-hidden="true"></span>VA1</th><td class="fw-check"><label for="cb-VA1">How often does the work happen?</label></td><td data-label="Evidence">0: monthly or less · 1: weekly · 2: daily or more</td><td data-label="Owner">Workflow owner</td><td data-label="Gate" class="gate-scored">Scored</td><td data-label="Tier or phase">All</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-VA2"><span class="fw-box" aria-hidden="true"></span>VA2</th><td class="fw-check"><label for="cb-VA2">Is the value at stake measured?</label></td><td data-label="Evidence">0: nobody has measured it · 1: estimated · 2: measured, and someone owns the number</td><td data-label="Owner">Workflow owner</td><td data-label="Gate" class="gate-scored">Scored</td><td data-label="Tier or phase">All</td></tr>
+</tbody>
+</table>
+<h3 id="lens-people">People</h3>
+<table class="fw-table fw-items" aria-labelledby="lens-people">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier or phase</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PE1"><span class="fw-box" aria-hidden="true"></span>PE1</th><td class="fw-check"><label for="cb-PE1">Does an owner want this?</label></td><td data-label="Evidence">0: no owner · 1: an owner, but a skeptical team · 2: an owner and a team asking for it</td><td data-label="Owner">Workflow owner</td><td data-label="Gate" class="gate-scored">Scored</td><td data-label="Tier or phase">All</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PE2"><span class="fw-box" aria-hidden="true"></span>PE2</th><td class="fw-check"><label for="cb-PE2">Is someone available to review outputs in the first month?</label></td><td data-label="Evidence">0: no · 1: part-time, informally · 2: a named reviewer with time set aside</td><td data-label="Owner">Workflow owner</td><td data-label="Gate" class="gate-scored">Scored</td><td data-label="Tier or phase">All</td></tr>
+</tbody>
+</table>
+<h3 id="lens-process">Process</h3>
+<table class="fw-table fw-items" aria-labelledby="lens-process">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier or phase</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PR1"><span class="fw-box" aria-hidden="true"></span>PR1</th><td class="fw-check"><label for="cb-PR1">Is the process written down?</label></td><td data-label="Evidence">0: it lives in someone's head · 1: partly documented · 2: documented and followed</td><td data-label="Owner">Workflow owner</td><td data-label="Gate" class="gate-scored">Scored</td><td data-label="Tier or phase">All</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PR2"><span class="fw-box" aria-hidden="true"></span>PR2</th><td class="fw-check"><label for="cb-PR2">How stable is it?</label></td><td data-label="Evidence">0: it changes often, or exceptions are the norm · 1: some exceptions · 2: stable, with rare and known exceptions</td><td data-label="Owner">Workflow owner</td><td data-label="Gate" class="gate-scored">Scored</td><td data-label="Tier or phase">All</td></tr>
+</tbody>
+</table>
+<h3 id="lens-data">Data</h3>
+<table class="fw-table fw-items" aria-labelledby="lens-data">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier or phase</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-DA1"><span class="fw-box" aria-hidden="true"></span>DA1</th><td class="fw-check"><label for="cb-DA1">Can a system reach the inputs?</label></td><td data-label="Evidence">0: paper, screenshots, or memory · 1: exports or email · 2: API or database access</td><td data-label="Owner">Data owner</td><td data-label="Gate" class="gate-scored">Scored</td><td data-label="Tier or phase">All</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-DA2"><span class="fw-box" aria-hidden="true"></span>DA2</th><td class="fw-check"><label for="cb-DA2">Is use of this data cleared?</label></td><td data-label="Evidence">0: sensitive or regulated data with no approval path · 1: sensitive, with a known approval path · 2: cleared, or low sensitivity</td><td data-label="Owner">Data owner</td><td data-label="Gate" class="gate-stop-rule">Stop rule</td><td data-label="Tier or phase">All</td></tr>
+</tbody>
+</table>
+<h3 id="lens-architecture">Architecture</h3>
+<table class="fw-table fw-items" aria-labelledby="lens-architecture">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier or phase</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AR1"><span class="fw-box" aria-hidden="true"></span>AR1</th><td class="fw-check"><label for="cb-AR1">Can actions happen through APIs instead of screen clicks?</label></td><td data-label="Evidence">0: screen only · 1: partly · 2: fully through APIs</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-scored">Scored</td><td data-label="Tier or phase">All</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AR2"><span class="fw-box" aria-hidden="true"></span>AR2</th><td class="fw-check"><label for="cb-AR2">Can a mistake be caught or undone?</label></td><td data-label="Evidence">0: irreversible and unreviewed · 1: reversible with effort · 2: drafts or an approval step before anything lands</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-stop-rule">Stop rule</td><td data-label="Tier or phase">All</td></tr>
+</tbody>
+</table>
+<h3 id="lens-technology">Technology</h3>
+<table class="fw-table fw-items" aria-labelledby="lens-technology">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier or phase</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-TE1"><span class="fw-box" aria-hidden="true"></span>TE1</th><td class="fw-check"><label for="cb-TE1">Do you have an approved platform and accounts to run it?</label></td><td data-label="Evidence">0: nothing approved · 1: tools exist but are not approved for this data · 2: approved and provisioned</td><td data-label="Owner">IT or security owner</td><td data-label="Gate" class="gate-scored">Scored</td><td data-label="Tier or phase">All</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-TE2"><span class="fw-box" aria-hidden="true"></span>TE2</th><td class="fw-check"><label for="cb-TE2">Can you see what it did?</label></td><td data-label="Evidence">0: no logs · 1: partial logs · 2: a full audit trail</td><td data-label="Owner">IT or security owner</td><td data-label="Gate" class="gate-scored">Scored</td><td data-label="Tier or phase">All</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="fw-block" id="decision" aria-labelledby="decision-title">
+<h2 id="decision-title">Scoring</h2>
+<ul class="fw-rules">
+<li><strong>18 to 24 · Build:</strong> start with drafts and human approval.</li>
+<li><strong>11 to 17 · Fix first:</strong> close every 0 before you build.</li>
+<li><strong>0 to 10 · Not yet:</strong> document and stabilize the process. Automating it now encodes the mess.</li>
+<li><strong>Stop rules:</strong> a 0 on DA2 or AR2 means stop, whatever the total.</li>
+</ul>
+<h3 id="ladder">The action ladder</h3>
+<ol class="fw-ladder">
+<li><strong>Read:</strong> look things up and summarize.</li>
+<li><strong>Draft:</strong> prepare work that a person reviews and sends.</li>
+<li><strong>Write:</strong> change records in a system.</li>
+<li><strong>Send:</strong> communicate outside the team.</li>
+<li><strong>Spend:</strong> commit money or resources.</li>
+</ol>
+<p><strong>Rule:</strong> Start at the lowest rung that delivers value. Above Draft, a person approves every action until the agent has earned promotion. Promotion criteria (for example, a run of approved actions with no edits) are agreed with the owner in advance, and promotion can be revoked.</p>
+</section>
+
+<section class="fw-block" id="claude" aria-labelledby="claude-title">
+<h2 id="claude-title">Run it with Claude</h2>
+<pre class="fw-prompt"><code>Score this workflow with the attached scorecard: [describe the workflow, who does it, how often, and which systems and data it touches]. Ask me up to five questions where you lack information. Then score each item 0 to 2 with a one-line reason, total the score, apply the stop rules, and recommend the lowest rung on the action ladder that still delivers value. Score lower when you are unsure.</code></pre>
+<p class="fw-download"><a class="text-link" href="/downloads/ai-readiness-scorecard.md" download>Download the Markdown version <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</section>
+
+<section class="fw-block" id="source" aria-labelledby="source-title">
+<h2 id="source-title">Where this comes from</h2>
+<p>The same gates I apply before I let an agent take any action in the systems I build.</p>
+</section>
+
+<section class="fw-block" id="reading" aria-labelledby="reading-title">
+<h2 id="reading-title">Further reading</h2>
+<p class="fw-note">Public references for background, not endorsements.</p>
+<ul>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework</a></li>
+</ul>
+</section>
+
+<section class="fw-cta" aria-label="Start a conversation">
+<p>Want a second set of eyes?</p>
+<div class="actions">
+<a class="btn btn-primary" href="mailto:evan.p.summerville@gmail.com?subject=AI%20readiness">Start a conversation <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<a class="btn" href="/frameworks/"><span class="arrow" aria-hidden="true">&larr;</span> All frameworks</a>
+</div>
+</section>
+
+<p class="fw-license">Free to use and adapt under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>. Please keep this credit: Summerville Labs, summervillelabs.com.</p>
+<p class="fw-print-url">https://summervillelabs.com/frameworks/ai-readiness-scorecard</p>
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<p>&copy; 2026 Summerville Labs · <a href="/privacy">Privacy</a> · Built and operated by Evan Summerville.</p>
+<p class="trademark">AWS and AWS Certified AI Business Strategist are trademarks of Amazon.com, Inc. or its affiliates. Summerville Labs is not affiliated with or endorsed by AWS.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,223 @@
+{
+ "slug": "operating-cadence",
+ "url_path": "/frameworks/operating-cadence",
+ "page_files": [
+  "frameworks/operating-cadence.html"
+ ],
+ "name": "Operating cadence blueprint",
+ "purpose": "A rhythm of forums, decisions, and status that holds as teams and portfolios grow.",
+ "card_purpose": "Forums, decisions, and status that hold as you grow",
+ "best_for": "program and engineering leaders",
+ "when_to_use": "When status takes longer than the work, decisions stall between meetings, or leaders cannot see one view of the portfolio.",
+ "who": "The leader who owns the portfolio, program leads, and one representative from each delivery team.",
+ "format": "A five-part cadence plus 15 checks.",
+ "aws_domains": [],
+ "cta_subject": "Operating cadence",
+ "how_to_use": [
+  "Start with the cadence table. Map your current meetings onto it.",
+  "Any forum that cannot name the decision it makes becomes async or ends.",
+  "Score yourself against the 15 checks. Fix Blockers first.",
+  "Review the cadence itself every quarter."
+ ],
+ "structure": [
+  {
+   "type": "table",
+   "title": "The cadence",
+   "columns": [
+    "Forum",
+    "Purpose",
+    "Output"
+   ],
+   "rows": [
+    [
+     "Weekly team sync, 30 minutes",
+     "Unblock work",
+     "Owners and dates for every blocker"
+    ],
+    [
+     "Weekly or biweekly status one-pager, async",
+     "Inform without a meeting",
+     "The same fields every time: status, reason, path to green, asks"
+    ],
+    [
+     "Monthly portfolio review, 60 minutes",
+     "Decide priority, staffing, and trade-offs",
+     "Decisions written to the decision log"
+    ],
+    [
+     "Quarterly planning, half day",
+     "Commit to outcomes and capacity",
+     "A committed roadmap with acceptance criteria"
+    ],
+    [
+     "Escalation path, any time",
+     "Move stuck decisions up fast",
+     "Unresolved blockers go up one level after an agreed time limit, for example two business days"
+    ]
+   ]
+  }
+ ],
+ "stage_label": "Tier or phase",
+ "lenses": [
+  {
+   "name": "Value",
+   "items": [
+    {
+     "id": "VA1",
+     "check": "Every initiative states the outcome it serves and how that is measured",
+     "evidence": "Initiative record with an outcome and a metric",
+     "owner": "Program lead",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "VA2",
+     "check": "Every forum names the decision it exists to make",
+     "evidence": "Forum list with one decision per forum",
+     "owner": "Portfolio leader",
+     "gate": "Blocker",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "People",
+   "items": [
+    {
+     "id": "PE1",
+     "check": "Decision rights are explicit for priority, scope, and release",
+     "evidence": "RACI covering those three decisions",
+     "owner": "Portfolio leader",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "PE2",
+     "check": "Each forum has an owner and a required-attendee list",
+     "evidence": "Forum charter, one line each",
+     "owner": "Program lead",
+     "gate": "Advisory",
+     "stage": "All"
+    },
+    {
+     "id": "PE3",
+     "check": "The escalation path and its time limits are agreed by leaders",
+     "evidence": "Written escalation path, acknowledged by each leader",
+     "owner": "Portfolio leader",
+     "gate": "Blocker",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "Process",
+   "items": [
+    {
+     "id": "PR1",
+     "check": "New work comes through one front door with triage criteria",
+     "evidence": "Intake form or queue, and the criteria used",
+     "owner": "Program lead",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "PR2",
+     "check": "Status uses the same fields every time",
+     "evidence": "Status template in use across teams",
+     "owner": "Program lead",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "PR3",
+     "check": "Decisions and changes are logged where everyone can find them",
+     "evidence": "Decision log with date, owner, and rationale",
+     "owner": "Program lead",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "PR4",
+     "check": "The cadence is reviewed and adjusted every quarter",
+     "evidence": "Notes from the last cadence retro",
+     "owner": "Portfolio leader",
+     "gate": "Advisory",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "Data",
+   "items": [
+    {
+     "id": "DA1",
+     "check": "One system of record holds initiative status",
+     "evidence": "A single link leaders use for status",
+     "owner": "Program lead",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "DA2",
+     "check": "Fields and naming follow one taxonomy across teams, so roll-ups work",
+     "evidence": "Taxonomy document and a sample roll-up",
+     "owner": "Program lead",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "DA3",
+     "check": "Status is pulled from source systems where possible, not retyped",
+     "evidence": "List of fields that are pulled automatically",
+     "owner": "Program lead",
+     "gate": "Advisory",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "Architecture",
+   "items": [
+    {
+     "id": "AR1",
+     "check": "The portfolio has a clear structure: outcome, initiative, project, work item, with an owner at each level",
+     "evidence": "Portfolio map",
+     "owner": "Portfolio leader",
+     "gate": "Blocker",
+     "stage": "All"
+    },
+    {
+     "id": "AR2",
+     "check": "Dependencies between initiatives are tracked explicitly",
+     "evidence": "Dependency register reviewed in the monthly forum",
+     "owner": "Program lead",
+     "gate": "Advisory",
+     "stage": "All"
+    }
+   ]
+  },
+  {
+   "name": "Technology",
+   "items": [
+    {
+     "id": "TE1",
+     "check": "Tooling is consolidated so leaders read one view",
+     "evidence": "Tool list with the system of record marked",
+     "owner": "Program lead",
+     "gate": "Advisory",
+     "stage": "All"
+    }
+   ]
+  }
+ ],
+ "decision": {
+  "title": "Decision rule",
+  "rules": [],
+  "notes": [
+   "Blockers are what the cadence will not hold without. Fix every Blocker before adding forums or tools. Automation can draft status and reminders; people own the judgment, the color, and the narrative."
+  ]
+ },
+ "prompt": "Compare our current operating rhythm with the attached blueprint. Here is how we work today: [list your recurring meetings, status reports, tools, and who attends]. Identify forums that make no decisions, missing decision rights, and status data that people retype. Then propose a cadence with owners and a 30-day rollout plan.",
+ "comes_from": "Built from operating rhythms and delivery frameworks I designed for product and engineering organizations.",
+ "further_reading": []
+}

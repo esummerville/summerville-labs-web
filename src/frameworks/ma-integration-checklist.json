@@ -1,0 +1,272 @@
+{
+ "slug": "ma-integration-checklist",
+ "url_path": "/frameworks/ma-integration-checklist",
+ "page_files": [
+  "frameworks/ma-integration-checklist.html"
+ ],
+ "name": "M&A technical integration checklist",
+ "purpose": "Plan IT and technical integration from diligence through Day 1 and Day 100, so the deal thesis survives contact with the systems.",
+ "card_purpose": "Diligence, Day 1, and Day 100 for technical integration",
+ "best_for": "corporate development, IT, and integration leads",
+ "when_to_use": "From the first diligence request through the Day 100 review.",
+ "who": "Integration lead, IT and security leads from both companies, the data owner, legal, and procurement.",
+ "format": "22 checks across three phases.",
+ "aws_domains": [],
+ "cta_subject": "M&A integration",
+ "how_to_use": [
+  "Start at diligence. Most Day 1 surprises are diligence gaps.",
+  "Treat each phase as a gate. Close the phase's Blockers before moving on, or price the gap into the deal.",
+  "Do not connect networks until TE1 passes.",
+  "At Day 100, decide what is done, what carries forward, and what is retired."
+ ],
+ "structure": [
+  {
+   "type": "phases",
+   "title": "Phases",
+   "entries": [
+    {
+     "label": "Diligence",
+     "text": "before signing"
+    },
+    {
+     "label": "Day 1",
+     "text": "at close"
+    },
+    {
+     "label": "Day 100",
+     "text": ""
+    }
+   ]
+  }
+ ],
+ "stage_label": "Phase",
+ "lenses": [
+  {
+   "name": "Value",
+   "items": [
+    {
+     "id": "VA1",
+     "check": "The deal thesis is translated into integration outcomes with acceptance criteria",
+     "evidence": "Integration charter stating what must be true at Day 1 and at Day 100",
+     "owner": "Integration lead",
+     "gate": "Blocker",
+     "stage": "Diligence"
+    },
+    {
+     "id": "VA2",
+     "check": "Every system has a keep, migrate, or retire decision tied to the thesis",
+     "evidence": "Application disposition list with owners and dates",
+     "owner": "Integration lead",
+     "gate": "Blocker",
+     "stage": "Day 100"
+    }
+   ]
+  },
+  {
+   "name": "People",
+   "items": [
+    {
+     "id": "PE1",
+     "check": "Key technical people are identified, with a retention and knowledge-transfer plan",
+     "evidence": "Key-person list, risk rating, and transfer schedule",
+     "owner": "Integration lead with HR",
+     "gate": "Blocker",
+     "stage": "Diligence"
+    },
+    {
+     "id": "PE2",
+     "check": "Every incoming employee can work on Day 1: identity, email, devices, and building access",
+     "evidence": "Day 1 access test with a pilot group",
+     "owner": "IT lead",
+     "gate": "Blocker",
+     "stage": "Day 1"
+    },
+    {
+     "id": "PE3",
+     "check": "Both IT teams know who decides what during integration",
+     "evidence": "Decision rights (RACI) and an integration governance cadence",
+     "owner": "Integration lead",
+     "gate": "Blocker",
+     "stage": "Day 1"
+    },
+    {
+     "id": "PE4",
+     "check": "Customers and partners know what changes for them, and when",
+     "evidence": "Customer communication plan and support scripts",
+     "owner": "Comms owner",
+     "gate": "Blocker",
+     "stage": "Day 1"
+    },
+    {
+     "id": "PE5",
+     "check": "Integration staffing is protected from day-to-day operations work",
+     "evidence": "Named integration team with time allocations agreed by both leaders",
+     "owner": "Integration lead",
+     "gate": "Advisory",
+     "stage": "Day 1"
+    }
+   ]
+  },
+  {
+   "name": "Process",
+   "items": [
+    {
+     "id": "PR1",
+     "check": "Transition services are scoped, with exit dates and owners",
+     "evidence": "TSA schedule with an exit plan for each service",
+     "owner": "Integration lead",
+     "gate": "Blocker",
+     "stage": "Diligence"
+    },
+    {
+     "id": "PR2",
+     "check": "Change freezes are agreed for both environments around close",
+     "evidence": "Freeze calendar and an exception path",
+     "owner": "IT lead",
+     "gate": "Blocker",
+     "stage": "Day 1"
+    },
+    {
+     "id": "PR3",
+     "check": "Integration work runs on one plan with a weekly risk review",
+     "evidence": "Integrated plan, RAID log, and status cadence",
+     "owner": "Integration lead",
+     "gate": "Blocker",
+     "stage": "Day 1"
+    },
+    {
+     "id": "PR4",
+     "check": "The acquired company's controls are mapped to the parent's control set, with gaps scheduled",
+     "evidence": "Control gap list with remediation dates",
+     "owner": "Compliance owner",
+     "gate": "Blocker",
+     "stage": "Day 100"
+    }
+   ]
+  },
+  {
+   "name": "Data",
+   "items": [
+    {
+     "id": "DA1",
+     "check": "You know where customer, employee, and financial data lives, and how sensitive it is",
+     "evidence": "Data inventory with classification",
+     "owner": "Data owner",
+     "gate": "Blocker",
+     "stage": "Diligence"
+    },
+    {
+     "id": "DA2",
+     "check": "Contractual and legal limits on moving data are known",
+     "evidence": "Notes on customer contracts, data residency, legal holds, and consent terms",
+     "owner": "Legal with the data owner",
+     "gate": "Blocker",
+     "stage": "Diligence"
+    },
+    {
+     "id": "DA3",
+     "check": "Migrations are reconciled before any source system is shut down",
+     "evidence": "Counts, totals, and sample checks signed off",
+     "owner": "Data owner",
+     "gate": "Blocker",
+     "stage": "Day 100"
+    },
+    {
+     "id": "DA4",
+     "check": "Retention and deletion obligations carry over to migrated data",
+     "evidence": "Retention schedule applied to migrated data",
+     "owner": "Data owner",
+     "gate": "Advisory",
+     "stage": "Day 100"
+    }
+   ]
+  },
+  {
+   "name": "Architecture",
+   "items": [
+    {
+     "id": "AR1",
+     "check": "Network connectivity between the companies is designed and security reviewed",
+     "evidence": "Interconnect design and approved firewall rules",
+     "owner": "Network lead",
+     "gate": "Blocker",
+     "stage": "Day 1"
+    },
+    {
+     "id": "AR2",
+     "check": "Identity is federated or migrated, with a path for every application",
+     "evidence": "SSO and directory plan per application",
+     "owner": "IT lead",
+     "gate": "Blocker",
+     "stage": "Day 1"
+    },
+    {
+     "id": "AR3",
+     "check": "Integration points between products are mapped with owners",
+     "evidence": "Interface inventory and target architecture",
+     "owner": "Architecture lead",
+     "gate": "Advisory",
+     "stage": "Day 100"
+    }
+   ]
+  },
+  {
+   "name": "Technology",
+   "items": [
+    {
+     "id": "TE1",
+     "check": "The acquired environment's security posture is assessed before any connection",
+     "evidence": "Vulnerability scan, endpoint coverage, and open findings",
+     "owner": "Security lead",
+     "gate": "Blocker",
+     "stage": "Diligence"
+    },
+    {
+     "id": "TE2",
+     "check": "Software licenses and vendor contracts are reviewed for assignment and change-of-control terms",
+     "evidence": "Contract review list with renewal dates",
+     "owner": "Procurement with legal",
+     "gate": "Blocker",
+     "stage": "Diligence"
+    },
+    {
+     "id": "TE3",
+     "check": "Endpoints are enrolled in device management and protection",
+     "evidence": "Enrollment report",
+     "owner": "IT lead",
+     "gate": "Blocker",
+     "stage": "Day 100"
+    },
+    {
+     "id": "TE4",
+     "check": "Overlapping tools are rationalized, with migration dates",
+     "evidence": "Tool overlap list with a decision for each",
+     "owner": "IT lead",
+     "gate": "Advisory",
+     "stage": "Day 100"
+    }
+   ]
+  }
+ ],
+ "decision": {
+  "title": "Decision rule",
+  "rules": [
+   {
+    "label": "Diligence gate",
+    "text": "do not sign with open Diligence Blockers unless the price or terms account for them."
+   },
+   {
+    "label": "Day 1 gate",
+    "text": "every Day 1 Blocker has evidence, and TE1 passed before any network connection."
+   },
+   {
+    "label": "Day 100 gate",
+    "text": "every remaining item is done, carried forward with an owner and date, or retired on purpose."
+   }
+  ],
+  "notes": []
+ },
+ "prompt": "Use the attached checklist to build an integration readiness view for this deal: [describe both companies, the deal thesis, systems you know about, and the target close date]. Group the items by phase, mark what is unknown, and draft the Day 1 blocker list with owners by role. Flag any item where the deal thesis and the technical reality look like they conflict.",
+ "comes_from": "Built from hands-on technical integration and IT due diligence work across acquisitions in fintech and technology companies.",
+ "further_reading": []
+}
