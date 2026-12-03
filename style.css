@@ -256,7 +256,7 @@ footer {
   text-decoration-color: var(--teal);
 }
 
-.header-cta {
+.site-header .header-cta {
   display: none;
 }
 
@@ -314,7 +314,7 @@ footer {
 }
 
 @media (min-width: 30rem) {
-  .header-cta {
+  .site-header .header-cta {
     display: inline-flex;
     margin-left: auto;
   }
@@ -338,7 +338,7 @@ footer {
     gap: 1.5rem;
   }
 
-  .header-cta {
+  .site-header .header-cta {
     margin-left: 0;
   }
 
@@ -1009,7 +1009,7 @@ section {
   }
 
   .nav-mobile,
-  .header-cta,
+  .site-header .header-cta,
   .skip {
     display: none;
   }
