@@ -24,15 +24,9 @@
 }
 
 html {
-  scroll-padding-top: 7rem;
+  scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-}
-
-@media (min-width: 60rem) {
-  html {
-    scroll-padding-top: 5.5rem;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -236,50 +230,116 @@ footer {
   white-space: nowrap;
 }
 
-.site-nav {
-  order: 3;
-  width: 100%;
+.nav-desktop {
+  display: none;
 }
 
-.site-nav ul {
-  display: flex;
-  gap: 1.1rem;
-  overflow-x: auto;
+.nav-desktop ul,
+.nav-mobile ul {
   list-style: none;
   margin: 0;
-  padding: 0 0 0.15rem;
-  scrollbar-width: thin;
+  padding: 0;
 }
 
-.site-nav a {
-  display: inline-block;
-  padding: 0.3rem 0.35rem;
-  white-space: nowrap;
+.nav-desktop a,
+.nav-mobile ul a {
   color: var(--soft);
   font-size: 0.9rem;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.site-nav a:focus-visible {
-  outline-offset: -2px;
-}
-
-.site-nav a:hover {
+.nav-desktop a:hover,
+.nav-mobile ul a:hover {
   color: #ffffff;
   text-decoration: underline;
   text-decoration-color: var(--teal);
 }
 
-@media (min-width: 60rem) {
-  .site-nav {
-    order: 0;
-    width: auto;
+.header-cta {
+  display: none;
+}
+
+.nav-mobile summary {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-mobile summary:focus-visible {
+  border-radius: 999px;
+}
+
+.nav-mobile[open] summary {
+  border-color: var(--teal);
+}
+
+.nav-mobile .panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  padding: 0.5rem 1.25rem 1.25rem;
+  background: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-mobile ul {
+  margin-bottom: 1rem;
+}
+
+.nav-mobile ul a {
+  display: block;
+  padding: 0.7rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+.nav-mobile ul a:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (min-width: 30rem) {
+  .header-cta {
+    display: inline-flex;
+    margin-left: auto;
   }
 
-  .site-nav ul {
-    gap: 1.6rem;
-    overflow-x: visible;
-    padding: 0;
+  .nav-mobile .panel > .btn {
+    display: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .nav-mobile {
+    display: none;
+  }
+
+  .nav-desktop {
+    display: block;
+  }
+
+  .nav-desktop ul {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .header-cta {
+    margin-left: 0;
   }
 
   .wordmark {
@@ -325,20 +385,6 @@ footer {
   padding: 0.5rem 0.9rem;
   font-size: 0.82rem;
   white-space: nowrap;
-}
-
-@media (max-width: 26rem) {
-  .site-header .wrap {
-    column-gap: 0.6rem;
-  }
-
-  .wordmark {
-    letter-spacing: 0.08em;
-  }
-
-  .btn-small {
-    padding: 0.5rem 0.7rem;
-  }
 }
 
 .arrow {
@@ -706,6 +752,202 @@ section {
   margin: 0;
 }
 
+/* Sections added with the second brief */
+
+.section-intro {
+  max-width: 46rem;
+  margin: 0 0 2rem;
+  color: var(--text);
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.landing main h2.section-title {
+  margin: -0.75rem 0 2rem;
+  font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+  font-weight: 850;
+  letter-spacing: -0.02em;
+}
+
+.subhead {
+  margin: 2.5rem 0 1rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tags-large {
+  margin-top: 0;
+}
+
+.tags-large li {
+  padding: 0.35rem 0.9rem;
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.card h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.card-small {
+  padding: 1.25rem;
+}
+
+.card-small .step {
+  margin-bottom: 0.6rem;
+}
+
+.card-small p {
+  font-size: 0.98rem;
+}
+
+.card-wide {
+  margin-top: 1.1rem;
+  padding: 2rem 1.5rem;
+  border-color: transparent;
+  background:
+    linear-gradient(180deg, var(--card), var(--ink-raised)) padding-box,
+    linear-gradient(90deg, rgba(52, 209, 189, 0.6), rgba(242, 163, 27, 0.6)) border-box;
+}
+
+.card-wide:hover {
+  border-color: transparent;
+}
+
+.card-wide h3 {
+  font-size: clamp(1.4rem, 3.6vw, 1.9rem);
+  font-weight: 850;
+}
+
+.card-wide p {
+  max-width: 54rem;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.card .pair {
+  margin-bottom: 0.85rem;
+}
+
+.card .format {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.card-badge {
+  margin: 0 0 0.9rem;
+  font-family: var(--mono);
+  text-transform: uppercase;
+}
+
+.badge-teal {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.text-link {
+  font-weight: 650;
+}
+
+.hero-note {
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+}
+
+.faq details {
+  max-width: 52rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--card), var(--ink-raised));
+}
+
+.faq details[open] {
+  border-color: var(--line-strong);
+}
+
+.faq summary {
+  padding: 1rem 1.25rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq summary::marker {
+  color: var(--teal);
+}
+
+.faq summary:focus-visible {
+  border-radius: var(--radius);
+}
+
+.faq details p {
+  margin: 0;
+  padding: 0 1.25rem 1.15rem;
+  color: var(--soft);
+}
+
+.education + .education {
+  margin-top: 0.6rem;
+}
+
+/* The launch gate checklist page */
+
+.checklist {
+  list-style: none;
+  margin: 2rem 0 2.5rem;
+  padding: 0;
+}
+
+.checklist li {
+  position: relative;
+  margin: 0 0 0.75rem;
+  padding: 1rem 1.1rem 1rem 3.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--card), var(--ink-raised));
+  break-inside: avoid;
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 1.15rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--teal);
+  border-radius: 4px;
+}
+
+.checklist strong {
+  display: block;
+}
+
+.checklist span {
+  color: var(--soft);
+}
+
 /* Fade-in on scroll. Only when the script has run and motion is allowed.
    It uses the translate property so the card hover lift (transform) keeps working. */
 
@@ -764,5 +1006,24 @@ section {
   .site-header {
     position: static;
     background: none;
+  }
+
+  .nav-mobile,
+  .header-cta,
+  .skip {
+    display: none;
+  }
+
+  .card,
+  .card-wide,
+  .faq details,
+  .checklist li {
+    background: #ffffff;
+    border-color: var(--line-strong);
+    break-inside: avoid;
+  }
+
+  section {
+    padding: 1.5rem 0;
   }
 }

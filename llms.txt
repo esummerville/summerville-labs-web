@@ -1,0 +1,35 @@
+# Summerville Labs
+
+> Operations and delivery, built with AI. Summerville Labs is built and operated by Evan Summerville, based in Dallas-Fort Worth and working remotely across the US.
+
+## Who Evan is
+
+Evan Summerville has run technical programs, IT, and M&A technical integration for over 12 years, for companies from startups to FAANG, most recently leading technical program management at Twilio. He has delivered at Twilio, Alkami, Copart, Jumio, and Google. He now builds agentic systems with the same discipline: clear outcomes, real gates, and humans in the loop where it matters. He designs, directs, and reviews AI-built systems.
+
+Certifications: PMP, PMI-ACP, AWS Cloud Practitioner, PSM I, ITIL v3 Foundations, Six Sigma White Belt. Education: B.B.A., Finance and Business Management, Mercer University. He has delivered programs in environments governed by PCI DSS, SOC 2, SOX, and ITAR.
+
+## Method
+
+1. Define value: write down what success is worth before anything is built.
+2. Set the gates: go/no-go gates agreed in advance.
+3. Build the agents: deterministic code where the answer is known, AI where judgment helps, and a human approval on anything that writes, sends, or spends.
+4. Measure and decide: net value, not gross. Workflows that do not pay back get retired.
+
+## Services (coming soon; engagements are opening now)
+
+- M&A integration, accelerated by AI. Format: diagnostic and integration plan, then delivery support.
+- TPM Toolkit: a program management operating system an organization can adopt. Format: adopt-and-configure engagement.
+- Operating cadence and program governance. Format: 4 to 8 week setup.
+- AI readiness and gate design. Format: 2 to 3 week assessment.
+- Agentic workflow builds, with compliance controls built in. Format: scoped sprint.
+
+## Free checklist
+
+- [The launch gate checklist](https://summervillelabs.com/launch-gate-checklist): use it before any release, migration, or automation goes live. No sign-up.
+
+## Contact
+
+- Email: esummerville1390@gmail.com
+- LinkedIn: https://www.linkedin.com/in/evansummerville
+- Site: https://summervillelabs.com/
+- Privacy policy: https://summervillelabs.com/privacy
