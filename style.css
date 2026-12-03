@@ -606,12 +606,17 @@ section {
 }
 
 .hero h1 {
-  max-width: 17ch;
+  max-width: 18ch;
   margin: 0 0 1.5rem;
   font-size: clamp(2.3rem, 8.2vw, 5rem);
   font-weight: 900;
   line-height: 1.03;
   letter-spacing: -0.03em;
+}
+
+/* One sentence per line; the text is unchanged. */
+.hero h1 .line {
+  display: block;
 }
 
 .grad {
@@ -1414,6 +1419,31 @@ section {
   margin-top: 0.6rem;
   color: var(--text);
   font-size: 0.95rem;
+}
+
+.card .talk {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+}
+
+/* Products: kits in the lab (generated from src/analytics/taxonomy.json) */
+
+#products .subhead {
+  margin-top: 0;
+}
+
+.kits .card p {
+  font-size: 0.98rem;
+}
+
+.kits .card .kit-join {
+  margin-top: 0.9rem;
+}
+
+.kits-line {
+  max-width: 46rem;
+  margin: 1.5rem 0 2.5rem;
+  color: var(--soft);
 }
 
 /* The AWS alignment strings: one pill style, identical everywhere it appears */

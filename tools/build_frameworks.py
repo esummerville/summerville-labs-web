@@ -27,7 +27,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tracking import NEW_TAB, NEW_TAB_NOTE, Taxonomy, with_umami  # noqa: E402
+from tracking import NEW_TAB, NEW_TAB_NOTE, Taxonomy, tag_home, with_umami  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "frameworks"
@@ -127,9 +127,8 @@ def load() -> tuple[list[dict], dict]:
     return frameworks, hub
 
 
-def homepage_parts() -> tuple[str, str, str]:
+def homepage_parts(page: str) -> tuple[str, str, str]:
     """The site header (links pointed at the homepage), the contact address and the footer line."""
-    page = (ROOT / "index.html").read_text(encoding="utf-8")
     m = re.search(r'<header class="site-header">.*?</header>', page, re.S)
     if not m:
         raise SystemExit("index.html: no site header found")
@@ -588,10 +587,11 @@ def framework_md(fw: dict) -> str:
 def build() -> dict[str, str]:
     frameworks, hub = load()
     tax = Taxonomy()
-    header, email, footer_line = homepage_parts()
     outputs: dict[str, str] = {}
-    for rel in ("index.html", "404.html"):
-        outputs[rel] = with_umami((ROOT / rel).read_text(encoding="utf-8"), tax)
+    paths = {fw["slug"]: fw["url_path"] for fw in frameworks}
+    outputs["index.html"], _ = tag_home((ROOT / "index.html").read_text(encoding="utf-8"), tax, paths)
+    outputs["404.html"] = with_umami((ROOT / "404.html").read_text(encoding="utf-8"), tax)
+    header, email, footer_line = homepage_parts(outputs["index.html"])
     for fw in frameworks:
         page = framework_html(fw, header, email, footer_line, tax)
         for rel in fw["page_files"]:
@@ -636,7 +636,17 @@ def check(outputs: dict[str, str]) -> int:
     return 1 if problems else 0
 
 
+def tracking_plan() -> list[dict]:
+    """The homepage links: the event each carries, or why it carries none."""
+    frameworks, _ = load()
+    paths = {fw["slug"]: fw["url_path"] for fw in frameworks}
+    return tag_home((ROOT / "index.html").read_text(encoding="utf-8"), Taxonomy(), paths)[1]
+
+
 def main(argv: list[str]) -> int:
+    if "--plan" in argv:
+        print(json.dumps(tracking_plan(), indent=1))
+        return 0
     outputs = build()
     if "--check" in argv:
         return check(outputs)
