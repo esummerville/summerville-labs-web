@@ -23,9 +23,16 @@ Certifications: PMP, PMI-ACP, AWS Cloud Practitioner, PSM I, ITIL v3 Foundations
 - AI readiness and gate design. Format: 2 to 3 week assessment.
 - Agentic workflow builds, with compliance controls built in. Format: scoped sprint.
 
-## Free checklist
+## Free frameworks
 
-- [The launch gate checklist](https://summervillelabs.com/launch-gate-checklist): use it before any release, migration, or automation goes live. No sign-up.
+Free to use and adapt under CC BY 4.0, no email or sign-up. Each one is also a Markdown download with a prompt that runs it.
+
+- [All frameworks](https://summervillelabs.com/frameworks/)
+- [The launch gate checklist](https://summervillelabs.com/launch-gate-checklist): go or no-go on evidence before any release, migration, or automation. Markdown: https://summervillelabs.com/downloads/launch-gate-checklist.md
+- [AI workflow readiness scorecard](https://summervillelabs.com/frameworks/ai-readiness-scorecard): whether a workflow should get an agent, and how much it may do. Markdown: https://summervillelabs.com/downloads/ai-readiness-scorecard.md
+- [M&A technical integration checklist](https://summervillelabs.com/frameworks/ma-integration-checklist): diligence, Day 1, and Day 100 for technical integration. Markdown: https://summervillelabs.com/downloads/ma-integration-checklist.md
+- [Operating cadence blueprint](https://summervillelabs.com/frameworks/operating-cadence): forums, decisions, and status that hold as you grow. Markdown: https://summervillelabs.com/downloads/operating-cadence.md
+- [Value and kill criteria worksheet](https://summervillelabs.com/frameworks/value-and-kill-criteria): what success is worth, and when to stop, decided before you build. Markdown: https://summervillelabs.com/downloads/value-and-kill-criteria.md
 
 ## Contact
 

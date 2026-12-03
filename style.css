@@ -1188,7 +1188,9 @@ section {
 
 .fw-blank {
   min-height: 3.2rem;
-  background: repeating-linear-gradient(to bottom, transparent 0, transparent 1.55rem, var(--line-strong) 1.55rem, var(--line-strong) 1.6rem);
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.6rem - 1px), var(--line-strong) calc(1.6rem - 1px), var(--line-strong) 1.6rem);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
   background-clip: content-box;
 }
 
@@ -1476,6 +1478,38 @@ section {
 
   .fw-table {
     font-size: 9.5pt;
+  }
+
+  .fw-items thead th:nth-child(1) {
+    width: 4.2rem;
+  }
+
+  .fw-items thead th:nth-child(2) {
+    width: 32%;
+  }
+
+  .fw-items thead th:nth-child(4) {
+    width: 15%;
+  }
+
+  .fw-items thead th:nth-child(5) {
+    width: 4.6rem;
+  }
+
+  .fw-items thead th:nth-child(6) {
+    width: 4rem;
+  }
+
+  .fw-items thead th {
+    letter-spacing: 0.06em;
+  }
+
+  .fw-tiers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .fw-meta {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .fw-table thead {

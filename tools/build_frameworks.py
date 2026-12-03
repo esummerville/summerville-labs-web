@@ -482,7 +482,7 @@ def build() -> dict[str, str]:
         outputs[f"{DOWNLOADS}/{fw['slug']}.md"] = framework_md(fw)
     outputs[HUB_FILE] = hub_html(frameworks, hub, header, email, footer_line)
     for rel, text in outputs.items():
-        if "—" in text or "–" in text:
+        if chr(0x2014) in text or chr(0x2013) in text:
             raise SystemExit(f"{rel}: contains an em or en dash")
     return outputs
 
