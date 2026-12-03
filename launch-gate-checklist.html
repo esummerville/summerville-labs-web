@@ -202,7 +202,10 @@
 <section class="fw-block" id="claude" aria-labelledby="claude-title">
 <h2 id="claude-title">Run it with Claude</h2>
 <pre class="fw-prompt"><code>Run a launch gate review using the attached checklist. Here is what we are launching: [describe the change, who it affects, and what data it touches]. Decide the tier and say why. For every item at or below that tier, mark PASS only where I have given evidence; otherwise mark UNKNOWN. Unknown counts as not passed. Then give me: the blockers, the advisories with a suggested owner role, your call (GO, GO WITH CONDITIONS, or NO-GO), and the specific evidence I need to clear each blocker. Do not assume evidence I have not given you.</code></pre>
-<p class="fw-download"><a class="text-link" href="/downloads/launch-gate-checklist.md" download>Download the Markdown version <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<div class="fw-get">
+<p><a class="btn btn-primary" href="https://tally.so/r/Gedyjk?intent=download&amp;item=launch-gate-checklist&amp;problem_area=launches&amp;page=%2Flaunch-gate-checklist" target="_blank" rel="noopener" data-umami-event="download_request" data-umami-event-framework="launch-gate-checklist" data-umami-event-problem="launches">Get the Claude-ready version<span class="sr-only"> (opens in a new tab)</span> <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="fw-note">Free. One short form unlocks all five downloads: Markdown with evidence and status columns, ready for Claude or your tracker.</p>
+</div>
 </section>
 
 <section class="fw-block" id="source" aria-labelledby="source-title">
@@ -214,20 +217,21 @@
 <h2 id="reading-title">Further reading</h2>
 <p class="fw-note">Public references for background, not endorsements.</p>
 <ul>
-<li><a href="https://docs.aws.amazon.com/wellarchitected/latest/operational-readiness-reviews/wa-operational-readiness-reviews.html" rel="noopener">AWS Operational Readiness Reviews</a></li>
-<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework</a></li>
+<li><a href="https://docs.aws.amazon.com/wellarchitected/latest/operational-readiness-reviews/wa-operational-readiness-reviews.html" rel="noopener" data-umami-event="outbound_click" data-umami-event-target="reference">AWS Operational Readiness Reviews</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener" data-umami-event="outbound_click" data-umami-event-target="reference">NIST AI Risk Management Framework</a></li>
 </ul>
 </section>
 
-<section class="fw-cta" aria-label="Start a conversation">
+<section class="fw-cta" aria-label="Book a call or send an email">
 <p>Want a second set of eyes?</p>
 <div class="actions">
-<a class="btn btn-primary" href="mailto:evan.p.summerville@gmail.com?subject=Launch%20gate%20review">Start a conversation <span class="arrow" aria-hidden="true">&rarr;</span></a>
-<a class="btn" href="/frameworks/"><span class="arrow" aria-hidden="true">&larr;</span> All frameworks</a>
+<a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="framework_page" data-umami-event-problem="launches">Book 30 minutes<span class="sr-only"> (opens in a new tab)</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<a class="btn" href="mailto:evan.p.summerville@gmail.com?subject=Launch%20gate%20review" data-umami-event="email_click" data-umami-event-location="framework_page">Email <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<a class="btn" href="/frameworks/" data-umami-event="cta_click" data-umami-event-location="framework_page" data-umami-event-target="hub"><span class="arrow" aria-hidden="true">&larr;</span> All frameworks</a>
 </div>
 </section>
 
-<p class="fw-license">Free to use and adapt under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>. Please keep this credit: Summerville Labs, summervillelabs.com.</p>
+<p class="fw-license">Free to use and adapt under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" data-umami-event="outbound_click" data-umami-event-target="reference">CC BY 4.0</a>. Please keep this credit: Summerville Labs, summervillelabs.com.</p>
 <p class="fw-print-url">https://summervillelabs.com/launch-gate-checklist</p>
 </div>
 </main>
@@ -238,5 +242,52 @@
 <p class="trademark">AWS and AWS Certified AI Business Strategist are trademarks of Amazon.com, Inc. or its affiliates. Summerville Labs is not affiliated with or endorsed by AWS.</p>
 </div>
 </footer>
+<script>
+/* Adds the Copy prompt and Print buttons under the prompt. Without this script they are
+   not shown: the prompt stays on the page to select and copy, and the browser can print.
+   Nothing is stored. */
+(function () {
+  var pre = document.querySelector(".fw-prompt");
+  if (!pre || !window.getSelection || !document.createRange) { return; }
+  var bar = document.createElement("p");
+  bar.className = "fw-tools";
+  var status = document.createElement("span");
+  status.className = "fw-status";
+  status.setAttribute("role", "status");
+  function button(label, attrs) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-small";
+    b.textContent = label;
+    for (var i = 0; i < attrs.length; i++) { b.setAttribute(attrs[i][0], attrs[i][1]); }
+    bar.appendChild(b);
+    return b;
+  }
+  function selectPrompt() {
+    var range = document.createRange();
+    range.selectNodeContents(pre);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  function said(ok) {
+    status.textContent = ok ? "Prompt copied." : "Copy did not work here. The prompt is selected: press Ctrl+C or Cmd+C.";
+  }
+  button("Copy prompt", [["data-umami-event", "prompt_copy"], ["data-umami-event-framework", "launch-gate-checklist"]]).addEventListener("click", function () {
+    var text = pre.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { said(true); }, function () { selectPrompt(); said(false); });
+      return;
+    }
+    selectPrompt();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    said(ok);
+  });
+  button("Print", [["data-umami-event", "print"], ["data-umami-event-framework", "launch-gate-checklist"]]).addEventListener("click", function () { window.print(); });
+  bar.appendChild(status);
+  pre.parentNode.insertBefore(bar, pre.nextSibling);
+})();
+</script>
 </body>
 </html>

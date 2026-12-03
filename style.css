@@ -387,6 +387,24 @@ footer {
   white-space: nowrap;
 }
 
+button.btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Text for screen readers only, such as "(opens in a new tab)". */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .arrow {
   display: inline-block;
 }
@@ -1300,6 +1318,56 @@ section {
   font-size: 0.95rem;
 }
 
+/* Run it with Claude: Copy prompt and Print (added by the page script), then the form link. */
+.fw-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.fw-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.fw-get {
+  max-width: 52rem;
+}
+
+.fw-get p {
+  margin: 0;
+}
+
+.fw main .fw-get .fw-note {
+  margin-top: 0.75rem;
+}
+
+.fw-hub-note {
+  margin: 1rem 0 0;
+  color: var(--soft);
+  font-size: 1.05rem;
+}
+
+.fw-files {
+  max-width: 52rem;
+  padding-left: 1.2rem;
+}
+
+.fw-files li {
+  margin-bottom: 1rem;
+}
+
+.fw-file-note {
+  display: block;
+  color: var(--soft);
+}
+
+.fw-back {
+  margin: 2rem 0;
+}
+
 .fw-cards {
   margin-top: 0.5rem;
 }
@@ -1464,7 +1532,8 @@ section {
      rows kept whole, the page address and the license line printed. */
   .fw .site-header,
   .fw-cta,
-  .fw-download {
+  .fw-get,
+  .fw-tools {
     display: none !important;
   }
 
