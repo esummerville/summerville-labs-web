@@ -1,0 +1,8 @@
+{
+ "about": "The third-party addresses the site uses. The Umami script is the only third-party script; Tally and Cal.com are plain links that open in a new tab. data-domains keeps the tracker off on any host but the live site, so local previews send nothing.",
+ "umami_script_src": "https://cloud.umami.is/script.js",
+ "umami_website_id": "b8c263b6-3905-41fb-ad2a-570bc6dd49e2",
+ "umami_domains": "summervillelabs.com",
+ "tally_form_url": "https://tally.so/r/Gedyjk",
+ "calcom_url": "https://cal.com/evan-summerville/30-minute-intro"
+}

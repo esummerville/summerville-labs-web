@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Build the free framework pages, their Markdown downloads and the hub.
+"""Build the free framework pages, their Markdown downloads, the hub, and the
+analytics tags of every page.
 
 The single source of truth is src/frameworks/<slug>.json (one per framework)
-plus src/frameworks/hub.json. The header, the contact address and the footer
-line are taken from index.html, so the pages match the homepage.
+plus src/frameworks/hub.json, and src/analytics/ for analytics (tools/tracking.py).
+The header, the contact address and the footer line are taken from index.html,
+so the pages match the homepage. index.html and 404.html are hand-written; this
+script only puts the Umami tag in them.
 
     python3 tools/build_frameworks.py          write every output into the repo
     python3 tools/build_frameworks.py --check  rebuild into a temp dir and exit 1
@@ -22,6 +25,9 @@ import sys
 import tempfile
 from pathlib import Path
 from urllib.parse import quote
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tracking import Taxonomy, with_umami  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "frameworks"
@@ -136,7 +142,7 @@ def homepage_parts() -> tuple[str, str, str]:
 
 # ---------- HTML ----------
 
-def head(title: str, description: str, canonical: str) -> str:
+def head(title: str, description: str, canonical: str, tax: Taxonomy) -> str:
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -163,6 +169,7 @@ def head(title: str, description: str, canonical: str) -> str:
 <meta name="twitter:image" content="{SITE}/og.png">
 <meta name="twitter:image:alt" content="{OG_ALT}">
 <link rel="stylesheet" href="/style.css">
+{tax.umami_tag()}
 </head>
 """
 
@@ -282,7 +289,7 @@ def lens_html(fw: dict, lens: dict) -> str:
     )
 
 
-def framework_html(fw: dict, header: str, email: str, footer_line: str) -> str:
+def framework_html(fw: dict, header: str, email: str, footer_line: str, tax: Taxonomy) -> str:
     url = SITE + fw["url_path"]
     title = f"{fw['name']} | Summerville Labs"
     meta = [
@@ -353,12 +360,12 @@ def framework_html(fw: dict, header: str, email: str, footer_line: str) -> str:
         f'<p class="fw-license">{LICENSE_HTML}</p>\n<p class="fw-print-url">{t(url)}</p>'
     )
     content = "\n\n".join(parts)
-    return head(title, fw["purpose"], url) + page_shell(
+    return head(title, fw["purpose"], url, tax) + page_shell(
         "fw-page", header, content, footer_line, trademark=bool(fw["aws_domains"])
     )
 
 
-def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_line: str) -> str:
+def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_line: str, tax: Taxonomy) -> str:
     url = f"{SITE}/frameworks/"
     how = "\n".join(f"<li><strong>{t(h['label'])}:</strong> {t(h['text'])}</li>" for h in hub["how"])
     cards = []
@@ -385,7 +392,7 @@ def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_
         f"{t(hub['close_link'].rstrip('.'))} {ARROW_R}</a>\n</div>\n</section>",
         f'<p class="fw-license">{LICENSE_HTML}</p>\n<p class="fw-print-url">{t(url)}</p>',
     ])
-    return head(hub["title"], hub["meta_description"], url) + page_shell(
+    return head(hub["title"], hub["meta_description"], url, tax) + page_shell(
         "fw-hub", header, content, footer_line, trademark=True
     )
 
@@ -473,14 +480,17 @@ def framework_md(fw: dict) -> str:
 
 def build() -> dict[str, str]:
     frameworks, hub = load()
+    tax = Taxonomy()
     header, email, footer_line = homepage_parts()
     outputs: dict[str, str] = {}
+    for rel in ("index.html", "404.html"):
+        outputs[rel] = with_umami((ROOT / rel).read_text(encoding="utf-8"), tax)
     for fw in frameworks:
-        page = framework_html(fw, header, email, footer_line)
+        page = framework_html(fw, header, email, footer_line, tax)
         for rel in fw["page_files"]:
             outputs[rel] = page
         outputs[f"{DOWNLOADS}/{fw['slug']}.md"] = framework_md(fw)
-    outputs[HUB_FILE] = hub_html(frameworks, hub, header, email, footer_line)
+    outputs[HUB_FILE] = hub_html(frameworks, hub, header, email, footer_line, tax)
     for rel, text in outputs.items():
         if chr(0x2014) in text or chr(0x2013) in text:
             raise SystemExit(f"{rel}: contains an em or en dash")

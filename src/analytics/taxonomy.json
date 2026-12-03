@@ -1,0 +1,51 @@
+{
+ "about": "The one source for analytics labels. tools/build_frameworks.py reads it to write every data-umami-event attribute on the site, and refuses any event, property or value not listed here. Property values are lowercase slugs.",
+ "problems": [
+  {"slug": "launches", "label": "Launching releases, migrations, or automations safely"},
+  {"slug": "ai-readiness", "label": "Deciding where AI fits and how much it may do"},
+  {"slug": "automation", "label": "Automating a recurring workflow with AI agents"},
+  {"slug": "ma-integration", "label": "Integrating systems and teams after an acquisition"},
+  {"slug": "operating-cadence", "label": "Fixing status, governance, and operating rhythm"},
+  {"slug": "value-decisions", "label": "Proving value, or deciding what to stop"},
+  {"slug": "other", "label": "Something else"}
+ ],
+ "events": {
+  "framework_open": {"required": ["framework", "problem", "location"], "optional": []},
+  "download_request": {"required": ["framework", "problem"], "optional": []},
+  "download_file": {"required": ["framework"], "optional": []},
+  "prompt_copy": {"required": ["framework"], "optional": []},
+  "print": {"required": ["framework"], "optional": []},
+  "service_interest": {"required": ["service", "problem", "action"], "optional": []},
+  "waitlist_click": {"required": ["kit", "problem"], "optional": []},
+  "book_click": {"required": ["location"], "optional": ["problem"]},
+  "email_click": {"required": ["location"], "optional": []},
+  "outbound_click": {"required": ["target"], "optional": []},
+  "cta_click": {"required": ["location", "target"], "optional": []}
+ },
+ "locations": ["hero", "nav", "frameworks", "services", "products", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads"],
+ "actions": ["framework", "book"],
+ "outbound_targets": ["linkedin", "reference"],
+ "cta_targets": ["hub", "work", "privacy"],
+ "frameworks": [
+  {"slug": "launch-gate-checklist", "problem": "launches"},
+  {"slug": "ai-readiness-scorecard", "problem": "ai-readiness"},
+  {"slug": "ma-integration-checklist", "problem": "ma-integration"},
+  {"slug": "operating-cadence", "problem": "operating-cadence"},
+  {"slug": "value-and-kill-criteria", "problem": "value-decisions"}
+ ],
+ "services": [
+  {"slug": "ma-integration-ai", "name": "M&A integration, accelerated by AI", "problem": "ma-integration"},
+  {"slug": "tpm-toolkit", "name": "TPM Toolkit", "problem": "operating-cadence"},
+  {"slug": "operating-cadence-governance", "name": "Operating cadence and program governance", "problem": "operating-cadence"},
+  {"slug": "ai-readiness-gates", "name": "AI readiness and gate design", "problem": "ai-readiness"},
+  {"slug": "agentic-workflow-builds", "name": "Agentic workflow builds", "problem": "automation"}
+ ],
+ "kits_title": "Kits in the lab",
+ "kits_line": "Tell me which one to build first. Join a waitlist and I will build in the order you ask.",
+ "kits": [
+  {"slug": "weekly-status-autopilot", "name": "Weekly status autopilot", "text": "Drafts your weekly status one-pager from Jira or Linear. You edit and send.", "problem": "operating-cadence"},
+  {"slug": "agent-approval-gate", "name": "Agent approval gate", "text": "Puts a human approve or reject step in front of any AI agent action, in Slack or Discord.", "problem": "automation"},
+  {"slug": "launch-gate-kit", "name": "Launch gate kit", "text": "The launch gate checklist as a Jira or Linear template, plus a Claude reviewer that flags missing evidence.", "problem": "launches"},
+  {"slug": "integration-tracker", "name": "Integration tracker", "text": "A Diligence, Day 1, and Day 100 tracker for acquisitions, with a RAID log and status roll-up.", "problem": "ma-integration"}
+ ]
+}
