@@ -1323,6 +1323,29 @@ section {
   margin-top: 0.5rem;
 }
 
+/* Homepage: the free frameworks section and the "Start free" lines */
+
+.section-lede {
+  max-width: 46rem;
+  margin: 0 0 2rem;
+  color: var(--soft);
+  font-size: 1.1rem;
+}
+
+.fw-cards-home .card h3 {
+  font-size: 1.1rem;
+}
+
+.see-all {
+  margin: 1.75rem 0 0;
+}
+
+.card .start-free {
+  margin-top: 0.6rem;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
 /* The AWS alignment strings: one pill style, identical everywhere it appears */
 
 .aws-tag {
@@ -1345,7 +1368,7 @@ section {
 
 .aws-align {
   max-width: 52rem;
-  margin: 1.25rem 0 0;
+  margin: 1.25rem 0 1.75rem;
   color: var(--muted) !important;
   font-size: 0.95rem;
 }
