@@ -1,0 +1,528 @@
+#!/usr/bin/env python3
+"""Build the free framework pages, their Markdown downloads and the hub.
+
+The single source of truth is src/frameworks/<slug>.json (one per framework)
+plus src/frameworks/hub.json. The header, the contact address and the footer
+line are taken from index.html, so the pages match the homepage.
+
+    python3 tools/build_frameworks.py          write every output into the repo
+    python3 tools/build_frameworks.py --check  rebuild into a temp dir and exit 1
+                                               if any committed output differs
+
+Python 3 standard library only.
+"""
+
+from __future__ import annotations
+
+import filecmp
+import html
+import json
+import re
+import sys
+import tempfile
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src" / "frameworks"
+SITE = "https://summervillelabs.com"
+DOWNLOADS = "downloads"
+HUB_FILE = "frameworks/index.html"
+
+LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
+EXAM_GUIDE_URL = (
+    "https://docs.aws.amazon.com/pdfs/aws-certification/latest/"
+    "ai-business-strategist-01/ai-business-strategist-01.pdf"
+)
+
+# The approved alignment strings. Word for word; do not paraphrase.
+DOMAIN_LABELS = (
+    "AI fundamentals",
+    "Strategy and value",
+    "Governance and responsible AI",
+    "Readiness and transformation",
+)
+S1_HTML = (
+    "My approach is aligned with the four domains of the AWS Certified AI Business Strategist "
+    f'<a href="{EXAM_GUIDE_URL}" rel="noopener">exam guide</a>: AI fundamentals, strategy and value, '
+    "governance and responsible AI, and readiness and transformation."
+)
+S4 = (
+    "AWS and AWS Certified AI Business Strategist are trademarks of Amazon.com, Inc. or its "
+    "affiliates. Summerville Labs is not affiliated with or endorsed by AWS."
+)
+
+LICENSE_TEXT = "Free to use and adapt under CC BY 4.0. Please keep this credit: Summerville Labs, summervillelabs.com."
+LICENSE_HTML = (
+    f'Free to use and adapt under <a href="{LICENSE_URL}" rel="license noopener">CC BY 4.0</a>. '
+    "Please keep this credit: Summerville Labs, summervillelabs.com."
+)
+FURTHER_READING_NOTE = "Public references for background, not endorsements."
+CHECKBOX_NOTE = "The checkboxes are for your own use on this page: nothing is saved or sent."
+LENS_ORDER = ("Value", "People", "Process", "Data", "Architecture", "Technology")
+OG_ALT = "Summerville Labs. Operations and delivery, built with AI."
+
+
+def t(text: str) -> str:
+    """Escape text content."""
+    return html.escape(text, quote=False)
+
+
+def a(text: str) -> str:
+    """Escape an attribute value."""
+    return html.escape(text, quote=True)
+
+
+def s2(domains: list[str]) -> str:
+    for d in domains:
+        if d not in DOMAIN_LABELS:
+            raise SystemExit(f"unknown domain label: {d!r}")
+    if len(domains) == 1:
+        return "AWS AI Business Strategist domain: " + domains[0]
+    return "AWS AI Business Strategist domains: " + " · ".join(domains)
+
+
+def aws_tag(domains: list[str]) -> str:
+    return f'<span class="aws-tag">{t(s2(domains))}</span>'
+
+
+ARROW_R = '<span class="arrow" aria-hidden="true">&rarr;</span>'
+ARROW_L = '<span class="arrow" aria-hidden="true">&larr;</span>'
+
+
+# ---------- Sources ----------
+
+def load() -> tuple[list[dict], dict]:
+    hub = json.loads((SRC / "hub.json").read_text(encoding="utf-8"))
+    frameworks = []
+    for slug in hub["order"]:
+        fw = json.loads((SRC / f"{slug}.json").read_text(encoding="utf-8"))
+        if fw["slug"] != slug:
+            raise SystemExit(f"{slug}.json holds slug {fw['slug']!r}")
+        names = [lens["name"] for lens in fw["lenses"]]
+        if tuple(names[:6]) != LENS_ORDER:
+            raise SystemExit(f"{slug}: lenses out of order: {names}")
+        frameworks.append(fw)
+    extra = sorted(p.stem for p in SRC.glob("*.json") if p.stem not in hub["order"] and p.stem != "hub")
+    if extra:
+        raise SystemExit(f"JSON sources not listed in hub.json order: {extra}")
+    return frameworks, hub
+
+
+def homepage_parts() -> tuple[str, str, str]:
+    """The site header (links pointed at the homepage), the contact address and the footer line."""
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    m = re.search(r'<header class="site-header">.*?</header>', page, re.S)
+    if not m:
+        raise SystemExit("index.html: no site header found")
+
+    def fix(link: re.Match) -> str:
+        target = link.group(1)
+        if target == "#top":
+            return 'href="/"'
+        if target == "#frameworks":
+            return 'href="/frameworks/"'
+        return f'href="/{target}"'
+
+    header = re.sub(r'href="(#[^"]*)"', fix, m.group(0))
+    emails = set(re.findall(r'href="mailto:([^"?]+)', page))
+    if len(emails) != 1:
+        raise SystemExit(f"index.html: expected one mailto address, found {len(emails)}")
+    f = re.search(r"<footer>\s*<div class=\"wrap\">\s*(<p>.*?</p>)", page, re.S)
+    if not f:
+        raise SystemExit("index.html: no footer line found")
+    return header, emails.pop(), f.group(1)
+
+
+# ---------- HTML ----------
+
+def head(title: str, description: str, canonical: str) -> str:
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t(title)}</title>
+<meta name="description" content="{a(description)}">
+<meta name="author" content="Evan Summerville">
+<meta name="theme-color" content="#0a111e">
+<link rel="canonical" href="{a(canonical)}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Summerville Labs">
+<meta property="og:title" content="{a(title)}">
+<meta property="og:description" content="{a(description)}">
+<meta property="og:url" content="{a(canonical)}">
+<meta property="og:image" content="{SITE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{OG_ALT}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{a(title)}">
+<meta name="twitter:description" content="{a(description)}">
+<meta name="twitter:image" content="{SITE}/og.png">
+<meta name="twitter:image:alt" content="{OG_ALT}">
+<link rel="stylesheet" href="/style.css">
+</head>
+"""
+
+
+def page_shell(body_class: str, header: str, content: str, footer_line: str, trademark: bool) -> str:
+    note = f'\n<p class="trademark">{t(S4)}</p>' if trademark else ""
+    return f"""<body class="landing fw {body_class}">
+<a class="skip" href="#main">Skip to content</a>
+
+{header}
+
+<main id="main">
+<div class="wrap fw-wrap">
+{content}
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+{footer_line}{note}
+</div>
+</footer>
+</body>
+</html>
+"""
+
+
+def block(block_id: str, title: str, inner: str, extra_class: str = "") -> str:
+    cls = "fw-block" + (" " + extra_class if extra_class else "")
+    return (
+        f'<section class="{cls}" id="{block_id}" aria-labelledby="{block_id}-title">\n'
+        f'<h2 id="{block_id}-title">{t(title)}</h2>\n{inner}\n</section>'
+    )
+
+
+def labelled_list(entries: list[dict], tag: str = "ul", cls: str = "fw-rules") -> str:
+    rows = []
+    for e in entries:
+        text = f" {t(e['text'])}" if e["text"] else ""
+        rows.append(f"<li><strong>{t(e['label'])}:</strong>{text}</li>")
+    return f'<{tag} class="{cls}">\n' + "\n".join(rows) + f"\n</{tag}>"
+
+
+def structure_html(fw: dict) -> list[str]:
+    out = []
+    for i, s in enumerate(fw.get("structure", [])):
+        sid = re.sub(r"[^a-z0-9]+", "-", s["title"].lower()).strip("-")
+        if s["type"] in ("tiers", "phases"):
+            items = []
+            for e in s["entries"]:
+                text = f"<dd>{t(e['text'])}</dd>" if e["text"] else ""
+                items.append(f'<div class="fw-tier"><dt>{t(e["label"])}</dt>{text}</div>')
+            inner = '<dl class="fw-tiers">\n' + "\n".join(items) + "\n</dl>"
+        elif s["type"] == "table":
+            cols = s["columns"]
+            headrow = "".join(f'<th scope="col">{t(c)}</th>' for c in cols)
+            body = []
+            for r in s["rows"]:
+                cells = f'<th scope="row" data-label="{a(cols[0])}">{t(r[0])}</th>' + "".join(
+                    f'<td data-label="{a(c)}">{t(v)}</td>' for c, v in zip(cols[1:], r[1:])
+                )
+                body.append(f"<tr>{cells}</tr>")
+            inner = (
+                f'<table class="fw-table fw-plain" aria-labelledby="{sid}-title">\n'
+                f"<thead><tr>{headrow}</tr></thead>\n<tbody>\n" + "\n".join(body) + "\n</tbody>\n</table>"
+            )
+        elif s["type"] == "worksheet":
+            body = []
+            for n, line in enumerate(s["lines"], 1):
+                text = f" {t(line['text'])}" if line["text"] else ""
+                body.append(
+                    f'<tr><td class="fw-n">{n}</td><td class="fw-line"><strong>{t(line["label"])}</strong>{text}</td>'
+                    f'<td class="fw-blank" data-label="Your answer"></td></tr>'
+                )
+            inner = (
+                f'<table class="fw-table fw-worksheet" aria-labelledby="{sid}-title">\n'
+                '<thead><tr><th scope="col">#</th><th scope="col">Line</th><th scope="col">Your answer</th></tr></thead>\n'
+                "<tbody>\n" + "\n".join(body) + "\n</tbody>\n</table>"
+            )
+        elif s["type"] == "formula":
+            inner = (
+                f'<p class="fw-formula">{t(s["formula"])}</p>\n'
+                f'<p><strong>{t(s["example_label"])}:</strong> {t(s["example"])}</p>'
+            )
+        else:
+            raise SystemExit(f"{fw['slug']}: unknown structure type {s['type']!r}")
+        out.append(block(sid, s["title"], inner))
+    return out
+
+
+def lens_html(fw: dict, lens: dict) -> str:
+    lid = "lens-" + re.sub(r"[^a-z0-9]+", "-", lens["name"].lower()).strip("-")
+    stage = fw["stage_label"]
+    rows = []
+    for it in lens["items"]:
+        cb = f"cb-{it['id']}"
+        gate_cls = "gate-" + re.sub(r"[^a-z]+", "-", it["gate"].lower())
+        rows.append(
+            "<tr>"
+            f'<th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="{cb}">'
+            f'<span class="fw-box" aria-hidden="true"></span>{t(it["id"])}</th>'
+            f'<td class="fw-check"><label for="{cb}">{t(it["check"])}</label></td>'
+            f'<td data-label="Evidence">{t(it["evidence"])}</td>'
+            f'<td data-label="Owner">{t(it["owner"])}</td>'
+            f'<td data-label="Gate" class="{gate_cls}">{t(it["gate"])}</td>'
+            f'<td data-label="{a(stage)}">{t(it["stage"])}</td>'
+            "</tr>"
+        )
+    note = f'\n<p class="fw-note">{t(lens["note"])}</p>' if lens.get("note") else ""
+    return (
+        f'<h3 id="{lid}">{t(lens["name"])}</h3>{note}\n'
+        f'<table class="fw-table fw-items" aria-labelledby="{lid}">\n'
+        '<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th>'
+        f'<th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">{t(stage)}</th></tr></thead>\n'
+        "<tbody>\n" + "\n".join(rows) + "\n</tbody>\n</table>"
+    )
+
+
+def framework_html(fw: dict, header: str, email: str, footer_line: str) -> str:
+    url = SITE + fw["url_path"]
+    title = f"{fw['name']} | Summerville Labs"
+    meta = [
+        ("When to use", t(fw["when_to_use"])),
+        ("Who is in the room", t(fw["who"])),
+        ("Format", t(fw["format"])),
+    ]
+    if fw["aws_domains"]:
+        meta.append(("Aligned with", aws_tag(fw["aws_domains"])))
+    meta_html = "\n".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in meta)
+
+    parts = [
+        # a. eyebrow, name, purpose; b. meta strip
+        '<div class="fw-head" id="top">\n<p class="eyebrow">Free framework</p>\n'
+        f'<h1>{t(fw["name"])}</h1>\n<p class="lede">{t(fw["purpose"])}</p>\n'
+        f'<dl class="fw-meta">\n{meta_html}\n</dl>\n</div>',
+        # c. how to use it
+        block("how", "How to use it",
+              '<ol class="fw-steps">\n' + "\n".join(f"<li>{t(s)}</li>" for s in fw["how_to_use"]) + "\n</ol>"),
+    ]
+    # d. tiers, phases or the framework's own table
+    parts += structure_html(fw)
+    # e. items by lens
+    notes = f'<p class="fw-note">{t(CHECKBOX_NOTE)}</p>'
+    if fw.get("items_note"):
+        notes += f'\n<p class="fw-note">{t(fw["items_note"])}</p>'
+    lenses = "\n".join(lens_html(fw, lens) for lens in fw["lenses"])
+    parts.append(block("checks", fw.get("items_title", "The checks"), notes + "\n" + lenses))
+    # f. decision rule or scoring
+    dec = fw["decision"]
+    inner = []
+    if dec["rules"]:
+        inner.append(labelled_list(dec["rules"]))
+    inner += [f"<p>{t(n)}</p>" for n in dec["notes"]]
+    if fw.get("ladder"):
+        lad = fw["ladder"]
+        inner.append(f'<h3 id="ladder">{t(lad["title"])}</h3>')
+        inner.append(labelled_list(lad["rungs"], tag="ol", cls="fw-ladder"))
+        inner.append(f"<p><strong>Rule:</strong> {t(lad['rule'])}</p>")
+    parts.append(block("decision", dec["title"], "\n".join(inner)))
+    # g. run it with Claude
+    dl = f"/{DOWNLOADS}/{fw['slug']}.md"
+    parts.append(block(
+        "claude", "Run it with Claude",
+        f'<pre class="fw-prompt"><code>{t(fw["prompt"])}</code></pre>\n'
+        f'<p class="fw-download"><a class="text-link" href="{dl}" download>'
+        f"Download the Markdown version {ARROW_R}</a></p>",
+    ))
+    # h. where this comes from
+    parts.append(block("source", "Where this comes from", f"<p>{t(fw['comes_from'])}</p>"))
+    # i. further reading, only when there is any
+    if fw["further_reading"]:
+        links = "\n".join(
+            f'<li><a href="{a(r["url"])}" rel="noopener">{t(r["label"])}</a></li>' for r in fw["further_reading"]
+        )
+        parts.append(block("reading", "Further reading",
+                           f'<p class="fw-note">{t(FURTHER_READING_NOTE)}</p>\n<ul>\n{links}\n</ul>'))
+    # j. call to action, then back to all frameworks
+    mailto = f"mailto:{email}?subject={quote(fw['cta_subject'])}"
+    parts.append(
+        '<section class="fw-cta" aria-label="Start a conversation">\n'
+        "<p>Want a second set of eyes?</p>\n"
+        f'<div class="actions">\n<a class="btn btn-primary" href="{a(mailto)}">Start a conversation {ARROW_R}</a>\n'
+        f'<a class="btn" href="/frameworks/">{ARROW_L} All frameworks</a>\n</div>\n</section>'
+    )
+    # k. license line, and the address for print
+    parts.append(
+        f'<p class="fw-license">{LICENSE_HTML}</p>\n<p class="fw-print-url">{t(url)}</p>'
+    )
+    content = "\n\n".join(parts)
+    return head(title, fw["purpose"], url) + page_shell(
+        "fw-page", header, content, footer_line, trademark=bool(fw["aws_domains"])
+    )
+
+
+def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_line: str) -> str:
+    url = f"{SITE}/frameworks/"
+    how = "\n".join(f"<li><strong>{t(h['label'])}:</strong> {t(h['text'])}</li>" for h in hub["how"])
+    cards = []
+    for fw in frameworks:
+        tag = f'\n<p class="aws-line">{aws_tag(fw["aws_domains"])}</p>' if fw["aws_domains"] else ""
+        cards.append(
+            '<li class="card">\n'
+            f'<h3><a href="{a(fw["url_path"])}">{t(fw["name"])} {ARROW_R}</a></h3>\n'
+            f'<p>{t(fw["card_purpose"])}</p>\n'
+            f'<ul class="tags"><li>Best for: {t(fw["best_for"])}</li></ul>{tag}\n'
+            "</li>"
+        )
+    mailto = f"mailto:{email}?subject={quote(hub['cta_subject'])}"
+    content = "\n\n".join([
+        '<div class="fw-head" id="top">\n'
+        f'<p class="eyebrow">{t(hub["eyebrow"])}</p>\n<h1>{t(hub["h1"])}</h1>\n'
+        f'<p class="lede">{t(hub["line"])}</p>\n</div>',
+        block("how", hub["how_title"],
+              f'<ol class="fw-steps">\n{how}\n</ol>\n<p class="aws-align">{S1_HTML}</p>'),
+        block("list", hub["cards_title"], '<ul class="grid cols-3 fw-cards">\n' + "\n".join(cards) + "\n</ul>"),
+        '<section class="fw-cta" aria-label="Start a conversation">\n'
+        f"<p>{t(hub['close_text'])}</p>\n"
+        f'<div class="actions">\n<a class="btn btn-primary" href="{a(mailto)}">'
+        f"{t(hub['close_link'].rstrip('.'))} {ARROW_R}</a>\n</div>\n</section>",
+        f'<p class="fw-license">{LICENSE_HTML}</p>\n<p class="fw-print-url">{t(url)}</p>',
+    ])
+    return head(hub["title"], hub["meta_description"], url) + page_shell(
+        "fw-hub", header, content, footer_line, trademark=True
+    )
+
+
+# ---------- Markdown ----------
+
+def cell(text: str) -> str:
+    return text.replace("|", "\\|")
+
+
+def framework_md(fw: dict) -> str:
+    url = SITE + fw["url_path"]
+    out = [f"# {fw['name']}", "", fw["purpose"], ""]
+    out.append(f"- Source: {url}")
+    out.append(f"- License: {LICENSE_TEXT} License deed: {LICENSE_URL}")
+    if fw["aws_domains"]:
+        out.append(f"- Aligned with: {s2(fw['aws_domains'])}")
+    out += [
+        f"- When to use: {fw['when_to_use']}",
+        f"- Who is in the room: {fw['who']}",
+        f"- Format: {fw['format']}",
+        "",
+        "## How to use this with Claude or another AI assistant",
+        "",
+        "Attach this file, then send the prompt below with the brackets filled in.",
+        "",
+        f"> {fw['prompt']}",
+        "",
+        "## How to use it",
+        "",
+    ]
+    out += [f"{n}. {s}" for n, s in enumerate(fw["how_to_use"], 1)]
+    out.append("")
+    for s in fw.get("structure", []):
+        out += [f"## {s['title']}", ""]
+        if s["type"] in ("tiers", "phases"):
+            out += [f"- **{e['label']}**" + (f": {e['text']}" if e["text"] else "") for e in s["entries"]]
+        elif s["type"] == "table":
+            out.append("| " + " | ".join(s["columns"]) + " |")
+            out.append("|" + "---|" * len(s["columns"]))
+            out += ["| " + " | ".join(cell(v) for v in r) + " |" for r in s["rows"]]
+        elif s["type"] == "worksheet":
+            out += ["| # | Line | Your answer |", "|---|---|---|"]
+            for n, line in enumerate(s["lines"], 1):
+                text = f" {line['text']}" if line["text"] else ""
+                out.append(f"| {n} | **{cell(line['label'])}**{cell(text)} | |")
+        elif s["type"] == "formula":
+            out += [f"> {s['formula']}", "", f"**{s['example_label']}:** {s['example']}"]
+        out.append("")
+    out += [f"## {fw.get('items_title', 'The checks')}", ""]
+    if fw.get("items_note"):
+        out += [fw["items_note"], ""]
+    for lens in fw["lenses"]:
+        out += [f"### {lens['name']}", ""]
+        if lens.get("note"):
+            out += [lens["note"], ""]
+        out.append("| ID | Check | Evidence | Owner | Gate | Tier or Phase | Status | Evidence link |")
+        out.append("|---|---|---|---|---|---|---|---|")
+        for it in lens["items"]:
+            cells = [it["id"], it["check"], it["evidence"], it["owner"], it["gate"], it["stage"]]
+            out.append("| " + " | ".join(cell(c) for c in cells) + " | | |")
+        out.append("")
+    dec = fw["decision"]
+    out += [f"## {dec['title']}", ""]
+    if dec["rules"]:
+        out += [f"- **{r['label']}:** {r['text']}" for r in dec["rules"]]
+        out.append("")
+    for n in dec["notes"]:
+        out += [n, ""]
+    if fw.get("ladder"):
+        lad = fw["ladder"]
+        out += [f"### {lad['title']}", ""]
+        out += [f"{n}. **{r['label']}:** {r['text']}" for n, r in enumerate(lad["rungs"], 1)]
+        out += ["", f"**Rule:** {lad['rule']}", ""]
+    out += ["## Where this comes from", "", fw["comes_from"], ""]
+    if fw["further_reading"]:
+        out += ["## Further reading", "", FURTHER_READING_NOTE, ""]
+        out += [f"- [{r['label']}]({r['url']})" for r in fw["further_reading"]]
+        out.append("")
+    return "\n".join(out)
+
+
+# ---------- Build and check ----------
+
+def build() -> dict[str, str]:
+    frameworks, hub = load()
+    header, email, footer_line = homepage_parts()
+    outputs: dict[str, str] = {}
+    for fw in frameworks:
+        page = framework_html(fw, header, email, footer_line)
+        for rel in fw["page_files"]:
+            outputs[rel] = page
+        outputs[f"{DOWNLOADS}/{fw['slug']}.md"] = framework_md(fw)
+    outputs[HUB_FILE] = hub_html(frameworks, hub, header, email, footer_line)
+    for rel, text in outputs.items():
+        if "—" in text or "–" in text:
+            raise SystemExit(f"{rel}: contains an em or en dash")
+    return outputs
+
+
+def write(outputs: dict[str, str], root: Path) -> None:
+    for rel, text in outputs.items():
+        path = root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+
+def check(outputs: dict[str, str]) -> int:
+    problems = []
+    with tempfile.TemporaryDirectory() as tmp:
+        write(outputs, Path(tmp))
+        for rel in sorted(outputs):
+            committed = ROOT / rel
+            if not committed.exists():
+                problems.append(f"missing: {rel}")
+            elif not filecmp.cmp(committed, Path(tmp) / rel, shallow=False):
+                problems.append(f"differs: {rel}")
+    stray = sorted(
+        str(p.relative_to(ROOT))
+        for p in list((ROOT / DOWNLOADS).glob("*")) + list((ROOT / "frameworks").glob("*"))
+        if str(p.relative_to(ROOT)) not in outputs
+    )
+    problems += [f"not generated: {s}" for s in stray]
+    for p in problems:
+        print(p)
+    print(f"{len(outputs)} outputs checked: " + ("FAIL" if problems else "OK, no drift"))
+    return 1 if problems else 0
+
+
+def main(argv: list[str]) -> int:
+    outputs = build()
+    if "--check" in argv:
+        return check(outputs)
+    write(outputs, ROOT)
+    for rel in sorted(outputs):
+        print("wrote", rel)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

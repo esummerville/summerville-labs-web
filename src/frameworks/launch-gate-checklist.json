@@ -1,0 +1,461 @@
+{
+ "slug": "launch-gate-checklist",
+ "url_path": "/launch-gate-checklist",
+ "page_files": [
+  "launch-gate-checklist.html"
+ ],
+ "name": "The launch gate checklist",
+ "purpose": "Decide go or no-go before any release, migration, or automation goes live, on evidence instead of confidence.",
+ "card_purpose": "Go or no-go on evidence before any release, migration, or automation",
+ "best_for": "release, engineering, and IT leads",
+ "when_to_use": "Before anything ships that users, customers, data, or money depend on.",
+ "who": "Business owner, launch owner, the builder, a reviewer who is not the builder, and the support lead. For Tier 3, add security, compliance, and the data owner.",
+ "format": "34 core checks plus 9 for AI and automation, sized by tier.",
+ "aws_domains": [
+  "Governance and responsible AI",
+  "Readiness and transformation"
+ ],
+ "cta_subject": "Launch gate review",
+ "how_to_use": [
+  "Pick the tier. Use the highest tier that any one condition triggers.",
+  "Work through every item at or below your tier. Skip the rest.",
+  "For each item, link the evidence. A checked box is a claim; the evidence is what makes it true.",
+  "Apply the decision rule and record the call.",
+  "Book the post-launch review before you launch."
+ ],
+ "structure": [
+  {
+   "type": "tiers",
+   "title": "Tiers",
+   "entries": [
+    {
+     "label": "Tier 1 · Contained",
+     "text": "internal, reversible in minutes, no sensitive data."
+    },
+    {
+     "label": "Tier 2 · Customer-facing",
+     "text": "users or customers see it, or it writes business data."
+    },
+    {
+     "label": "Tier 3 · High stakes",
+     "text": "regulated or sensitive data (payments, financial, health, export-controlled), money movement, an irreversible migration, or many teams or customers at once."
+    }
+   ]
+  }
+ ],
+ "stage_label": "Tier",
+ "lenses": [
+  {
+   "name": "Value",
+   "items": [
+    {
+     "id": "VA1",
+     "check": "Outcome and acceptance criteria are written and agreed before build",
+     "evidence": "A short brief with measurable acceptance criteria, approved",
+     "owner": "Business owner",
+     "gate": "Blocker",
+     "stage": "T1"
+    },
+    {
+     "id": "VA2",
+     "check": "Scope is signed off by the people who own the outcome",
+     "evidence": "Named approvers and a date on the scope",
+     "owner": "Business owner",
+     "gate": "Blocker",
+     "stage": "T1"
+    },
+    {
+     "id": "VA3",
+     "check": "Success and stop thresholds are set in advance",
+     "evidence": "The metric that proves it worked, the result that triggers rollback or retirement, and a review date (see the value and kill criteria worksheet)",
+     "owner": "Business owner",
+     "gate": "Blocker",
+     "stage": "T2"
+    }
+   ]
+  },
+  {
+   "name": "People",
+   "items": [
+    {
+     "id": "PE1",
+     "check": "A named launch owner is reachable for the whole launch window, with a deputy who can make the call",
+     "evidence": "Names and contact paths in the runbook",
+     "owner": "Launch owner",
+     "gate": "Blocker",
+     "stage": "T1"
+    },
+    {
+     "id": "PE2",
+     "check": "Support knows it is coming and can handle the first questions",
+     "evidence": "Walkthrough held; known issues and the escalation path published where support works",
+     "owner": "Support lead",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "PE3",
+     "check": "Responders have the access they need now, not on request during an incident",
+     "evidence": "Each responder has tested their production access",
+     "owner": "Operations lead",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "PE4",
+     "check": "Stakeholders, users, and customers know what is changing and when",
+     "evidence": "Comms plan with send times, plus a holding statement for when something goes wrong",
+     "owner": "Comms owner",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "PE5",
+     "check": "People whose daily work changes have what they need on day one",
+     "evidence": "Short guide or training delivered before launch",
+     "owner": "Business owner",
+     "gate": "Advisory",
+     "stage": "T2"
+    },
+    {
+     "id": "PE6",
+     "check": "More than one person can run the deploy and the rollback",
+     "evidence": "A second operator completed a dry run",
+     "owner": "Launch owner",
+     "gate": "Blocker",
+     "stage": "T3"
+    }
+   ]
+  },
+  {
+   "name": "Process",
+   "items": [
+    {
+     "id": "PR1",
+     "check": "A written runbook covers deploy, verify, and rollback, and someone other than its author has followed it",
+     "evidence": "Runbook link and the name of who tested it",
+     "owner": "Builder",
+     "gate": "Blocker",
+     "stage": "T1"
+    },
+    {
+     "id": "PR2",
+     "check": "Rollback is tested in practice, with a defined trigger and a named person who can call it",
+     "evidence": "Dry-run date, measured time to roll back, and the trigger metric",
+     "owner": "Launch owner",
+     "gate": "Blocker",
+     "stage": "T1"
+    },
+    {
+     "id": "PR3",
+     "check": "The go or no-go decision is recorded",
+     "evidence": "Decision log entry with date, attendees, conditions, and owners",
+     "owner": "Launch owner",
+     "gate": "Blocker",
+     "stage": "T1"
+    },
+    {
+     "id": "PR4",
+     "check": "A post-launch review is booked",
+     "evidence": "Calendar holds at 7 and 30 days to compare results with the thresholds in VA3",
+     "owner": "Launch owner",
+     "gate": "Advisory",
+     "stage": "T1"
+    },
+    {
+     "id": "PR5",
+     "check": "The change is approved through your normal change process and clears any freeze window",
+     "evidence": "Change record reference",
+     "owner": "Launch owner",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "PR6",
+     "check": "Rollout is staged: a pilot, then waves, with a checkpoint between each",
+     "evidence": "Wave plan with entry and exit criteria for each wave",
+     "owner": "Launch owner",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "PR7",
+     "check": "Audit evidence is captured as you go wherever the change touches a control",
+     "evidence": "Approvals, test results, and access changes saved where auditors will look for them",
+     "owner": "Compliance owner",
+     "gate": "Blocker",
+     "stage": "T3"
+    }
+   ]
+  },
+  {
+   "name": "Data",
+   "items": [
+    {
+     "id": "DA1",
+     "check": "You know what data it reads, writes, stores, and sends, and how sensitive each item is",
+     "evidence": "Data flow table with a classification for each item",
+     "owner": "Data owner",
+     "gate": "Blocker",
+     "stage": "T1"
+    },
+    {
+     "id": "DA2",
+     "check": "A backup exists and a restore has been tested before the change",
+     "evidence": "Restore test timestamp",
+     "owner": "Builder",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "DA3",
+     "check": "Rollback covers the data, not only the code",
+     "evidence": "A written answer for records created or changed between launch and rollback",
+     "owner": "Data owner",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "DA4",
+     "check": "If data is migrated, it is reconciled before cutover is declared done",
+     "evidence": "Counts, totals, and sample checks signed off by the data owner",
+     "owner": "Data owner",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "DA5",
+     "check": "Retention, deletion, and privacy rules are applied, and no production personal data sits in test environments",
+     "evidence": "Retention settings or a policy reference",
+     "owner": "Data owner",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "DA6",
+     "check": "Downstream consumers are told and tested",
+     "evidence": "List of reports, dashboards, and integrations that use this data, each confirmed",
+     "owner": "Data owner",
+     "gate": "Advisory",
+     "stage": "T2"
+    }
+   ]
+  },
+  {
+   "name": "Architecture",
+   "items": [
+    {
+     "id": "AR1",
+     "check": "Security and data review is done by someone other than the builder",
+     "evidence": "Review sign-off with each finding fixed or formally accepted",
+     "owner": "Security reviewer",
+     "gate": "Blocker",
+     "stage": "T1"
+    },
+    {
+     "id": "AR2",
+     "check": "Dependencies are mapped, each with an owner and a known failure behavior",
+     "evidence": "Dependency list stating what happens when each one is down",
+     "owner": "Builder",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "AR3",
+     "check": "It can be switched off without a deploy",
+     "evidence": "Feature flag or kill switch, toggled in a test",
+     "owner": "Builder",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "AR4",
+     "check": "Timeouts, retries, and graceful degradation are designed, not left at defaults",
+     "evidence": "Design note covering each external call",
+     "owner": "Builder",
+     "gate": "Advisory",
+     "stage": "T2"
+    },
+    {
+     "id": "AR5",
+     "check": "It handles expected load plus the launch spike",
+     "evidence": "Load test result against a stated target",
+     "owner": "Builder",
+     "gate": "Blocker",
+     "stage": "T3"
+    },
+    {
+     "id": "AR6",
+     "check": "Key design decisions are written down with the options considered",
+     "evidence": "Decision record, aligned with any architecture review board you have",
+     "owner": "Builder",
+     "gate": "Advisory",
+     "stage": "T3"
+    }
+   ]
+  },
+  {
+   "name": "Technology",
+   "items": [
+    {
+     "id": "TE1",
+     "check": "Monitoring and alerts are live before launch and reach the person on call",
+     "evidence": "A test alert fired and was received",
+     "owner": "Operations lead",
+     "gate": "Blocker",
+     "stage": "T1"
+    },
+    {
+     "id": "TE2",
+     "check": "Spend is capped or alerted",
+     "evidence": "Budget alert or usage cap configured",
+     "owner": "Launch owner",
+     "gate": "Advisory",
+     "stage": "T1"
+    },
+    {
+     "id": "TE3",
+     "check": "Production configuration matches what was tested, with no manual-only steps",
+     "evidence": "Configuration diff or infrastructure-as-code reference",
+     "owner": "Builder",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "TE4",
+     "check": "Access follows least privilege, and temporary launch access has an expiry",
+     "evidence": "Access list and a revoke date",
+     "owner": "Security reviewer",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "TE5",
+     "check": "Vendor contracts, licenses, and support contacts are in place for third-party tools",
+     "evidence": "Contract or SLA reference and the vendor escalation contact",
+     "owner": "Launch owner",
+     "gate": "Advisory",
+     "stage": "T2"
+    },
+    {
+     "id": "TE6",
+     "check": "Logs record who did what, and they are retained",
+     "evidence": "Sample log entry and the retention setting",
+     "owner": "Operations lead",
+     "gate": "Blocker",
+     "stage": "T3"
+    }
+   ]
+  },
+  {
+   "name": "AI and automation add-on",
+   "note": "Apply when the release includes an AI agent or an automation; tiers still apply.",
+   "items": [
+    {
+     "id": "AI1",
+     "check": "The action ladder is defined: what it may read, draft, write, send, or spend",
+     "evidence": "Permissions table, with a person approving every write, send, and spend until the agent earns more",
+     "owner": "Business owner",
+     "gate": "Blocker",
+     "stage": "T1"
+    },
+    {
+     "id": "AI2",
+     "check": "It is tested on real examples against a pass mark agreed before testing",
+     "evidence": "Evaluation set, results, and the threshold",
+     "owner": "Builder",
+     "gate": "Blocker",
+     "stage": "T1"
+    },
+    {
+     "id": "AI3",
+     "check": "Code handles the cases with known answers; the model handles judgment",
+     "evidence": "Design note showing which steps are rules and which are model calls",
+     "owner": "Builder",
+     "gate": "Advisory",
+     "stage": "T1"
+    },
+    {
+     "id": "AI4",
+     "check": "Net value is measured, and the workflow is retired if it does not pay",
+     "evidence": "Time saved minus review and rework, checked at 30 days",
+     "owner": "Business owner",
+     "gate": "Advisory",
+     "stage": "T1"
+    },
+    {
+     "id": "AI5",
+     "check": "Model and prompt versions are pinned, and changes go through review",
+     "evidence": "Version references and the change path",
+     "owner": "Builder",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "AI6",
+     "check": "It fails safe when the model is down or its output fails validation",
+     "evidence": "Tested fallback path",
+     "owner": "Builder",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "AI7",
+     "check": "You know what data goes to model providers and how they keep it",
+     "evidence": "Data sent per call, with provider retention and training settings verified",
+     "owner": "Data owner",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "AI8",
+     "check": "Untrusted input cannot trigger actions",
+     "evidence": "A test showing instructions inside emails, pages, or documents are treated as data",
+     "owner": "Security reviewer",
+     "gate": "Blocker",
+     "stage": "T2"
+    },
+    {
+     "id": "AI9",
+     "check": "Run cost has a ceiling and an alert",
+     "evidence": "Per-run and daily caps configured",
+     "owner": "Launch owner",
+     "gate": "Blocker",
+     "stage": "T2"
+    }
+   ]
+  }
+ ],
+ "decision": {
+  "title": "Decision rule",
+  "rules": [
+   {
+    "label": "GO",
+    "text": "every Blocker at or below your tier has evidence."
+   },
+   {
+    "label": "GO WITH CONDITIONS",
+    "text": "every Blocker passes; each open Advisory has an owner and a date."
+   },
+   {
+    "label": "NO-GO",
+    "text": "any Blocker without evidence."
+   }
+  ],
+  "notes": [
+   "Unknown counts as no."
+  ]
+ },
+ "prompt": "Run a launch gate review using the attached checklist. Here is what we are launching: [describe the change, who it affects, and what data it touches]. Decide the tier and say why. For every item at or below that tier, mark PASS only where I have given evidence; otherwise mark UNKNOWN. Unknown counts as not passed. Then give me: the blockers, the advisories with a suggested owner role, your call (GO, GO WITH CONDITIONS, or NO-GO), and the specific evidence I need to clear each blocker. Do not assume evidence I have not given you.",
+ "comes_from": "Built from the release gates I have set up and run across fintech and SaaS delivery portfolios, extended for AI agents and automation.",
+ "further_reading": [
+  {
+   "label": "AWS Operational Readiness Reviews",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/operational-readiness-reviews/wa-operational-readiness-reviews.html"
+  },
+  {
+   "label": "NIST AI Risk Management Framework",
+   "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+  }
+ ]
+}

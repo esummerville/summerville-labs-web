@@ -1,0 +1,37 @@
+{
+ "title": "Free frameworks | Summerville Labs",
+ "meta_description": "Free operations and delivery frameworks from Summerville Labs: launch gates, AI readiness, M&A integration, operating cadence, and value and kill criteria.",
+ "eyebrow": "Free frameworks",
+ "h1": "Free frameworks for operations and delivery",
+ "line": "Built from 12+ years running programs, IT, and technical integrations. Free to use, no email required.",
+ "how_title": "How every framework works",
+ "how": [
+  {
+   "label": "Value first",
+   "text": "each one starts by writing down what success is worth."
+  },
+  {
+   "label": "Five lenses",
+   "text": "people, process, data, architecture, and technology."
+  },
+  {
+   "label": "Evidence, not checkmarks",
+   "text": "every item names what proves it, who owns it, and whether it blocks."
+  },
+  {
+   "label": "Sized to the risk",
+   "text": "lighter for small changes, fuller where the stakes are high."
+  },
+  {
+   "label": "Ready for Claude",
+   "text": "every framework downloads as Markdown with a prompt that runs it."
+  }
+ ],
+ "cards_title": "The frameworks",
+ "close_text": "Want help applying one?",
+ "close_link": "Start a conversation.",
+ "cta_subject": "Frameworks",
+ "order": [
+  "launch-gate-checklist"
+ ]
+}

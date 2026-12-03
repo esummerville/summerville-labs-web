@@ -1,4 +1,4 @@
-/* Summerville Labs. One stylesheet for the homepage, the privacy policy and the 404 page. */
+/* Summerville Labs. One stylesheet for every page: homepage, free frameworks, privacy policy and 404. */
 
 :root {
   color-scheme: dark;
@@ -948,6 +948,413 @@ section {
   color: var(--soft);
 }
 
+/* Free frameworks: the hub and every framework page (built by tools/build_frameworks.py) */
+
+.fw-wrap {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.fw-head {
+  padding-bottom: 1rem;
+}
+
+.fw-head h1 {
+  max-width: 24ch;
+  margin: 0 0 1rem;
+  font-size: clamp(2.1rem, 6.5vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.fw-meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 1.5rem;
+  margin: 2rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid;
+  border-image: var(--grad) 1;
+}
+
+@media (min-width: 44rem) {
+  .fw-meta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.fw-meta dt,
+.fw-tier dt {
+  margin-bottom: 0.2rem;
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.fw-meta dd {
+  margin: 0;
+  color: var(--soft);
+}
+
+.fw main .fw-block {
+  padding: 2.25rem 0 0.5rem;
+}
+
+.fw main .fw-block h2 {
+  margin: 0 0 1.1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.4rem, 3.6vw, 1.9rem);
+  font-weight: 850;
+  letter-spacing: -0.015em;
+}
+
+.fw main .fw-block h3 {
+  margin: 2rem 0 0.75rem;
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+
+.fw-steps,
+.fw-rules,
+.fw-ladder {
+  max-width: 52rem;
+  padding-left: 1.4rem;
+}
+
+.fw-steps li,
+.fw-rules li,
+.fw-ladder li {
+  margin-bottom: 0.55rem;
+  color: var(--soft);
+}
+
+.fw-steps strong,
+.fw-rules strong,
+.fw-ladder strong {
+  color: var(--text);
+}
+
+.fw-block > p {
+  max-width: 52rem;
+  color: var(--soft);
+}
+
+.fw-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.fw-tiers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+@media (min-width: 52rem) {
+  .fw-tiers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.fw-tier {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--card), var(--ink-raised));
+  break-inside: avoid;
+}
+
+.fw-tier dt {
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+.fw-tier dd {
+  margin: 0;
+  color: var(--soft);
+}
+
+/* Item tables: a table on wide screens and on paper, one card per row on narrow screens */
+
+.fw-table {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.fw-table th,
+.fw-table td {
+  padding: 0.7rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.fw-table thead th {
+  border-bottom-color: var(--line-strong);
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fw-table tbody th {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.fw-items {
+  table-layout: fixed;
+}
+
+.fw-items thead th:nth-child(1) {
+  width: 5.5rem;
+}
+
+.fw-items thead th:nth-child(2) {
+  width: 31%;
+}
+
+.fw-items thead th:nth-child(4) {
+  width: 14%;
+}
+
+.fw-items thead th:nth-child(5) {
+  width: 6.5rem;
+}
+
+.fw-items thead th:nth-child(6) {
+  width: 6.5rem;
+}
+
+.fw-items .fw-id {
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.fw-items .fw-check {
+  width: 30%;
+  color: var(--text);
+}
+
+.fw-check label {
+  cursor: pointer;
+}
+
+.fw-cb {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0 0.5rem 0 0;
+  vertical-align: -0.2rem;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.fw-box,
+.fw-print-url {
+  display: none;
+}
+
+.gate-blocker {
+  color: var(--amber) !important;
+  font-weight: 700;
+}
+
+.fw-worksheet .fw-n {
+  width: 2.5rem;
+  color: var(--teal);
+  font-family: var(--mono);
+}
+
+.fw-worksheet .fw-line {
+  width: 50%;
+}
+
+.fw-worksheet .fw-line strong {
+  color: var(--text);
+}
+
+.fw-blank {
+  min-height: 3.2rem;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 1.55rem, var(--line-strong) 1.55rem, var(--line-strong) 1.6rem);
+  background-clip: content-box;
+}
+
+@media screen and (max-width: 56rem) {
+  .fw-table,
+  .fw-table tbody,
+  .fw-table tr,
+  .fw-table th,
+  .fw-table td {
+    display: block;
+    width: auto !important;
+  }
+
+  .fw-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .fw-table tr {
+    margin: 0 0 0.8rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--card), var(--ink-raised));
+  }
+
+  .fw-table th,
+  .fw-table td {
+    padding: 0.25rem 0;
+    border: 0;
+  }
+
+  .fw-table td[data-label]::before,
+  .fw-table th[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--teal);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .fw-items .fw-check {
+    margin-bottom: 0.35rem;
+    font-weight: 650;
+  }
+
+  .fw-blank {
+    height: 3.2rem;
+    margin-top: 0.4rem;
+  }
+}
+
+.fw-formula {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--teal);
+  border-radius: 8px;
+  background: var(--ink-raised);
+  color: var(--text) !important;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+}
+
+.fw-prompt {
+  max-width: 52rem;
+  margin: 0 0 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--ink-raised);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.fw-cta {
+  margin: 3rem 0 2rem;
+  padding: 2rem 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, var(--card), var(--ink-raised)) padding-box,
+    linear-gradient(90deg, rgba(52, 209, 189, 0.6), rgba(242, 163, 27, 0.6)) border-box;
+}
+
+.fw main .fw-cta {
+  padding: 2rem 1.5rem;
+}
+
+.fw-cta p {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.25rem, 3.4vw, 1.6rem);
+  font-weight: 800;
+}
+
+.fw-license {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.fw-cards {
+  margin-top: 0.5rem;
+}
+
+.fw-cards .card h3 {
+  font-size: 1.15rem;
+}
+
+.fw-cards .card h3 a,
+.fw-cards-home .card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.fw-cards .card h3 a:hover,
+.fw-cards-home .card h3 a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.fw-cards .tags {
+  margin-top: 0.5rem;
+}
+
+/* The AWS alignment strings: one pill style, identical everywhere it appears */
+
+.aws-tag {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.8rem;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.aws-line {
+  margin: 0.9rem 0 0;
+}
+
+.aws-align {
+  max-width: 52rem;
+  margin: 1.25rem 0 0;
+  color: var(--muted) !important;
+  font-size: 0.95rem;
+}
+
+.trademark {
+  margin-top: 0.5rem !important;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 /* Fade-in on scroll. Only when the script has run and motion is allowed.
    It uses the translate property so the card hover lift (transform) keeps working. */
 
@@ -1026,4 +1433,82 @@ section {
   section {
     padding: 1.5rem 0;
   }
+
+  /* Framework pages on paper: no header or calls to action, a table with an empty box per row,
+     rows kept whole, the page address and the license line printed. */
+  .fw .site-header,
+  .fw-cta,
+  .fw-download {
+    display: none !important;
+  }
+
+  .fw-wrap {
+    padding-top: 0;
+  }
+
+  .fw main .fw-block {
+    padding-top: 0.5rem;
+  }
+
+  .fw-table {
+    font-size: 9.5pt;
+  }
+
+  .fw-table thead {
+    display: table-header-group;
+  }
+
+  .fw-table tr,
+  .fw-tier,
+  .fw-formula,
+  .fw-prompt {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .fw main .fw-block h2,
+  .fw main .fw-block h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .fw-table th,
+  .fw-table td {
+    padding: 0.35rem 0.4rem;
+    border-bottom-color: var(--line-strong);
+  }
+
+  .fw-cb {
+    display: none;
+  }
+
+  .fw-box {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.4rem;
+    border: 1.5px solid #111827;
+    vertical-align: -0.1rem;
+  }
+
+  .fw-blank {
+    height: 3.4rem;
+  }
+
+  .fw-tier,
+  .fw-formula,
+  .fw-prompt {
+    background: #ffffff;
+  }
+
+  .fw-print-url {
+    display: block;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 9pt;
+  }
+}
+
+@page {
+  margin: 1.5cm;
 }
