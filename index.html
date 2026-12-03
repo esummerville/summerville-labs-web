@@ -3,34 +3,293 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Summerville Labs</title>
-<meta name="description" content="Summerville Labs: operations and delivery, improved with AI.">
+<title>Summerville Labs · Operations and delivery, built with AI</title>
+<meta name="description" content="Evan Summerville pairs proven delivery discipline with AI agents that are measured, gated, and accountable. Operations and delivery, built with AI.">
+<meta name="author" content="Evan Summerville">
+<meta name="theme-color" content="#0a111e">
+<link rel="canonical" href="https://summervillelabs.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Summerville Labs">
+<meta property="og:title" content="Summerville Labs · Operations and delivery, built with AI">
+<meta property="og:description" content="I define the value first. Then I build the agents that deliver it.">
+<meta property="og:url" content="https://summervillelabs.com/">
+<meta property="og:image" content="https://summervillelabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Summerville Labs · Operations and delivery, built with AI">
+<meta name="twitter:description" content="I define the value first. Then I build the agents that deliver it.">
+<meta name="twitter:image" content="https://summervillelabs.com/og.png">
+<meta name="twitter:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<main>
-<h1>Summerville Labs</h1>
-<p class="tagline">Operations and delivery, improved with AI.</p>
+<script>
+/* Progressive enhancement only: fade-in on scroll and the stat count-up.
+   Without this script, or with reduced motion, the page shows everything as written. */
+(function () {
+  var root = document.documentElement;
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm || !("IntersectionObserver" in window) || !window.requestAnimationFrame) { return; }
+  root.classList.add("js");
+  function showAll() { root.classList.remove("js"); }
+  var failsafe = setTimeout(showAll, 4000);
+  document.addEventListener("DOMContentLoaded", function () {
+    try {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("in"); seen.unobserve(entry.target); }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+      var fold = window.innerHeight || root.clientHeight;
+      document.querySelectorAll(".reveal").forEach(function (el) {
+        /* Only what starts below the fold is hidden, so nothing on screen ever blinks out. */
+        if (el.getBoundingClientRect().top > fold) { el.classList.add("pre"); seen.observe(el); }
+      });
 
-<section aria-labelledby="consulting">
-<h2 id="consulting">Consulting</h2>
-<p>Operations and delivery leadership from Evan Summerville, with 12+ years in technical program management.</p>
+      var stats = document.querySelector(".stats");
+      if (stats) {
+        var counted = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) { return; }
+          counted.disconnect();
+          stats.querySelectorAll("[data-count]").forEach(function (el) {
+            var end = Number(el.getAttribute("data-count"));
+            var suffix = el.getAttribute("data-suffix") || "";
+            var start = null;
+            function step(now) {
+              if (start === null) { start = now; }
+              var p = Math.min((now - start) / 900, 1);
+              el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix;
+              if (p < 1) { requestAnimationFrame(step); }
+            }
+            requestAnimationFrame(step);
+          });
+        }, { threshold: 0.3 });
+        counted.observe(stats);
+      }
+      clearTimeout(failsafe);
+    } catch (err) {
+      showAll();
+    }
+  });
+})();
+</script>
+</head>
+<body class="landing">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+<div class="wrap">
+<a class="wordmark" href="#top">SUMMERVILLE LABS</a>
+<nav class="site-nav" aria-label="Sections">
+<ul>
+<li><a href="#mission">Mission</a></li>
+<li><a href="#method">Method</a></li>
+<li><a href="#work">Work</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+<a class="btn btn-primary btn-small" href="mailto:esummerville1390@gmail.com">Start a conversation</a>
+</div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+<div class="wrap">
+<p class="eyebrow">Operations &amp; Delivery · Agentic AI Builder · Dallas-Fort Worth</p>
+<h1 id="hero-title">I define the <span class="grad">value</span> first. Then I build the <span class="grad">agents</span> that deliver it.</h1>
+<p class="lede">I'm Evan Summerville. For over 12 years I've run technical programs, IT, and M&amp;A technical integration for companies from startups to FAANG, most recently leading technical program management at Twilio. Now I build agentic systems with the same discipline: clear outcomes, real gates, and humans in the loop where it matters.</p>
+<p class="delivered"><strong>Delivered at</strong> Twilio · Alkami · Copart · Jumio · Google</p>
+<div class="actions">
+<a class="btn btn-primary" href="#work">See the work <span class="arrow" aria-hidden="true">&darr;</span></a>
+<a class="btn" href="mailto:esummerville1390@gmail.com">Start a conversation <span class="arrow" aria-hidden="true">&rarr;</span></a>
+</div>
+<dl class="stats">
+<div><dt>years in program and IT leadership</dt><dd data-count="12" data-suffix="+">12+</dd></div>
+<div><dt>companies</dt><dd data-count="5">5</dd></div>
+<div><dt>certifications</dt><dd data-count="6">6</dd></div>
+<div><dt>agentic systems built</dt><dd data-count="3">3</dd></div>
+</dl>
+</div>
 </section>
 
-<section aria-labelledby="labs">
-<h2 id="labs">Labs</h2>
-<p>Practical AI tools and DIY kits for operations. Coming soon.</p>
+<section id="mission" aria-labelledby="mission-title">
+<div class="wrap">
+<h2 class="eyebrow" id="mission-title">Mission and vision</h2>
+<div class="grid cols-2">
+<article class="card card-lead reveal">
+<h3>Mission</h3>
+<p>Help teams run their operations with less overhead and more certainty, by pairing proven delivery discipline with AI agents that are measured, gated, and accountable.</p>
+</article>
+<article class="card card-lead reveal">
+<h3>Vision</h3>
+<p>Operations where every workflow earns its place: value defined up front, risk controlled by design, and hours returned to the work that matters.</p>
+</article>
+</div>
+</div>
+</section>
+
+<hr class="rule">
+
+<section id="method" aria-labelledby="method-title">
+<div class="wrap">
+<h2 class="eyebrow" id="method-title">Method</h2>
+<ol class="grid cols-4">
+<li class="card reveal">
+<span class="step">01</span>
+<h3>Define value.</h3>
+<p>Before anything is built, I write down what success is worth: hours returned, risk removed, or revenue enabled. If a workflow can't repay its build and upkeep, it doesn't get built.</p>
+</li>
+<li class="card reveal">
+<span class="step">02</span>
+<h3>Set the gates.</h3>
+<p>Every launch passes go/no-go gates agreed in advance: scope sign-off, security review, a rollback plan, and support readiness. Acceptance criteria come before code, not after.</p>
+</li>
+<li class="card reveal">
+<span class="step">03</span>
+<h3>Build the agents.</h3>
+<p>Deterministic code where the answer is known, AI where judgment helps, and a human approval on anything that writes, sends, or spends. Untrusted input never gets to give orders.</p>
+</li>
+<li class="card reveal">
+<span class="step">04</span>
+<h3>Measure and decide.</h3>
+<p>Net value, not gross: time saved minus review and rework. Workflows that pay back stay. Ones that don't get retired, on purpose and on the record.</p>
+</li>
+</ol>
+</div>
+</section>
+
+<hr class="rule">
+
+<section id="work" aria-labelledby="work-title">
+<div class="wrap">
+<h2 class="eyebrow" id="work-title">Selected builds</h2>
+<div class="grid cols-3">
+<article class="card reveal">
+<h3>Agentic publishing operation</h3>
+<p>A team of specialized AI agents, each with its own model and role, that researched, produced, and published a catalog of products to a live marketplace.</p>
+<ul class="tags" aria-label="Tags">
+<li>multi-agent</li>
+<li>orchestration</li>
+<li>shipped</li>
+</ul>
+</article>
+<article class="card reveal">
+<h3>Role screening pipeline</h3>
+<p>A self-hosted system that ingests postings, applies hard location and fit gates in code, scores roles, and surfaces the few worth a human's time.</p>
+<ul class="tags" aria-label="Tags">
+<li>self-hosted</li>
+<li>gating</li>
+<li>evaluation</li>
+</ul>
+</article>
+<article class="card reveal">
+<h3>Trading research platform</h3>
+<p>A system that tests trading strategies against success criteria set before the first trade, measuring every signal so decisions follow the data, not the hope.</p>
+<ul class="tags" aria-label="Tags">
+<li>pre-committed criteria</li>
+<li>measurement</li>
+<li>research</li>
+</ul>
+</article>
+</div>
+</div>
+</section>
+
+<hr class="rule">
+
+<section id="services" aria-labelledby="services-title">
+<div class="wrap">
+<h2 class="eyebrow" id="services-title">Services <span class="badge">Coming soon</span></h2>
+<div class="grid cols-6">
+<article class="card reveal">
+<h3>M&amp;A integration, accelerated by AI</h3>
+<p>Agents that speed technical due diligence, map systems and data across both companies, draft the integration plan, and track Day 1 and Day 100 readiness, with people approving every decision. Built on hands-on experience leading technical integration for acquisitions.</p>
+</article>
+<article class="card reveal">
+<h3>TPM Toolkit</h3>
+<p>A program management operating system your organization can adopt: standard intake, a shared initiative taxonomy, status reporting, and release gates, connected to the tools your teams already use. AI drafts status updates, flags risk early, and answers questions from your own program knowledge base, so leaders get one trusted view without chasing updates.</p>
+</article>
+<article class="card third reveal">
+<h3>Operating cadence and program governance</h3>
+<p>Intake, prioritization, reporting, and release gates for growing teams.</p>
+</article>
+<article class="card third reveal">
+<h3>AI readiness and gate design</h3>
+<p>Where agents fit, what they may touch, and how value and risk get measured.</p>
+</article>
+<article class="card third reveal">
+<h3>Agentic workflow builds</h3>
+<p>Approval-gated automations that return real hours.</p>
+</article>
+</div>
+</div>
+</section>
+
+<hr class="rule">
+
+<section id="products" aria-labelledby="products-title">
+<div class="wrap">
+<h2 class="eyebrow" id="products-title">Products <span class="badge">Coming soon</span></h2>
+<div class="grid cols-2">
+<article class="card reveal">
+<h3>DIY operations kits</h3>
+<p>Self-serve playbooks, templates, and agent blueprints for common operational workflows.</p>
+</article>
+<article class="card reveal">
+<h3>Launch gate kit</h3>
+<p>A ready-to-use go/no-go framework for releases.</p>
+</article>
+</div>
+</div>
+</section>
+
+<hr class="rule">
+
+<section class="credentials" id="credentials" aria-labelledby="credentials-title">
+<div class="wrap">
+<h2 class="eyebrow" id="credentials-title">Credentials</h2>
+<ul class="tags" aria-label="Certifications">
+<li>PMP</li>
+<li>PMI-ACP</li>
+<li>AWS Cloud Practitioner</li>
+<li>PSM I</li>
+<li>ITIL v3 Foundations</li>
+<li>Six Sigma White Belt</li>
+</ul>
+<p class="education"><strong>Education</strong> B.B.A., Finance and Business Management, Mercer University.</p>
+</div>
+</section>
+
+<section class="labs-note" id="labs" aria-label="Internal tools">
+<div class="wrap">
 <p>Internal tools: Summerville Labs Assistant, an internal operations tool. Not offered to the public.</p>
 <p>With an authorized user's permission, Summerville Labs Assistant reads that user's Gmail, Google Calendar, and Google Tasks to help with internal scheduling, task planning, and email triage. See the <a href="/privacy">privacy policy</a> for how it handles Google data.</p>
+</div>
 </section>
 
-<section aria-labelledby="contact">
-<h2 id="contact">Contact</h2>
-<p><a href="mailto:esummerville1390@gmail.com">esummerville1390@gmail.com</a></p>
+<hr class="rule">
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+<div class="wrap">
+<h2 id="contact-title">Let's talk.</h2>
+<p>Tell me where your operations feel heavy. I'll tell you honestly whether AI belongs there.</p>
+<div class="actions">
+<a class="btn btn-primary" href="mailto:esummerville1390@gmail.com">Email <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<a class="btn" href="https://www.linkedin.com/in/evansummerville" rel="noopener">LinkedIn <span class="arrow" aria-hidden="true">&rarr;</span></a>
+</div>
+</div>
 </section>
+
 </main>
+
 <footer>
-<p><a href="/privacy">Privacy Policy</a></p>
+<div class="wrap">
+<p>&copy; 2026 Summerville Labs · <a href="/privacy">Privacy</a> · Built and operated by Evan Summerville.</p>
+</div>
 </footer>
 </body>
 </html>
