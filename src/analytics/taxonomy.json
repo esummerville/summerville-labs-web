@@ -31,6 +31,7 @@
  "frameworks": [
   {"slug": "launch-gate-checklist", "problem": "launches"},
   {"slug": "texas-traiga-checklist", "problem": "ai-governance"},
+  {"slug": "ai-use-policy-template", "problem": "ai-governance"},
   {"slug": "ai-readiness-scorecard", "problem": "ai-readiness"},
   {"slug": "ma-integration-checklist", "problem": "ma-integration"},
   {"slug": "operating-cadence", "problem": "operating-cadence"},

@@ -42,6 +42,7 @@
  "order": [
   "launch-gate-checklist",
   "texas-traiga-checklist",
+  "ai-use-policy-template",
   "ai-readiness-scorecard",
   "ma-integration-checklist",
   "operating-cadence",

@@ -1,0 +1,302 @@
+{
+ "slug": "ai-use-policy-template",
+ "url_path": "/frameworks/ai-use-policy-template",
+ "page_files": [
+  "frameworks/ai-use-policy-template.html"
+ ],
+ "own_lenses": true,
+ "name": "Small-business AI use policy template",
+ "purpose": "A one-page AI use policy that a company of 10 to 250 people can adopt in an afternoon.",
+ "legal_note": "General information, not legal advice. For decisions about your obligations, talk to a Texas attorney.",
+ "law_source": {
+  "label": "Texas H.B. 149 (2025), enrolled bill text, Texas Legislature Online",
+  "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm"
+ },
+ "last_reviewed": "2026-12-04",
+ "card_purpose": "A one-page AI use policy a company of 10 to 250 people can adopt in an afternoon",
+ "best_for": "owners, office managers, and operations leads",
+ "when_to_use": "Before the next AI tool is approved, or now if staff already use AI with no written rules.",
+ "who": "The owner, an office manager or operations lead, and whoever handles IT and client data.",
+ "format": "Ten policy sections on one page: text to adapt and guidance for each.",
+ "cta_subject": "AI use policy",
+ "how_to_use": [
+  "Copy the policy text, section by section, into one page.",
+  "Fill in every bracket. Use roles rather than names where you can, so the policy survives turnover.",
+  "Keep the never-share list as written, and add anything your contracts or industry rules restrict.",
+  "Keep every core line. Drop an optional line only if it does not fit your company.",
+  "Send it to everyone, walk through it at a team meeting, and collect each person's acknowledgment.",
+  "Put the six-month review on the calendar."
+ ],
+ "stage_label": "By when",
+ "item_columns": {
+  "check": "Policy text",
+  "evidence": "How to fill it in",
+  "gate": "Type"
+ },
+ "items_title": "The policy",
+ "items_note": "Type: Core lines belong in every version; Optional lines depend on your company. By when: Day 1 is the day you adopt the policy; Day 30 is a month later.",
+ "lenses": [
+  {
+   "name": "Purpose and scope",
+   "items": [
+    {
+     "id": "SC1",
+     "check": "This policy sets the rules for using AI tools in [Company] work, so that client data stays protected and a person stays responsible for every result.",
+     "evidence": "Name the company. Keep both reasons: they are what staff will remember.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    },
+    {
+     "id": "SC2",
+     "check": "It covers employees, contractors, and interns, on company and personal devices.",
+     "evidence": "Keep personal devices in scope: much AI use starts on a phone.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    },
+    {
+     "id": "SC3",
+     "check": "An AI tool is any software that writes, summarizes, transcribes, analyzes, or recommends using AI, including AI features inside software we already use.",
+     "evidence": "Name two or three examples your staff will recognize, such as the AI features in your email or accounting software.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    }
+   ]
+  },
+  {
+   "name": "Approved tools",
+   "items": [
+    {
+     "id": "AT1",
+     "check": "Only tools on the approved list may be used for [Company] work: [tool, plan or account type, and what it is approved for].",
+     "evidence": "Start with the tools people already use. Name the plan, since free and business plans can handle data differently.",
+     "owner": "Operations lead",
+     "gate": "Core",
+     "stage": "Day 1"
+    },
+    {
+     "id": "AT2",
+     "check": "[Role] approves new tools, after the vendor review in this policy.",
+     "evidence": "One role, not a committee. Name a backup for when that person is out.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    },
+    {
+     "id": "AT3",
+     "check": "Personal AI accounts are not used for [Company] work unless [Role] approves it in writing.",
+     "evidence": "If you allow it, say for which tasks and which data.",
+     "owner": "Operations lead",
+     "gate": "Optional",
+     "stage": "Day 1"
+    }
+   ]
+  },
+  {
+   "name": "Data that never goes into an AI tool",
+   "items": [
+    {
+     "id": "DN1",
+     "check": "Never put these into an AI tool: client personal data, payment card data, health records, passwords and keys, confidential financials, or anything under an NDA.",
+     "evidence": "Keep this list as written. Add what your contracts or industry rules restrict. If one approved tool is cleared for one of these, name the tool and the data in writing.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    },
+    {
+     "id": "DN2",
+     "check": "When unsure, leave it out and ask [Role].",
+     "evidence": "The same role as the tool approver keeps it simple.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    }
+   ]
+  },
+  {
+   "name": "Human review",
+   "items": [
+    {
+     "id": "HR1",
+     "check": "A person checks anything AI wrote before it goes to a client or a regulator.",
+     "evidence": "Name what counts in your business: letters, filings, reports, proposals, client emails.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    },
+    {
+     "id": "HR2",
+     "check": "A person approves before money moves on the basis of AI output.",
+     "evidence": "Include payments, refunds, pricing, and credit decisions.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    },
+    {
+     "id": "HR3",
+     "check": "The person who checks is responsible for the result, as if they had written it.",
+     "evidence": "Say it plainly; it stops checking from becoming a formality.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    }
+   ]
+  },
+  {
+   "name": "Telling clients when AI was used",
+   "items": [
+    {
+     "id": "TC1",
+     "check": "We tell clients when AI was used in work we deliver to them: [in the engagement letter, on the deliverable, or when asked].",
+     "evidence": "Pick one and use it every time. Some laws require disclosure in specific settings; in Texas, a health care provider must tell patients when AI is used in their service or treatment. Ask an attorney what applies to you.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    }
+   ]
+  },
+  {
+   "name": "Vendor review before a new tool",
+   "items": [
+    {
+     "id": "VR1",
+     "check": "Before a tool is approved, [Role] finds out: whether the vendor uses our data to train its models, where our data is stored and for how long, who at the vendor can see it, and which security certifications it holds.",
+     "evidence": "Write the answers down with the approved list. The TRAIGA checklist's vendor section has the same questions.",
+     "owner": "Operations lead",
+     "gate": "Core",
+     "stage": "Day 1"
+    },
+    {
+     "id": "VR2",
+     "check": "We choose plans that keep our data out of the vendor's model training, where the vendor offers one.",
+     "evidence": "Check the setting after every plan change.",
+     "owner": "Operations lead",
+     "gate": "Optional",
+     "stage": "Day 30"
+    }
+   ]
+  },
+  {
+   "name": "Reporting a mistake or data exposure",
+   "items": [
+    {
+     "id": "RP1",
+     "check": "Report it to [Role] the same day if an AI output with a mistake reached a client, or if data from the never-share list went into an AI tool.",
+     "evidence": "Give one way to report: an email address or a channel.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    },
+    {
+     "id": "RP2",
+     "check": "Reporting a mistake is never punished; hiding one is.",
+     "evidence": "People report sooner when they will not be blamed for it.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    },
+    {
+     "id": "RP3",
+     "check": "[Role] keeps a dated record of each report and what was done.",
+     "evidence": "One shared log is enough.",
+     "owner": "Operations lead",
+     "gate": "Core",
+     "stage": "Day 1"
+    }
+   ]
+  },
+  {
+   "name": "Training",
+   "items": [
+    {
+     "id": "TR1",
+     "check": "Everyone gets a short walkthrough of this policy when they join and whenever it changes.",
+     "evidence": "Fifteen minutes at a team meeting covers it. Show one real example of each never-share data type.",
+     "owner": "Operations lead",
+     "gate": "Core",
+     "stage": "Day 30"
+    }
+   ]
+  },
+  {
+   "name": "Owner and review",
+   "items": [
+    {
+     "id": "OW1",
+     "check": "[Name or role] owns this policy and reviews it every six months, and sooner for any of the reasons listed under When to update this policy.",
+     "evidence": "Put the next review date at the top of the page.",
+     "owner": "Owner",
+     "gate": "Core",
+     "stage": "Day 1"
+    }
+   ]
+  },
+  {
+   "name": "Staff acknowledgment",
+   "items": [
+    {
+     "id": "AK1",
+     "check": "Each person confirms in writing that they have read this policy, and again after each change.",
+     "evidence": "A signed page or a reply to an email both work. Keep them with HR records.",
+     "owner": "Operations lead",
+     "gate": "Core",
+     "stage": "Day 30"
+    }
+   ]
+  }
+ ],
+ "decision": {
+  "title": "When to update this policy",
+  "rules": [
+   {
+    "label": "A new tool",
+    "text": "add it to the approved list only after the vendor review."
+   },
+   {
+    "label": "A new type of data",
+    "text": "before anyone puts a new kind of data into an AI tool, decide whether it belongs on the never-share list."
+   },
+   {
+    "label": "An incident",
+    "text": "after any report, ask whether the policy would have prevented it, and change it if not."
+   },
+   {
+    "label": "A law change",
+    "text": "when a law that covers your AI use changes or takes effect, such as Texas TRAIGA on January 1, 2026."
+   }
+  ],
+  "notes": [
+   "Otherwise, review it every six months. After each change, collect acknowledgments again."
+  ]
+ },
+ "prompt": "Adapt the attached AI use policy template for our company. Company: [name, what we do, number of staff, and the states we operate in]. Rules we already follow: [for example client confidentiality, PCI DSS, HIPAA, or contract terms]. AI tools in use: [each tool and its plan]. Fill in every bracket, keep it to one page, keep the never-share list and add anything our rules require, and keep a person reviewing anything AI writes before it reaches a client or a regulator, or before money moves. Then list the questions I must answer before we adopt it. This is not legal advice; flag anything that needs an attorney.",
+ "comes_from": "The same data-handling rules I build into every agent: nothing sensitive leaves without a reason, and a person approves anything that writes, sends, or spends.",
+ "faq": [
+  {
+   "q": "Does a small business need an AI use policy?",
+   "a": "If anyone on your team uses AI tools, a written policy sets the rules before a mistake sets them for you. It says what client data may never go into a tool, which protects the confidentiality you already promise clients. It is also the first thing an AI readiness assessment looks for."
+  },
+  {
+   "q": "What should a small-business AI policy include?",
+   "a": "Ten short sections: purpose and scope, approved tools and who approves new ones, data that never goes into an AI tool, human review, telling clients when AI was used, vendor review before a new tool, reporting a mistake or data exposure, training, an owner and a six-month review, and staff acknowledgment. The template on this page has policy text and guidance for each, and it fits on one page."
+  },
+  {
+   "q": "How often should we update it?",
+   "a": "Every six months, and sooner when you add a tool, start using a new type of data with one, have an incident, or a law that covers your AI use changes. Collect staff acknowledgments again after each change."
+  }
+ ],
+ "further_reading": [
+  {
+   "label": "NIST AI Risk Management Framework",
+   "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+  }
+ ],
+ "see_also": {
+  "before": "In Texas, pair this policy with the ",
+  "framework": "texas-traiga-checklist",
+  "link_text": "TRAIGA readiness checklist",
+  "after": "."
+ }
+}
