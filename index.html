@@ -332,7 +332,7 @@
 <p class="section-intro">I design and direct the systems; AI does the typing; I review every line that ships.</p>
 
 <h3 class="subhead" id="toolchain-title">Toolchain</h3>
-<ul class="tags tags-large" aria-labelledby="toolchain-title">
+<ul class="tags tags-row" aria-labelledby="toolchain-title">
 <li>Claude Code</li>
 <li>Claude</li>
 <li>OpenRouter model routing</li>
@@ -350,7 +350,11 @@
 <li class="card card-small reveal">
 <span class="step">01</span>
 <h4>Written missions.</h4>
-<p>Every build starts as a brief with hard rules and acceptance criteria agreed before work begins.</p>
+<p>Every build starts as a brief.</p>
+<details class="more">
+<summary>More</summary>
+<p>With hard rules and acceptance criteria agreed before work begins.</p>
+</details>
 </li>
 <li class="card card-small reveal">
 <span class="step">02</span>
@@ -360,34 +364,53 @@
 <li class="card card-small reveal">
 <span class="step">03</span>
 <h4>Tested, then trusted.</h4>
-<p>Automated checks on every change; live checks against real data before anything goes on.</p>
+<p>Automated checks on every change.</p>
+<details class="more">
+<summary>More</summary>
+<p>Live checks against real data before anything goes on.</p>
+</details>
 </li>
 <li class="card card-small reveal">
 <span class="step">04</span>
 <h4>Least privilege.</h4>
-<p>Each component holds only the access it needs; secrets never reach the model or the logs.</p>
+<p>Each component holds only the access it needs.</p>
+<details class="more">
+<summary>More</summary>
+<p>Secrets never reach the model or the logs.</p>
+</details>
 </li>
 <li class="card card-small reveal">
 <span class="step">05</span>
 <h4>Approval on every write.</h4>
-<p>Anything that sends, changes, or spends waits for a human tap, with an audit trail behind it.</p>
+<p>Anything that sends, changes, or spends waits for a human tap.</p>
+<details class="more">
+<summary>More</summary>
+<p>With an audit trail behind it.</p>
+</details>
 </li>
 <li class="card card-small reveal">
 <span class="step">06</span>
 <h4>Right model, right job.</h4>
-<p>Cheap models for routine steps, stronger ones for judgment, with daily spend caps.</p>
+<p>Cheap models for routine steps, stronger ones for judgment.</p>
+<details class="more">
+<summary>More</summary>
+<p>With daily spend caps.</p>
+</details>
 </li>
 </ol>
 
 <article class="card card-wide reveal" id="compliance" aria-labelledby="compliance-title">
 <h3 id="compliance-title">Compliance is a feature, not a phase.</h3>
-<p>I've delivered programs in environments governed by PCI DSS, SOC 2, SOX, and ITAR, where data protection and controls are not optional. I build the same way now: data minimization, least-privilege access, encrypted transport, audit trails, documented change control, and evidence that's collected as the work happens instead of reconstructed for the auditor.</p>
 <ul class="tags" aria-label="Frameworks">
 <li>PCI DSS</li>
 <li>SOC 2</li>
 <li>SOX</li>
 <li>ITAR</li>
 </ul>
+<details class="more">
+<summary>More</summary>
+<p>I've delivered programs in environments governed by PCI DSS, SOC 2, SOX, and ITAR, where data protection and controls are not optional. I build the same way now: data minimization, least-privilege access, encrypted transport, audit trails, documented change control, and evidence that's collected as the work happens instead of reconstructed for the auditor.</p>
+</details>
 </article>
 </div>
 </section>
@@ -401,8 +424,12 @@
 <article class="card reveal">
 <h3>Agentic publishing operation</h3>
 <p class="pair"><strong class="label">Problem</strong> Researching, producing, and publishing a product catalog by hand doesn't scale for one person.</p>
-<p class="pair"><strong class="label">Approach</strong> A team of specialized AI agents, each with its own model and role, covering research, production, and publishing, with human review at the key steps.</p>
+<p class="pair"><strong class="label">Approach</strong> A team of specialized AI agents, each with its own model and role.</p>
 <p class="pair"><strong class="label">Result</strong> A catalog of products shipped to a live marketplace.</p>
+<details class="more">
+<summary>More</summary>
+<p class="pair"><strong class="label">Approach</strong> Covering research, production, and publishing, with human review at the key steps.</p>
+</details>
 <ul class="tags" aria-label="Tags">
 <li>multi-agent</li>
 <li>orchestration</li>
@@ -412,8 +439,13 @@
 <article class="card reveal">
 <h3>Role screening pipeline</h3>
 <p class="pair"><strong class="label">Problem</strong> Hundreds of postings a week, and only a few worth a human's time.</p>
-<p class="pair"><strong class="label">Approach</strong> A self-hosted system that ingests postings and applies hard location and fit gates in code before any AI model is called, then scores what's left.</p>
-<p class="pair"><strong class="label">Result</strong> Most postings are filtered out before any AI spend, and review time goes to the few roles that fit.</p>
+<p class="pair"><strong class="label">Approach</strong> A self-hosted system that ingests postings.</p>
+<p class="pair"><strong class="label">Result</strong> Most postings are filtered out before any AI spend.</p>
+<details class="more">
+<summary>More</summary>
+<p class="pair"><strong class="label">Approach</strong> Applies hard location and fit gates in code before any AI model is called, then scores what's left.</p>
+<p class="pair"><strong class="label">Result</strong> Review time goes to the few roles that fit.</p>
+</details>
 <ul class="tags" aria-label="Tags">
 <li>self-hosted</li>
 <li>gating</li>
@@ -472,40 +504,48 @@
 
 <section id="services" aria-labelledby="services-title">
 <div class="wrap">
-<h2 class="eyebrow" id="services-title">Services <span class="badge">Coming soon</span></h2>
+<h2 class="eyebrow" id="services-title">Services <span class="badge badge-teal">Booking now</span></h2>
 <div class="grid cols-6">
 <article class="card reveal">
 <h3>M&amp;A integration, accelerated by AI</h3>
-<p>Agents that speed technical due diligence, map systems and data across both companies, draft the integration plan, and track Day 1 and Day 100 readiness, with people approving every decision. Built on hands-on experience leading technical integration for acquisitions.</p>
-<p class="format"><strong class="label">Format</strong> Diagnostic and integration plan, then delivery support.</p>
+<p class="outcome">Agents that speed technical due diligence.</p>
+<p class="format-pill"><span class="pill"><span class="sr-only">Format: </span>Diagnostic and integration plan, then delivery support</span></p>
 <p class="start-free">Start free: <a href="/frameworks/ma-integration-checklist" data-umami-event="service_interest" data-umami-event-service="ma-integration-ai" data-umami-event-problem="ma-integration" data-umami-event-action="framework">M&amp;A technical integration checklist</a></p>
 <p class="talk"><a class="text-link" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="ma-integration-ai" data-umami-event-problem="ma-integration" data-umami-event-action="book">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<details class="more">
+<summary>What's included</summary>
+<p>Map systems and data across both companies, draft the integration plan, and track Day 1 and Day 100 readiness, with people approving every decision. Built on hands-on experience leading technical integration for acquisitions.</p>
+</details>
 </article>
 <article class="card reveal">
 <h3>TPM Toolkit</h3>
-<p>A program management operating system your organization can adopt: standard intake, a shared initiative taxonomy, status reporting, and release gates, connected to the tools your teams already use. AI drafts status updates, flags risk early, and answers questions from your own program knowledge base, so leaders get one trusted view without chasing updates.</p>
-<p class="format"><strong class="label">Format</strong> Adopt-and-configure engagement.</p>
+<p class="outcome">Leaders get one trusted view without chasing updates.</p>
+<p class="format-pill"><span class="pill"><span class="sr-only">Format: </span>Adopt-and-configure engagement</span></p>
 <p class="start-free">Start free: <a href="/frameworks/operating-cadence" data-umami-event="service_interest" data-umami-event-service="tpm-toolkit" data-umami-event-problem="operating-cadence" data-umami-event-action="framework">Operating cadence blueprint</a></p>
 <p class="talk"><a class="text-link" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="tpm-toolkit" data-umami-event-problem="operating-cadence" data-umami-event-action="book">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<details class="more">
+<summary>What's included</summary>
+<p>A program management operating system your organization can adopt: standard intake, a shared initiative taxonomy, status reporting, and release gates, connected to the tools your teams already use. AI drafts status updates, flags risk early, and answers questions from your own program knowledge base.</p>
+</details>
 </article>
 <article class="card third reveal">
 <h3>Operating cadence and program governance</h3>
-<p>Intake, prioritization, reporting, and release gates for growing teams.</p>
-<p class="format"><strong class="label">Format</strong> 4 to 8 week setup.</p>
+<p class="outcome">Intake, prioritization, reporting, and release gates for growing teams.</p>
+<p class="format-pill"><span class="pill"><span class="sr-only">Format: </span>4 to 8 week setup</span></p>
 <p class="start-free">Start free: <a href="/frameworks/operating-cadence" data-umami-event="service_interest" data-umami-event-service="operating-cadence-governance" data-umami-event-problem="operating-cadence" data-umami-event-action="framework">Operating cadence blueprint</a></p>
 <p class="talk"><a class="text-link" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="operating-cadence-governance" data-umami-event-problem="operating-cadence" data-umami-event-action="book">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </article>
 <article class="card third reveal">
 <h3>AI readiness and gate design</h3>
-<p>Where agents fit, what they may touch, and how value and risk get measured.</p>
-<p class="format"><strong class="label">Format</strong> 2 to 3 week assessment.</p>
+<p class="outcome">Where agents fit, what they may touch, and how value and risk get measured.</p>
+<p class="format-pill"><span class="pill"><span class="sr-only">Format: </span>2 to 3 week assessment</span></p>
 <p class="start-free">Start free: <a href="/frameworks/ai-readiness-scorecard" data-umami-event="service_interest" data-umami-event-service="ai-readiness-gates" data-umami-event-problem="ai-readiness" data-umami-event-action="framework">AI workflow readiness scorecard</a></p>
 <p class="talk"><a class="text-link" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="ai-readiness-gates" data-umami-event-problem="ai-readiness" data-umami-event-action="book">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </article>
 <article class="card third reveal">
 <h3>Agentic workflow builds</h3>
-<p>Approval-gated automations that return real hours, with compliance controls built in.</p>
-<p class="format"><strong class="label">Format</strong> Scoped sprint.</p>
+<p class="outcome">Approval-gated automations that return real hours, with compliance controls built in.</p>
+<p class="format-pill"><span class="pill"><span class="sr-only">Format: </span>Scoped sprint</span></p>
 <p class="start-free">Start free: <a href="/frameworks/value-and-kill-criteria" data-umami-event="service_interest" data-umami-event-service="agentic-workflow-builds" data-umami-event-problem="automation" data-umami-event-action="framework">Value and kill criteria worksheet</a></p>
 <p class="talk"><a class="text-link" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="agentic-workflow-builds" data-umami-event-problem="automation" data-umami-event-action="book">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </article>
@@ -674,7 +714,7 @@
 </details>
 <details class="reveal">
 <summary>Are services available now?</summary>
-<p>Engagements are opening now. <a href="mailto:evan.p.summerville@gmail.com" data-umami-event="email_click" data-umami-event-location="faq">Start a conversation</a> and we'll see if there's a fit.</p>
+<p>Yes. <a href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="faq">Book 30 minutes<span class="sr-only"> (opens in a new tab)</span></a> and we'll see if there's a fit.</p>
 </details>
 <details class="reveal">
 <summary>How do you handle our data?</summary>

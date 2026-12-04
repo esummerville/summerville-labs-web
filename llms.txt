@@ -15,7 +15,7 @@ Certifications: PMP, PMI-ACP, AWS Cloud Practitioner, PSM I, ITIL v3 Foundations
 3. Build the agents: deterministic code where the answer is known, AI where judgment helps, and a human approval on anything that writes, sends, or spends.
 4. Measure and decide: net value, not gross. Workflows that do not pay back get retired.
 
-## Services (coming soon; engagements are opening now)
+## Services (booking now)
 
 - M&A integration, accelerated by AI. Format: diagnostic and integration plan, then delivery support.
 - TPM Toolkit: a program management operating system an organization can adopt. Format: adopt-and-configure engagement.
@@ -36,6 +36,7 @@ Free to read on the site and to use and adapt under CC BY 4.0. Each one is also 
 
 ## Contact
 
+- Book 30 minutes: https://cal.com/evan-summerville/30-minute-intro
 - Email: evan.p.summerville@gmail.com
 - LinkedIn: https://www.linkedin.com/in/evansummerville
 - Site: https://summervillelabs.com/

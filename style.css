@@ -1644,6 +1644,98 @@ section {
   border-bottom: 1px solid var(--line-strong);
 }
 
+/* ---------- Scannable homepage cards: one short line visible, the rest in a native <details> ---------- */
+
+/* The toolchain: one row of small pills on wide screens */
+.tags-row {
+  margin-top: 0;
+}
+
+@media (min-width: 75rem) {
+  .tags-row {
+    flex-wrap: nowrap;
+  }
+
+  .tags-row li {
+    white-space: nowrap;
+  }
+}
+
+details.more {
+  margin: 0.75rem 0 0;
+}
+
+details.more > summary {
+  display: list-item;
+  width: fit-content;
+  padding: 0.15rem 0.25rem 0.15rem 0;
+  color: var(--link);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+details.more > summary::marker {
+  color: var(--teal);
+}
+
+details.more > summary:hover {
+  color: #ffffff;
+}
+
+details.more > summary:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+details.more[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+details.more p {
+  margin: 0 0 0.6rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+details.more > :last-child {
+  margin-bottom: 0;
+}
+
+.card .outcome {
+  color: var(--text);
+}
+
+.format-pill {
+  margin: 0.9rem 0 1rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.8rem;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+}
+
+.card .start-free,
+.card .talk {
+  margin-bottom: 0.5rem;
+}
+
+#compliance .tags {
+  margin-top: 0.25rem;
+}
+
 /* ---------- Diagrams (tools/diagrams.py): inline SVG drawn with the site's variables, so print
    turns them dark on white. Nothing moves. ---------- */
 
