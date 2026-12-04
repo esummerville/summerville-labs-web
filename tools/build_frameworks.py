@@ -56,7 +56,7 @@ FURTHER_READING_NOTE = "Public references for background, not endorsements."
 CHECKBOX_NOTE = "The checkboxes are for your own use on this page: nothing is saved or sent."
 GET_LABEL = "Get the Claude-ready version"
 GET_NOTE = (
-    "Free. One short form unlocks all five downloads: Markdown with evidence and status columns, "
+    "Free. One short form unlocks all seven downloads: Markdown with evidence and status columns, "
     "ready for Claude or your tracker."
 )
 LENS_ORDER = ("Value", "People", "Process", "Data", "Architecture", "Technology")
@@ -583,7 +583,7 @@ def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_
 
 
 def downloads_html(frameworks: list[dict], hub: dict, header: str, footer_line: str, tax: Taxonomy) -> str:
-    """/downloads/: the five Markdown files. Not in the nav or the sitemap, and noindex."""
+    """/downloads/: every framework's Markdown file. Not in the nav or the sitemap, and noindex."""
     url = f"{SITE}/downloads/"
     rows = []
     for fw in frameworks:

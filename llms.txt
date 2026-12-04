@@ -39,6 +39,8 @@ Free to read on the site and to use and adapt under CC BY 4.0. Each one is also 
 
 - [All frameworks](https://summervillelabs.com/frameworks/)
 - [The launch gate checklist](https://summervillelabs.com/launch-gate-checklist): go or no-go on evidence before any release, migration, or automation.
+- [Texas TRAIGA readiness checklist](https://summervillelabs.com/frameworks/texas-traiga-checklist): which parts of Texas's 2026 AI law (H.B. 149) touch a business's use of AI, and the records that help. General information, not legal advice.
+- [Small-business AI use policy template](https://summervillelabs.com/frameworks/ai-use-policy-template): a one-page AI use policy a company of 10 to 250 people can adopt in an afternoon.
 - [AI workflow readiness scorecard](https://summervillelabs.com/frameworks/ai-readiness-scorecard): whether a workflow should get an agent, and how much it may do.
 - [M&A technical integration checklist](https://summervillelabs.com/frameworks/ma-integration-checklist): diligence, Day 1, and Day 100 for technical integration.
 - [Operating cadence blueprint](https://summervillelabs.com/frameworks/operating-cadence): forums, decisions, and status that hold as you grow.

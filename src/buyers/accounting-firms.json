@@ -15,6 +15,6 @@
   {"service": "automation-sprint", "text": "Automate one or two workflows, such as intake or close preparation, with a person approving anything that writes, sends, or spends."},
   {"service": "team-ai-workshop", "text": "Show staff where AI helps in their role and what never goes into a prompt."}
  ],
- "frameworks": ["ai-readiness-scorecard", "value-and-kill-criteria"],
+ "frameworks": ["ai-readiness-scorecard", "value-and-kill-criteria", "texas-traiga-checklist", "ai-use-policy-template"],
  "cta_text": "Want to see where AI fits in your firm?"
 }

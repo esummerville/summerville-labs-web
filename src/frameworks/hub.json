@@ -1,6 +1,6 @@
 {
  "title": "Free frameworks | Summerville Labs",
- "meta_description": "Free operations and delivery frameworks from Summerville Labs: launch gates, AI readiness, M&A integration, operating cadence, and value and kill criteria.",
+ "meta_description": "Free frameworks from Summerville Labs: launch gates, Texas TRAIGA readiness, an AI use policy template, AI readiness, M&A integration, operating cadence, and value and kill criteria.",
  "eyebrow": "Free frameworks",
  "h1": "Free frameworks for operations and delivery",
  "line": "Built from 12+ years running programs, IT, and technical integrations. Free to use.",
@@ -9,11 +9,11 @@
  "how": [
   {
    "label": "Value first",
-   "text": "each one starts by writing down what success is worth."
+   "text": "each operations framework starts by writing down what success is worth."
   },
   {
    "label": "Five lenses",
-   "text": "people, process, data, architecture, and technology."
+   "text": "the operations frameworks then check people, process, data, architecture, and technology."
   },
   {
    "label": "Evidence, not checkmarks",
@@ -34,9 +34,9 @@
  "cta_subject": "Frameworks",
  "downloads": {
   "title": "Downloads | Summerville Labs",
-  "meta_description": "The five Summerville Labs frameworks as Markdown files, each with evidence and status columns and a prompt that runs it with Claude.",
+  "meta_description": "The seven Summerville Labs frameworks as Markdown files, each with evidence and status columns and a prompt that runs it with Claude.",
   "h1": "Downloads",
-  "line": "All five frameworks as Markdown, with evidence and status columns and a prompt that runs each one with Claude or another AI assistant.",
+  "line": "All seven frameworks as Markdown, with evidence and status columns and a prompt that runs each one with Claude or another AI assistant.",
   "files_title": "The files"
  },
  "order": [

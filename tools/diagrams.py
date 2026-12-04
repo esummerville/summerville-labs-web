@@ -175,12 +175,13 @@ def d7_engagement() -> str:
 # ---------- D2: the five lenses around value ----------
 
 LENSES = ("People", "Process", "Data", "Architecture", "Technology")
-LENS_CAPTION = "Every framework starts with value, then checks five lenses."
+LENS_CAPTION = "The operations frameworks start with value, then check five lenses."
 
 
 def d2_lenses(compact: bool = False, used: tuple[str, ...] = LENSES) -> str:
     """The hub's drawing, or the compact one at the top of a framework page. A lens the page
-    does not use is drawn dashed and dimmed (every current framework uses all five)."""
+    does not use is drawn dashed and dimmed (every operations framework uses all five; a framework
+    with own_lenses has no lens diagram)."""
     if compact:
         key, w, h, cx, cy, rx, ry, nw, nh, fs, r, vfs = "d2c", 340, 202, 170, 108, 110, 88, 108, 28, 13, 32, 14
     else:
