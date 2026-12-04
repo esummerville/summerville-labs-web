@@ -1436,6 +1436,24 @@ section {
   font-size: 1.1rem;
 }
 
+/* Homepage: the problems section, in the buyer's words */
+
+.problem-cards .card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.problem-cards .card p {
+  font-size: 0.98rem;
+}
+
+.card .how {
+  margin-top: 0.75rem;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
 .see-all {
   margin: 1.75rem 0 0;
 }

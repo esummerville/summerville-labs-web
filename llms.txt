@@ -15,6 +15,16 @@ Certifications: PMP, PMI-ACP, AWS Cloud Practitioner, PSM I, ITIL v3 Foundations
 3. Build the agents: deterministic code where the answer is known, AI where judgment helps, and a human approval on anything that writes, sends, or spends.
 4. Measure and decide: net value, not gross. Workflows that do not pay back get retired.
 
+## Problems I solve
+
+- The same manual work eats hours every week: the Workflow Automation Sprint.
+- Everyone is trying AI, and nobody has decided where it fits: the AI Operations Readiness and Risk Assessment.
+- People use AI tools at work, and nobody has written down what is allowed: the AI Operations Readiness and Risk Assessment, with a one-page AI use policy and risk notes on Texas's AI law, TRAIGA (not legal advice).
+- Status lives in five places, and decisions stall between meetings: the Fractional AI Ops Lead.
+- AI tools and projects cost money, and nobody can tell which ones are worth it: the Fractional AI Ops Lead.
+- New systems, migrations, and automations go live before anyone checks they are ready: the Fractional AI Ops Lead.
+- An acquisition closed, and the two companies still run on separate systems: the Post-Acquisition AI and Systems Integration.
+
 ## Services (booking now)
 
 Every engagement is a fixed fee, agreed after a 30-minute intro call.

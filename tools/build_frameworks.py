@@ -648,6 +648,52 @@ def service_formats(page: str, tax: Taxonomy) -> dict[str, str]:
     return out
 
 
+# The automation card starts with the launch gate checklist: its automation checks are the gate before a workflow
+# runs on its own, and it is the Workflow Automation Sprint's own Start free link.
+PROBLEM_FW_EXCEPTIONS = {("automation", "launch-gate-checklist")}
+
+
+def check_problems(page: str, tax: Taxonomy, paths: dict[str, str]) -> None:
+    """The homepage problems section: one card per taxonomy problem, none twice; every "How I help"
+    link lands on a service card whose id is svc-<its taxonomy slug>; every "Start free" link opens a
+    framework; the "other" card offers a conversation instead of a service."""
+    sec = re.search(r'<section id="problems".*?</section>', page, re.S)
+    if not sec:
+        raise SystemExit("index.html: no problems section")
+    services = re.search(r'<section id="services".*?</section>', page, re.S).group(0)
+    ids = {}
+    for art in re.findall(r'<article class="card[^"]*"[^>]*>.*?</article>', services, re.S):
+        name = html.unescape(re.search(r"<h3>(.*?)</h3>", art, re.S).group(1))
+        m = re.match(r'<article class="card[^"]*" id="svc-([a-z0-9-]+)"', art)
+        if not m or tax.service_by_name.get(name, {}).get("slug") != m.group(1):
+            raise SystemExit(f"index.html: service card {name!r} needs id=\"svc-<its taxonomy slug>\"")
+        ids[m.group(1)] = name
+    cards = re.findall(r'<li class="card[^"]*" data-problem="([^"]+)">(.*?)</li>', sec.group(0), re.S)
+    if "href=" in re.sub(r'<li class="card[^"]*" data-problem="[^"]+">.*?</li>', "", sec.group(0), flags=re.S):
+        raise SystemExit("index.html problems: a link outside the problem cards")
+    seen = [c[0] for c in cards]
+    if sorted(seen) != sorted(tax.problems) or len(set(seen)) != len(seen):
+        raise SystemExit(f"index.html problems: cards {seen} must be the taxonomy problems, once each")
+    by_path = {v: k for k, v in paths.items()}
+    for problem, body in cards:
+        hrefs = re.findall(r'href="([^"]+)"', body)
+        how = re.findall(r'href="#svc-([a-z0-9-]+)"', body)
+        free = [h for h in hrefs if h in by_path]
+        if problem == "other":
+            if how or free or set(hrefs) != {tax.calcom}:
+                raise SystemExit("index.html problems: the other card offers a conversation only")
+            continue
+        if len(how) != 1 or how[0] not in ids or not free:
+            raise SystemExit(f"index.html problems: {problem!r} needs one service link and a framework")
+        if f'>{t(ids[how[0]])}</a>' not in body:
+            raise SystemExit(f"index.html problems: {problem!r} service link text differs from the card name")
+        for h in free:  # a framework fits its card's problem; the one exception is written down here
+            if tax.frameworks[by_path[h]] != problem and (problem, by_path[h]) not in PROBLEM_FW_EXCEPTIONS:
+                raise SystemExit(f"index.html problems: {by_path[h]!r} does not fit the {problem!r} card")
+        if set(hrefs) - {f"#svc-{how[0]}"} - set(free):
+            raise SystemExit(f"index.html problems: {problem!r} has an unexpected link")
+
+
 def check_prices(page: str, llms: str, formats: dict[str, str], tax: Taxonomy) -> None:
     """Every hand-written copy of a starting-at price matches the service's format pill."""
     ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
@@ -830,6 +876,7 @@ def build() -> dict[str, str]:
     outputs[DOWNLOADS_FILE] = downloads_html(frameworks, hub, header, footer_line, tax)
     formats = service_formats(outputs["index.html"], tax)
     check_prices(outputs["index.html"], (ROOT / "llms.txt").read_text(encoding="utf-8"), formats, tax)
+    check_problems(outputs["index.html"], tax, paths)
     for b in load_buyers(tax):
         rel = tax.buyer_path(b["slug"]).strip("/") + "/index.html"
         outputs[rel] = buyer_html(b, frameworks, formats, header, footer_line, tax)

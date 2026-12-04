@@ -23,10 +23,10 @@
   "outbound_click": {"required": ["target"], "optional": []},
   "cta_click": {"required": ["location", "target"], "optional": []}
  },
- "locations": ["hero", "nav", "frameworks", "services", "products", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page"],
+ "locations": ["hero", "nav", "frameworks", "services", "products", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page", "problems"],
  "actions": ["framework", "book"],
  "outbound_targets": ["linkedin", "reference"],
- "cta_targets": ["hub", "work", "privacy", "for-accounting-firms", "for-acquirers", "for-partners"],
+ "cta_targets": ["hub", "work", "privacy", "for-accounting-firms", "for-acquirers", "for-partners", "problems"],
  "buyers": ["accounting-firms", "acquirers", "partners"],
  "frameworks": [
   {"slug": "launch-gate-checklist", "problem": "launches"},

@@ -31,6 +31,7 @@ HOME_LOCATIONS = {
     "frameworks": "frameworks",
     "services": "services",
     "who": "who",
+    "problems": "problems",
     "products": "products",
     "faq": "faq",
     "contact": "contact",
@@ -243,9 +244,18 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
         return None, {}, "skip link for keyboard users; not a choice about content"
     if href.startswith(tax.tally):
         raise SystemExit("index.html: a Tally link outside the generated kits block")
+    problem = None
+    if where == "problems":
+        card = page.rfind('<li class="card', 0, start)
+        m = re.match(r'<li class="card[^"]*" data-problem="([^"]+)"', page[card:]) if card >= 0 else None
+        if not m or m.group(1) not in tax.allowed["problem"] or page.find("</li>", card) < start:
+            raise SystemExit("index.html: a problems-section link outside a card with a known data-problem")
+        problem = m.group(1)
     if href == tax.calcom:
         if service:
             return "service_interest", {"service": service["slug"], "problem": service["problem"], "action": "book"}, ""
+        if problem:
+            return "book_click", {"location": location, "problem": problem}, ""
         if not location:
             raise SystemExit(f"index.html: booking link in section {where!r} has no location value")
         return "book_click", {"location": location}, ""
@@ -261,7 +271,8 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
         fw = by_path[href]
         if service:
             return "service_interest", {"service": service["slug"], "problem": service["problem"], "action": "framework"}, ""
-        return "framework_open", {"framework": fw, "problem": tax.framework_problem(fw), "location": location}, ""
+        # In the problems section a framework link reports the card's problem: the card is what the reader chose.
+        return "framework_open", {"framework": fw, "problem": problem or tax.framework_problem(fw), "location": location}, ""
     if href.startswith("#"):
         if "btn" in cls.split() and location:
             return "cta_click", {"location": location, "target": href[1:]}, ""
