@@ -30,7 +30,8 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import diagrams  # noqa: E402
-from tracking import NEW_TAB, NEW_TAB_NOTE, Taxonomy, tag_home, with_umami  # noqa: E402
+from tracking import NEW_TAB, NEW_TAB_NOTE, Taxonomy, tag_home, tag_page, with_umami  # noqa: E402
+import art  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "frameworks"
@@ -717,6 +718,43 @@ def check_prices(page: str, llms: str, formats: dict[str, str], tax: Taxonomy) -
             raise SystemExit(f"llms.txt: {name!r} price differs from its pill")
 
 
+ABOUT_FILE = "about/index.html"
+ABOUT_TITLE = "About | Summerville Labs"
+ABOUT_DESCRIPTION = ("Evan Summerville founded Summerville Labs after 12+ years leading delivery, IT, and M&A technical "
+                     "integration. The mission, the method, how he builds, selected builds, and credentials.")
+
+
+def about_html(header: str, footer_line: str, tax: Taxonomy, paths: dict[str, str]) -> str:
+    """The About page: src/about.html.in (hand-written sections) inside the site header and footer, with
+    diagram D1 written between its markers and the content's links tagged with location about."""
+    src = (ROOT / "src/about.html.in").read_text(encoding="utf-8")
+    src = re.sub(r"\A<!--.*?-->\s*", "", src, flags=re.S)
+    content = tag_page(diagrams.fill_about(src), tax, paths, "about")
+    # This page's own nav links say so to assistive technology
+    here = '<a href="/about/" '
+    if header.count(here) != 2:
+        raise SystemExit("about page: the header should have two About links")
+    header = header.replace(here, '<a href="/about/" aria-current="page" ')
+    return head(ABOUT_TITLE, ABOUT_DESCRIPTION, SITE + "/about/", tax) + f"""<body class="landing about">
+<a class="skip" href="#main">Skip to content</a>
+
+{header}
+
+<main id="main">
+
+{content}
+</main>
+
+<footer>
+<div class="wrap">
+{footer_line}
+</div>
+</footer>
+</body>
+</html>
+"""
+
+
 def buyer_html(b: dict, frameworks: list[dict], formats: dict[str, str],
                header: str, footer_line: str, tax: Taxonomy) -> str:
     path = tax.buyer_path(b["slug"])
@@ -880,6 +918,8 @@ def build() -> dict[str, str]:
     for b in load_buyers(tax):
         rel = tax.buyer_path(b["slug"]).strip("/") + "/index.html"
         outputs[rel] = buyer_html(b, frameworks, formats, header, footer_line, tax)
+    outputs[ABOUT_FILE] = about_html(header, footer_line, tax, paths)
+    outputs.update(art.outputs())
     if set(tax.frameworks) != {fw["slug"] for fw in frameworks}:
         raise SystemExit("src/analytics/taxonomy.json frameworks differ from src/frameworks")
     for rel, text in outputs.items():
@@ -910,7 +950,8 @@ def check(outputs: dict[str, str]) -> int:
     stray = sorted(
         str(p.relative_to(ROOT))
         for p in list((ROOT / DOWNLOADS).glob("*")) + list((ROOT / "frameworks").glob("*"))
-        + list((ROOT / "for").glob("**/*"))
+        + list((ROOT / "for").glob("**/*")) + list((ROOT / art.ART_DIR).glob("*"))
+        + list((ROOT / "about").glob("**/*"))
         if p.is_file()
         if str(p.relative_to(ROOT)) not in outputs
     )

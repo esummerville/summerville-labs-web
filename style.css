@@ -2038,3 +2038,286 @@ details.more > :last-child {
     break-inside: avoid;
   }
 }
+
+/* ---------- Enterprise layer: square corners, display type, image tiles ----------
+   Plain black ground, one accent, large statements, tiles with a picture, a small uppercase label and
+   a headline. Applies to every page so the site reads as one; the tile rules only match the homepage. */
+
+:root {
+  --radius: 2px;
+}
+
+/* Colors on screen only: the print block above stays in charge of paper */
+@media screen {
+  body {
+    background-color: #05080f;
+    background-image: none;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+  }
+
+  .card.tile,
+  body.landing .card {
+    border: 0;
+    background: #0d1422;
+  }
+
+  .card.tile:hover,
+  body.landing .card:hover {
+    background: #111b2d;
+  }
+}
+
+@media print {
+  .hero-art,
+  .tile-art {
+    display: none;
+  }
+}
+
+.btn,
+.pill,
+.badge,
+.tags li,
+.nav-mobile summary,
+.nav-mobile summary:focus-visible,
+.fw-formula,
+.fw-prompt {
+  border-radius: var(--radius);
+}
+
+.landing main h2.section-title {
+  max-width: 22ch;
+  font-size: clamp(2rem, 5.2vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+/* Hero: a large statement on the left, the short answer and the actions on the right, the art behind */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: none;
+}
+
+.hero-art {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: -10%;
+  width: 80%;
+  max-width: 70rem;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 60rem) {
+  .hero-grid {
+    grid-template-columns: 1.55fr 1fr;
+    align-items: center;
+    gap: 4rem;
+  }
+}
+
+.hero-main h1 {
+  max-width: 17ch;
+  margin-bottom: 0;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 1;
+}
+
+.hero-side .lede {
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.hero-side::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-bottom: 1.25rem;
+  background: var(--teal);
+}
+
+/* Tiles: a picture, a small label, a headline; more on request */
+
+.tiles {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .tiles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .tiles-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card.tile {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+.tile-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+.card.tile:hover .tile-art {
+  opacity: 1;
+}
+
+.tile-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+/* Closed tiles line up their Read more (and the last tile its link) on one line; an open tile grows alone */
+.problem-cards .tile-body > details.more,
+.problem-cards .tile-body > p:last-child {
+  margin-top: auto;
+}
+
+.problem-cards:has(details[open]) {
+  align-items: start;
+}
+
+/* The whole tile is the target: a closed tile opens from anywhere on it, a Who tile follows its link.
+   Once a tile is open the cover goes away, so the links inside it can be used. */
+.problem-cards details.more:not([open]) > summary::after,
+.who-cards .card.tile h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card.tile:hover h3,
+.card.tile:hover h3 a,
+.card.tile:focus-within h3,
+.card.tile:focus-within h3 a {
+  color: var(--teal);
+}
+
+.card.tile:has(:focus-visible) {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.card.tile .tile-label {
+  margin: 0 0 0.6rem;
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.card.tile h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.card.tile p {
+  font-size: 0.96rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile-art {
+    transition: transform 0.4s ease;
+  }
+
+  .card.tile:hover .tile-art {
+    transform: scale(1.04);
+  }
+}
+
+/* Track record */
+
+.record .stats {
+  margin-top: 0;
+}
+
+.record .delivered {
+  margin: 2rem 0 0.75rem;
+}
+
+.record-note {
+  color: var(--soft);
+}
+
+.record-more {
+  margin: 1.5rem 0 0;
+  font-weight: 700;
+}
+
+/* About page */
+
+.about-hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2.4rem, 6.5vw, 4.4rem);
+}
+
+/* Rows with a lone last card: the seven frameworks fill 2+1, 3, 1+2; the five kits fill 3 + 2 */
+@media (min-width: 60rem) {
+  .fw-cards-home > li:first-child,
+  .fw-cards-home > li:last-child {
+    grid-column: span 2;
+  }
+
+  .kits {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .kits > li {
+    grid-column: span 2;
+  }
+
+  .kits > li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+.products-now {
+  grid-template-columns: 1fr;
+}
+
+.site-header a[aria-current="page"] {
+  color: var(--teal);
+}

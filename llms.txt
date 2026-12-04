@@ -4,7 +4,7 @@
 
 ## Who Evan is
 
-Evan Summerville has run technical programs, IT, and M&A technical integration for over 12 years, for companies from startups to FAANG, most recently leading technical program management at Twilio. He has delivered at Twilio, Alkami, Copart, Jumio, and Google. He now builds agentic systems with the same discipline: clear outcomes, real gates, and humans in the loop where it matters. He designs, directs, and reviews AI-built systems.
+Evan Summerville has run technical programs, IT, and M&A technical integration for over 12 years, for companies from startups to FAANG, most recently leading technical program management at Twilio. He has delivered at Twilio, Alkami, Copart, Jumio, and Google. He now builds agentic systems with the same discipline: clear outcomes, real gates, and humans in the loop where it matters. He designs, directs, and reviews AI-built systems. More on the [About page](https://summervillelabs.com/about/).
 
 Certifications: PMP, PMI-ACP, AWS Cloud Practitioner, PSM I, ITIL v3 Foundations, Six Sigma White Belt. Education: B.B.A., Finance and Business Management, Mercer University. He has delivered programs in environments governed by PCI DSS, SOC 2, SOX, and ITAR.
 

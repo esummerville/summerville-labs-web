@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" aria-hidden="true">
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="640" y2="400"><stop offset="0" stop-color="#34d1bd"/><stop offset="1" stop-color="#f2a31b"/></linearGradient>
+<radialGradient id="glow" cx="0.7" cy="0.3" r="0.8"><stop offset="0" stop-color="#101a2b"/><stop offset="1" stop-color="#0a111e"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#glow)"/>
+<line x1="141.6" y1="269.2" x2="151.3" y2="254.6" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="141.6" y1="269.2" x2="135.2" y2="248.7" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="119.1" y1="104.7" x2="50.7" y2="106.4" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="119.1" y1="104.7" x2="100.4" y2="176" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="50.7" y1="106.4" x2="100.4" y2="176" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="151.3" y1="254.6" x2="135.2" y2="248.7" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="100.4" y1="176" x2="135.2" y2="248.7" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="464.9" y1="218.7" x2="421.2" y2="269.7" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="464.9" y1="218.7" x2="511.7" y2="271.9" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="511.7" y1="271.9" x2="421.2" y2="269.7" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="586.1" y1="165.3" x2="554.8" y2="124.5" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="586.1" y1="165.3" x2="494.6" y2="126.7" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="428.9" y1="331.6" x2="421.2" y2="269.7" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="554.8" y1="124.5" x2="494.6" y2="126.7" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="426.4" y1="123.7" x2="486.4" y2="122" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="426.4" y1="123.7" x2="494.6" y2="126.7" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="486.4" y1="122" x2="494.6" y2="126.7" stroke="url(#g)" stroke-width="1.6" opacity="0.52"/>
+<line x1="141.6" y1="269.2" x2="464.9" y2="218.7" stroke="#f2a31b" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.47"/>
+<line x1="151.3" y1="254.6" x2="554.8" y2="124.5" stroke="#f2a31b" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.47"/>
+<line x1="220.9" y1="113.1" x2="494.6" y2="126.7" stroke="#f2a31b" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.47"/>
+<circle cx="141.6" cy="269.2" r="4" fill="#34d1bd" opacity="0.7"/>
+<circle cx="119.1" cy="104.7" r="4" fill="#34d1bd" opacity="0.7"/>
+<circle cx="50.7" cy="106.4" r="4" fill="#34d1bd" opacity="0.7"/>
+<circle cx="151.3" cy="254.6" r="4" fill="#34d1bd" opacity="0.7"/>
+<circle cx="100.4" cy="176" r="4" fill="#34d1bd" opacity="0.7"/>
+<circle cx="135.2" cy="248.7" r="4" fill="#34d1bd" opacity="0.7"/>
+<circle cx="220.9" cy="113.1" r="4" fill="#34d1bd" opacity="0.7"/>
+<circle cx="126.8" cy="336.3" r="4" fill="#34d1bd" opacity="0.7"/>
+<circle cx="67.2" cy="258" r="4" fill="#34d1bd" opacity="0.7"/>
+<circle cx="464.9" cy="218.7" r="4" fill="#f2a31b" opacity="0.7"/>
+<circle cx="511.7" cy="271.9" r="4" fill="#f2a31b" opacity="0.7"/>
+<circle cx="586.1" cy="165.3" r="4" fill="#f2a31b" opacity="0.7"/>
+<circle cx="428.9" cy="331.6" r="4" fill="#f2a31b" opacity="0.7"/>
+<circle cx="554.8" cy="124.5" r="4" fill="#f2a31b" opacity="0.7"/>
+<circle cx="426.4" cy="123.7" r="4" fill="#f2a31b" opacity="0.7"/>
+<circle cx="486.4" cy="122" r="4" fill="#f2a31b" opacity="0.7"/>
+<circle cx="421.2" cy="269.7" r="4" fill="#f2a31b" opacity="0.7"/>
+<circle cx="494.6" cy="126.7" r="4" fill="#f2a31b" opacity="0.7"/>
+</svg>

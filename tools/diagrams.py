@@ -320,18 +320,29 @@ def marker(name: str) -> tuple[str, str]:
     return f"<!-- generated: diagram {name} (tools/diagrams.py) -->", f"<!-- /generated: diagram {name} -->"
 
 
-HOME = {"D1": d1_method, "D7": d7_engagement}
+HOME = {"D7": d7_engagement}
+ABOUT = {"D1": d1_method}
 
 
-def fill_home(page: str) -> str:
-    """index.html with each diagram written between its markers."""
-    for name, make in HOME.items():
+def fill(page: str, which: dict, label: str) -> str:
+    """A hand-written page with each of its diagrams written between its markers."""
+    for name, make in which.items():
         begin, end = marker(name)
         b, e = page.find(begin), page.find(end)
         if b < 0 or e < b:
-            raise SystemExit(f"index.html: diagram {name} markers missing")
+            raise SystemExit(f"{label}: diagram {name} markers missing")
         page = page[: b + len(begin)] + "\n" + make() + "\n" + page[e:]
     return page
+
+
+def fill_home(page: str) -> str:
+    """index.html with each of its diagrams written between its markers."""
+    return fill(page, HOME, "index.html")
+
+
+def fill_about(page: str) -> str:
+    """src/about.html with each of its diagrams written between its markers."""
+    return fill(page, ABOUT, "src/about.html")
 
 
 def svgs_in(page: str) -> list[str]:

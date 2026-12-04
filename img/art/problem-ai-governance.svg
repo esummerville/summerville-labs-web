@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" aria-hidden="true">
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="640" y2="400"><stop offset="0" stop-color="#f2a31b"/><stop offset="1" stop-color="#34d1bd"/></linearGradient>
+<radialGradient id="glow" cx="0.7" cy="0.3" r="0.8"><stop offset="0" stop-color="#101a2b"/><stop offset="1" stop-color="#0a111e"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#glow)"/>
+<path d="M 291.2 360 A 26 26 0 0 1 343.2 360" fill="none" stroke="url(#g)" stroke-width="1.6" opacity="0.66"/>
+<path d="M 265.2 360 A 52 52 0 0 1 369.2 360" fill="none" stroke="url(#g)" stroke-width="1.6" opacity="0.62"/>
+<path d="M 239.2 360 A 78 78 0 0 1 395.2 360" fill="none" stroke="url(#g)" stroke-width="1.6" opacity="0.59"/>
+<path d="M 213.2 360 A 104 104 0 0 1 421.2 360" fill="none" stroke="url(#g)" stroke-width="1.6" opacity="0.55"/>
+<path d="M 187.2 360 A 130 130 0 0 1 447.2 360" fill="none" stroke="url(#g)" stroke-width="1.6" opacity="0.51"/>
+<path d="M 161.2 360 A 156 156 0 0 1 473.2 360" fill="none" stroke="url(#g)" stroke-width="1.6" opacity="0.47"/>
+<path d="M 135.2 360 A 182 182 0 0 1 499.2 360" fill="none" stroke="url(#g)" stroke-width="1.6" opacity="0.44"/>
+<path d="M 109.2 360 A 208 208 0 0 1 525.2 360" fill="none" stroke="url(#g)" stroke-width="1.6" opacity="0.4"/>
+<path d="M 83.2 360 A 234 234 0 0 1 551.2 360" fill="none" stroke="url(#g)" stroke-width="1.6" opacity="0.36"/>
+<path d="M 57.2 360 A 260 260 0 0 1 577.2 360" fill="none" stroke="url(#g)" stroke-width="1.6" opacity="0.32"/>
+</svg>

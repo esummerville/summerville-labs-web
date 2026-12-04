@@ -21,12 +21,13 @@
   "book_click": {"required": ["location"], "optional": ["problem", "buyer"]},
   "email_click": {"required": ["location"], "optional": []},
   "outbound_click": {"required": ["target"], "optional": []},
-  "cta_click": {"required": ["location", "target"], "optional": []}
+  "cta_click": {"required": ["location", "target"], "optional": []},
+  "more_toggle": {"required": ["location", "problem"], "optional": []}
  },
- "locations": ["hero", "nav", "frameworks", "services", "products", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page", "problems"],
+ "locations": ["hero", "nav", "frameworks", "services", "products", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page", "problems", "record", "about"],
  "actions": ["framework", "book"],
  "outbound_targets": ["linkedin", "reference"],
- "cta_targets": ["hub", "work", "privacy", "for-accounting-firms", "for-acquirers", "for-partners", "problems"],
+ "cta_targets": ["hub", "work", "privacy", "for-accounting-firms", "for-acquirers", "for-partners", "problems", "about"],
  "buyers": ["accounting-firms", "acquirers", "partners"],
  "frameworks": [
   {"slug": "launch-gate-checklist", "problem": "launches"},

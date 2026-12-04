@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" aria-hidden="true">
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="640" y2="400"><stop offset="0" stop-color="#34d1bd"/><stop offset="1" stop-color="#f2a31b"/></linearGradient>
+<radialGradient id="glow" cx="0.7" cy="0.3" r="0.8"><stop offset="0" stop-color="#101a2b"/><stop offset="1" stop-color="#0a111e"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#glow)"/>
+<line x1="40" y1="40" x2="600" y2="40" stroke="url(#g)" stroke-width="1.6" opacity="0.56"/>
+<line x1="40" y1="66.7" x2="600" y2="66.7" stroke="url(#g)" stroke-width="1.6" opacity="0.39"/>
+<line x1="40" y1="93.3" x2="600" y2="93.3" stroke="url(#g)" stroke-width="1.6" opacity="0.39"/>
+<line x1="40" y1="120" x2="600" y2="120" stroke="url(#g)" stroke-width="1.6" opacity="0.56"/>
+<line x1="40" y1="146.7" x2="600" y2="146.7" stroke="url(#g)" stroke-width="1.6" opacity="0.39"/>
+<line x1="40" y1="173.3" x2="600" y2="173.3" stroke="url(#g)" stroke-width="1.6" opacity="0.39"/>
+<line x1="40" y1="200" x2="600" y2="200" stroke="url(#g)" stroke-width="1.6" opacity="0.56"/>
+<line x1="40" y1="226.7" x2="600" y2="226.7" stroke="url(#g)" stroke-width="1.6" opacity="0.39"/>
+<line x1="40" y1="253.3" x2="600" y2="253.3" stroke="url(#g)" stroke-width="1.6" opacity="0.39"/>
+<line x1="40" y1="280" x2="600" y2="280" stroke="url(#g)" stroke-width="1.6" opacity="0.56"/>
+<line x1="40" y1="306.7" x2="600" y2="306.7" stroke="url(#g)" stroke-width="1.6" opacity="0.39"/>
+<line x1="40" y1="333.3" x2="600" y2="333.3" stroke="url(#g)" stroke-width="1.6" opacity="0.39"/>
+<line x1="40" y1="360" x2="600" y2="360" stroke="url(#g)" stroke-width="1.6" opacity="0.56"/>
+<line x1="40" y1="40" x2="40" y2="360" stroke="url(#g)" stroke-width="1.6" opacity="0.34"/>
+<line x1="152" y1="40" x2="152" y2="360" stroke="url(#g)" stroke-width="1.6" opacity="0.34"/>
+<line x1="264" y1="40" x2="264" y2="360" stroke="url(#g)" stroke-width="1.6" opacity="0.34"/>
+<line x1="376" y1="40" x2="376" y2="360" stroke="url(#g)" stroke-width="1.6" opacity="0.34"/>
+<line x1="488" y1="40" x2="488" y2="360" stroke="url(#g)" stroke-width="1.6" opacity="0.34"/>
+<line x1="600" y1="40" x2="600" y2="360" stroke="url(#g)" stroke-width="1.6" opacity="0.34"/>
+<rect x="386" y="126" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="162" y="46" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="274" y="259.3" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="386" y="312.7" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="274" y="99.3" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="50" y="206" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="274" y="259.3" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="162" y="46" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="386" y="259.3" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+</svg>

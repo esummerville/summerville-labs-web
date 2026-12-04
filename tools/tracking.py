@@ -32,6 +32,7 @@ HOME_LOCATIONS = {
     "services": "services",
     "who": "who",
     "problems": "problems",
+    "record": "record",
     "products": "products",
     "faq": "faq",
     "contact": "contact",
@@ -226,7 +227,35 @@ def tag_home(page: str, tax: Taxonomy, framework_paths: dict[str, str]) -> tuple
         out.append(page[last:start] + tag)
         last = m.end()
     out.append(page[last:])
-    return "".join(out), records
+    return _tag_toggles("".join(out), tax, records), records
+
+
+def _tag_toggles(page: str, tax: Taxonomy, records: list[dict]) -> str:
+    """Each problem tile's Read more summary reports more_toggle with the tile's problem (Umami counts the
+    click that opens a tile and the one that closes it). A tile without a disclosure carries nothing."""
+    span = [(s, t) for (s, t, r) in _regions(page) if r == "problems"]
+    if len(span) != 1:
+        raise SystemExit("index.html: one problems section expected")
+    s, t = span[0]
+    out, last = [], 0
+    for m in re.finditer(r'<details class="more">\s*<summary\b[^>]*>', page[s:t]):
+        start = s + m.start()
+        card = page.rfind('<li class="card', s, start)
+        cm = re.match(r'<li class="card[^"]*" data-problem="([^"]+)"', page[card:]) if card >= 0 else None
+        if not cm or cm.group(1) not in tax.allowed["problem"] or page.find("</li>", card) < start:
+            raise SystemExit("index.html: a Read more outside a card with a known data-problem")
+        close = page.find("</summary>", s + m.end())
+        text = _text(page[s + m.end():close])
+        if text != "Read more" or "<" in page[s + m.end():close]:
+            raise SystemExit("index.html: a problem tile's summary must be the plain text Read more")
+        summary = page.rfind("<summary", start, s + m.end())
+        props = {"location": "problems", "problem": cm.group(1)}
+        out.append(page[last:summary] + "<summary" + tax.attrs("more_toggle", **props) + ">")
+        last = s + m.end()
+        records.append({"page": "index.html", "section": "problems", "text": text, "href": "",
+                        "event": "more_toggle", "props": props})
+    out.append(page[last:])
+    return "".join(out)
 
 
 def _classify(href, cls, where, location, page, start, tax, framework_paths):
@@ -277,7 +306,7 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
         if "btn" in cls.split() and location:
             return "cta_click", {"location": location, "target": href[1:]}, ""
         return None, {}, "jump to a section of the same page"
-    targets = {"/frameworks/": "hub", "/privacy": "privacy"}
+    targets = {"/frameworks/": "hub", "/privacy": "privacy", "/about/": "about"}
     targets.update({tax.buyer_path(b): f"for-{b}" for b in tax.buyers})
     target = targets.get(href)
     if target and location:
@@ -287,3 +316,46 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
     if target:
         return None, {}, f"no location value fits the {where!r} section (internal tools note)"
     raise SystemExit(f"index.html: no rule for link {href!r}")
+
+
+def tag_page(fragment: str, tax: Taxonomy, framework_paths: dict[str, str], location: str) -> str:
+    """A hand-written page's content (not its header or footer) with every link tagged from the taxonomy.
+
+    The rules are the homepage's, with one location for the whole page: a booking link reports
+    book_click, a framework link framework_open, an outside link outbound_click; links to another
+    page of the site or to a part of this one carry nothing. A Tally link is refused."""
+    by_path = {p: s for s, p in framework_paths.items()}
+    out, last = [], 0
+    for m in re.finditer(r"<a\s[^>]*>", fragment):
+        attrs = [(k, v) for k, v in ATTR.findall(m.group(0)[2:-1]) if not k.startswith("data-umami-event")]
+        href = html.unescape(dict(attrs).get("href", ""))
+        new_tab = href == tax.calcom
+        if href.startswith(tax.tally):
+            raise SystemExit(f"{location} page: a Tally link")
+        if new_tab:
+            attrs = [(k, v) for k, v in attrs if k not in ("target", "rel")]
+            close = fragment.find("</a>", m.end())
+            if NEW_TAB_NOTE not in fragment[m.end():close]:
+                raise SystemExit(f"{location} page: a booking link without the new-tab note")
+        if href == tax.calcom:
+            event, props = "book_click", {"location": location}
+        elif href.startswith("mailto:"):
+            event, props = "email_click", {"location": location}
+        elif href.startswith("https://www.linkedin.com/"):
+            event, props = "outbound_click", {"target": "linkedin"}
+        elif href.startswith(("https://", "http://")):
+            event, props = "outbound_click", {"target": "reference"}
+        elif href in by_path:
+            fw = by_path[href]
+            event, props = "framework_open", {"framework": fw, "problem": tax.framework_problem(fw), "location": location}
+        else:
+            event, props = None, {}
+        tag = "<a" + "".join(f' {k}="{v}"' if v is not None and v != "" else f" {k}" for k, v in attrs)
+        if new_tab:
+            tag += NEW_TAB
+        if event:
+            tag += tax.attrs(event, **props)
+        out.append(fragment[last:m.start()] + tag + ">")
+        last = m.end()
+    out.append(fragment[last:])
+    return "".join(out)

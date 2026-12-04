@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" aria-hidden="true">
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="640" y2="400"><stop offset="0" stop-color="#34d1bd"/><stop offset="1" stop-color="#f2a31b"/></linearGradient>
+<radialGradient id="glow" cx="0.7" cy="0.3" r="0.8"><stop offset="0" stop-color="#101a2b"/><stop offset="1" stop-color="#0a111e"/></radialGradient>
+</defs>
+<rect width="640" height="400" fill="url(#glow)"/>
+<rect x="40" y="47.3" width="361.9" height="12" fill="url(#g)" opacity="0.54"/>
+<rect x="40" y="74" width="166.3" height="12" fill="url(#g)" opacity="0.38"/>
+<rect x="40" y="100.7" width="277.2" height="12" fill="url(#g)" opacity="0.47"/>
+<rect x="40" y="127.3" width="189" height="12" fill="url(#g)" opacity="0.4"/>
+<rect x="40" y="154" width="512.7" height="12" fill="url(#g)" opacity="0.66"/>
+<rect x="40" y="180.7" width="439.6" height="12" fill="url(#g)" opacity="0.6"/>
+<rect x="40" y="207.3" width="513.8" height="12" fill="url(#g)" opacity="0.66"/>
+<rect x="40" y="234" width="215.1" height="12" fill="url(#g)" opacity="0.42"/>
+<rect x="40" y="260.7" width="423.5" height="12" fill="url(#g)" opacity="0.59"/>
+<rect x="40" y="287.3" width="437.8" height="12" fill="url(#g)" opacity="0.6"/>
+<rect x="40" y="314" width="235.9" height="12" fill="url(#g)" opacity="0.44"/>
+<rect x="40" y="340.7" width="417.7" height="12" fill="url(#g)" opacity="0.59"/>
+</svg>
