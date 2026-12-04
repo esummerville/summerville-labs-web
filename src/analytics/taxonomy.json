@@ -40,12 +40,7 @@
   {"slug": "automation-sprint", "name": "Workflow Automation Sprint", "problem": "automation"},
   {"slug": "fractional-ai-ops", "name": "Fractional AI Ops Lead", "problem": "operating-cadence"},
   {"slug": "post-acquisition-integration", "name": "Post-Acquisition AI and Systems Integration", "problem": "ma-integration"},
-  {"slug": "team-ai-workshop", "name": "Team AI Workshop", "problem": "ai-readiness"},
-  {"slug": "ma-integration-ai", "name": "M&A integration, accelerated by AI", "problem": "ma-integration"},
-  {"slug": "tpm-toolkit", "name": "TPM Toolkit", "problem": "operating-cadence"},
-  {"slug": "operating-cadence-governance", "name": "Operating cadence and program governance", "problem": "operating-cadence"},
-  {"slug": "ai-readiness-gates", "name": "AI readiness and gate design", "problem": "ai-readiness"},
-  {"slug": "agentic-workflow-builds", "name": "Agentic workflow builds", "problem": "automation"}
+  {"slug": "team-ai-workshop", "name": "Team AI Workshop", "problem": "ai-readiness"}
  ],
  "kits_title": "Kits in the lab",
  "kits_line": "Tell me which one to build first. Join a waitlist and I will build in the order you ask.",

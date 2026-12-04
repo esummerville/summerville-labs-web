@@ -1383,13 +1383,15 @@ section {
 }
 
 .fw-cards .card h3 a,
-.fw-cards-home .card h3 a {
+.fw-cards-home .card h3 a,
+.who-cards .card h3 a {
   color: var(--text);
   text-decoration: none;
 }
 
 .fw-cards .card h3 a:hover,
-.fw-cards-home .card h3 a:hover {
+.fw-cards-home .card h3 a:hover,
+.who-cards .card h3 a:hover {
   color: var(--link);
   text-decoration: underline;
 }
@@ -1407,7 +1409,8 @@ section {
   font-size: 1.1rem;
 }
 
-.fw-cards-home .card h3 {
+.fw-cards-home .card h3,
+.who-cards .card h3 {
   font-size: 1.1rem;
 }
 
@@ -1440,7 +1443,8 @@ section {
   margin-top: 0.9rem;
 }
 
-.kits-line {
+.kits-line,
+.services-line {
   max-width: 46rem;
   margin: 1.5rem 0 2.5rem;
   color: var(--soft);
