@@ -66,7 +66,8 @@
 
 <main id="main">
 <div class="wrap fw-wrap">
-<div class="fw-head" id="top">
+<div class="fw-head fw-head-split" id="top">
+<div class="fw-head-text">
 <p class="eyebrow">Free framework</p>
 <h1>AI workflow readiness scorecard</h1>
 <p class="lede">Decide whether a workflow should get an AI agent, and how much that agent should be allowed to do.</p>
@@ -75,6 +76,39 @@
 <div><dt>Who is in the room</dt><dd>The workflow owner, someone who does the work every week, and whoever approves data access.</dd></div>
 <div><dt>Format</dt><dd>12 questions scored 0 to 2, plus the action ladder.</dd></div>
 </dl>
+</div>
+<figure class="dg-fig dg-lenses-compact" data-diagram="D2">
+<svg class="dg" viewBox="0 0 340 202" width="100%" role="img" aria-labelledby="d2c-t d2c-d" focusable="false">
+<title id="d2c-t">The five lenses</title>
+<desc id="d2c-d">Value at the center, joined to five lenses: People, Process, Data, Architecture, Technology.</desc>
+<path class="dg-line" d="M 170 108 L 170 20"/>
+<path class="dg-line" d="M 170 108 L 274.6 80.8"/>
+<path class="dg-line" d="M 170 108 L 234.7 179.2"/>
+<path class="dg-line" d="M 170 108 L 105.3 179.2"/>
+<path class="dg-line" d="M 170 108 L 65.4 80.8"/>
+<circle class="dg-box dg-acc" cx="170" cy="108" r="32"/>
+<text class="dg-label dg-strong" x="170" y="112.9" font-size="14" text-anchor="middle">Value</text>
+<rect class="dg-box" x="116" y="6" width="108" height="28" rx="14"/>
+<text class="dg-label" x="170" y="24.6" font-size="13" text-anchor="middle">People</text>
+<rect class="dg-box" x="220.6" y="66.8" width="108" height="28" rx="14"/>
+<text class="dg-label" x="274.6" y="85.4" font-size="13" text-anchor="middle">Process</text>
+<rect class="dg-box" x="180.7" y="165.2" width="108" height="28" rx="14"/>
+<text class="dg-label" x="234.7" y="183.7" font-size="13" text-anchor="middle">Data</text>
+<rect class="dg-box" x="51.3" y="165.2" width="108" height="28" rx="14"/>
+<text class="dg-label" x="105.3" y="183.7" font-size="13" text-anchor="middle">Architecture</text>
+<rect class="dg-box" x="11.4" y="66.8" width="108" height="28" rx="14"/>
+<text class="dg-label" x="65.4" y="85.4" font-size="13" text-anchor="middle">Technology</text>
+</svg>
+<ul class="sr-only">
+<li>Value</li>
+<li>People</li>
+<li>Process</li>
+<li>Data</li>
+<li>Architecture</li>
+<li>Technology</li>
+</ul>
+<figcaption class="dg-cap">Every framework starts with value, then checks five lenses.</figcaption>
+</figure>
 </div>
 
 <section class="fw-block" id="how" aria-labelledby="how-title">
@@ -143,13 +177,40 @@
 
 <section class="fw-block" id="decision" aria-labelledby="decision-title">
 <h2 id="decision-title">Scoring</h2>
+<div class="fw-split">
+<div class="fw-split-text">
 <ul class="fw-rules">
 <li><strong>18 to 24 · Build:</strong> start with drafts and human approval.</li>
 <li><strong>11 to 17 · Fix first:</strong> close every 0 before you build.</li>
 <li><strong>0 to 10 · Not yet:</strong> document and stabilize the process. Automating it now encodes the mess.</li>
 <li><strong>Stop rules:</strong> a 0 on DA2 or AR2 means stop, whatever the total.</li>
 </ul>
+</div>
+<figure class="dg-fig dg-side" data-diagram="D5">
+<svg class="dg" viewBox="0 0 400 72" width="100%" role="img" aria-labelledby="d5-t d5-d" focusable="false">
+<title id="d5-t">Scorecard bands</title>
+<desc id="d5-d">One horizontal bar from 0 to 24: 0 to 10 Not yet, 11 to 17 Fix first, 18 to 24 Build.</desc>
+<rect class="dg-box" x="12" y="28" width="163.2" height="38" rx="8"/>
+<text class="dg-sub" x="93.6" y="18" font-size="14" text-anchor="middle">0 to 10</text>
+<text class="dg-label" x="93.6" y="52.5" font-size="16" text-anchor="middle">Not yet</text>
+<rect class="dg-box" x="179.2" y="28" width="102.4" height="38" rx="8"/>
+<text class="dg-sub" x="230.4" y="18" font-size="14" text-anchor="middle">11 to 17</text>
+<text class="dg-label" x="230.4" y="52.5" font-size="16" text-anchor="middle">Fix first</text>
+<rect class="dg-box dg-acc" x="285.6" y="28" width="102.4" height="38" rx="8"/>
+<text class="dg-sub" x="336.8" y="18" font-size="14" text-anchor="middle">18 to 24</text>
+<text class="dg-label dg-strong" x="336.8" y="52.5" font-size="16" text-anchor="middle">Build</text>
+</svg>
+<ul class="sr-only">
+<li>0 to 10 Not yet</li>
+<li>11 to 17 Fix first</li>
+<li>18 to 24 Build</li>
+</ul>
+<figcaption class="dg-cap">A 0 on data clearance or reversibility means stop.</figcaption>
+</figure>
+</div>
 <h3 id="ladder">The action ladder</h3>
+<div class="fw-split">
+<div class="fw-split-text">
 <ol class="fw-ladder">
 <li><strong>Read:</strong> look things up and summarize.</li>
 <li><strong>Draft:</strong> prepare work that a person reviews and sends.</li>
@@ -157,6 +218,37 @@
 <li><strong>Send:</strong> communicate outside the team.</li>
 <li><strong>Spend:</strong> commit money or resources.</li>
 </ol>
+</div>
+<figure class="dg-fig dg-side" data-diagram="D4">
+<svg class="dg" viewBox="0 0 380 296" width="100%" role="img" aria-labelledby="d4-t d4-d" focusable="false">
+<title id="d4-t">The action ladder</title>
+<desc id="d4-d">Five ascending steps, bottom to top: Read, Draft, Write, Send, Spend. A dashed line above Draft: Human approval on every action above this line. Draft is the recommended start.</desc>
+<rect class="dg-box" x="10" y="248" width="130" height="38" rx="10"/>
+<text class="dg-label" x="26" y="273" font-size="15">Read</text>
+<rect class="dg-box dg-acc" x="54" y="194" width="130" height="38" rx="10"/>
+<text class="dg-label dg-strong" x="70" y="219" font-size="15">Draft</text>
+<rect class="dg-box" x="98" y="140" width="130" height="38" rx="10"/>
+<text class="dg-label" x="114" y="165" font-size="15">Write</text>
+<rect class="dg-box" x="142" y="86" width="130" height="38" rx="10"/>
+<text class="dg-label" x="158" y="111" font-size="15">Send</text>
+<rect class="dg-box" x="186" y="32" width="130" height="38" rx="10"/>
+<text class="dg-label" x="202" y="57" font-size="15">Spend</text>
+<path class="dg-line dg-dash" d="M 10 186 H 370"/>
+<text class="dg-sub" x="244" y="143" font-size="13">Human approval</text>
+<text class="dg-sub" x="244" y="160" font-size="13">on every action</text>
+<text class="dg-sub" x="244" y="177" font-size="13">above this line</text>
+<text class="dg-acc-t" x="194" y="218" font-size="13">recommended start</text>
+</svg>
+<ul class="sr-only">
+<li>Read</li>
+<li>Draft (recommended start)</li>
+<li>Human approval on every action above this line</li>
+<li>Write</li>
+<li>Send</li>
+<li>Spend</li>
+</ul>
+</figure>
+</div>
 <p><strong>Rule:</strong> Start at the lowest rung that delivers value. Above Draft, a person approves every action until the agent has earned promotion. Promotion criteria (for example, a run of approved actions with no edits) are agreed with the owner in advance, and promotion can be revoked.</p>
 </section>
 

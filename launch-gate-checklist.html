@@ -66,7 +66,8 @@
 
 <main id="main">
 <div class="wrap fw-wrap">
-<div class="fw-head" id="top">
+<div class="fw-head fw-head-split" id="top">
+<div class="fw-head-text">
 <p class="eyebrow">Free framework</p>
 <h1>The launch gate checklist</h1>
 <p class="lede">Decide go or no-go before any release, migration, or automation goes live, on evidence instead of confidence.</p>
@@ -75,6 +76,39 @@
 <div><dt>Who is in the room</dt><dd>Business owner, launch owner, the builder, a reviewer who is not the builder, and the support lead. For Tier 3, add security, compliance, and the data owner.</dd></div>
 <div><dt>Format</dt><dd>34 core checks plus 9 for AI and automation, sized by tier.</dd></div>
 </dl>
+</div>
+<figure class="dg-fig dg-lenses-compact" data-diagram="D2">
+<svg class="dg" viewBox="0 0 340 202" width="100%" role="img" aria-labelledby="d2c-t d2c-d" focusable="false">
+<title id="d2c-t">The five lenses</title>
+<desc id="d2c-d">Value at the center, joined to five lenses: People, Process, Data, Architecture, Technology.</desc>
+<path class="dg-line" d="M 170 108 L 170 20"/>
+<path class="dg-line" d="M 170 108 L 274.6 80.8"/>
+<path class="dg-line" d="M 170 108 L 234.7 179.2"/>
+<path class="dg-line" d="M 170 108 L 105.3 179.2"/>
+<path class="dg-line" d="M 170 108 L 65.4 80.8"/>
+<circle class="dg-box dg-acc" cx="170" cy="108" r="32"/>
+<text class="dg-label dg-strong" x="170" y="112.9" font-size="14" text-anchor="middle">Value</text>
+<rect class="dg-box" x="116" y="6" width="108" height="28" rx="14"/>
+<text class="dg-label" x="170" y="24.6" font-size="13" text-anchor="middle">People</text>
+<rect class="dg-box" x="220.6" y="66.8" width="108" height="28" rx="14"/>
+<text class="dg-label" x="274.6" y="85.4" font-size="13" text-anchor="middle">Process</text>
+<rect class="dg-box" x="180.7" y="165.2" width="108" height="28" rx="14"/>
+<text class="dg-label" x="234.7" y="183.7" font-size="13" text-anchor="middle">Data</text>
+<rect class="dg-box" x="51.3" y="165.2" width="108" height="28" rx="14"/>
+<text class="dg-label" x="105.3" y="183.7" font-size="13" text-anchor="middle">Architecture</text>
+<rect class="dg-box" x="11.4" y="66.8" width="108" height="28" rx="14"/>
+<text class="dg-label" x="65.4" y="85.4" font-size="13" text-anchor="middle">Technology</text>
+</svg>
+<ul class="sr-only">
+<li>Value</li>
+<li>People</li>
+<li>Process</li>
+<li>Data</li>
+<li>Architecture</li>
+<li>Technology</li>
+</ul>
+<figcaption class="dg-cap">Every framework starts with value, then checks five lenses.</figcaption>
+</figure>
 </div>
 
 <section class="fw-block" id="how" aria-labelledby="how-title">
@@ -90,11 +124,43 @@
 
 <section class="fw-block" id="tiers" aria-labelledby="tiers-title">
 <h2 id="tiers-title">Tiers</h2>
+<div class="fw-split">
+<div class="fw-split-text">
 <dl class="fw-tiers">
 <div class="fw-tier"><dt>Tier 1 · Contained</dt><dd>internal, reversible in minutes, no sensitive data.</dd></div>
 <div class="fw-tier"><dt>Tier 2 · Customer-facing</dt><dd>users or customers see it, or it writes business data.</dd></div>
 <div class="fw-tier"><dt>Tier 3 · High stakes</dt><dd>regulated or sensitive data (payments, financial, health, export-controlled), money movement, an irreversible migration, or many teams or customers at once.</dd></div>
 </dl>
+</div>
+<figure class="dg-fig dg-side" data-diagram="D3">
+<svg class="dg" viewBox="0 0 360 272" width="100%" role="img" aria-labelledby="d3-t d3-d" focusable="false">
+<title id="d3-t">Launch gate tiers</title>
+<desc id="d3-d">Tier 1 · Contained: 11 core checks, 15 with AI. Tier 2 · Customer-facing: 29 core checks, 38 with AI. Tier 3 · High stakes: 34 core checks, 43 with AI.</desc>
+<text class="dg-label" x="10" y="28" font-size="15">Tier 1 · Contained</text>
+<rect class="dg-core" x="10" y="38" width="87" height="22" rx="6"/>
+<rect class="dg-ai" x="97" y="38" width="31.6" height="22" rx="6"/>
+<text class="dg-sub" x="10" y="79" font-size="14">11 core checks, 15 with AI</text>
+<text class="dg-label" x="10" y="106" font-size="15">Tier 2 · Customer-facing</text>
+<rect class="dg-core" x="10" y="116" width="229.3" height="22" rx="6"/>
+<rect class="dg-ai" x="239.3" y="116" width="71.2" height="22" rx="6"/>
+<text class="dg-sub" x="10" y="157" font-size="14">29 core checks, 38 with AI</text>
+<text class="dg-label" x="10" y="184" font-size="15">Tier 3 · High stakes</text>
+<rect class="dg-core" x="10" y="194" width="268.8" height="22" rx="6"/>
+<rect class="dg-ai" x="278.8" y="194" width="71.2" height="22" rx="6"/>
+<text class="dg-sub" x="10" y="235" font-size="14">34 core checks, 43 with AI</text>
+<rect class="dg-core" x="10" y="251" width="16" height="13" rx="3"/>
+<text class="dg-sub" x="33" y="262" font-size="13">core checks</text>
+<rect class="dg-ai" x="150" y="251" width="16" height="13" rx="3"/>
+<text class="dg-sub" x="173" y="262" font-size="13">with AI</text>
+</svg>
+<ul class="sr-only">
+<li>Tier 1 · Contained: 11 core checks, 15 with AI</li>
+<li>Tier 2 · Customer-facing: 29 core checks, 38 with AI</li>
+<li>Tier 3 · High stakes: 34 core checks, 43 with AI</li>
+</ul>
+<figcaption class="dg-cap">Size the gate to the risk.</figcaption>
+</figure>
+</div>
 </section>
 
 <section class="fw-block" id="checks" aria-labelledby="checks-title">

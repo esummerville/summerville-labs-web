@@ -27,6 +27,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import diagrams  # noqa: E402
 from tracking import NEW_TAB, NEW_TAB_NOTE, Taxonomy, tag_home, with_umami  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -188,6 +189,11 @@ def labelled_list(entries: list[dict], tag: str = "ul", cls: str = "fw-rules") -
     return f'<{tag} class="{cls}">\n' + "\n".join(rows) + f"\n</{tag}>"
 
 
+def split(text: str, figure: str) -> str:
+    """Copy and its diagram side by side on wide screens, stacked on narrow ones."""
+    return f'<div class="fw-split">\n<div class="fw-split-text">\n{text}\n</div>\n{figure}\n</div>'
+
+
 def structure_html(fw: dict) -> list[str]:
     out = []
     for i, s in enumerate(fw.get("structure", [])):
@@ -198,6 +204,7 @@ def structure_html(fw: dict) -> list[str]:
                 text = f"<dd>{t(e['text'])}</dd>" if e["text"] else ""
                 items.append(f'<div class="fw-tier"><dt>{t(e["label"])}</dt>{text}</div>')
             inner = '<dl class="fw-tiers">\n' + "\n".join(items) + "\n</dl>"
+            inner = split(inner, diagrams.d3_tiers(fw) if s["type"] == "tiers" else diagrams.d6_phases(fw))
         elif s["type"] == "table":
             cols = s["columns"]
             headrow = "".join(f'<th scope="col">{t(c)}</th>' for c in cols)
@@ -276,9 +283,10 @@ def framework_html(fw: dict, header: str, email: str, footer_line: str, tax: Tax
 
     parts = [
         # a. eyebrow, name, purpose; b. meta strip
-        '<div class="fw-head" id="top">\n<p class="eyebrow">Free framework</p>\n'
+        '<div class="fw-head fw-head-split" id="top">\n<div class="fw-head-text">\n<p class="eyebrow">Free framework</p>\n'
         f'<h1>{t(fw["name"])}</h1>\n<p class="lede">{t(fw["purpose"])}</p>\n'
-        f'<dl class="fw-meta">\n{meta_html}\n</dl>\n</div>',
+        f'<dl class="fw-meta">\n{meta_html}\n</dl>\n</div>\n'
+        f'{diagrams.d2_lenses(compact=True, used=tuple(lens["name"] for lens in fw["lenses"]))}\n</div>',
         # c. how to use it
         block("how", "How to use it",
               '<ol class="fw-steps">\n' + "\n".join(f"<li>{t(s)}</li>" for s in fw["how_to_use"]) + "\n</ol>"),
@@ -295,12 +303,13 @@ def framework_html(fw: dict, header: str, email: str, footer_line: str, tax: Tax
     dec = fw["decision"]
     inner = []
     if dec["rules"]:
-        inner.append(labelled_list(dec["rules"]))
+        rules = labelled_list(dec["rules"])
+        inner.append(split(rules, diagrams.d5_bands()) if fw.get("ladder") else rules)
     inner += [f"<p>{t(n)}</p>" for n in dec["notes"]]
     if fw.get("ladder"):
         lad = fw["ladder"]
         inner.append(f'<h3 id="ladder">{t(lad["title"])}</h3>')
-        inner.append(labelled_list(lad["rungs"], tag="ol", cls="fw-ladder"))
+        inner.append(split(labelled_list(lad["rungs"], tag="ol", cls="fw-ladder"), diagrams.d4_ladder()))
         inner.append(f"<p><strong>Rule:</strong> {t(lad['rule'])}</p>")
     parts.append(block("decision", dec["title"], "\n".join(inner)))
     # g. run it with Claude
@@ -426,7 +435,7 @@ def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_
         f'<p class="eyebrow">{t(hub["eyebrow"])}</p>\n<h1>{t(hub["h1"])}</h1>\n'
         f'<p class="lede">{t(hub["line"])}</p>\n<p class="fw-hub-note">{t(hub["note"])}</p>\n</div>',
         block("how", hub["how_title"],
-              f'<ol class="fw-steps">\n{how}\n</ol>'),
+              f'{diagrams.d2_lenses()}\n<ol class="fw-steps">\n{how}\n</ol>'),
         block("list", hub["cards_title"], '<ul class="grid cols-3 fw-cards">\n' + "\n".join(cards) + "\n</ul>"),
         '<section class="fw-cta" aria-label="Start a conversation">\n'
         f"<p>{t(hub['close_text'])}</p>\n"
@@ -550,7 +559,8 @@ def build() -> dict[str, str]:
     tax = Taxonomy()
     outputs: dict[str, str] = {}
     paths = {fw["slug"]: fw["url_path"] for fw in frameworks}
-    outputs["index.html"], _ = tag_home((ROOT / "index.html").read_text(encoding="utf-8"), tax, paths)
+    home = diagrams.fill_home((ROOT / "index.html").read_text(encoding="utf-8"))
+    outputs["index.html"], _ = tag_home(home, tax, paths)
     outputs["404.html"] = with_umami((ROOT / "404.html").read_text(encoding="utf-8"), tax)
     header, email, footer_line = homepage_parts(outputs["index.html"])
     for fw in frameworks:
@@ -601,7 +611,8 @@ def tracking_plan() -> list[dict]:
     """The homepage links: the event each carries, or why it carries none."""
     frameworks, _ = load()
     paths = {fw["slug"]: fw["url_path"] for fw in frameworks}
-    return tag_home((ROOT / "index.html").read_text(encoding="utf-8"), Taxonomy(), paths)[1]
+    home = diagrams.fill_home((ROOT / "index.html").read_text(encoding="utf-8"))
+    return tag_home(home, Taxonomy(), paths)[1]
 
 
 def main(argv: list[str]) -> int:

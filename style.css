@@ -1643,3 +1643,262 @@ section {
   padding: 0 0 1.5rem;
   border-bottom: 1px solid var(--line-strong);
 }
+
+/* ---------- Diagrams (tools/diagrams.py): inline SVG drawn with the site's variables, so print
+   turns them dark on white. Nothing moves. ---------- */
+
+.dg-fig {
+  margin: 0 0 2rem;
+}
+
+.dg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dg text {
+  font-family: var(--mono);
+  fill: var(--text);
+}
+
+.dg .dg-sub {
+  fill: var(--soft);
+}
+
+.dg .dg-num {
+  fill: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.dg .dg-strong {
+  font-weight: 700;
+}
+
+.dg-box {
+  fill: var(--card);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.dg-pill {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.dg-line {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dg-dash {
+  stroke-dasharray: 6 5;
+}
+
+.dg-off {
+  opacity: 0.5;
+}
+
+.dg-dot {
+  fill: var(--line-strong);
+}
+
+.dg-core {
+  fill: var(--line-strong);
+}
+
+/* The AI add-on: a lighter extension of the same bar */
+.dg-ai {
+  fill: var(--soft);
+  fill-opacity: 0.45;
+  stroke: var(--soft);
+  stroke-width: 1.5;
+}
+
+/* The one accent per diagram: the current or decision element */
+.dg-box.dg-acc {
+  stroke: var(--amber);
+}
+
+.dg .dg-acc-t {
+  fill: var(--amber);
+}
+
+.dg-gate {
+  fill: var(--ink);
+  stroke: var(--amber);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.dg-cap {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+/* D1 and D7: four in a row from 720px, a 2x2 grid below */
+/* Full width, so each node sits over its own column of copy below */
+.dg-flow {
+  margin-bottom: 2.5rem;
+}
+
+.dg-flow .dg-wide {
+  display: none;
+}
+
+.dg-flow .dg-narrow {
+  max-width: 24rem;
+}
+
+@media (min-width: 45rem) {
+  .dg-flow .dg-wide {
+    display: block;
+  }
+
+  .dg-flow .dg-narrow {
+    display: none;
+  }
+}
+
+.dg-lenses {
+  max-width: 28rem;
+  margin: 0.5rem 0 2rem;
+}
+
+.dg-lenses-compact {
+  max-width: 21.25rem;
+  margin: 1.75rem 0 0;
+}
+
+.dg-side {
+  max-width: 26.25rem;
+}
+
+/* Framework pages: the compact lenses diagram beside the title and meta strip on wide screens */
+.fw-head-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 60rem) {
+  .fw-head-split {
+    grid-template-columns: minmax(0, 1fr) 21.25rem;
+    gap: 3rem;
+    align-items: end;
+  }
+
+  .fw-head-split .dg-lenses-compact {
+    margin: 0;
+  }
+}
+
+/* The copy under a flow diagram: plain columns, each step's own words */
+.flow-steps {
+  gap: 1.5rem;
+}
+
+.flow-step {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.flow-step .step {
+  margin-bottom: 0.4rem;
+}
+
+.flow-step h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+
+.flow-step p {
+  color: var(--soft);
+  font-size: 0.98rem;
+}
+
+.flow-step > :last-child {
+  margin-bottom: 0;
+}
+
+/* Framework pages: copy and its diagram side by side on wide screens */
+.fw-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.fw-split .dg-fig {
+  margin: 0;
+}
+
+.fw-split .fw-tiers {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 60rem) {
+  .fw-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26.25rem);
+    gap: 2.5rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .dg text,
+  .dg .dg-acc-t,
+  .dg-core,
+  .dg-dot {
+    fill: CanvasText;
+  }
+
+  .dg-box,
+  .dg-pill,
+  .dg-gate {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .dg-line,
+  .dg-ai {
+    stroke: CanvasText;
+  }
+}
+
+@media print {
+  .dg-fig,
+  .fw-split {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .dg-box,
+  .dg-gate,
+  .dg-pill {
+    fill: #ffffff;
+  }
+
+  .dg-ai {
+    fill: var(--line);
+    fill-opacity: 1;
+    stroke: var(--line-strong);
+  }
+
+  .fw-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    gap: 1.5rem;
+  }
+
+  .flow-step {
+    break-inside: avoid;
+  }
+}
