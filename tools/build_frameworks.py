@@ -504,7 +504,9 @@ def load_buyers(tax: Taxonomy) -> list[dict]:
 
 
 def service_formats(page: str, tax: Taxonomy) -> dict[str, str]:
-    """Each service's format pill on the homepage, by slug: the one place a price is written."""
+    """Each service's format pill on the homepage, by slug. The buyer pages read prices from here; the
+    FAQ "What does it cost?" list, the JSON-LD makesOffer and llms.txt repeat them by hand, and
+    check_prices refuses a build where any of those differs from the pill."""
     sec = re.search(r'<section id="services".*?</section>', page, re.S)
     if not sec:
         raise SystemExit("index.html: no services section")
@@ -516,6 +518,29 @@ def service_formats(page: str, tax: Taxonomy) -> dict[str, str]:
             raise SystemExit(f"index.html: service card {name!r} without a taxonomy entry or a format pill")
         out[tax.service_by_name[name]["slug"]] = html.unescape(pill.group(1))
     return out
+
+
+def check_prices(page: str, llms: str, formats: dict[str, str], tax: Taxonomy) -> None:
+    """Every hand-written copy of a starting-at price matches the service's format pill."""
+    ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+    graph = json.loads(ld.group(1))["@graph"] if ld else []
+    offers = next((n.get("makesOffer", []) for n in graph if n.get("@type") == "ProfessionalService"), [])
+    by_name = {o["itemOffered"]["name"]: o for o in offers}
+    if set(by_name) != {tax.services[s]["name"] for s in formats}:
+        raise SystemExit(f"index.html JSON-LD makesOffer names {sorted(by_name)} differ from the service cards")
+    for slug, pill in formats.items():
+        name = tax.services[slug]["name"]
+        m = re.search(r"from \$([\d,]+)", pill)
+        if not m:
+            raise SystemExit(f"index.html: no starting-at price in the {name!r} pill")
+        amount = m.group(1)
+        if by_name[name]["priceSpecification"]["minPrice"] != int(amount.replace(",", "")):
+            raise SystemExit(f"index.html JSON-LD: {name!r} minPrice differs from its pill")
+        if f"<li>{t(name)}: from ${amount}" not in page:
+            raise SystemExit(f"index.html FAQ: {name!r} price differs from its pill")
+        line = next((x for x in llms.splitlines() if x.startswith(f"- {name}:")), "")
+        if not re.search(rf"[Ff]rom \${re.escape(amount)}\b", line):
+            raise SystemExit(f"llms.txt: {name!r} price differs from its pill")
 
 
 def buyer_html(b: dict, frameworks: list[dict], formats: dict[str, str],
@@ -658,6 +683,7 @@ def build() -> dict[str, str]:
     outputs[HUB_FILE] = hub_html(frameworks, hub, header, email, footer_line, tax)
     outputs[DOWNLOADS_FILE] = downloads_html(frameworks, hub, header, footer_line, tax)
     formats = service_formats(outputs["index.html"], tax)
+    check_prices(outputs["index.html"], (ROOT / "llms.txt").read_text(encoding="utf-8"), formats, tax)
     for b in load_buyers(tax):
         rel = tax.buyer_path(b["slug"]).strip("/") + "/index.html"
         outputs[rel] = buyer_html(b, frameworks, formats, header, footer_line, tax)
