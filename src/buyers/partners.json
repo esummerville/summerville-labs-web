@@ -1,0 +1,19 @@
+{
+ "slug": "partners",
+ "h1": "For MSPs and advisors",
+ "description": "For MSPs and advisors whose clients are asking about AI: assessments and builds delivered alongside you or under your name.",
+ "lede": "Your clients are asking what to do about AI, and you may not have an AI practice in-house yet. I deliver assessments and builds alongside you or under your name, and you keep the client relationship.",
+ "problem": "ai-readiness",
+ "problems": [
+  "Our clients keep asking what they should do about AI.",
+  "We don't have an AI practice in-house yet.",
+  "We need someone who works under our name and keeps us in the relationship."
+ ],
+ "offers": [
+  {"service": "readiness-risk-assessment", "text": "For a client who needs to know where AI fits and what its AI use has to control."},
+  {"service": "automation-sprint", "text": "For a client ready to automate one or two workflows, with approvals and monitoring built in."}
+ ],
+ "offers_note": "Both are delivered alongside you or white-label, with a referral fee on work delivered.",
+ "frameworks": ["ai-readiness-scorecard", "launch-gate-checklist"],
+ "cta_text": "Want to talk about working together?"
+}

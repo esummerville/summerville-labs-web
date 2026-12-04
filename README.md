@@ -16,13 +16,15 @@ The one third-party script is Umami Cloud's cookieless analytics (one deferred t
 | `og.png` | The 1200 by 630 preview image for link cards |
 | `launch-gate-checklist.html` | The launch gate checklist, the flagship free framework, served at `/launch-gate-checklist` and `/launch-gate-checklist.html`. Generated |
 | `frameworks/` | The hub (`frameworks/index.html`, served at `/frameworks/`) and the other four free frameworks. Generated |
+| `for/` | The buyer pages: `for/accounting-firms/`, `for/acquirers/` and `for/partners/` (each an `index.html`, served at `/for/<slug>/`), linked from the homepage's "Who I work with" section. Generated |
 | `downloads/` | Each framework as self-contained Markdown, with a prompt for Claude or another AI assistant, and `downloads/index.html`, the list the Tally form's thank-you page links to (noindex, not in the nav or sitemap, disallowed in `robots.txt`). Generated |
 | `src/frameworks/` | The single source of truth: one JSON file per framework, plus `hub.json` |
-| `src/analytics/` | `taxonomy.json`: the problem areas, the Umami events and their required properties, and the framework, service and kit mappings. `endpoints.json`: the Umami, Tally and Cal.com addresses |
-| `tools/build_frameworks.py` | Writes every generated file from the JSON (standard library only), puts the Umami tag in `index.html` and `404.html`, and writes the homepage's kits block, diagrams and tracking attributes; `--check` fails if a committed file has drifted; `--plan` prints the homepage tracking plan |
+| `src/buyers/` | One JSON file per buyer page: heading, lede, the problems in the buyer's words, the services that fit (their format and price are read from the homepage service cards, so a price is written once), and the frameworks to start with |
+| `src/analytics/` | `taxonomy.json`: the problem areas, the Umami events and their properties, the framework, service and kit mappings, and the buyer pages. `endpoints.json`: the Umami, Tally and Cal.com addresses |
+| `tools/build_frameworks.py` | Writes every generated file from the JSON (standard library only), including the buyer pages (`buyer_html`), puts the Umami tag in `index.html` and `404.html`, and writes the homepage's kits block, diagrams and tracking attributes; `--check` fails if a committed file has drifted; `--plan` prints the homepage tracking plan |
 | `tools/diagrams.py` | The seven diagrams (D1 to D7) as hand-written inline SVG partials: the method and engagement flows on the homepage (between its `generated: diagram` markers), the five lenses on the hub and every framework page, and the tiers, action ladder, scorecard bands and integration phases. Colors come from the stylesheet's variables, so they print dark on white; every word drawn is also on the page as text |
 | `tools/tracking.py` | The only code that writes a `data-umami-event` attribute; it refuses any event, property or value not in `taxonomy.json` |
-| `sitemap.xml`, `robots.txt` | The sitemap (homepage, the frameworks, privacy policy) and the crawler rules that point to it |
+| `sitemap.xml`, `robots.txt` | The sitemap (homepage, the frameworks, the buyer pages, privacy policy) and the crawler rules that point to it |
 | `llms.txt` | A plain-text summary of the site for AI tools |
 | `CNAME` | The custom domain for GitHub Pages |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are, without a Jekyll build (so the Markdown downloads are served raw) |

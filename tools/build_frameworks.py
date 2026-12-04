@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build the free framework pages, their Markdown downloads, the hub, and the
-analytics tags of every page.
+"""Build the free framework pages, their Markdown downloads, the hub, the buyer
+pages, and the analytics tags of every page.
 
 The single source of truth is src/frameworks/<slug>.json (one per framework)
-plus src/frameworks/hub.json, and src/analytics/ for analytics (tools/tracking.py).
+plus src/frameworks/hub.json, src/buyers/<slug>.json (one per buyer page, served
+at /for/<slug>/), and src/analytics/ for analytics (tools/tracking.py).
 The header, the contact address and the footer line are taken from index.html,
 so the pages match the homepage. index.html and 404.html are hand-written; this
 script only puts the Umami tag in them.
@@ -32,6 +33,7 @@ from tracking import NEW_TAB, NEW_TAB_NOTE, Taxonomy, tag_home, with_umami  # no
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "frameworks"
+BUYERS_SRC = ROOT / "src" / "buyers"
 SITE = "https://summervillelabs.com"
 DOWNLOADS = "downloads"
 HUB_FILE = "frameworks/index.html"
@@ -56,6 +58,10 @@ GET_NOTE = (
 )
 LENS_ORDER = ("Value", "People", "Process", "Data", "Architecture", "Technology")
 OG_ALT = "Summerville Labs. Operations and delivery, built with AI."
+BUYER_EYEBROW = "Who I work with"
+BUYER_PROBLEMS_TITLE = "Where firms like yours start"
+BUYER_OFFERS_TITLE = "Offers that fit"
+BUYER_FREE_TITLE = "Start free"
 
 
 def t(text: str) -> str:
@@ -475,6 +481,87 @@ def downloads_html(frameworks: list[dict], hub: dict, header: str, footer_line: 
     )
 
 
+# ---------- Buyer pages ----------
+
+def load_buyers(tax: Taxonomy) -> list[dict]:
+    """src/buyers/<slug>.json, one per buyer in the taxonomy, in the taxonomy's order."""
+    found = sorted(p.stem for p in BUYERS_SRC.glob("*.json"))
+    if found != sorted(tax.buyers):
+        raise SystemExit(f"src/buyers holds {found}, the taxonomy lists {sorted(tax.buyers)}")
+    buyers = []
+    for slug in tax.buyers:
+        b = json.loads((BUYERS_SRC / f"{slug}.json").read_text(encoding="utf-8"))
+        if b["slug"] != slug:
+            raise SystemExit(f"src/buyers/{slug}.json holds slug {b['slug']!r}")
+        if not 3 <= len(b["problems"]) <= 4:
+            raise SystemExit(f"{slug}: three or four problems, not {len(b['problems'])}")
+        if len(b["frameworks"]) < 2:
+            raise SystemExit(f"{slug}: at least two frameworks")
+        if b["problem"] not in tax.allowed["problem"]:
+            raise SystemExit(f"{slug}: unknown problem {b['problem']!r}")
+        buyers.append(b)
+    return buyers
+
+
+def service_formats(page: str, tax: Taxonomy) -> dict[str, str]:
+    """Each service's format pill on the homepage, by slug: the one place a price is written."""
+    sec = re.search(r'<section id="services".*?</section>', page, re.S)
+    if not sec:
+        raise SystemExit("index.html: no services section")
+    out = {}
+    for art in re.findall(r'<article class="card.*?</article>', sec.group(0), re.S):
+        name = html.unescape(re.search(r"<h3>(.*?)</h3>", art, re.S).group(1))
+        pill = re.search(r'<span class="pill"><span class="sr-only">Format: </span>(.*?)</span>', art, re.S)
+        if name not in tax.service_by_name or not pill:
+            raise SystemExit(f"index.html: service card {name!r} without a taxonomy entry or a format pill")
+        out[tax.service_by_name[name]["slug"]] = html.unescape(pill.group(1))
+    return out
+
+
+def buyer_html(b: dict, frameworks: list[dict], formats: dict[str, str],
+               header: str, footer_line: str, tax: Taxonomy) -> str:
+    path = tax.buyer_path(b["slug"])
+    url = SITE + path
+    by_slug = {fw["slug"]: fw for fw in frameworks}
+    problems = "\n".join(f"<li>{t(p)}</li>" for p in b["problems"])
+    offers = []
+    for o in b["offers"]:
+        if o["service"] not in formats:
+            raise SystemExit(f"{b['slug']}: offer {o['service']!r} is not a homepage service")
+        name = tax.services[o["service"]]["name"]
+        offers.append(f"<li><strong>{t(name)}:</strong> {t(formats[o['service']])}. {t(o['text'])}</li>")
+    offers_note = f'\n<p>{t(b["offers_note"])}</p>' if b.get("offers_note") else ""
+    free = []
+    for slug in b["frameworks"]:
+        if slug not in by_slug:
+            raise SystemExit(f"{b['slug']}: unknown framework {slug!r}")
+        fw = by_slug[slug]
+        open_ = tax.attrs("framework_open", framework=slug, problem=tax.framework_problem(slug),
+                          location="buyer_page", buyer=b["slug"])
+        free.append(f'<li><a class="text-link" href="{a(fw["url_path"])}"{open_}>{t(fw["name"])}</a>'
+                    f'<span class="fw-file-note">{t(fw["card_purpose"])}.</span></li>')
+    book = tax.attrs("book_click", location="buyer_page", problem=b["problem"], buyer=b["slug"])
+    content = "\n\n".join([
+        '<div class="fw-head" id="top">\n'
+        f'<p class="eyebrow">{t(BUYER_EYEBROW)}</p>\n<h1>{t(b["h1"])}</h1>\n'
+        f'<p class="lede">{t(b["lede"])}</p>\n</div>',
+        block("start", BUYER_PROBLEMS_TITLE, f'<ul class="fw-steps">\n{problems}\n</ul>'),
+        block("offers", BUYER_OFFERS_TITLE, '<ul class="fw-rules">\n' + "\n".join(offers) + f"\n</ul>{offers_note}"),
+        block("free", BUYER_FREE_TITLE, '<ul class="fw-files">\n' + "\n".join(free) + "\n</ul>"),
+        '<section class="fw-cta" aria-label="Book a call">\n'
+        f"<p>{t(b['cta_text'])}</p>\n"
+        f'<div class="actions">\n<a class="btn btn-primary" href="{a(tax.calcom)}"{NEW_TAB}{book}>'
+        f"Book 30 minutes{NEW_TAB_NOTE} {ARROW_R}</a>\n</div>\n</section>",
+    ])
+    # The header's booking links also carry the page's problem and buyer, like a framework page's.
+    nav_book = tax.attrs("book_click", location="nav")
+    if header.count(nav_book) != 2:
+        raise SystemExit("index.html header: expected two booking links")
+    header = header.replace(nav_book, tax.attrs("book_click", location="nav", problem=b["problem"], buyer=b["slug"]))
+    title = f"{b['h1']} | Summerville Labs"
+    return head(title, b["description"], url, tax) + page_shell("fw-buyer", header, content, footer_line)
+
+
 # ---------- Markdown ----------
 
 def cell(text: str) -> str:
@@ -570,6 +657,10 @@ def build() -> dict[str, str]:
         outputs[f"{DOWNLOADS}/{fw['slug']}.md"] = framework_md(fw)
     outputs[HUB_FILE] = hub_html(frameworks, hub, header, email, footer_line, tax)
     outputs[DOWNLOADS_FILE] = downloads_html(frameworks, hub, header, footer_line, tax)
+    formats = service_formats(outputs["index.html"], tax)
+    for b in load_buyers(tax):
+        rel = tax.buyer_path(b["slug"]).strip("/") + "/index.html"
+        outputs[rel] = buyer_html(b, frameworks, formats, header, footer_line, tax)
     if set(tax.frameworks) != {fw["slug"] for fw in frameworks}:
         raise SystemExit("src/analytics/taxonomy.json frameworks differ from src/frameworks")
     for rel, text in outputs.items():
@@ -598,6 +689,8 @@ def check(outputs: dict[str, str]) -> int:
     stray = sorted(
         str(p.relative_to(ROOT))
         for p in list((ROOT / DOWNLOADS).glob("*")) + list((ROOT / "frameworks").glob("*"))
+        + list((ROOT / "for").glob("**/*"))
+        if p.is_file()
         if str(p.relative_to(ROOT)) not in outputs
     )
     problems += [f"not generated: {s}" for s in stray]
