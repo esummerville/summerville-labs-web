@@ -606,7 +606,7 @@ section {
 }
 
 .hero h1 {
-  max-width: 18ch;
+  max-width: 17ch;
   margin: 0 0 1.5rem;
   font-size: clamp(2.3rem, 8.2vw, 5rem);
   font-weight: 900;

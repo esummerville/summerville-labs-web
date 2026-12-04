@@ -4,7 +4,7 @@ The website for [summervillelabs.com](https://summervillelabs.com): the Summervi
 
 Plain HTML and one stylesheet, published with GitHub Pages from the `main` branch. The homepage has one small inline script for progressive enhancement only (closing the mobile menu, fade-in on scroll and the stat count-up) and a JSON-LD data block; every page reads fully with JavaScript off. The framework pages have one small inline script that adds the Copy prompt and Print buttons.
 
-The one third-party script is Umami Cloud's cookieless analytics (one deferred tag, on every page except the privacy pages, kept off on any host but summervillelabs.com by `data-domains`). Tally forms and Cal.com booking are plain links that open in a new tab, never embeds. No cookies, browser storage, advertising trackers, external fonts or CDNs.
+The one third-party script is Umami Cloud's cookieless analytics (one deferred tag, on every page except the privacy pages, kept off on any host but summervillelabs.com by `data-domains`). Tally forms and Cal.com booking are plain links that open in a new tab, never embeds. The site's own code sets no cookies and stores nothing in the browser; Umami's script writes nothing either and only reads one opt-out flag (`umami.disabled`) from browser storage. No advertising trackers, external fonts or CDNs.
 
 | File | What it is |
 |---|---|

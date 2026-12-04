@@ -382,6 +382,12 @@ def framework_html(fw: dict, header: str, email: str, footer_line: str, tax: Tax
         f'<p class="fw-license">{license_html(tax)}</p>\n<p class="fw-print-url">{t(url)}</p>'
     )
     content = "\n\n".join(parts)
+    # The header's booking links come from index.html (location nav, no problem); on a framework
+    # page they also carry the page's problem.
+    nav_book = tax.attrs("book_click", location="nav")
+    if header.count(nav_book) != 2:
+        raise SystemExit("index.html header: expected two booking links")
+    header = header.replace(nav_book, tax.attrs("book_click", location="nav", problem=problem))
     return head(title, fw["purpose"], url, tax) + page_shell(
         "fw-page", header, content, footer_line, trademark=bool(fw["aws_domains"]),
         script=tools_script(tax, fw["slug"]),
