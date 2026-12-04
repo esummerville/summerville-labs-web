@@ -4,7 +4,6 @@ Write down what success is worth, and when you will stop, before you build.
 
 - Source: https://summervillelabs.com/frameworks/value-and-kill-criteria
 - License: Free to use and adapt under CC BY 4.0. Please keep this credit: Summerville Labs, summervillelabs.com. License deed: https://creativecommons.org/licenses/by/4.0/
-- Aligned with: AWS AI Business Strategist domain: Strategy and value
 - When to use: At the start of any initiative, pilot, or automation, and again at every review date.
 - Who is in the room: The decision owner, the builder, and one reviewer with nothing riding on the outcome.
 - Format: A one-page worksheet, 12 checks, and the net value formula.

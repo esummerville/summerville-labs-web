@@ -4,7 +4,6 @@ Decide whether a workflow should get an AI agent, and how much that agent should
 
 - Source: https://summervillelabs.com/frameworks/ai-readiness-scorecard
 - License: Free to use and adapt under CC BY 4.0. Please keep this credit: Summerville Labs, summervillelabs.com. License deed: https://creativecommons.org/licenses/by/4.0/
-- Aligned with: AWS AI Business Strategist domains: Strategy and value · Readiness and transformation
 - When to use: Before you buy a tool, start a pilot, or build an agent.
 - Who is in the room: The workflow owner, someone who does the work every week, and whoever approves data access.
 - Format: 12 questions scored 0 to 2, plus the action ladder.

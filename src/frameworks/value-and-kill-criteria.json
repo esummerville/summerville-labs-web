@@ -11,9 +11,6 @@
  "when_to_use": "At the start of any initiative, pilot, or automation, and again at every review date.",
  "who": "The decision owner, the builder, and one reviewer with nothing riding on the outcome.",
  "format": "A one-page worksheet, 12 checks, and the net value formula.",
- "aws_domains": [
-  "Strategy and value"
- ],
  "cta_subject": "Value and kill criteria",
  "how_to_use": [
   "Fill in the worksheet before work starts. Date it.",

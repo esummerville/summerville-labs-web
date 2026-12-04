@@ -11,10 +11,6 @@
  "when_to_use": "Before anything ships that users, customers, data, or money depend on.",
  "who": "Business owner, launch owner, the builder, a reviewer who is not the builder, and the support lead. For Tier 3, add security, compliance, and the data owner.",
  "format": "34 core checks plus 9 for AI and automation, sized by tier.",
- "aws_domains": [
-  "Governance and responsible AI",
-  "Readiness and transformation"
- ],
  "cta_subject": "Launch gate review",
  "how_to_use": [
   "Pick the tier. Use the highest tier that any one condition triggers.",

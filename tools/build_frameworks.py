@@ -37,30 +37,6 @@ HUB_FILE = "frameworks/index.html"
 DOWNLOADS_FILE = "downloads/index.html"
 
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
-EXAM_GUIDE_URL = (
-    "https://docs.aws.amazon.com/pdfs/aws-certification/latest/"
-    "ai-business-strategist-01/ai-business-strategist-01.pdf"
-)
-
-# The approved alignment strings. Word for word; do not paraphrase.
-DOMAIN_LABELS = (
-    "AI fundamentals",
-    "Strategy and value",
-    "Governance and responsible AI",
-    "Readiness and transformation",
-)
-def s1_html(tax: Taxonomy) -> str:
-    return (
-        "My approach is aligned with the four domains of the AWS Certified AI Business Strategist "
-        f'<a href="{EXAM_GUIDE_URL}" rel="noopener"{tax.attrs("outbound_click", target="reference")}>exam guide</a>: '
-        "AI fundamentals, strategy and value, governance and responsible AI, and readiness and transformation."
-    )
-
-S4 = (
-    "AWS and AWS Certified AI Business Strategist are trademarks of Amazon.com, Inc. or its "
-    "affiliates. Summerville Labs is not affiliated with or endorsed by AWS."
-)
-
 LICENSE_TEXT = "Free to use and adapt under CC BY 4.0. Please keep this credit: Summerville Labs, summervillelabs.com."
 def license_html(tax: Taxonomy) -> str:
     return (
@@ -89,19 +65,6 @@ def t(text: str) -> str:
 def a(text: str) -> str:
     """Escape an attribute value."""
     return html.escape(text, quote=True)
-
-
-def s2(domains: list[str]) -> str:
-    for d in domains:
-        if d not in DOMAIN_LABELS:
-            raise SystemExit(f"unknown domain label: {d!r}")
-    if len(domains) == 1:
-        return "AWS AI Business Strategist domain: " + domains[0]
-    return "AWS AI Business Strategist domains: " + " · ".join(domains)
-
-
-def aws_tag(domains: list[str]) -> str:
-    return f'<span class="aws-tag">{t(s2(domains))}</span>'
 
 
 ARROW_R = '<span class="arrow" aria-hidden="true">&rarr;</span>'
@@ -186,9 +149,7 @@ def head(title: str, description: str, canonical: str, tax: Taxonomy, noindex: b
 """
 
 
-def page_shell(body_class: str, header: str, content: str, footer_line: str, trademark: bool,
-               script: str = "") -> str:
-    note = f'\n<p class="trademark">{t(S4)}</p>' if trademark else ""
+def page_shell(body_class: str, header: str, content: str, footer_line: str, script: str = "") -> str:
     script = f"<script>\n{script}</script>\n" if script else ""
     return f"""<body class="landing fw {body_class}">
 <a class="skip" href="#main">Skip to content</a>
@@ -203,7 +164,7 @@ def page_shell(body_class: str, header: str, content: str, footer_line: str, tra
 
 <footer>
 <div class="wrap">
-{footer_line}{note}
+{footer_line}
 </div>
 </footer>
 {script}</body>
@@ -311,8 +272,6 @@ def framework_html(fw: dict, header: str, email: str, footer_line: str, tax: Tax
         ("Who is in the room", t(fw["who"])),
         ("Format", t(fw["format"])),
     ]
-    if fw["aws_domains"]:
-        meta.append(("Aligned with", aws_tag(fw["aws_domains"])))
     meta_html = "\n".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in meta)
 
     parts = [
@@ -389,8 +348,7 @@ def framework_html(fw: dict, header: str, email: str, footer_line: str, tax: Tax
         raise SystemExit("index.html header: expected two booking links")
     header = header.replace(nav_book, tax.attrs("book_click", location="nav", problem=problem))
     return head(title, fw["purpose"], url, tax) + page_shell(
-        "fw-page", header, content, footer_line, trademark=bool(fw["aws_domains"]),
-        script=tools_script(tax, fw["slug"]),
+        "fw-page", header, content, footer_line, script=tools_script(tax, fw["slug"]),
     )
 
 
@@ -453,14 +411,13 @@ def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_
     how = "\n".join(f"<li><strong>{t(h['label'])}:</strong> {t(h['text'])}</li>" for h in hub["how"])
     cards = []
     for fw in frameworks:
-        tag = f'\n<p class="aws-line">{aws_tag(fw["aws_domains"])}</p>' if fw["aws_domains"] else ""
         open_ = tax.attrs("framework_open", framework=fw["slug"],
                           problem=tax.framework_problem(fw["slug"]), location="hub")
         cards.append(
             '<li class="card">\n'
             f'<h3><a href="{a(fw["url_path"])}"{open_}>{t(fw["name"])}&nbsp;{ARROW_R}</a></h3>\n'
             f'<p>{t(fw["card_purpose"])}</p>\n'
-            f'<ul class="tags"><li>Best for: {t(fw["best_for"])}</li></ul>{tag}\n'
+            f'<ul class="tags"><li>Best for: {t(fw["best_for"])}</li></ul>\n'
             "</li>"
         )
     mailto = f"mailto:{email}?subject={quote(hub['cta_subject'])}"
@@ -469,7 +426,7 @@ def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_
         f'<p class="eyebrow">{t(hub["eyebrow"])}</p>\n<h1>{t(hub["h1"])}</h1>\n'
         f'<p class="lede">{t(hub["line"])}</p>\n<p class="fw-hub-note">{t(hub["note"])}</p>\n</div>',
         block("how", hub["how_title"],
-              f'<ol class="fw-steps">\n{how}\n</ol>\n<p class="aws-align">{s1_html(tax)}</p>'),
+              f'<ol class="fw-steps">\n{how}\n</ol>'),
         block("list", hub["cards_title"], '<ul class="grid cols-3 fw-cards">\n' + "\n".join(cards) + "\n</ul>"),
         '<section class="fw-cta" aria-label="Start a conversation">\n'
         f"<p>{t(hub['close_text'])}</p>\n"
@@ -478,7 +435,7 @@ def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_
         f'<p class="fw-license">{license_html(tax)}</p>\n<p class="fw-print-url">{t(url)}</p>',
     ])
     return head(hub["title"], hub["meta_description"], url, tax) + page_shell(
-        "fw-hub", header, content, footer_line, trademark=True
+        "fw-hub", header, content, footer_line
     )
 
 
@@ -505,7 +462,7 @@ def downloads_html(frameworks: list[dict], hub: dict, header: str, footer_line: 
         f'<p class="fw-license">{license_html(tax)}</p>',
     ])
     return head(d["title"], d["meta_description"], url, tax, noindex=True) + page_shell(
-        "fw-downloads", header, content, footer_line, trademark=False
+        "fw-downloads", header, content, footer_line
     )
 
 
@@ -520,8 +477,6 @@ def framework_md(fw: dict) -> str:
     out = [f"# {fw['name']}", "", fw["purpose"], ""]
     out.append(f"- Source: {url}")
     out.append(f"- License: {LICENSE_TEXT} License deed: {LICENSE_URL}")
-    if fw["aws_domains"]:
-        out.append(f"- Aligned with: {s2(fw['aws_domains'])}")
     out += [
         f"- When to use: {fw['when_to_use']}",
         f"- Who is in the room: {fw['who']}",

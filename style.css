@@ -1446,39 +1446,6 @@ section {
   color: var(--soft);
 }
 
-/* The AWS alignment strings: one pill style, identical everywhere it appears */
-
-.aws-tag {
-  display: inline-block;
-  padding: 0.2rem 0.75rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 0.8rem;
-  color: var(--soft);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-
-.aws-line {
-  margin: 0.9rem 0 0;
-}
-
-.aws-align {
-  max-width: 52rem;
-  margin: 1.25rem 0 1.75rem;
-  color: var(--muted) !important;
-  font-size: 0.95rem;
-}
-
-.trademark {
-  margin-top: 0.5rem !important;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
 /* Fade-in on scroll. Only when the script has run and motion is allowed.
    It uses the translate property so the card hover lift (transform) keeps working. */
 

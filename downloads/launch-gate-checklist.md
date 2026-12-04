@@ -4,7 +4,6 @@ Decide go or no-go before any release, migration, or automation goes live, on ev
 
 - Source: https://summervillelabs.com/launch-gate-checklist
 - License: Free to use and adapt under CC BY 4.0. Please keep this credit: Summerville Labs, summervillelabs.com. License deed: https://creativecommons.org/licenses/by/4.0/
-- Aligned with: AWS AI Business Strategist domains: Governance and responsible AI · Readiness and transformation
 - When to use: Before anything ships that users, customers, data, or money depend on.
 - Who is in the room: Business owner, launch owner, the builder, a reviewer who is not the builder, and the support lead. For Tier 3, add security, compliance, and the data owner.
 - Format: 34 core checks plus 9 for AI and automation, sized by tier.
