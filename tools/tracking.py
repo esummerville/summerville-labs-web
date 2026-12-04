@@ -30,6 +30,7 @@ HOME_LOCATIONS = {
     "method": "method",
     "frameworks": "frameworks",
     "services": "services",
+    "who": "who",
     "products": "products",
     "faq": "faq",
     "contact": "contact",
@@ -48,6 +49,7 @@ class Taxonomy:
         self.services = {s["slug"]: s for s in tax["services"]}
         self.service_by_name = {s["name"]: s for s in tax["services"]}
         self.kits = tax["kits"]
+        self.buyers = list(tax["buyers"])
         self.allowed = {
             "problem": set(self.problems),
             "framework": set(self.frameworks),
@@ -55,6 +57,7 @@ class Taxonomy:
             "action": set(tax["actions"]),
             "service": set(self.services),
             "kit": {k["slug"] for k in self.kits},
+            "buyer": set(self.buyers),
         }
         self.umami_src = ends["umami_script_src"]
         self.umami_id = ends["umami_website_id"]
@@ -67,6 +70,8 @@ class Taxonomy:
             self.need(s["problem"] in self.allowed["problem"], f"service {s['slug']}: unknown problem")
         for f, p in self.frameworks.items():
             self.need(p in self.allowed["problem"], f"framework {f}: unknown problem")
+        for b in self.buyers:
+            self.need(f"for-{b}" in tax["cta_targets"], f"buyer {b}: no cta target for-{b}")
 
     @staticmethod
     def need(ok: bool, why: str) -> None:
@@ -108,6 +113,11 @@ class Taxonomy:
             f'<script defer src="{html.escape(self.umami_src)}" data-website-id="{html.escape(self.umami_id)}"'
             f' data-domains="{html.escape(self.umami_domains)}"></script>'
         )
+
+    def buyer_path(self, slug: str) -> str:
+        """Where a buyer page is served."""
+        self.need(slug in self.allowed["buyer"], f"buyer {slug!r} not in the taxonomy")
+        return f"/for/{slug}/"
 
     def framework_problem(self, slug: str) -> str:
         self.need(slug in self.frameworks, f"framework {slug!r} not in the taxonomy")
@@ -256,9 +266,13 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
         if "btn" in cls.split() and location:
             return "cta_click", {"location": location, "target": href[1:]}, ""
         return None, {}, "jump to a section of the same page"
-    target = {"/frameworks/": "hub", "/privacy": "privacy"}.get(href)
+    targets = {"/frameworks/": "hub", "/privacy": "privacy"}
+    targets.update({tax.buyer_path(b): f"for-{b}" for b in tax.buyers})
+    target = targets.get(href)
     if target and location:
         return "cta_click", {"location": location, "target": target}, ""
+    if target and target.startswith("for-"):
+        raise SystemExit(f"index.html: buyer page link in section {where!r} has no location value")
     if target:
         return None, {}, f"no location value fits the {where!r} section (internal tools note)"
     raise SystemExit(f"index.html: no rule for link {href!r}")
