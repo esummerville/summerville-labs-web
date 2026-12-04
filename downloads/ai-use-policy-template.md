@@ -35,7 +35,7 @@ Type: Core lines belong in every version; Optional lines depend on your company.
 
 | ID | Policy text | How to fill it in | Owner | Type | By when | Status | Evidence link |
 |---|---|---|---|---|---|---|---|
-| SC1 | This policy sets the rules for using AI tools in [Company] work, so that client data stays protected and a person stays responsible for every result. | Name the company. Keep both reasons: they are what staff will remember. | Owner | Core | Day 1 | | |
+| SC1 | This policy sets the rules for using AI tools in [Company] work, so that client data stays protected and a person stays responsible for every result. | Name the company. Keep both reasons. | Owner | Core | Day 1 | | |
 | SC2 | It covers employees, contractors, and interns, on company and personal devices. | Keep personal devices in scope: much AI use starts on a phone. | Owner | Core | Day 1 | | |
 | SC3 | An AI tool is any software that writes, summarizes, transcribes, analyzes, or recommends using AI, including AI features inside software we already use. | Name two or three examples your staff will recognize, such as the AI features in your email or accounting software. | Owner | Core | Day 1 | | |
 
@@ -51,7 +51,7 @@ Type: Core lines belong in every version; Optional lines depend on your company.
 
 | ID | Policy text | How to fill it in | Owner | Type | By when | Status | Evidence link |
 |---|---|---|---|---|---|---|---|
-| DN1 | Never put these into an AI tool: client personal data, payment card data, health records, passwords and keys, confidential financials, or anything under an NDA. | Keep this list as written. Add what your contracts or industry rules restrict. If one approved tool is cleared for one of these, name the tool and the data in writing. | Owner | Core | Day 1 | | |
+| DN1 | Never put these into an AI tool unless [Role] has cleared that tool for that data in writing: client personal data, payment card data, health records, passwords and keys, confidential financials, or anything under an NDA. | Keep the list as written, and add what your contracts or industry rules restrict. Clear a tool for one of these only in writing, naming the tool and the data. | Owner | Core | Day 1 | | |
 | DN2 | When unsure, leave it out and ask [Role]. | The same role as the tool approver keeps it simple. | Owner | Core | Day 1 | | |
 
 ### Human review
@@ -66,7 +66,7 @@ Type: Core lines belong in every version; Optional lines depend on your company.
 
 | ID | Policy text | How to fill it in | Owner | Type | By when | Status | Evidence link |
 |---|---|---|---|---|---|---|---|
-| TC1 | We tell clients when AI was used in work we deliver to them: [in the engagement letter, on the deliverable, or when asked]. | Pick one and use it every time. Some laws require disclosure in specific settings; in Texas, a health care provider must tell patients when AI is used in their service or treatment. Ask an attorney what applies to you. | Owner | Core | Day 1 | | |
+| TC1 | We tell clients when AI was used in work we deliver to them: [in the engagement letter, on the deliverable, or when asked]. | Pick one and use it every time. Some laws require disclosure in specific settings. In Texas, when AI is used in relation to a health care service or treatment, the provider must tell the patient or their representative no later than the date the service or treatment is first provided, or as soon as reasonably possible in an emergency, so telling them only when asked would not meet that (Sec. 552.051(f)). The text is unclear on whether a private business must tell consumers they are interacting with AI. Ask an attorney what applies to you. | Owner | Core | Day 1 | | |
 
 ### Vendor review before a new tool
 
@@ -80,7 +80,7 @@ Type: Core lines belong in every version; Optional lines depend on your company.
 | ID | Policy text | How to fill it in | Owner | Type | By when | Status | Evidence link |
 |---|---|---|---|---|---|---|---|
 | RP1 | Report it to [Role] the same day if an AI output with a mistake reached a client, or if data from the never-share list went into an AI tool. | Give one way to report: an email address or a channel. | Owner | Core | Day 1 | | |
-| RP2 | Reporting a mistake is never punished; hiding one is. | People report sooner when they will not be blamed for it. | Owner | Core | Day 1 | | |
+| RP2 | Reporting a mistake in good faith is not punished; hiding one is. | People report sooner when they will not be blamed for it. | Owner | Core | Day 1 | | |
 | RP3 | [Role] keeps a dated record of each report and what was done. | One shared log is enough. | Operations lead | Core | Day 1 | | |
 
 ### Training
@@ -106,7 +106,7 @@ Type: Core lines belong in every version; Optional lines depend on your company.
 - **A new tool:** add it to the approved list only after the vendor review.
 - **A new type of data:** before anyone puts a new kind of data into an AI tool, decide whether it belongs on the never-share list.
 - **An incident:** after any report, ask whether the policy would have prevented it, and change it if not.
-- **A law change:** when a law that covers your AI use changes or takes effect, such as Texas TRAIGA on January 1, 2026.
+- **A law change:** when a law that may cover your AI use changes, such as an amendment to Texas H.B. 149 (TRAIGA).
 
 Otherwise, review it every six months. After each change, collect acknowledgments again.
 
@@ -114,7 +114,7 @@ Otherwise, review it every six months. After each change, collect acknowledgment
 
 ### Does a small business need an AI use policy?
 
-If anyone on your team uses AI tools, a written policy sets the rules before a mistake sets them for you. It says what client data may never go into a tool, which protects the confidentiality you already promise clients. It is also the first thing an AI readiness assessment looks for.
+If anyone on your team uses AI tools, a written policy tells them what they may do and which data stays out. It says what client data may never go into a tool, which protects the confidentiality you already promise clients. It is also the first thing my AI readiness assessment checks.
 
 ### What should a small-business AI policy include?
 

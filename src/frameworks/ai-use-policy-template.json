@@ -42,7 +42,7 @@
     {
      "id": "SC1",
      "check": "This policy sets the rules for using AI tools in [Company] work, so that client data stays protected and a person stays responsible for every result.",
-     "evidence": "Name the company. Keep both reasons: they are what staff will remember.",
+     "evidence": "Name the company. Keep both reasons.",
      "owner": "Owner",
      "gate": "Core",
      "stage": "Day 1"
@@ -99,8 +99,8 @@
    "items": [
     {
      "id": "DN1",
-     "check": "Never put these into an AI tool: client personal data, payment card data, health records, passwords and keys, confidential financials, or anything under an NDA.",
-     "evidence": "Keep this list as written. Add what your contracts or industry rules restrict. If one approved tool is cleared for one of these, name the tool and the data in writing.",
+     "check": "Never put these into an AI tool unless [Role] has cleared that tool for that data in writing: client personal data, payment card data, health records, passwords and keys, confidential financials, or anything under an NDA.",
+     "evidence": "Keep the list as written, and add what your contracts or industry rules restrict. Clear a tool for one of these only in writing, naming the tool and the data.",
      "owner": "Owner",
      "gate": "Core",
      "stage": "Day 1"
@@ -150,7 +150,7 @@
     {
      "id": "TC1",
      "check": "We tell clients when AI was used in work we deliver to them: [in the engagement letter, on the deliverable, or when asked].",
-     "evidence": "Pick one and use it every time. Some laws require disclosure in specific settings; in Texas, a health care provider must tell patients when AI is used in their service or treatment. Ask an attorney what applies to you.",
+     "evidence": "Pick one and use it every time. Some laws require disclosure in specific settings. In Texas, when AI is used in relation to a health care service or treatment, the provider must tell the patient or their representative no later than the date the service or treatment is first provided, or as soon as reasonably possible in an emergency, so telling them only when asked would not meet that (Sec. 552.051(f)). The text is unclear on whether a private business must tell consumers they are interacting with AI. Ask an attorney what applies to you.",
      "owner": "Owner",
      "gate": "Core",
      "stage": "Day 1"
@@ -191,7 +191,7 @@
     },
     {
      "id": "RP2",
-     "check": "Reporting a mistake is never punished; hiding one is.",
+     "check": "Reporting a mistake in good faith is not punished; hiding one is.",
      "evidence": "People report sooner when they will not be blamed for it.",
      "owner": "Owner",
      "gate": "Core",
@@ -264,7 +264,7 @@
    },
    {
     "label": "A law change",
-    "text": "when a law that covers your AI use changes or takes effect, such as Texas TRAIGA on January 1, 2026."
+    "text": "when a law that may cover your AI use changes, such as an amendment to Texas H.B. 149 (TRAIGA)."
    }
   ],
   "notes": [
@@ -276,7 +276,7 @@
  "faq": [
   {
    "q": "Does a small business need an AI use policy?",
-   "a": "If anyone on your team uses AI tools, a written policy sets the rules before a mistake sets them for you. It says what client data may never go into a tool, which protects the confidentiality you already promise clients. It is also the first thing an AI readiness assessment looks for."
+   "a": "If anyone on your team uses AI tools, a written policy tells them what they may do and which data stays out. It says what client data may never go into a tool, which protects the confidentiality you already promise clients. It is also the first thing my AI readiness assessment checks."
   },
   {
    "q": "What should a small-business AI policy include?",
