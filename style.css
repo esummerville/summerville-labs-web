@@ -1190,7 +1190,8 @@ section {
   display: none;
 }
 
-.gate-blocker {
+.gate-blocker,
+.gate-attorney {
   color: var(--amber) !important;
   font-weight: 700;
 }
@@ -1352,6 +1353,27 @@ section {
 .fw-hub-note {
   margin: 1rem 0 0;
   color: var(--soft);
+  font-size: 1.05rem;
+}
+
+/* Pages about a law: the not-legal-advice line and the official source, under the lede. */
+.fw-legal {
+  max-width: 52rem;
+  margin: 0 0 0.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--amber);
+  background: var(--card);
+  color: var(--soft);
+}
+
+.fw-source {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.fw-see-also {
+  margin: 2rem 0 0;
   font-size: 1.05rem;
 }
 

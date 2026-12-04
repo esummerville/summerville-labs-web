@@ -18,6 +18,7 @@ Python 3 standard library only.
 
 from __future__ import annotations
 
+import datetime
 import filecmp
 import html
 import json
@@ -49,6 +50,8 @@ def license_html(tax: Taxonomy) -> str:
     )
 
 
+FAQ_TITLE = "Questions people ask"
+ITEM_COLUMNS = {"check": "Check", "evidence": "Evidence", "owner": "Owner", "gate": "Gate"}
 FURTHER_READING_NOTE = "Public references for background, not endorsements."
 CHECKBOX_NOTE = "The checkboxes are for your own use on this page: nothing is saved or sent."
 GET_LABEL = "Get the Claude-ready version"
@@ -88,13 +91,50 @@ def load() -> tuple[list[dict], dict]:
         if fw["slug"] != slug:
             raise SystemExit(f"{slug}.json holds slug {fw['slug']!r}")
         names = [lens["name"] for lens in fw["lenses"]]
-        if tuple(names[:6]) != LENS_ORDER:
+        # own_lenses: a framework whose checks are not the six operations lenses (the TRAIGA
+        # checklist, the policy template); its page has no lens diagram.
+        if not fw.get("own_lenses") and tuple(names[:6]) != LENS_ORDER:
             raise SystemExit(f"{slug}: lenses out of order: {names}")
+        check_optional(fw)
         frameworks.append(fw)
     extra = sorted(p.stem for p in SRC.glob("*.json") if p.stem not in hub["order"] and p.stem != "hub")
     if extra:
         raise SystemExit(f"JSON sources not listed in hub.json order: {extra}")
     return frameworks, hub
+
+
+def check_optional(fw: dict) -> None:
+    """The optional fields: faq, legal_note with law_source and last_reviewed, see_also."""
+    slug = fw["slug"]
+    for f in fw.get("faq", []):
+        if set(f) != {"q", "a"} or not f["q"].strip() or not f["a"].strip():
+            raise SystemExit(f"{slug}: each faq entry needs exactly a question q and an answer a")
+    if "faq" in fw and not fw["faq"]:
+        raise SystemExit(f"{slug}: faq is empty; leave it out instead")
+    legal = [k for k in ("legal_note", "law_source", "last_reviewed") if k in fw]
+    if legal and len(legal) != 3:
+        raise SystemExit(f"{slug}: legal_note, law_source and last_reviewed go together, found {legal}")
+    if legal:
+        if not fw["law_source"]["url"].startswith("https://"):
+            raise SystemExit(f"{slug}: law_source url must be https")
+        datetime.date.fromisoformat(fw["last_reviewed"])
+    if "see_also" in fw and set(fw["see_also"]) != {"before", "framework", "link_text", "after"}:
+        raise SystemExit(f"{slug}: see_also needs before, framework, link_text and after")
+
+
+def check_jsonld(rel: str, text: str) -> None:
+    """Every JSON-LD block parses, and a FAQPage block says exactly what the page shows."""
+    blocks = re.findall(r'<script type="application/ld\+json">\n(.*?)\n</script>', text, re.S)
+    for raw in blocks:
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError as e:
+            raise SystemExit(f"{rel}: JSON-LD does not parse: {e}")
+        if data.get("@type") == "FAQPage":
+            shown = re.findall(r"<details>\n<summary>(.*?)</summary>\n<p>(.*?)</p>\n</details>", text)
+            listed = [(t(q["name"]), t(q["acceptedAnswer"]["text"])) for q in data["mainEntity"]]
+            if shown != listed:
+                raise SystemExit(f"{rel}: FAQPage JSON-LD differs from the questions on the page")
 
 
 def homepage_parts(page: str) -> tuple[str, str, str]:
@@ -123,7 +163,8 @@ def homepage_parts(page: str) -> tuple[str, str, str]:
 
 # ---------- HTML ----------
 
-def head(title: str, description: str, canonical: str, tax: Taxonomy, noindex: bool = False) -> str:
+def head(title: str, description: str, canonical: str, tax: Taxonomy, noindex: bool = False,
+         extra: str = "") -> str:
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -151,7 +192,7 @@ def head(title: str, description: str, canonical: str, tax: Taxonomy, noindex: b
 <meta name="twitter:image" content="{SITE}/og.png">
 <meta name="twitter:image:alt" content="{OG_ALT}">
 <link rel="stylesheet" href="/style.css">
-{tax.umami_tag()}
+{extra}{tax.umami_tag()}
 </head>
 """
 
@@ -249,9 +290,19 @@ def structure_html(fw: dict) -> list[str]:
     return out
 
 
+def item_columns(fw: dict) -> dict[str, str]:
+    """The lens table's column names: the defaults, or the framework's own (item_columns)."""
+    cols = dict(ITEM_COLUMNS)
+    cols.update(fw.get("item_columns", {}))
+    if set(cols) != set(ITEM_COLUMNS):
+        raise SystemExit(f"{fw['slug']}: item_columns may only rename {sorted(ITEM_COLUMNS)}")
+    return cols
+
+
 def lens_html(fw: dict, lens: dict) -> str:
     lid = "lens-" + re.sub(r"[^a-z0-9]+", "-", lens["name"].lower()).strip("-")
     stage = fw["stage_label"]
+    col = item_columns(fw)
     rows = []
     for it in lens["items"]:
         cb = f"cb-{it['id']}"
@@ -261,9 +312,9 @@ def lens_html(fw: dict, lens: dict) -> str:
             f'<th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="{cb}">'
             f'<span class="fw-box" aria-hidden="true"></span>{t(it["id"])}</th>'
             f'<td class="fw-check"><label for="{cb}">{t(it["check"])}</label></td>'
-            f'<td data-label="Evidence">{t(it["evidence"])}</td>'
-            f'<td data-label="Owner">{t(it["owner"])}</td>'
-            f'<td data-label="Gate" class="{gate_cls}">{t(it["gate"])}</td>'
+            f'<td data-label="{a(col["evidence"])}">{t(it["evidence"])}</td>'
+            f'<td data-label="{a(col["owner"])}">{t(it["owner"])}</td>'
+            f'<td data-label="{a(col["gate"])}" class="{gate_cls}">{t(it["gate"])}</td>'
             f'<td data-label="{a(stage)}">{t(it["stage"])}</td>'
             "</tr>"
         )
@@ -271,13 +322,69 @@ def lens_html(fw: dict, lens: dict) -> str:
     return (
         f'<h3 id="{lid}">{t(lens["name"])}</h3>{note}\n'
         f'<table class="fw-table fw-items" aria-labelledby="{lid}">\n'
-        '<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th>'
-        f'<th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">{t(stage)}</th></tr></thead>\n'
+        f'<thead><tr><th scope="col">ID</th><th scope="col">{t(col["check"])}</th>'
+        f'<th scope="col">{t(col["evidence"])}</th>'
+        f'<th scope="col">{t(col["owner"])}</th><th scope="col">{t(col["gate"])}</th>'
+        f'<th scope="col">{t(stage)}</th></tr></thead>\n'
         "<tbody>\n" + "\n".join(rows) + "\n</tbody>\n</table>"
     )
 
 
-def framework_html(fw: dict, header: str, email: str, footer_line: str, tax: Taxonomy) -> str:
+def reviewed(fw: dict) -> str:
+    """last_reviewed (YYYY-MM-DD) as words, e.g. December 4, 2026."""
+    d = datetime.date.fromisoformat(fw["last_reviewed"])
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+def legal_html(fw: dict, tax: Taxonomy) -> str:
+    """The not-legal-advice line, and the law's official text with the date it was last read.
+    Only for a framework that has legal_note; it must then have law_source and last_reviewed."""
+    if not fw.get("legal_note"):
+        return ""
+    src = fw["law_source"]
+    return (
+        f'<p class="fw-legal"><strong>{t(fw["legal_note"])}</strong></p>\n'
+        f'<p class="fw-source">Source: <a href="{a(src["url"])}" rel="noopener"'
+        f'{tax.attrs("outbound_click", target="reference")}>{t(src["label"])}</a>. '
+        f'Last reviewed: <time datetime="{a(fw["last_reviewed"])}">{reviewed(fw)}</time>.</p>\n'
+    )
+
+
+def faq_html(fw: dict) -> str:
+    """Questions people ask: native <details>, no script."""
+    rows = "\n".join(
+        f"<details>\n<summary>{t(f['q'])}</summary>\n<p>{t(f['a'])}</p>\n</details>" for f in fw["faq"]
+    )
+    return block("questions", FAQ_TITLE, rows, extra_class="faq")
+
+
+def faq_jsonld(fw: dict) -> str:
+    """The page's FAQPage block, the same questions and answers as faq_html."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+            for f in fw["faq"]
+        ],
+    }
+    text = json.dumps(data, indent=1, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">\n{text}\n</script>\n'
+
+
+def see_also_html(fw: dict, tax: Taxonomy, paths: dict[str, str]) -> str:
+    s = fw["see_also"]
+    slug = s["framework"]
+    open_ = tax.attrs("framework_open", framework=slug, problem=tax.framework_problem(slug),
+                      location="framework_page")
+    return (
+        f'<p class="fw-see-also">{t(s["before"])}<a href="{a(paths[slug])}"{open_}>'
+        f'{t(s["link_text"])}</a>{t(s["after"])}</p>'
+    )
+
+
+def framework_html(fw: dict, header: str, email: str, footer_line: str, tax: Taxonomy,
+                   paths: dict[str, str]) -> str:
     url = SITE + fw["url_path"]
     title = f"{fw['name']} | Summerville Labs"
     meta = [
@@ -287,12 +394,26 @@ def framework_html(fw: dict, header: str, email: str, footer_line: str, tax: Tax
     ]
     meta_html = "\n".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in meta)
 
-    parts = [
+    if fw.get("own_lenses"):
+        # a. eyebrow, name, purpose, the legal lines; b. meta strip. No lens diagram: these
+        # checks are not the six lenses.
+        top = (
+            '<div class="fw-head" id="top">\n<p class="eyebrow">Free framework</p>\n'
+            f'<h1>{t(fw["name"])}</h1>\n<p class="lede">{t(fw["purpose"])}</p>\n'
+            f'{legal_html(fw, tax)}<dl class="fw-meta">\n{meta_html}\n</dl>\n</div>'
+        )
+    else:
+        if fw.get("legal_note"):
+            raise SystemExit(f"{fw['slug']}: legal_note is only rendered with own_lenses")
         # a. eyebrow, name, purpose; b. meta strip
-        '<div class="fw-head fw-head-split" id="top">\n<div class="fw-head-text">\n<p class="eyebrow">Free framework</p>\n'
-        f'<h1>{t(fw["name"])}</h1>\n<p class="lede">{t(fw["purpose"])}</p>\n'
-        f'<dl class="fw-meta">\n{meta_html}\n</dl>\n</div>\n'
-        f'{diagrams.d2_lenses(compact=True, used=tuple(lens["name"] for lens in fw["lenses"]))}\n</div>',
+        top = (
+            '<div class="fw-head fw-head-split" id="top">\n<div class="fw-head-text">\n<p class="eyebrow">Free framework</p>\n'
+            f'<h1>{t(fw["name"])}</h1>\n<p class="lede">{t(fw["purpose"])}</p>\n'
+            f'<dl class="fw-meta">\n{meta_html}\n</dl>\n</div>\n'
+            f'{diagrams.d2_lenses(compact=True, used=tuple(lens["name"] for lens in fw["lenses"]))}\n</div>'
+        )
+    parts = [
+        top,
         # c. how to use it
         block("how", "How to use it",
               '<ol class="fw-steps">\n' + "\n".join(f"<li>{t(s)}</li>" for s in fw["how_to_use"]) + "\n</ol>"),
@@ -329,6 +450,9 @@ def framework_html(fw: dict, header: str, email: str, footer_line: str, tax: Tax
         f"{t(GET_LABEL)}{NEW_TAB_NOTE} {ARROW_R}</a></p>\n"
         f'<p class="fw-note">{t(GET_NOTE)}</p>\n</div>',
     ))
+    # g2. questions people ask, only when there are any
+    if fw.get("faq"):
+        parts.append(faq_html(fw))
     # h. where this comes from
     parts.append(block("source", "Where this comes from", f"<p>{t(fw['comes_from'])}</p>"))
     # i. further reading, only when there is any
@@ -339,6 +463,9 @@ def framework_html(fw: dict, header: str, email: str, footer_line: str, tax: Tax
         )
         parts.append(block("reading", "Further reading",
                            f'<p class="fw-note">{t(FURTHER_READING_NOTE)}</p>\n<ul>\n{links}\n</ul>'))
+    # i2. a pointer to a related framework, only when there is one
+    if fw.get("see_also"):
+        parts.append(see_also_html(fw, tax, paths))
     # j. call to action, then back to all frameworks
     mailto = f"mailto:{email}?subject={quote(fw['cta_subject'])}"
     book = tax.attrs("book_click", location="framework_page", problem=problem)
@@ -362,7 +489,8 @@ def framework_html(fw: dict, header: str, email: str, footer_line: str, tax: Tax
     if header.count(nav_book) != 2:
         raise SystemExit("index.html header: expected two booking links")
     header = header.replace(nav_book, tax.attrs("book_click", location="nav", problem=problem))
-    return head(title, fw["purpose"], url, tax) + page_shell(
+    extra = faq_jsonld(fw) if fw.get("faq") else ""
+    return head(title, fw["purpose"], url, tax, extra=extra) + page_shell(
         "fw-page", header, content, footer_line, script=tools_script(tax, fw["slug"]),
     )
 
@@ -593,10 +721,17 @@ def cell(text: str) -> str:
     return text.replace("|", "\\|")
 
 
-def framework_md(fw: dict) -> str:
+def framework_md(fw: dict, paths: dict[str, str]) -> str:
     url = SITE + fw["url_path"]
     out = [f"# {fw['name']}", "", fw["purpose"], ""]
-    out.append(f"- Source: {url}")
+    if fw.get("legal_note"):
+        src = fw["law_source"]
+        out += [f"**{fw['legal_note']}**", ""]
+        out.append(f"- Source: [{src['label']}]({src['url']})")
+        out.append(f"- Last reviewed: {reviewed(fw)}")
+        out.append(f"- Web page: {url}")
+    else:
+        out.append(f"- Source: {url}")
     out.append(f"- License: {LICENSE_TEXT} License deed: {LICENSE_URL}")
     out += [
         f"- When to use: {fw['when_to_use']}",
@@ -638,7 +773,10 @@ def framework_md(fw: dict) -> str:
         out += [f"### {lens['name']}", ""]
         if lens.get("note"):
             out += [lens["note"], ""]
-        out.append("| ID | Check | Evidence | Owner | Gate | Tier or Phase | Status | Evidence link |")
+        col = item_columns(fw)
+        stage = fw["stage_label"] if fw.get("own_lenses") else "Tier or Phase"
+        out.append(f"| ID | {col['check']} | {col['evidence']} | {col['owner']} | {col['gate']} | {stage}"
+                   " | Status | Evidence link |")
         out.append("|---|---|---|---|---|---|---|---|")
         for it in lens["items"]:
             cells = [it["id"], it["check"], it["evidence"], it["owner"], it["gate"], it["stage"]]
@@ -656,11 +794,19 @@ def framework_md(fw: dict) -> str:
         out += [f"### {lad['title']}", ""]
         out += [f"{n}. **{r['label']}:** {r['text']}" for n, r in enumerate(lad["rungs"], 1)]
         out += ["", f"**Rule:** {lad['rule']}", ""]
+    if fw.get("faq"):
+        out += [f"## {FAQ_TITLE}", ""]
+        for f in fw["faq"]:
+            out += [f"### {f['q']}", "", f["a"], ""]
     out += ["## Where this comes from", "", fw["comes_from"], ""]
     if fw["further_reading"]:
         out += ["## Further reading", "", FURTHER_READING_NOTE, ""]
         out += [f"- [{r['label']}]({r['url']})" for r in fw["further_reading"]]
         out.append("")
+    if fw.get("see_also"):
+        s = fw["see_also"]
+        target = SITE + paths[s["framework"]]
+        out += [f"{s['before']}[{s['link_text']}]({target}){s['after']}", ""]
     return "\n".join(out)
 
 
@@ -676,10 +822,10 @@ def build() -> dict[str, str]:
     outputs["404.html"] = with_umami((ROOT / "404.html").read_text(encoding="utf-8"), tax)
     header, email, footer_line = homepage_parts(outputs["index.html"])
     for fw in frameworks:
-        page = framework_html(fw, header, email, footer_line, tax)
+        page = framework_html(fw, header, email, footer_line, tax, paths)
         for rel in fw["page_files"]:
             outputs[rel] = page
-        outputs[f"{DOWNLOADS}/{fw['slug']}.md"] = framework_md(fw)
+        outputs[f"{DOWNLOADS}/{fw['slug']}.md"] = framework_md(fw, paths)
     outputs[HUB_FILE] = hub_html(frameworks, hub, header, email, footer_line, tax)
     outputs[DOWNLOADS_FILE] = downloads_html(frameworks, hub, header, footer_line, tax)
     formats = service_formats(outputs["index.html"], tax)
@@ -692,6 +838,8 @@ def build() -> dict[str, str]:
     for rel, text in outputs.items():
         if chr(0x2014) in text or chr(0x2013) in text:
             raise SystemExit(f"{rel}: contains an em or en dash")
+        if rel.endswith(".html"):
+            check_jsonld(rel, text)
     return outputs
 
 
