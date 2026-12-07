@@ -2291,6 +2291,13 @@ details.more > :last-child {
 
 /* About page */
 
+.about-record {
+  margin: 2rem 0 0.5rem;
+  color: var(--text);
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  font-weight: 700;
+}
+
 .about-hero h1 {
   max-width: 18ch;
   font-size: clamp(2.4rem, 6.5vw, 4.4rem);
