@@ -43,6 +43,7 @@ from tracking import NEW_TAB, NEW_TAB_NOTE, Taxonomy  # noqa: E402
 
 ROOT = bf.ROOT
 SRC = ROOT / "src" / "start"
+BOOK_TITLE = json.loads((SRC / "playbook.json").read_text(encoding="utf-8"))["name"]  # the PDF's title
 SITE = bf.SITE
 SLUG = "ai-launch-playbook"
 PROBLEM = "ai-readiness"
@@ -295,9 +296,15 @@ def start_script(cards: list[tuple[str, str | None]], book: dict, tax: Taxonomy,
 def shell(page_key: str, items: list[dict], title: str, description: str, path: str, header: str,
           footer_line: str, tax: Taxonomy, content: str, script: str = "", noindex: bool = False,
           body_class: str = "start") -> str:
-    here = header.replace('<a href="/start/" ', '<a href="/start/" aria-current="page" ')
+    # The header's Start here link is the current page only on /start/ itself; on the other playbook pages it
+    # marks the section the page belongs to (aria-current="true"), and the stepper marks the page.
+    if header.count('<a href="/start/" ') != 2:
+        raise SystemExit("start pages: the header must hold the Start here link in both navs")
+    here = header.replace('<a href="/start/" ', '<a href="/start/" aria-current="%s" ' % ("page" if path == "/start/" else "true"))
     nav = stepper(items, page_key)
     body = bf.page_shell(body_class, here, content, footer_line, script)
+    if body.count('<main id="main">\n') != 1:
+        raise SystemExit("start pages: no <main> to put the stepper under")
     body = body.replace('<main id="main">\n', f'<main id="main">\n{nav}\n', 1)
     return bf.head(title, description, SITE + path, tax, noindex=noindex) + body
 
@@ -434,6 +441,8 @@ def toolkit_inner(book: dict, prompts: list[dict], tax: Taxonomy | None, paths: 
             else:
                 link = (f'<a href="{a(rule["href"])}"{NEW_TAB}{tax.attrs("outbound_click", target="reference")}>'
                         f'{t(rule["link"])}{NEW_TAB_NOTE}</a>')
+            if t(rule["link"]) not in text:
+                raise SystemExit(f"toolkit rule: link text {rule['link']!r} is not in the rule")
             text = text.replace(t(rule["link"]), link, 1)
         elif rule.get("link"):
             url = SITE + paths[rule["framework"]] if rule.get("framework") else rule["href"]
@@ -610,7 +619,8 @@ def render_pdf(site_root: Path, out_pdf: Path) -> None:
     srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(site_root)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{srv.server_address[1]}/start/print/"
-    opts = dict(format="Letter", print_background=True, display_header_footer=True,
+    # tagged: headings, reading order and the language reach the PDF; outline: bookmarks from the headings
+    opts = dict(format="Letter", print_background=True, display_header_footer=True, tagged=True, outline=True,
                 header_template="<span></span>", footer_template=FOOTER,
                 margin={"top": "16mm", "bottom": "18mm", "left": "16mm", "right": "16mm"})
     try:
@@ -621,6 +631,7 @@ def render_pdf(site_root: Path, out_pdf: Path) -> None:
             page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(url.split("/start/")[0]) else r.abort())
             page.goto(url, wait_until="load")
             page.emulate_media(media="print")
+            page.evaluate("t => { document.title = t; }", BOOK_TITLE)  # the PDF's document title
             ids = page.eval_on_selector_all(".toc-page", "els => els.map(e => e.dataset.for)")
             first = Path(tmp) / "first.pdf"
             page.pdf(path=str(first), **opts)

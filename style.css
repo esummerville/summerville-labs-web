@@ -2321,14 +2321,14 @@ details.more > :last-child {
   grid-template-columns: 1fr;
 }
 
-.site-header a[aria-current="page"] {
+.site-header a[aria-current] {
   color: var(--teal);
 }
 
 /* ---------- Plans: the services side by side (tools/services.py) ----------
-   Four across from 1100px, two from 700px, one below. Each card is a subgrid of five rows (band,
-   outcome, features, button, the rest), so the outcome, the feature rows and the buttons line up
-   across a row of cards. The header bands step
+   Four across from 1100px, two from 700px, one below. Each card is a subgrid of eleven rows (band,
+   outcome, the seven feature rows, button, the rest), so the outcome, each feature row and the buttons
+   line up across a row of cards. The header bands step
    from the teal to the amber with dark text (AA or better on every band). */
 
 .plan-grid {

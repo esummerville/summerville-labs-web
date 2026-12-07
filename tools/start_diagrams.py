@@ -16,13 +16,10 @@ import textwrap
 
 from diagrams import CHAR_EM, Svg, _n
 
-PHASES = [
-    ("0", "Get ready", "Days 0 to 10", "Permission to explore", "get-ready"),
-    ("1", "Pick the problem", "Days 10 to 30", "Worth doing", "pick-the-problem"),
-    ("2", "Make it safe", "Days 30 to 45", "Safe to build", "make-it-safe"),
-    ("3", "Prove it small", "Days 45 to 75", "Proven in pilot", "prove-it-small"),
-    ("4", "Launch and decide", "Days 75 to 90", "Ready to run", "launch-and-decide"),
-]
+def phases(book: dict) -> list[tuple[str, str, str, str, str]]:
+    """G1's five boxes from the playbook source (src/start/playbook.json): number, name, days, gate, slug."""
+    return [(str(ph["n"]), ph["name"], f"Days {ph['days'][0]} to {ph['days'][1]}", ph["gate_name"], ph["slug"])
+            for ph in book["phases"]]
 
 
 def _t(s: str) -> str:
@@ -68,12 +65,19 @@ def fig(key: str, svgs: list[Svg], items: list[str], caption: str = "", cls: str
 # ---------- G1: the 90-day path ----------
 
 G1_TITLE = "The 90-day path"
-G1_DESC = ("Five phases from left to right, each ending in a gate: " + "; ".join(
-    f"{n} {name}, {days}, gate: {gate}" for n, name, days, gate, _ in PHASES) + ".")
+
+
+def g1_desc(phases_: list[tuple[str, str, str, str, str]]) -> str:
+    return ("Five phases from left to right, each ending in a gate: " + "; ".join(
+        f"{n} {name}, {days}, gate: {gate}" for n, name, days, gate, _ in phases_) + ".")
 
 
 def g1(book: dict, current: str | None = None, links: bool = False) -> str:
     key = "g1"
+    PHASES = phases(book)
+    if len(PHASES) != 5:
+        raise SystemExit("G1 draws five phases")
+    G1_DESC = g1_desc(PHASES)
     wide = Svg(f"{key}w", 1000, 196, G1_TITLE, G1_DESC, "dg-wide")
     for i, (n, name, days, gate, slug) in enumerate(PHASES):
         x, acc = 10 + i * 198, slug == current
