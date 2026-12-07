@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 3: Prove it small | The AI Launch Playbook</title>
+<meta name="description" content="Run the smallest working version with a small group that represents real users, and compare the results to your baseline.">
+<meta name="author" content="Evan Summerville">
+<meta name="theme-color" content="#0a111e">
+<link rel="canonical" href="https://summervillelabs.com/start/prove-it-small/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Summerville Labs">
+<meta property="og:title" content="Phase 3: Prove it small | The AI Launch Playbook">
+<meta property="og:description" content="Run the smallest working version with a small group that represents real users, and compare the results to your baseline.">
+<meta property="og:url" content="https://summervillelabs.com/start/prove-it-small/">
+<meta property="og:image" content="https://summervillelabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phase 3: Prove it small | The AI Launch Playbook">
+<meta name="twitter:description" content="Run the smallest working version with a small group that represents real users, and compare the results to your baseline.">
+<meta name="twitter:image" content="https://summervillelabs.com/og.png">
+<meta name="twitter:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
+<link rel="stylesheet" href="/style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b8c263b6-3905-41fb-ad2a-570bc6dd49e2" data-domains="summervillelabs.com"></script>
+</head>
+<body class="landing fw start">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+<div class="wrap">
+<a class="wordmark" href="/">SUMMERVILLE LABS</a>
+<nav class="nav-desktop" aria-label="Sections">
+<ul>
+<li><a href="/#problems">Solutions</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/frameworks/">Frameworks</a></li>
+<li><a href="/about/" data-umami-event="cta_click" data-umami-event-location="nav" data-umami-event-target="about">About</a></li>
+<li><a href="/#faq">FAQ</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+</nav>
+<a class="btn btn-primary btn-small header-cta" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="nav">Start a conversation<span class="sr-only"> (opens in a new tab)</span></a>
+<details class="nav-mobile">
+<summary>Menu</summary>
+<nav class="panel" aria-label="Sections">
+<ul>
+<li><a href="/#problems">Solutions</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/frameworks/">Frameworks</a></li>
+<li><a href="/about/" data-umami-event="cta_click" data-umami-event-location="nav" data-umami-event-target="about">About</a></li>
+<li><a href="/#faq">FAQ</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<a class="btn btn-primary btn-small" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="nav">Start a conversation<span class="sr-only"> (opens in a new tab)</span></a>
+</nav>
+</details>
+</div>
+</header>
+
+<main id="main">
+<nav class="stepper" aria-label="Playbook sections">
+<div class="wrap">
+<ol>
+<li><a href="/start/">Overview</a></li>
+<li><a href="/start/get-ready/"><span class="step-n">0</span> Get ready</a></li>
+<li><a href="/start/pick-the-problem/"><span class="step-n">1</span> Pick the problem</a></li>
+<li><a href="/start/make-it-safe/"><span class="step-n">2</span> Make it safe</a></li>
+<li><a href="/start/prove-it-small/" aria-current="page"><span class="step-n">3</span> Prove it small</a></li>
+<li><a href="/start/launch-and-decide/"><span class="step-n">4</span> Launch and decide</a></li>
+<li><a href="/start/prompts/">Prompts</a></li>
+<li><a href="/start/toolkit/">Toolkit</a></li>
+</ol>
+</div>
+</nav>
+<div class="wrap fw-wrap">
+<div class="fw-head start-head" id="top">
+<p class="eyebrow">PHASE 3 · DAYS 45 TO 75</p>
+<h1>Prove it small</h1>
+<p class="lede">Run the smallest working version with a small group that represents real users, and compare the results to your baseline.</p>
+<p class="start-updated">Last updated: December 2026</p>
+
+</div>
+
+<section class="fw-block start-block" id="one-page" aria-labelledby="one-page-title">
+<h2 id="one-page-title">On one page</h2>
+<ul class="grid cols-2 start-one">
+<li class="card">
+<h3>Who's involved</h3>
+<p>The owner, 5 to 20 pilot users, one champion per team, and whoever builds or configures it.</p>
+</li>
+<li class="card">
+<h3>What you do</h3>
+<ol>
+<li>Build or configure the smallest version that does the whole job.</li>
+<li>Train pilot users by role: how to use it, how to check its work, and which data stays out.</li>
+<li>Decide which tasks stay with people, which become shared, and which move to AI.</li>
+<li>Each week, track real use, quality against the test set, escalations, cost per task, and user feedback.</li>
+<li>Fix problems cheapest first: instructions, then source material, then bigger changes.</li>
+</ol>
+</li>
+<li class="card">
+<h3>What you produce</h3>
+<p>A working pilot, a weekly scorecard, an issue log, the redesigned workflow, and a before-and-after comparison.</p>
+</li>
+<li class="card start-gate">
+<h3>The gate</h3>
+<p class="gate-name">Proven in pilot</p>
+<p class="gate-q">Did it beat the baseline, and can we show the AI caused the change?</p>
+<p class="gate-ev">Evidence:</p>
+<ul>
+<li>Results against the baseline and pass marks.</li>
+<li>Incidents reviewed.</li>
+<li>User feedback collected.</li>
+<li>An explanation of why the change came from the AI.</li>
+</ul>
+</li>
+</ul>
+</section>
+
+<section class="start-block start-diagrams" id="diagrams" aria-label="Diagrams">
+
+</section>
+
+<section class="fw-block start-block" id="prompts" aria-labelledby="prompts-title">
+<h2 id="prompts-title">Prompts for this phase</h2>
+<div class="prompt-cards">
+<article class="card prompt-card" id="p12" data-prompt="p12" data-phase="prove-it-small">
+<h3 class="prompt-title"><span class="prompt-num">P12</span> Plan the pilot and build a test set</h3>
+<p class="prompt-phase">Phases 2 and 3</p>
+<p class="prompt-when"><strong>When to use it:</strong> once the design is settled.</p>
+<pre class="fw-prompt prompt-text">You are helping me plan a small AI pilot that gives honest results.
+&lt;context&gt;
+Use case brief: [paste it]
+Possible pilot users: [teams and roles]
+Real examples: [paste five to ten, with private details removed]
+&lt;/context&gt;
+&lt;task&gt;
+1. Draft the pilot plan: scope; a group of 5 to 20 people who represent real users, not only enthusiasts; a four-week timeline; training by role; weekly measures with pass marks; an issue log format; and exit criteria.
+2. From my examples, draft 20 starter test cases: Input, Expected answer, What counts as wrong, Difficulty. I'll swap in real cases.
+&lt;/task&gt;
+&lt;rules&gt;
+- Set pass marks before testing starts.
+- Ask me up to five questions first if needed.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a pilot plan and 20 starter test cases.</p>
+</article>
+<article class="card prompt-card" id="p13" data-prompt="p13" data-phase="prove-it-small">
+<h3 class="prompt-title"><span class="prompt-num">P13</span> Model the cost and value</h3>
+<p class="prompt-phase">Phases 2 and 3</p>
+<p class="prompt-when"><strong>When to use it:</strong> at the "Safe to build" gate, then again with real pilot numbers.</p>
+<pre class="fw-prompt prompt-text">You are a careful financial analyst helping me model the cost and value of an AI use case. Don't round in my favor.
+&lt;context&gt;
+Volume: [tasks per month]
+Time per task today: [minutes]
+Cost per hour, including overhead: [amount]
+Tool pricing: [per seat, per use, or per task]
+Review time per task with AI: [minutes, estimated]
+Other running costs: [upkeep, monitoring, the owner's time]
+&lt;/context&gt;
+&lt;task&gt;
+Build a monthly model with hours saved, review hours, rework hours, and running costs. Net value is the value of hours saved, minus review and rework time, minus running costs. Show the math. Give low, expected, and high scenarios, the payback time, and the three assumptions that move the result most.
+&lt;/task&gt;
+&lt;rules&gt;
+- Include running costs as well as setup.
+- List every assumption.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a monthly model with the math shown.</p>
+</article>
+<article class="card prompt-card" id="p14" data-prompt="p14" data-phase="prove-it-small">
+<h3 class="prompt-title"><span class="prompt-num">P14</span> Tell your team</h3>
+<p class="prompt-phase">Phases 3 and 4</p>
+<p class="prompt-when"><strong>When to use it:</strong> before the pilot starts, and again before the rollout.</p>
+<pre class="fw-prompt prompt-text">You are helping me tell my team about an AI change clearly and honestly.
+&lt;context&gt;
+What's changing: [describe it]
+Who's affected: [teams, roles]
+Dates: [pilot or rollout dates]
+What it means for roles: [what changes, what stays, or "not decided yet"]
+Where to ask questions: [person or channel]
+&lt;/context&gt;
+&lt;task&gt;
+Draft:
+1. A short announcement: what's changing, why, the dates, what stays the same, what it means for roles, and where to ask.
+2. An FAQ with eight honest questions and answers, including "Will this replace my job?".
+3. A one-page brief for champions: their role, the time they get for it, and how to raise problems.
+&lt;/task&gt;
+&lt;rules&gt;
+- Plain and specific. No hype.
+- If something isn't decided, say so and give the date it will be.
+- Don't promise results we can't stand behind.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> an announcement, an honest FAQ, and a brief for champions.</p>
+</article>
+</div>
+</section>
+
+<section class="start-download" id="download" aria-labelledby="download-title">
+<h2 id="download-title">Take the whole playbook with you</h2>
+<p>The PDF, all 16 prompts in one file, and every framework download. Free with one short form.</p>
+<p class="actions"><a class="btn btn-primary" href="https://tally.so/r/Gedyjk?intent=download&amp;item=ai-launch-playbook&amp;problem_area=ai-readiness&amp;page=%2Fstart%2Fprove-it-small%2F" target="_blank" rel="noopener" data-umami-event="download_request" data-umami-event-framework="ai-launch-playbook" data-umami-event-problem="ai-readiness">Get the PDF and prompt pack<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</section>
+
+<section class="fw-block start-block" id="mistakes" aria-labelledby="mistakes-title">
+<h2 id="mistakes-title">Common mistakes</h2>
+<ul class="fw-rules">
+<li>Counting logins and prompts instead of results.</li>
+<li>Choosing only enthusiasts for the pilot.</li>
+<li>Changing several things at once, so you can't tell what worked.</li>
+<li>Skipping the baseline. Without it, you can't show that anything improved.</li>
+</ul>
+</section>
+
+<section class="fw-block start-block" id="deeper" aria-labelledby="deeper-title">
+<h2 id="deeper-title">Go deeper</h2>
+<details class="start-deeper">
+<summary>When answers go wrong</summary>
+<div class="start-deeper-body">
+<ul>
+<li>One confident answer that nothing in your documents supports: the AI made it up. Add a check against your sources.</li>
+<li>A sudden drop after something changed upstream: the input broke. Fix the source.</li>
+<li>A slow decline over weeks: the work or the data changed. Refresh the source material.</li>
+<li>Worse results for one group of people: measure results by group as well as overall.</li>
+</ul>
+</div>
+</details>
+<details class="start-deeper">
+<summary>Showing the AI caused it</summary>
+<div class="start-deeper-body">
+<p>From strongest to weakest: a comparison group without the tool, a staggered start by team, before and after compared with a similar team, and before and after alone. Label the last one as weak evidence.</p>
+</div>
+</details>
+<details class="start-deeper">
+<summary>Redesign the work</summary>
+<div class="start-deeper-body">
+<p>List the tasks in each affected role. Keep empathy, judgment calls, and relationships with people. On shared tasks, AI drafts and a person decides. Move repetitive, high-volume tasks to AI. Tell people which of their tasks change.</p>
+</div>
+</details>
+<details class="start-deeper">
+<summary>Champions</summary>
+<div class="start-deeper-body">
+<p>Pick one respected person per team to use it, help peers, and report problems. Give them time for it, information they're allowed to share, and a direct way to raise issues.</p>
+</div>
+</details>
+</section>
+
+<section class="fw-block start-block" id="related" aria-labelledby="related-title">
+<h2 id="related-title">Related free frameworks</h2>
+<ul class="start-related">
+<li><a href="/launch-gate-checklist" data-umami-event="framework_open" data-umami-event-framework="launch-gate-checklist" data-umami-event-problem="launches" data-umami-event-location="phase_page">Launch gate checklist</a></li>
+</ul>
+</section>
+
+<section class="start-help" id="help" aria-labelledby="help-title">
+<h2 id="help-title">Want help building and testing it?</h2>
+<p class="start-help-line">The sprint builds one or two workflows with approvals, monitoring, and a go-live review.</p>
+<div class="plan-grid plan-grid-compact">
+<article class="card plan plan-compact">
+<div class="plan-band band-3">
+<h3 class="plan-name">Workflow Automation Sprint</h3>
+<p class="plan-price">from $7,500</p>
+<p class="plan-unit">fixed fee · 4 to 6 weeks</p>
+</div>
+<p class="plan-outcome">Build one or two workflows with approvals and monitoring, then take them live.</p>
+<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="automation-sprint" data-umami-event-problem="automation" data-umami-event-action="book">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</article>
+</div>
+<p class="plan-all"><a class="text-link" href="/#services" data-umami-event="cta_click" data-umami-event-location="phase_page" data-umami-event-target="services">See all plans&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</section>
+
+<nav class="prev-next" aria-label="Previous and next">
+<a class="pn-prev" href="/start/make-it-safe/"><span class="pn-dir"><span class="arrow" aria-hidden="true">&larr;</span> Previous</span><span class="pn-label">Phase 2: Make it safe</span></a>
+<a class="pn-next" href="/start/launch-and-decide/"><span class="pn-dir">Next <span class="arrow" aria-hidden="true">&rarr;</span></span><span class="pn-label">Phase 4: Launch and decide</span></a>
+</nav>
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<p>&copy; 2026 Summerville Labs · <a href="/privacy" data-umami-event="cta_click" data-umami-event-location="footer" data-umami-event-target="privacy">Privacy</a> · Built and operated by Evan Summerville.</p>
+</div>
+</footer>
+<script>
+/* Adds a Copy prompt button under each prompt, and after the first copy on this page a line
+   offering the free pack under that prompt. Without this script nothing is added: each prompt
+   stays on the page to select and copy. Nothing is stored. */
+(function () {
+  var cards = document.querySelectorAll(".prompt-card[data-prompt]");
+  if (!cards.length || !window.getSelection || !document.createRange) { return; }
+  var shown = false;
+  var N = {"text": "Want all 16 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fprove-it-small%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
+  function nudge(card) {
+    if (shown) { return; }
+    shown = true;
+    var p = document.createElement("p");
+    p.className = "start-nudge";
+    p.appendChild(document.createTextNode(N.text + " "));
+    var link = document.createElement("a");
+    link.href = N.href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    for (var i = 0; i < N.attrs.length; i++) { link.setAttribute(N.attrs[i][0], N.attrs[i][1]); }
+    link.appendChild(document.createTextNode(N.link));
+    var note = document.createElement("span");
+    note.className = "sr-only";
+    note.textContent = " (opens in a new tab)";
+    link.appendChild(note);
+    p.appendChild(link);
+    card.appendChild(p);
+  }
+  Array.prototype.forEach.call(cards, function (card) {
+    var pre = card.querySelector("pre");
+    var attrs = {"p12":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p12"],["data-umami-event-phase","prove-it-small"]],"p13":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p13"],["data-umami-event-phase","prove-it-small"]],"p14":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p14"],["data-umami-event-phase","prove-it-small"]]}[card.id];
+    if (!pre || !attrs) { return; }
+    var bar = document.createElement("p");
+    bar.className = "fw-tools";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-small";
+    b.textContent = "Copy prompt";
+    for (var i = 0; i < attrs.length; i++) { b.setAttribute(attrs[i][0], attrs[i][1]); }
+    var status = document.createElement("span");
+    status.className = "fw-status";
+    status.setAttribute("role", "status");
+    function said(ok) {
+      status.textContent = ok ? "Prompt copied." : "Copy did not work here. The prompt is selected: press Ctrl+C or Cmd+C.";
+      nudge(card);
+    }
+    function select() {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    b.addEventListener("click", function () {
+      var text = pre.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { said(true); }, function () { select(); said(false); });
+        return;
+      }
+      select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      said(ok);
+    });
+    bar.appendChild(b);
+    bar.appendChild(status);
+    pre.parentNode.insertBefore(bar, pre.nextSibling);
+  });
+})();
+</script>
+</body>
+</html>

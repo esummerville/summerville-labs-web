@@ -48,6 +48,8 @@ class Taxonomy:
         self.problems = [p["slug"] for p in tax["problems"]]
         self.events = tax["events"]
         self.frameworks = {f["slug"]: f["problem"] for f in tax["frameworks"]}
+        # The AI Launch Playbook is a framework for analytics; its source is src/start, not src/frameworks.
+        self.playbooks = {f["slug"] for f in tax["frameworks"] if f.get("kind") == "playbook"}
         self.services = {s["slug"]: s for s in tax["services"]}
         self.service_by_name = {s["name"]: s for s in tax["services"]}
         self.kits = tax["kits"]
@@ -60,6 +62,8 @@ class Taxonomy:
             "service": set(self.services),
             "kit": {k["slug"] for k in self.kits},
             "buyer": set(self.buyers),
+            "prompt": set(tax["prompts"]),
+            "phase": set(tax["phases"]),
         }
         self.umami_src = ends["umami_script_src"]
         self.umami_id = ends["umami_website_id"]

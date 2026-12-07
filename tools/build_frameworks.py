@@ -933,7 +933,9 @@ def build() -> dict[str, str]:
         outputs[rel] = buyer_html(b, frameworks, formats, header, footer_line, tax)
     outputs[ABOUT_FILE] = about_html(header, footer_line, tax, paths)
     outputs.update(art.outputs())
-    if set(tax.frameworks) != {fw["slug"] for fw in frameworks}:
+    import build_start
+    outputs.update(build_start.build(header, footer_line, tax, paths, plans))
+    if set(tax.frameworks) - tax.playbooks != {fw["slug"] for fw in frameworks}:
         raise SystemExit("src/analytics/taxonomy.json frameworks differ from src/frameworks")
     for rel, text in outputs.items():
         if chr(0x2014) in text or chr(0x2013) in text:
@@ -950,6 +952,10 @@ def write(outputs: dict[str, str], root: Path) -> None:
         path.write_text(text, encoding="utf-8")
 
 
+# Binary outputs rendered by tools/build_start.py --pdf; its --check compares them.
+RENDERED = {"downloads/ai-launch-playbook.pdf"}
+
+
 def check(outputs: dict[str, str]) -> int:
     problems = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -964,9 +970,9 @@ def check(outputs: dict[str, str]) -> int:
         str(p.relative_to(ROOT))
         for p in list((ROOT / DOWNLOADS).glob("*")) + list((ROOT / "frameworks").glob("*"))
         + list((ROOT / "for").glob("**/*")) + list((ROOT / art.ART_DIR).glob("*"))
-        + list((ROOT / "about").glob("**/*"))
+        + list((ROOT / "about").glob("**/*")) + list((ROOT / "start").glob("**/*"))
         if p.is_file()
-        if str(p.relative_to(ROOT)) not in outputs
+        if str(p.relative_to(ROOT)) not in outputs and str(p.relative_to(ROOT)) not in RENDERED
     )
     problems += [f"not generated: {s}" for s in stray]
     for p in problems:

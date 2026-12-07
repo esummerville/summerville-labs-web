@@ -2644,3 +2644,549 @@ details.more > :last-child {
   margin: 0 0 0.5rem;
   font-weight: 600;
 }
+
+/* ---------- Start here: The AI Launch Playbook (tools/build_start.py) ---------- */
+
+.stepper {
+  border-bottom: 1px solid var(--line);
+  background: var(--ink-raised);
+}
+
+.stepper ol {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+
+.stepper li {
+  flex: none;
+}
+
+.stepper a {
+  display: inline-block;
+  padding: 0.85rem 0.7rem;
+  border-bottom: 3px solid transparent;
+  color: var(--soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stepper a:hover {
+  color: var(--text);
+}
+
+.stepper a[aria-current="page"] {
+  border-bottom-color: var(--teal);
+  color: var(--text);
+}
+
+.stepper a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: -2px;
+}
+
+.stepper .step-n {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-right: 0.2rem;
+  color: var(--teal);
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.start-updated {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.start-head .dg-fig {
+  margin: 2rem 0 0;
+}
+
+.start-intro {
+  max-width: 52rem;
+  margin: 0.5rem 0 0;
+  color: var(--text);
+  font-size: 1.12rem;
+}
+
+.start-who .card p,
+.start-one .card p,
+.start-one .card li {
+  color: var(--soft);
+}
+
+.start-who .card p {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.start-one .card h3 {
+  margin: 0 0 0.75rem;
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.start-one .card ol,
+.start-one .card ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.start-one .card li {
+  margin-bottom: 0.45rem;
+}
+
+.start-gate .gate-name {
+  margin: 0 0 0.35rem;
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.start-gate .gate-q {
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+
+.start-gate .gate-ev {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+}
+
+.start-diagrams {
+  padding-top: 2.25rem;
+}
+
+.prompt-cards {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.card.prompt-card {
+  max-width: 56rem;
+}
+
+.prompt-card .prompt-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.prompt-card .prompt-num {
+  color: var(--teal);
+  font-family: var(--mono);
+}
+
+.prompt-card .prompt-phase {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prompt-card .prompt-when,
+.prompt-card .prompt-get {
+  color: var(--soft);
+  font-size: 0.96rem;
+}
+
+.prompt-card .prompt-text {
+  margin-bottom: 0.75rem;
+}
+
+.prompt-card .fw-tools {
+  margin: 0 0 0.75rem;
+}
+
+.start-nudge {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--amber);
+  background: var(--ink-raised);
+  font-size: 0.95rem;
+}
+
+.start-download {
+  margin: 3rem 0 1rem;
+  padding: 2rem 1.5rem;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, var(--card), var(--ink-raised)) padding-box,
+    var(--grad) border-box;
+}
+
+.start-download h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.35rem, 3.4vw, 1.75rem);
+}
+
+.start-download p {
+  max-width: 44rem;
+  margin: 0 0 1.25rem;
+  color: var(--soft);
+}
+
+.start-download p.actions {
+  margin: 0;
+}
+
+details.start-deeper {
+  max-width: 52rem;
+  border-top: 1px solid var(--line);
+}
+
+details.start-deeper:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+details.start-deeper > summary {
+  padding: 0.9rem 0;
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 700;
+}
+
+details.start-deeper > summary:hover {
+  color: var(--teal);
+}
+
+details.start-deeper > summary:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.start-deeper-body {
+  padding: 0 0 1rem;
+  color: var(--soft);
+}
+
+.start-deeper-body ul {
+  padding-left: 1.2rem;
+}
+
+.start-deeper-body li {
+  margin-bottom: 0.4rem;
+}
+
+.start-related {
+  padding-left: 1.2rem;
+}
+
+.start-related li {
+  margin-bottom: 0.45rem;
+}
+
+.start-help {
+  margin: 3rem 0 0;
+}
+
+.start-help h2 {
+  margin: 0 0 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.4rem, 3.6vw, 1.9rem);
+}
+
+.start-help-line {
+  max-width: 48rem;
+  color: var(--soft);
+}
+
+.prev-next {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 3rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 40rem) {
+  .prev-next {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .prev-next .pn-next {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
+.prev-next a {
+  display: block;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.prev-next a:hover {
+  border-color: var(--teal);
+}
+
+.prev-next a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.prev-next .pn-dir {
+  display: block;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prev-next .pn-label {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.tag-phase {
+  margin-left: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table-scroll:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.start-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.start-table th,
+.start-table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.start-table thead th {
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.start-table tbody th {
+  color: var(--text);
+}
+
+.start-dl {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 52rem;
+  margin: 0;
+}
+
+.start-dl > div {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.start-dl dt {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.start-dl dd {
+  margin: 0.2rem 0 0;
+  color: var(--soft);
+}
+
+.start-g1-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The print view (/start/print/): the PDF's source. On screen it reads as one long page. */
+
+.pp-title {
+  padding: 2rem 0 1rem;
+}
+
+.pp-title h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  line-height: 1.05;
+}
+
+.pp-credit {
+  margin-top: 2rem;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.pp-toc ol {
+  max-width: 40rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pp-toc a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dotted var(--line-strong);
+  text-decoration: none;
+}
+
+.pp-sec {
+  padding-top: 2.5rem;
+}
+
+.pp-sec h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.pp-sec h3 {
+  margin: 1.5rem 0 0.5rem;
+}
+
+.pp-one {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+@media (min-width: 44rem) {
+  .pp-one {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.pp-card {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+}
+
+.pp-card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.pp-card ol,
+.pp-card ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.pp-url {
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.pp-sec .prompt-card {
+  margin: 1rem 0;
+}
+
+@media print {
+  .stepper,
+  .prev-next,
+  .start-download,
+  .start-nudge,
+  .prompt-card .fw-tools {
+    display: none;
+  }
+
+  .start-print .site-header,
+  .start-print footer {
+    display: none;
+  }
+
+  .start-print .fw-wrap {
+    padding: 0;
+  }
+
+  .pp-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 220mm;
+    padding: 0;
+    break-after: page;
+  }
+
+  .pp-toc {
+    break-after: page;
+  }
+
+  .pp-sec {
+    padding-top: 0;
+    break-before: page;
+  }
+
+  .prompt-card,
+  .pp-card,
+  .pp-deeper,
+  .start-table,
+  .start-dl > div,
+  .dg-fig,
+  .card {
+    break-inside: avoid;
+  }
+
+  .pp-sec h2,
+  .pp-sec h3,
+  .pp-sec h4 {
+    break-after: avoid;
+  }
+
+  .fw-prompt {
+    white-space: pre-wrap;
+    font-size: 0.8rem;
+  }
+
+  .start-table {
+    min-width: 0;
+  }
+
+  .table-scroll {
+    overflow: visible;
+  }
+}

@@ -1,0 +1,405 @@
+{
+ "about": "The AI Launch Playbook, as the F8 brief gives it. tools/build_start.py renders /start/ (overview, five phases, prompts, toolkit, print view), the PDF and the prompt pack from this file and prompts.json. Prices are never written here: the help blocks name plans by slug and tools/services.py renders them from src/services.json.",
+ "name": "The AI Launch Playbook",
+ "title": "Launch your first AI solution",
+ "subtitle": "A free 90-day playbook for technical and non-technical leaders.",
+ "updated": "Last updated: December 2026",
+ "print_credit": "Summerville Labs · summervillelabs.com · December 2026",
+ "nav_label": "Start here",
+ "download": {
+  "heading": "Take the whole playbook with you",
+  "line": "The PDF, all 16 prompts in one file, and every framework download. Free with one short form.",
+  "button": "Get the PDF and prompt pack",
+  "nudge": "Want all 16 prompts and the PDF in one place?",
+  "nudge_link": "Get the free pack."
+ },
+ "overview": {
+  "eyebrow": "START HERE",
+  "intro": "If you can name a business problem worth solving, you can lead an AI project. This playbook takes you from idea to a running solution in five phases. Each phase ends with a short check that tells you whether you're ready to move on.",
+  "who_title": "Who it's for",
+  "who": [
+   "You lead a team in sales, operations, finance, or support, and you have AI ideas but no plan.",
+   "You've been asked to figure out AI for the company.",
+   "You run a small business and want one AI solution that pays for itself."
+  ],
+  "how_title": "How it works",
+  "how": [
+   "Five phases over about 90 days. Most of the time goes into picking the problem and setting rules; the build is the shortest part.",
+   "Each phase ends with a gate: a short list of evidence you need before moving on.",
+   "Each phase fits on one page. Open \"Go deeper\" when you want more.",
+   "Every step has a prompt you can paste into Claude or another AI assistant.",
+   "Low-risk projects can clear the gates in days. Anything that touches customers, money, or decisions about people needs every step."
+  ],
+  "rules_title": "Ground rules",
+  "rules": [
+   "Run one use case through all five phases before starting a second.",
+   "Decide the outcome first, then check feasibility, then set the budget.",
+   "Use the simplest tool that works. That's often a rule or a basic automation.",
+   "Plan for an owner, monitoring, and running costs from day one."
+  ],
+  "help": {
+   "heading": "Get help launching your first AI solution",
+   "line": "The playbook covers the path. If you'd like an experienced operator working with you, start with a 30-minute call and we'll choose the right fit together.",
+   "plans": ["team-ai-workshop", "readiness-risk-assessment", "automation-sprint", "fractional-ai-ops"],
+   "mode": "full"
+  }
+ },
+ "phases": [
+  {
+   "n": 0,
+   "slug": "get-ready",
+   "name": "Get ready",
+   "days": [0, 10],
+   "gate_name": "Permission to explore",
+   "purpose": "Name who's in charge and set basic rules before anyone builds anything.",
+   "who": "Your executive sponsor, the person who will own the solution, an IT or security contact, and one person from each team that will use it.",
+   "do": [
+    "Name one sponsor and one owner. The sponsor funds and defends the work; the owner runs it day to day.",
+    "Survey which AI tools people already use, what for, and with what data. Keep it anonymous and blame-free.",
+    "Publish a one-page use policy and a list of approved, blocked, and under-review tools, with a way to request new ones.",
+    "Hold a 60-minute session on what AI can and can't do.",
+    "Score your readiness in five areas. Your overall readiness equals your lowest score."
+   ],
+   "produce": "A one-page charter, the tool list, the use policy, and your readiness scores.",
+   "gate": {
+    "question": "Can we explore safely, with one person accountable?",
+    "evidence": [
+     "The sponsor signed the charter.",
+     "The tool list and policy are posted where people will see them.",
+     "The session happened.",
+     "The lowest readiness area has an owner and a next step."
+    ]
+   },
+   "diagrams": ["G4"],
+   "prompts": ["p01", "p02", "p03"],
+   "mistakes": [
+    "Banning AI tools. People keep using them; you just stop seeing it.",
+    "Buying a tool before you know the problem.",
+    "Putting a committee in charge with no single owner."
+   ],
+   "deeper": [
+    {"title": "Four kinds of AI solutions", "body": [{"ul": [
+     "Rules or automation: the right answer can be written down in advance. Example: send every invoice over $10,000 to the CFO.",
+     "Predictive model: predicts a number, label, or ranking from past records. Example: rank leads by how likely they are to buy.",
+     "Generative assistant: reads, writes, or summarizes text. Example: draft a reply to a customer, or summarize a contract.",
+     "Agent: takes actions in other systems on its own. Example: look up an order, issue the refund, and email the customer. Agents act without a person approving each step, so they're the hardest to control. Consider them last."
+    ]}]},
+    {"title": "Sort your data before it goes into any AI tool", "body": [{"ul": [
+     "Public: already published. Any approved tool.",
+     "Internal: everyday business information. Approved tools only.",
+     "Confidential: customer lists, contracts, pricing, plans, employee records. Only tools approved for confidential data and covered by a business agreement.",
+     "Regulated: health records, card data, customer financial data, export-controlled data. Only tools approved for that specific data."
+    ]}, {"p": "When in doubt, leave it out."}]},
+    {"title": "The tool list", "body": [{"p": "One row per tool: tool, status, data allowed, conditions, reason, and review date. Post it where people work and name who answers requests, or people will stop asking."}]},
+    {"title": "Learn from unapproved AI use", "body": [{"p": "People use unapproved tools when nobody answers \"can I use this?\". The survey shows where people already find AI useful, which is a good place to look for your first use case."}]},
+    {"title": "The five readiness areas", "body": [{"ul": [
+     "Leadership: executives agree on what AI should do and will fund it.",
+     "Data: the data you need is accurate, reachable, and has an owner.",
+     "Culture: people are open to AI-assisted work.",
+     "Technology: your systems can reach the data and handle the load.",
+     "Governance: everyone knows what's allowed, who's accountable, and how risk is judged."
+    ]}]},
+    {"title": "The charter", "body": [{"p": "Purpose, sponsor, owner, budget range for the 90 days, who approves each gate, where decisions are recorded, and the date of the Day 90 review."}]}
+   ],
+   "related": [
+    {"framework": "ai-use-policy-template", "label": "Small-business AI use policy template"},
+    {"framework": "value-and-kill-criteria", "label": "Value and kill criteria worksheet"}
+   ],
+   "help": {
+    "heading": "Want help getting started?",
+    "line": "The half-day workshop covers your team session and your first ground rules.",
+    "plans": ["team-ai-workshop"]
+   }
+  },
+  {
+   "n": 1,
+   "slug": "pick-the-problem",
+   "name": "Pick the problem",
+   "days": [10, 30],
+   "gate_name": "Worth doing",
+   "purpose": "Find problems worth solving, check whether AI is the right tool, and choose one.",
+   "who": "The owner, the sponsor, three to six people who do the work every day, and your IT contact.",
+   "do": [
+    "Run a 90-minute session. Each leader brings one painful workflow. Map it in five to ten steps and mark each step as human, shared, or a candidate for AI.",
+    "For each candidate, check whether a simple rule could handle it. If one could, automate it without AI. Otherwise, name the kind of AI it needs.",
+    "Write each candidate's outcome in one line with no technology in it, such as \"Send quotes the same day instead of in three days.\"",
+    "Score the candidates on value, feasibility, sustainability, and fit with your strategy, then plot value against feasibility.",
+    "Choose one. Write a one-page brief and decide whether to build, buy, or partner."
+   ],
+   "produce": "Workflow maps, scored candidates, a one-page use case brief, and a build, buy, or partner decision.",
+   "gate": {
+    "question": "Is this the right problem, and will we know when it's solved?",
+    "evidence": [
+     "One use case chosen.",
+     "A business measure with a baseline method and a target.",
+     "Stop criteria in writing.",
+     "An owner in the team that benefits.",
+     "A build, buy, or partner decision with the reason."
+    ]
+   },
+   "diagrams": ["G2", "G3"],
+   "prompts": ["p04", "p05", "p06", "p07", "p08"],
+   "mistakes": [
+    "Starting with a tool (\"let's get a chatbot\").",
+    "Picking a safe internal pilot nobody cares about.",
+    "Paying for AI where a simple rule would do.",
+    "Running more than one use case in the first 90 days."
+   ],
+   "deeper": [
+    {"title": "Where good first use cases come from", "body": [{"p": "Repetitive, high-volume work such as routing requests or matching invoices. Work that means reading a lot before deciding, such as reviewing applications. Work where waiting costs money, such as quotes and refunds."}]},
+    {"title": "Decide in order: outcome, feasibility, budget", "body": [{"p": "Agree on what should improve and by how much. Then check whether you have the data, skills, and time today. Then decide what that outcome is worth. Teams that start from a budget tend to spend it on whatever is easiest to build."}]},
+    {"title": "What a use case needs", "body": [{"p": "What the AI does, how the work changes, and what improves for the business. If one is missing, keep working on it before you commit."}]},
+    {"title": "Build, buy, or partner", "body": [{"p": "Build when your advantage comes from your own data or process. Buy when the capability is common and speed matters. Partner when you need skills you can't hire in time. Budget, deadlines, products on the market, and regulation can change the answer. If you lack the skills, buy or partner instead of waiting to hire. Most first projects should buy or configure an existing tool."}]},
+    {"title": "Write your stop criteria now", "body": [{"p": "Write down the result that would make you stop or roll back, and when you'll check. Agreeing on this up front keeps a stalled pilot from quietly eating time and money."}]}
+   ],
+   "related": [
+    {"framework": "ai-readiness-scorecard", "label": "AI workflow readiness scorecard"},
+    {"framework": "value-and-kill-criteria", "label": "Value and kill criteria worksheet"}
+   ],
+   "help": {
+    "heading": "Want help picking the first use case?",
+    "line": "The assessment finds your top candidates with ROI estimates and ends with a 90-day roadmap.",
+    "plans": ["readiness-risk-assessment"]
+   }
+  },
+  {
+   "n": 2,
+   "slug": "make-it-safe",
+   "name": "Make it safe",
+   "days": [30, 45],
+   "gate_name": "Safe to build",
+   "purpose": "Settle the data, risks, safeguards, vendor, and design before you build, while changes are still cheap.",
+   "who": "The owner, IT or security, the data owner, someone from legal or compliance (or an outside advisor), and the sponsor to sign off.",
+   "do": [
+    "Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?",
+    "Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.",
+    "Decide what data it may use, what it may do on its own, and how its results will be explained. Add human review wherever the stakes call for it.",
+    "Choose how you'll deliver it, and get the vendor's answers in writing.",
+    "Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task."
+   ],
+   "produce": "A data check, a risk tier, safeguards with owners, written vendor answers, a test set with pass marks, and a cost estimate.",
+   "gate": {
+    "question": "Do we know what could go wrong, and who will catch it?",
+    "evidence": [
+     "The sponsor and owner signed the risk tier.",
+     "Vendor answers are in writing.",
+     "Each safeguard has a measure, a threshold, and an owner.",
+     "The test set and pass marks exist.",
+     "Cost per task is estimated."
+    ]
+   },
+   "diagrams": ["G5", "G6", "G7"],
+   "prompts": ["p09", "p10", "p11", "p12", "p13"],
+   "mistakes": [
+    "Assuming the data is fine because there's a lot of it.",
+    "Reviewing risk after the build, when you can only approve, delay, or reject.",
+    "Letting an AI assistant see files the person asking isn't allowed to see.",
+    "Turning on pay-per-use AI with no spending cap."
+   ],
+   "deeper": [
+    {"title": "Check the data", "body": [{"p": "Are the fields you need filled in? Does each customer have one ID across systems? Does the data reflect how the work is done now? Does it cover everyone the system will serve? If nobody can answer, fix the data first. A better model won't fix bad data."}]},
+    {"title": "Risk depends on the use", "body": [{"p": "The same AI can draft marketing copy (low risk) or screen loan applications (high risk). Recheck the tier whenever the use changes, for example when an internal pilot starts serving customers."}]},
+    {"title": "Safeguards", "body": [{"ul": [
+     "A confidence threshold, below which a person decides.",
+     "A check that answers match your source documents.",
+     "Filters that block certain topics and hide sensitive data.",
+     "Written rules for which cases go to a person.",
+     "A log of who or what decided, and on which inputs."
+    ]}, {"p": "Each safeguard needs a measure, a threshold, and an owner who gets the alert."}]},
+    {"title": "Least access", "body": [{"p": "An AI assistant should only see what the person asking can see. Ask every vendor how their product handles this."}]},
+    {"title": "Questions for vendors", "body": [{"ul": [
+     "How long do you keep our data?",
+     "Do you train on it, by default or by contract?",
+     "Which security certifications do you hold, such as SOC 2 Type II or ISO/IEC 42001 (the international standard for AI management)?",
+     "Where is our data stored and processed?",
+     "Do you support single sign-on and admin controls?",
+     "What do you log?",
+     "Does the product respect each user's existing permissions?",
+     "What drives the price, and can we cap it?",
+     "How do we leave and get our data deleted?",
+     "For health data: will you sign a business associate agreement?"
+    ]}]},
+    {"title": "Improving output, cheapest first", "body": [{"p": "Fix the instructions first. Then give the assistant better source material from your own documents. Changing the model is rarely needed on a first project."}]},
+    {"title": "Agents come last", "body": [{"p": "An agent acts in your systems on its own. Give it the narrowest permissions, have a person approve its actions until it has a track record, cap its spending, and make sure you can undo what it does. Standards like the Model Context Protocol make agents easier to connect; you still have to secure them."}]},
+    {"title": "Cost", "body": [{"p": "Pay-per-use AI charges for the text going in and out of every task, so sending long documents with each request adds up. Estimate the cost per task now and set a cap."}]}
+   ],
+   "related": [
+    {"framework": "launch-gate-checklist", "label": "Launch gate checklist (AI and automation section)", "fragment": "#lens-ai-and-automation-add-on"},
+    {"framework": "ai-readiness-scorecard", "label": "AI workflow readiness scorecard"},
+    {"framework": "texas-traiga-checklist", "label": "Texas TRAIGA readiness checklist"}
+   ],
+   "help": {
+    "heading": "Want a second opinion on risk and vendors?",
+    "line": "The assessment includes a tool and data inventory, risk notes, and a one-page use policy.",
+    "plans": ["readiness-risk-assessment"]
+   }
+  },
+  {
+   "n": 3,
+   "slug": "prove-it-small",
+   "name": "Prove it small",
+   "days": [45, 75],
+   "gate_name": "Proven in pilot",
+   "purpose": "Run the smallest working version with a small group that represents real users, and compare the results to your baseline.",
+   "who": "The owner, 5 to 20 pilot users, one champion per team, and whoever builds or configures it.",
+   "do": [
+    "Build or configure the smallest version that does the whole job.",
+    "Train pilot users by role: how to use it, how to check its work, and which data stays out.",
+    "Decide which tasks stay with people, which become shared, and which move to AI.",
+    "Each week, track real use, quality against the test set, escalations, cost per task, and user feedback.",
+    "Fix problems cheapest first: instructions, then source material, then bigger changes."
+   ],
+   "produce": "A working pilot, a weekly scorecard, an issue log, the redesigned workflow, and a before-and-after comparison.",
+   "gate": {
+    "question": "Did it beat the baseline, and can we show the AI caused the change?",
+    "evidence": [
+     "Results against the baseline and pass marks.",
+     "Incidents reviewed.",
+     "User feedback collected.",
+     "An explanation of why the change came from the AI."
+    ]
+   },
+   "diagrams": ["G8"],
+   "prompts": ["p12", "p13", "p14"],
+   "mistakes": [
+    "Counting logins and prompts instead of results.",
+    "Choosing only enthusiasts for the pilot.",
+    "Changing several things at once, so you can't tell what worked.",
+    "Skipping the baseline. Without it, you can't show that anything improved."
+   ],
+   "deeper": [
+    {"title": "When answers go wrong", "body": [{"ul": [
+     "One confident answer that nothing in your documents supports: the AI made it up. Add a check against your sources.",
+     "A sudden drop after something changed upstream: the input broke. Fix the source.",
+     "A slow decline over weeks: the work or the data changed. Refresh the source material.",
+     "Worse results for one group of people: measure results by group as well as overall."
+    ]}]},
+    {"title": "Showing the AI caused it", "body": [{"p": "From strongest to weakest: a comparison group without the tool, a staggered start by team, before and after compared with a similar team, and before and after alone. Label the last one as weak evidence."}]},
+    {"title": "Redesign the work", "body": [{"p": "List the tasks in each affected role. Keep empathy, judgment calls, and relationships with people. On shared tasks, AI drafts and a person decides. Move repetitive, high-volume tasks to AI. Tell people which of their tasks change."}]},
+    {"title": "Champions", "body": [{"p": "Pick one respected person per team to use it, help peers, and report problems. Give them time for it, information they're allowed to share, and a direct way to raise issues."}]}
+   ],
+   "related": [
+    {"framework": "launch-gate-checklist", "label": "Launch gate checklist"}
+   ],
+   "help": {
+    "heading": "Want help building and testing it?",
+    "line": "The sprint builds one or two workflows with approvals, monitoring, and a go-live review.",
+    "plans": ["automation-sprint"]
+   }
+  },
+  {
+   "n": 4,
+   "slug": "launch-and-decide",
+   "name": "Launch and decide",
+   "days": [75, 90],
+   "gate_name": "Ready to run",
+   "purpose": "Roll out in stages with a way back, hand it to someone who runs it, and decide what happens next.",
+   "who": "The sponsor, the owner, the person who will run it, team leads, and whoever handles internal communication.",
+   "do": [
+    "Roll out in waves. Keep the old process available until each wave meets its targets.",
+    "Name a run owner who receives alerts. Monitor input changes, answer quality, results by group, escalations, and spending.",
+    "Move the running cost into the budget of the team that benefits.",
+    "Tell people what's changing, when, and what it means for their roles.",
+    "At the Day 90 review, decide to scale, pause with a fix and a date, or stop."
+   ],
+   "produce": "A rollout plan with a way back, monitoring with owners and thresholds, a running budget, a message to employees, and a decision memo.",
+   "gate": {
+    "question": "Can it run safely at full volume, and have we decided what's next?",
+    "evidence": [
+     "A run owner is named.",
+     "Monitoring is live with thresholds.",
+     "Support and a way back are in place.",
+     "The running cost is funded.",
+     "The scale, pause, or stop decision is in writing."
+    ]
+   },
+   "diagrams": ["G9"],
+   "prompts": ["p14", "p15"],
+   "mistakes": [
+    "Treating launch as a technical step and ignoring how people's work changes.",
+    "Funding the build but not the years of running it.",
+    "Letting a stalled pilot drift instead of pausing or stopping it.",
+    "Announcing the benefits while staying vague about jobs."
+   ],
+   "deeper": [
+    {"title": "Ready for production", "body": [{"p": "Someone owns it and the oversight rules are in place. Someone monitors and supports it. It works reliably at full volume. The running cost is in a budget."}]},
+    {"title": "A way back", "body": [{"p": "Run the old process alongside the new one until each wave proves itself, with a single switch to turn the AI off. Retire the old process only after the new one meets its targets."}]},
+    {"title": "What to tell people", "body": [{"p": "Give a date for each change. Describe results you can stand behind, without inflating or downplaying them. Explain what changes for each role, and if that isn't decided yet, say when it will be."}]},
+    {"title": "After Day 90", "body": [{"p": "Pick the next use case and reuse what worked: the owner model, monitoring, the way back, and the prompts. Review on a regular schedule. If several teams start building, a small group that shares patterns and answers questions helps; keep it advisory so teams don't have to wait on it."}]}
+   ],
+   "related": [
+    {"framework": "launch-gate-checklist", "label": "Launch gate checklist"},
+    {"framework": "operating-cadence", "label": "Operating cadence blueprint"}
+   ],
+   "help": {
+    "heading": "Want help launching and running it?",
+    "line": "The sprint takes a workflow live. The fractional lead owns your roadmap, vendors, and governance after that.",
+    "plans": ["automation-sprint", "fractional-ai-ops"]
+   }
+  }
+ ],
+ "prompts_page": {
+  "intro": "Paste any prompt into Claude or another AI assistant and fill in the [brackets]. Each prompt asks the assistant to check with you before it assumes, so expect a few questions. Don't paste confidential or regulated data unless your company has approved the tool for it.",
+  "tips_title": "Tips for better answers",
+  "tips": [
+   "Decide what a good answer looks like before you start.",
+   "Give context the assistant can't know: your company, audience, and limits.",
+   "Include an example when the format matters.",
+   "Break big jobs into steps and feed each answer into the next.",
+   "When an answer is off, change one thing and try again."
+  ]
+ },
+ "toolkit": {
+  "intro": "Scorecards, templates, and definitions to use with the playbook. Prompt 16 tailors any scorecard to your use case.",
+  "readiness": {
+   "title": "Readiness check",
+   "phase": "Phase 0",
+   "line": "Score each area from 1 to 5. Your readiness is your lowest score; fix that area first.",
+   "rows": [
+    ["Leadership", "no agreement on what AI is for", "interest but no funding", "an agreed goal, funded and defended"],
+    ["Data", "scattered and unowned", "exists, quality unknown", "accurate, reachable, owned"],
+    ["Culture", "fear or resistance", "curious but cautious", "people ask for it"],
+    ["Technology", "no way to reach the data", "possible with effort", "ready"],
+    ["Governance", "no rules", "informal rules", "published rules, clear owners, risk tiers"]
+   ]
+  },
+  "scorecards": [
+   {"title": "Use case scorecard", "phase": "Phase 1", "text": "Score value, feasibility today, sustainability, and fit from 1 to 5, for a total out of 20. A 1 on feasibility or sustainability means fix that first, whatever the total."},
+   {"title": "Weekly pilot scorecard", "phase": "Phase 3", "text": "Use in the real workflow, quality against the test set, escalation rate, cost per task, user feedback, and milestones. Give each a pass mark set at the \"Safe to build\" gate and a green, amber, or red status."},
+   {"title": "Day 90 scorecard", "phase": "Phase 4", "text": "Main measure against baseline, guardrail measures held, run owner named, monitoring live, running cost funded, way back in place, and the decision: scale, pause (with fix and date), or stop."}
+  ],
+  "templates_title": "Templates",
+  "templates": [
+   ["Charter", "purpose, sponsor, owner, budget range, who approves each gate, where decisions are recorded, Day 90 review date."],
+   ["Tool list", "tool, status, data allowed, conditions, reason, review date."],
+   ["Use case brief", "outcome, what the AI does, how the work changes, main measure with baseline method and target, guardrails, stop criteria, owner, data, risks, first 30 days."],
+   ["Safeguard card", "measure, threshold, owner, alert route, action."],
+   ["Decision memo", "gate, evidence, gaps, decision, owner, date."]
+  ],
+  "glossary_title": "Glossary",
+  "glossary": [
+   ["Agent", "AI that takes actions in other systems on its own."],
+   ["Baseline", "today's performance, measured the same way you'll measure the new process."],
+   ["Escalation rule", "a written condition that hands a case to a person."],
+   ["Generative assistant", "AI that reads, writes, or summarizes text."],
+   ["Grounding", "giving an assistant your own documents to answer from."],
+   ["Predictive model", "AI that predicts a number, label, or ranking from past records."],
+   ["Prompt", "the instructions and context you give an AI assistant."],
+   ["Risk tier", "how much oversight a use case needs, based on how bad and how likely a wrong outcome is."],
+   ["Run owner", "the person who receives alerts and keeps it working after launch."],
+   ["Stop criteria", "the result that would make you stop or roll back, written down in advance."],
+   ["Test set", "real examples with known right answers, used to check quality."],
+   ["Unapproved AI use", "AI tools used at work without review or approval."]
+  ],
+  "rules_title": "Rules that may apply",
+  "rules_asof": "as of December 2026",
+  "rules": [
+   {"text": "Keep your first project away from decisions about people, such as hiring, promotion, credit, housing, insurance, health care, and education. Several US states and the EU regulate these uses, and the rules change often."},
+   {"text": "Use health information only in AI tools covered by a business associate agreement."},
+   {"text": "Existing privacy and security rules still apply when AI handles payment card data or customer financial information."},
+   {"text": "Texas businesses: see the free Texas TRAIGA readiness checklist.", "link": "Texas TRAIGA readiness checklist", "framework": "texas-traiga-checklist"},
+   {"text": "For governance, the NIST AI Risk Management Framework is a free, voluntary starting point built around four functions: Govern, Map, Measure, and Manage.", "link": "NIST AI Risk Management Framework", "href": "https://www.nist.gov/itl/ai-risk-management-framework"},
+   {"text": "This is general information as of December 2026, not legal advice. Check with counsel about your situation."}
+  ]
+ }
+}

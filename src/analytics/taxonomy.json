@@ -14,7 +14,7 @@
   "framework_open": {"required": ["framework", "problem", "location"], "optional": ["buyer"]},
   "download_request": {"required": ["framework", "problem"], "optional": []},
   "download_file": {"required": ["framework"], "optional": []},
-  "prompt_copy": {"required": ["framework"], "optional": []},
+  "prompt_copy": {"required": ["framework"], "optional": ["prompt", "phase"]},
   "print": {"required": ["framework"], "optional": []},
   "service_interest": {"required": ["service", "problem", "action"], "optional": []},
   "waitlist_click": {"required": ["kit", "problem"], "optional": []},
@@ -24,12 +24,13 @@
   "cta_click": {"required": ["location", "target"], "optional": []},
   "more_toggle": {"required": ["location", "problem"], "optional": []}
  },
- "locations": ["hero", "nav", "frameworks", "services", "products", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page", "problems", "record", "about"],
+ "locations": ["hero", "nav", "frameworks", "services", "products", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page", "problems", "record", "about", "start", "phase_page", "start_prompts", "start_toolkit"],
  "actions": ["framework", "book"],
  "outbound_targets": ["linkedin", "reference"],
- "cta_targets": ["hub", "work", "privacy", "for-accounting-firms", "for-acquirers", "for-partners", "problems", "about"],
+ "cta_targets": ["hub", "work", "privacy", "for-accounting-firms", "for-acquirers", "for-partners", "problems", "about", "start", "services"],
  "buyers": ["accounting-firms", "acquirers", "partners"],
  "frameworks": [
+  {"slug": "ai-launch-playbook", "problem": "ai-readiness", "kind": "playbook"},
   {"slug": "launch-gate-checklist", "problem": "launches"},
   {"slug": "texas-traiga-checklist", "problem": "ai-governance"},
   {"slug": "ai-use-policy-template", "problem": "ai-governance"},
@@ -38,6 +39,8 @@
   {"slug": "operating-cadence", "problem": "operating-cadence"},
   {"slug": "value-and-kill-criteria", "problem": "value-decisions"}
  ],
+ "prompts": ["p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p11", "p12", "p13", "p14", "p15", "p16"],
+ "phases": ["get-ready", "pick-the-problem", "make-it-safe", "prove-it-small", "launch-and-decide"],
  "services": [
   {"slug": "readiness-risk-assessment", "name": "AI Operations Readiness and Risk Assessment", "problem": "ai-readiness"},
   {"slug": "automation-sprint", "name": "Workflow Automation Sprint", "problem": "automation"},

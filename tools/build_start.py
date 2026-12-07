@@ -1,0 +1,693 @@
+#!/usr/bin/env python3
+"""Build "Start here": The AI Launch Playbook at /start/.
+
+The single source of truth is src/start/playbook.json and src/start/prompts.json, with the
+plans from src/services.json (tools/services.py). The pages share the framework pages'
+templates (tools/build_frameworks.py: head, shell, header and footer). Outputs:
+
+    start/index.html                  the overview
+    start/<phase>/index.html          the five phases
+    start/prompts/index.html          all 16 prompts
+    start/toolkit/index.html          scorecards, templates, glossary, rules
+    start/print/index.html            the whole playbook on one page (noindex; the PDF's source)
+    downloads/ai-launch-prompts.md    the prompt pack
+    downloads/ai-launch-playbook.pdf  the PDF, rendered from start/print/ with --pdf
+
+build_frameworks.py builds the HTML and Markdown with every other page, so its --check
+covers them. This script adds the PDF:
+
+    python3 tools/build_start.py --check   HTML and Markdown drift, then the PDF (page count
+                                           and pdftotext output against a fresh render)
+    python3 tools/build_start.py --pdf     render the PDF into downloads/
+
+Rendering needs Playwright with Chromium (run with the Python that has it, and set
+PLAYWRIGHT_BROWSERS_PATH if its browsers are not in the default place) and pdftotext.
+Everything else is the Python 3 standard library.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_frameworks as bf  # noqa: E402
+import services  # noqa: E402
+import start_diagrams  # noqa: E402
+from tracking import NEW_TAB, NEW_TAB_NOTE, Taxonomy  # noqa: E402
+
+ROOT = bf.ROOT
+SRC = ROOT / "src" / "start"
+SITE = bf.SITE
+SLUG = "ai-launch-playbook"
+PROBLEM = "ai-readiness"
+PDF_FILE = "downloads/ai-launch-playbook.pdf"
+PACK_FILE = "downloads/ai-launch-prompts.md"
+PRINT_FILE = "start/print/index.html"
+ARROW_R, ARROW_L = bf.ARROW_R, bf.ARROW_L
+t, a = bf.t, bf.a
+LOCATIONS = {"overview": "start", "phase": "phase_page", "prompts": "start_prompts", "toolkit": "start_toolkit"}
+
+
+def load() -> tuple[dict, list[dict]]:
+    book = json.loads((SRC / "playbook.json").read_text(encoding="utf-8"))
+    prompts = json.loads((SRC / "prompts.json").read_text(encoding="utf-8"))["prompts"]
+    ids = [p["id"] for p in prompts]
+    if ids != [f"p{i:02d}" for i in range(1, 17)]:
+        raise SystemExit(f"src/start/prompts.json: p01 to p16 in order, found {ids}")
+    slugs = [ph["slug"] for ph in book["phases"]]
+    if slugs != ["get-ready", "pick-the-problem", "make-it-safe", "prove-it-small", "launch-and-decide"]:
+        raise SystemExit(f"src/start/playbook.json: five phases in order, found {slugs}")
+    for p in prompts:
+        if not set(p["phases"]) <= set(slugs):
+            raise SystemExit(f"{p['id']}: unknown phase")
+    for ph in book["phases"]:
+        for pid in ph["prompts"]:
+            if ph["slug"] not in prompts[int(pid[1:]) - 1]["phases"]:
+                raise SystemExit(f"{ph['slug']}: lists {pid}, whose phases do not include it")
+    shown = {pid for ph in book["phases"] for pid in ph["prompts"]} | {"p16"}
+    if shown != set(ids):
+        raise SystemExit(f"prompts never shown on a phase page or the toolkit: {sorted(set(ids) - shown)}")
+    return book, prompts
+
+
+# ---------- Pages and their order ----------
+
+def pages(book: dict) -> list[dict]:
+    """The stepper's items, in order: path, label, the stepper's short label, and the kind of page."""
+    out = [{"key": "overview", "path": "/start/", "label": "Overview", "kind": "overview"}]
+    for ph in book["phases"]:
+        out.append({"key": ph["slug"], "path": f"/start/{ph['slug']}/", "label": ph["name"],
+                    "num": str(ph["n"]), "kind": "phase", "phase": ph})
+    out.append({"key": "prompts", "path": "/start/prompts/", "label": "Prompts", "kind": "prompts"})
+    out.append({"key": "toolkit", "path": "/start/toolkit/", "label": "Toolkit", "kind": "toolkit"})
+    return out
+
+
+def rel_of(path: str) -> str:
+    return path.strip("/") + "/index.html"
+
+
+def stepper(items: list[dict], current: str) -> str:
+    lis = []
+    for it in items:
+        num = f'<span class="step-n">{t(it["num"])}</span> ' if it.get("num") else ""
+        cur = ' aria-current="page"' if it["key"] == current else ""
+        lis.append(f'<li><a href="{it["path"]}"{cur}>{num}{t(it["label"])}</a></li>')
+    return ('<nav class="stepper" aria-label="Playbook sections">\n<div class="wrap">\n<ol>\n'
+            + "\n".join(lis) + "\n</ol>\n</div>\n</nav>")
+
+
+def prev_next(items: list[dict], current: str) -> str:
+    i = next(n for n, it in enumerate(items) if it["key"] == current)
+    out = []
+    if i > 0:
+        p = items[i - 1]
+        out.append(f'<a class="pn-prev" href="{p["path"]}"><span class="pn-dir">{ARROW_L} Previous</span>'
+                   f'<span class="pn-label">{t(_long(p))}</span></a>')
+    if i < len(items) - 1:
+        n = items[i + 1]
+        out.append(f'<a class="pn-next" href="{n["path"]}"><span class="pn-dir">Next {ARROW_R}</span>'
+                   f'<span class="pn-label">{t(_long(n))}</span></a>')
+    return '<nav class="prev-next" aria-label="Previous and next">\n' + "\n".join(out) + "\n</nav>"
+
+
+def _long(it: dict) -> str:
+    if it["kind"] == "phase":
+        return f"Phase {it['num']}: {it['label']}"
+    return {"overview": "Overview", "prompts": "All 16 prompts", "toolkit": "Toolkit"}[it["kind"]]
+
+
+# ---------- Shared blocks ----------
+
+def tally(tax: Taxonomy, path: str) -> str:
+    return tax.tally_url("download", SLUG, PROBLEM, path)
+
+
+def download_block(book: dict, tax: Taxonomy, path: str) -> str:
+    d = book["download"]
+    attrs = tax.attrs("download_request", framework=SLUG, problem=PROBLEM)
+    return (
+        '<section class="start-download" id="download" aria-labelledby="download-title">\n'
+        f'<h2 id="download-title">{t(d["heading"])}</h2>\n'
+        f'<p>{t(d["line"])}</p>\n'
+        f'<p class="actions"><a class="btn btn-primary" href="{a(tally(tax, path))}"{NEW_TAB}{attrs}>'
+        f'{t(d["button"])}{NEW_TAB_NOTE}&nbsp;{ARROW_R}</a></p>\n'
+        "</section>"
+    )
+
+
+def head_block(eyebrow: str, h1: str, lede: str, book: dict, extra: str = "") -> str:
+    return (
+        '<div class="fw-head start-head" id="top">\n'
+        f'<p class="eyebrow">{t(eyebrow)}</p>\n<h1>{t(h1)}</h1>\n'
+        f'<p class="lede">{t(lede)}</p>\n'
+        f'<p class="start-updated">{t(book["updated"])}</p>{extra}\n</div>'
+    )
+
+
+def prompt_card(p: dict, phase: str | None, level: int = 3, print_view: bool = False) -> str:
+    """One prompt: number, title, phase, when to use it, the prompt, what you'll get. The page script adds
+    the Copy button after the <pre>; data-phase is the phase the Copy event reports (none on the toolkit)."""
+    num = f"P{p['number']:02d}"
+    data = f' data-prompt="{p["id"]}"' + (f' data-phase="{phase}"' if phase else "")
+    if print_view:
+        data = ""
+    h = f"h{level}"
+    return (
+        f'<article class="card prompt-card" id="{p["id"]}"{data}>\n'
+        f'<{h} class="prompt-title"><span class="prompt-num">{num}</span> {t(p["title"])}</{h}>\n'
+        f'<p class="prompt-phase">{t(p["phase_label"])}</p>\n'
+        f'<p class="prompt-when"><strong>When to use it:</strong> {t(p["when"])}</p>\n'
+        f'<pre class="fw-prompt prompt-text">{t(p["prompt"])}</pre>\n'
+        f'<p class="prompt-get"><strong>What you\'ll get:</strong> {t(p["get"])}</p>\n'
+        "</article>"
+    )
+
+
+def deeper_body(topic: dict) -> str:
+    out = []
+    for b in topic["body"]:
+        if "p" in b:
+            out.append(f"<p>{t(b['p'])}</p>")
+        else:
+            out.append("<ul>\n" + "\n".join(f"<li>{t(x)}</li>" for x in b["ul"]) + "\n</ul>")
+    return "\n".join(out)
+
+
+def framework_link(tax: Taxonomy, paths: dict[str, str], slug: str, label: str, location: str,
+                   fragment: str = "") -> str:
+    attrs = tax.attrs("framework_open", framework=slug, problem=tax.framework_problem(slug), location=location)
+    return f'<a href="{a(paths[slug] + fragment)}"{attrs}>{t(label)}</a>'
+
+
+def help_block(help_: dict, plans: dict, tax: Taxonomy, paths: dict[str, str], location: str) -> str:
+    if help_.get("mode") == "full":
+        grid = services.full_grid(plans, tax, paths, special=False)
+    else:
+        grid = services.compact(plans, help_["plans"], tax, location)
+    return (
+        '<section class="start-help" id="help" aria-labelledby="help-title">\n'
+        f'<h2 id="help-title">{t(help_["heading"])}</h2>\n'
+        f'<p class="start-help-line">{t(help_["line"])}</p>\n{grid}\n</section>'
+    )
+
+
+def section(sid: str, title: str, inner: str, cls: str = "") -> str:
+    return bf.block(sid, title, inner, ("start-block " + cls).strip())
+
+
+# ---------- The page script: Copy buttons and the copy nudge ----------
+
+START_SCRIPT = """/* Adds a Copy prompt button under each prompt, and after the first copy on this page a line
+   offering the free pack under that prompt. Without this script nothing is added: each prompt
+   stays on the page to select and copy. Nothing is stored. */
+(function () {
+  var cards = document.querySelectorAll(".prompt-card[data-prompt]");
+  if (!cards.length || !window.getSelection || !document.createRange) { return; }
+  var shown = false;
+  function nudge(card) {
+    if (shown) { return; }
+    shown = true;
+    var p = document.createElement("p");
+    p.className = "start-nudge";
+    p.appendChild(document.createTextNode(NUDGE.text + " "));
+    var link = document.createElement("a");
+    link.href = NUDGE.href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    for (var i = 0; i < NUDGE.attrs.length; i++) { link.setAttribute(NUDGE.attrs[i][0], NUDGE.attrs[i][1]); }
+    link.appendChild(document.createTextNode(NUDGE.link));
+    var note = document.createElement("span");
+    note.className = "sr-only";
+    note.textContent = " (opens in a new tab)";
+    link.appendChild(note);
+    p.appendChild(link);
+    card.appendChild(p);
+  }
+  Array.prototype.forEach.call(cards, function (card) {
+    var pre = card.querySelector("pre");
+    var attrs = COPY[card.id];
+    if (!pre || !attrs) { return; }
+    var bar = document.createElement("p");
+    bar.className = "fw-tools";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-small";
+    b.textContent = "Copy prompt";
+    for (var i = 0; i < attrs.length; i++) { b.setAttribute(attrs[i][0], attrs[i][1]); }
+    var status = document.createElement("span");
+    status.className = "fw-status";
+    status.setAttribute("role", "status");
+    function said(ok) {
+      status.textContent = ok ? "Prompt copied." : "Copy did not work here. The prompt is selected: press Ctrl+C or Cmd+C.";
+      nudge(card);
+    }
+    function select() {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    b.addEventListener("click", function () {
+      var text = pre.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { said(true); }, function () { select(); said(false); });
+        return;
+      }
+      select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      said(ok);
+    });
+    bar.appendChild(b);
+    bar.appendChild(status);
+    pre.parentNode.insertBefore(bar, pre.nextSibling);
+  });
+})();
+"""
+
+
+def start_script(cards: list[tuple[str, str | None]], book: dict, tax: Taxonomy, path: str) -> str:
+    """The script with this page's Copy attributes (checked against the taxonomy) and its nudge link."""
+    copy = {}
+    for pid, phase in cards:
+        props = {"framework": SLUG, "prompt": pid}
+        if phase:
+            props["phase"] = phase
+        copy[pid] = [list(x) for x in tax.props("prompt_copy", **props)]
+    d = book["download"]
+    nudge = {"text": d["nudge"], "link": d["nudge_link"], "href": tally(tax, path),
+             "attrs": [list(x) for x in tax.props("download_request", framework=SLUG, problem=PROBLEM)]}
+    return (START_SCRIPT.replace("COPY[", json.dumps(copy, separators=(",", ":")) + "[", 1)
+            .replace("NUDGE.", "N.").replace("var shown = false;",
+                                              "var shown = false;\n  var N = " + json.dumps(nudge) + ";", 1))
+
+
+# ---------- Pages ----------
+
+def shell(page_key: str, items: list[dict], title: str, description: str, path: str, header: str,
+          footer_line: str, tax: Taxonomy, content: str, script: str = "", noindex: bool = False) -> str:
+    here = header.replace('<a href="/start/" ', '<a href="/start/" aria-current="page" ')
+    nav = stepper(items, page_key)
+    body = bf.page_shell("start", here, content, footer_line, script)
+    body = body.replace('<main id="main">\n', f'<main id="main">\n{nav}\n', 1)
+    return bf.head(title, description, SITE + path, tax, noindex=noindex) + body
+
+
+def overview_html(book, prompts, items, plans, tax, paths, header, footer_line) -> str:
+    o = book["overview"]
+    path = "/start/"
+    who = "\n".join(f'<li class="card">\n<p>{t(w)}</p>\n</li>' for w in o["who"])
+    how = "\n".join(f"<li>{t(h)}</li>" for h in o["how"])
+    rules = "\n".join(f"<li>{t(r)}</li>" for r in o["rules"])
+    parts = [
+        head_block(o["eyebrow"], book["title"], book["subtitle"], book),
+        f'<p class="start-intro">{t(o["intro"])}</p>',
+        section("who", o["who_title"], f'<ul class="grid cols-3 start-who">\n{who}\n</ul>'),
+        section("how", o["how_title"], f'<ol class="fw-steps">\n{how}\n</ol>'),
+        start_diagrams.g1(book, current=None, links=True),
+        download_block(book, tax, path),
+        section("rules", o["rules_title"], f'<ul class="fw-rules">\n{rules}\n</ul>'),
+        help_block(o["help"], plans, tax, paths, LOCATIONS["overview"]),
+        prev_next(items, "overview"),
+    ]
+    return shell("overview", items, f"{book['title']} | Summerville Labs", book["subtitle"] + " " + o["intro"].split(". ")[0] + ".",
+                 path, header, footer_line, tax, "\n\n".join(parts))
+
+
+def phase_html(ph, book, prompts, items, plans, tax, paths, header, footer_line) -> str:
+    path = f"/start/{ph['slug']}/"
+    loc = LOCATIONS["phase"]
+    eyebrow = f"PHASE {ph['n']} · DAYS {ph['days'][0]} TO {ph['days'][1]}"
+    do = "\n".join(f"<li>{t(x)}</li>" for x in ph["do"])
+    ev = "\n".join(f"<li>{t(x)}</li>" for x in ph["gate"]["evidence"])
+    one = (
+        '<ul class="grid cols-2 start-one">\n'
+        f'<li class="card">\n<h3>Who\'s involved</h3>\n<p>{t(ph["who"])}</p>\n</li>\n'
+        f'<li class="card">\n<h3>What you do</h3>\n<ol>\n{do}\n</ol>\n</li>\n'
+        f'<li class="card">\n<h3>What you produce</h3>\n<p>{t(ph["produce"])}</p>\n</li>\n'
+        f'<li class="card start-gate">\n<h3>The gate</h3>\n<p class="gate-name">{t(ph["gate_name"])}</p>\n'
+        f'<p class="gate-q">{t(ph["gate"]["question"])}</p>\n<p class="gate-ev">Evidence:</p>\n<ul>\n{ev}\n</ul>\n</li>\n'
+        "</ul>"
+    )
+    cards = [prompt_card(prompts[int(pid[1:]) - 1], ph["slug"]) for pid in ph["prompts"]]
+    mistakes = "\n".join(f"<li>{t(x)}</li>" for x in ph["mistakes"])
+    deeper = "\n".join(
+        f'<details class="start-deeper">\n<summary>{t(d["title"])}</summary>\n<div class="start-deeper-body">\n'
+        f"{deeper_body(d)}\n</div>\n</details>" for d in ph["deeper"]
+    )
+    related = "\n".join(
+        f"<li>{framework_link(tax, paths, r['framework'], r['label'], loc, r.get('fragment', ''))}</li>"
+        for r in ph["related"]
+    )
+    parts = [
+        head_block(eyebrow, ph["name"], ph["purpose"], book, "\n" + start_diagrams.g1(book, current=ph["slug"])),
+        section("one-page", "On one page", one),
+        '<section class="start-block start-diagrams" id="diagrams" aria-label="Diagrams">\n'
+        + "\n".join(start_diagrams.get(k) for k in ph["diagrams"]) + "\n</section>",
+        section("prompts", "Prompts for this phase", '<div class="prompt-cards">\n' + "\n".join(cards) + "\n</div>"),
+        download_block(book, tax, path),
+        section("mistakes", "Common mistakes", f'<ul class="fw-rules">\n{mistakes}\n</ul>'),
+        section("deeper", "Go deeper", deeper),
+        section("related", "Related free frameworks", f'<ul class="start-related">\n{related}\n</ul>'),
+        help_block(ph["help"], plans, tax, paths, loc),
+        prev_next(items, ph["slug"]),
+    ]
+    script = start_script([(pid, ph["slug"]) for pid in ph["prompts"]], book, tax, path)
+    title = f"Phase {ph['n']}: {ph['name']} | {book['name']}"
+    return shell(ph["slug"], items, title, ph["purpose"], path, header, footer_line, tax, "\n\n".join(parts), script)
+
+
+def prompts_html(book, prompts, items, tax, header, footer_line) -> str:
+    path = "/start/prompts/"
+    pp = book["prompts_page"]
+    tips = "\n".join(f"<li>{t(x)}</li>" for x in pp["tips"])
+    groups, used = [], []
+    for ph in book["phases"]:
+        mine = [p for p in prompts if p["phases"] and p["phases"][0] == ph["slug"] and p["phase_label"] != "All phases"]
+        if not mine:
+            continue
+        cards = "\n".join(prompt_card(p, ph["slug"]) for p in mine)
+        used += [(p["id"], ph["slug"]) for p in mine]
+        groups.append(section(f"phase-{ph['n']}", f"Phase {ph['n']} · {ph['name']}",
+                              f'<div class="prompt-cards">\n{cards}\n</div>'))
+    rest = [p for p in prompts if p["id"] not in {u[0] for u in used}]
+    for label in ("All phases", "Toolkit"):
+        mine = [p for p in rest if p["phase_label"] == label]
+        if mine:
+            groups.append(section(re.sub(r"\W+", "-", label.lower()), label,
+                                  '<div class="prompt-cards">\n' + "\n".join(prompt_card(p, None) for p in mine) + "\n</div>"))
+            used += [(p["id"], None) for p in mine]
+    parts = [
+        head_block(book["name"].upper(), "Prompt library", pp["intro"], book),
+        section("tips", pp["tips_title"], f'<ol class="fw-steps">\n{tips}\n</ol>'),
+        *groups,
+        download_block(book, tax, path),
+        prev_next(items, "prompts"),
+    ]
+    script = start_script(used, book, tax, path)
+    return shell("prompts", items, f"Prompt library | {book['name']}",
+                 "All 16 prompts of the free AI Launch Playbook, grouped by phase, ready to paste into Claude or another AI assistant.",
+                 path, header, footer_line, tax, "\n\n".join(parts), script)
+
+
+def toolkit_inner(book: dict, prompts: list[dict], tax: Taxonomy | None, paths: dict[str, str],
+                  location: str, print_view: bool = False) -> list[str]:
+    k = book["toolkit"]
+    r = k["readiness"]
+    rows = "\n".join(
+        f'<tr><th scope="row">{t(a_)}</th><td>{t(one)}</td><td>{t(three)}</td><td>{t(five)}</td></tr>'
+        for a_, one, three, five in r["rows"]
+    )
+    table = (
+        f'<div class="table-scroll" tabindex="0" role="region" aria-label="{a(r["title"])}">\n<table class="start-table">\n'
+        "<thead><tr><th scope=\"col\">Area</th><th scope=\"col\">1</th><th scope=\"col\">3</th><th scope=\"col\">5</th></tr></thead>\n"
+        f"<tbody>\n{rows}\n</tbody>\n</table>\n</div>"
+    )
+    hl = "h3" if print_view else "h2"
+    parts = [f'<section class="start-block start-score" id="readiness" aria-labelledby="readiness-title">\n'
+             f'<{hl} id="readiness-title">{t(r["title"])} <span class="tag-phase">{t(r["phase"])}</span></{hl}>\n'
+             f'<p>{t(r["line"])}</p>\n{table}\n</section>']
+    for sc in k["scorecards"]:
+        sid = re.sub(r"\W+", "-", sc["title"].lower()).strip("-")
+        parts.append(f'<section class="start-block start-score" id="{sid}" aria-labelledby="{sid}-title">\n'
+                     f'<{hl} id="{sid}-title">{t(sc["title"])} <span class="tag-phase">{t(sc["phase"])}</span></{hl}>\n'
+                     f'<p>{t(sc["text"])}</p>\n</section>')
+    if not print_view:
+        parts.append(section("p16-card", "Prompt 16", prompt_card(prompts[15], None)))
+    dl = lambda pairs: '<dl class="start-dl">\n' + "\n".join(  # noqa: E731
+        f"<div><dt>{t(x)}</dt><dd>{t(y)}</dd></div>" for x, y in pairs) + "\n</dl>"
+    rules = []
+    for rule in k["rules"]:
+        text = t(rule["text"])
+        if rule.get("link") and not print_view:
+            if rule.get("framework"):
+                link = framework_link(tax, paths, rule["framework"], rule["link"], location)
+            else:
+                link = (f'<a href="{a(rule["href"])}"{NEW_TAB}{tax.attrs("outbound_click", target="reference")}>'
+                        f'{t(rule["link"])}{NEW_TAB_NOTE}</a>')
+            text = text.replace(t(rule["link"]), link, 1)
+        elif rule.get("link"):
+            url = SITE + paths[rule["framework"]] if rule.get("framework") else rule["href"]
+            text += f' <span class="pp-url">{t(url)}</span>'
+        rules.append(f"<li>{text}</li>")
+    for sid, title, inner in (
+        ("templates", k["templates_title"], dl(k["templates"])),
+        ("glossary", k["glossary_title"], dl(k["glossary"])),
+        ("rules", f'{k["rules_title"]} · {k["rules_asof"]}', '<ul class="fw-rules">\n' + "\n".join(rules) + "\n</ul>"),
+    ):
+        parts.append(f'<section class="start-block" id="{sid}" aria-labelledby="{sid}-title">\n'
+                     f'<{hl} id="{sid}-title">{t(title)}</{hl}>\n{inner}\n</section>')
+    return parts
+
+
+def toolkit_html(book, prompts, items, tax, paths, header, footer_line) -> str:
+    path = "/start/toolkit/"
+    k = book["toolkit"]
+    parts = [
+        head_block(book["name"].upper(), "Toolkit", k["intro"], book),
+        *toolkit_inner(book, prompts, tax, paths, LOCATIONS["toolkit"]),
+        download_block(book, tax, path),
+        prev_next(items, "toolkit"),
+    ]
+    script = start_script([("p16", None)], book, tax, path)
+    return shell("toolkit", items, f"Toolkit | {book['name']}",
+                 "Scorecards, templates, a glossary, and the rules that may apply, to use with the free AI Launch Playbook.",
+                 path, header, footer_line, tax, "\n\n".join(parts), script)
+
+
+# ---------- The print view (the PDF's source) ----------
+
+def plans_table(plans: dict) -> str:
+    rows = []
+    for p in plans["plans"]:
+        price = p["price"] + (f" {p['price_suffix']}" if p.get("price_suffix") else "")
+        rows.append(f'<tr><th scope="row">{t(p["name"])}</th><td>{t(p["format"])}</td><td>{t(price)}</td>'
+                    f'<td>{t(p["outcome"])}</td></tr>')
+    return ('<table class="start-table pp-plans">\n<thead><tr><th scope="col">Plan</th><th scope="col">Format</th>'
+            '<th scope="col">Price</th><th scope="col">Outcome</th></tr></thead>\n<tbody>\n'
+            + "\n".join(rows) + "\n</tbody>\n</table>")
+
+
+def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> str:
+    path = "/start/print/"
+    o = book["overview"]
+    toc = [("pp-overview", book["title"])]
+    toc += [(f"pp-{ph['slug']}", f"Phase {ph['n']}: {ph['name']}") for ph in book["phases"]]
+    toc += [("pp-toolkit", "Toolkit"), ("pp-prompts", "All 16 prompts"), ("pp-help", o["help"]["heading"])]
+    toc_html = "\n".join(f'<li><a href="#{sid}"><span class="toc-label">{t(label)}</span>'
+                         f'<span class="toc-page" data-for="{sid}"></span></a></li>' for sid, label in toc)
+    parts = [
+        '<section class="pp-title" aria-labelledby="pp-h1">\n'
+        f'<p class="eyebrow">{t(book["nav_label"])}</p>\n<h1 id="pp-h1">{t(book["name"])}</h1>\n'
+        f'<p class="lede">{t(book["subtitle"])}</p>\n<p class="pp-credit">{t(book["print_credit"])}</p>\n'
+        f'<p class="start-updated">{t(book["updated"])}</p>\n</section>',
+        f'<nav class="pp-toc" aria-labelledby="pp-toc-title">\n<h2 id="pp-toc-title">Contents</h2>\n<ol>\n{toc_html}\n</ol>\n</nav>',
+    ]
+    who = "\n".join(f"<li>{t(w)}</li>" for w in o["who"])
+    how = "\n".join(f"<li>{t(h)}</li>" for h in o["how"])
+    rules = "\n".join(f"<li>{t(r)}</li>" for r in o["rules"])
+    parts.append(
+        '<section class="pp-sec" id="pp-overview" aria-labelledby="pp-overview-title">\n'
+        f'<p class="eyebrow">{t(o["eyebrow"])}</p>\n<h2 id="pp-overview-title">{t(book["title"])}</h2>\n'
+        f'<p class="lede">{t(book["subtitle"])}</p>\n<p>{t(o["intro"])}</p>\n'
+        f'<h3>{t(o["who_title"])}</h3>\n<ul>\n{who}\n</ul>\n<h3>{t(o["how_title"])}</h3>\n<ol>\n{how}\n</ol>\n'
+        f'{start_diagrams.g1(book, current=None, links=False)}\n'
+        f'<h3>{t(o["rules_title"])}</h3>\n<ul>\n{rules}\n</ul>\n</section>'
+    )
+    for ph in book["phases"]:
+        do = "\n".join(f"<li>{t(x)}</li>" for x in ph["do"])
+        ev = "\n".join(f"<li>{t(x)}</li>" for x in ph["gate"]["evidence"])
+        mistakes = "\n".join(f"<li>{t(x)}</li>" for x in ph["mistakes"])
+        deeper = "\n".join(f'<div class="pp-deeper">\n<h4>{t(d["title"])}</h4>\n{deeper_body(d)}\n</div>' for d in ph["deeper"])
+        plist = "\n".join(f"<li>P{prompts[int(pid[1:]) - 1]['number']:02d} · {t(prompts[int(pid[1:]) - 1]['title'])}</li>"
+                          for pid in ph["prompts"])
+        related = "\n".join(f'<li>{t(r["label"])}: <span class="pp-url">{t(SITE + paths[r["framework"]] + r.get("fragment", ""))}</span></li>'
+                            for r in ph["related"])
+        sid = f"pp-{ph['slug']}"
+        parts.append(
+            f'<section class="pp-sec" id="{sid}" aria-labelledby="{sid}-title">\n'
+            f'<p class="eyebrow">PHASE {ph["n"]} · DAYS {ph["days"][0]} TO {ph["days"][1]}</p>\n'
+            f'<h2 id="{sid}-title">{t(ph["name"])}</h2>\n<p class="lede">{t(ph["purpose"])}</p>\n'
+            '<div class="pp-one">\n'
+            f'<div class="pp-card">\n<h3>Who\'s involved</h3>\n<p>{t(ph["who"])}</p>\n</div>\n'
+            f'<div class="pp-card">\n<h3>What you do</h3>\n<ol>\n{do}\n</ol>\n</div>\n'
+            f'<div class="pp-card">\n<h3>What you produce</h3>\n<p>{t(ph["produce"])}</p>\n</div>\n'
+            f'<div class="pp-card">\n<h3>The gate</h3>\n<p class="gate-name">{t(ph["gate_name"])}</p>\n'
+            f'<p class="gate-q">{t(ph["gate"]["question"])}</p>\n<p class="gate-ev">Evidence:</p>\n<ul>\n{ev}\n</ul>\n</div>\n'
+            "</div>\n"
+            + "\n".join(start_diagrams.get(k) for k in ph["diagrams"]) + "\n"
+            f'<h3>Prompts for this phase</h3>\n<ul>\n{plist}\n</ul>\n'
+            f'<h3>Common mistakes</h3>\n<ul>\n{mistakes}\n</ul>\n'
+            f'<h3>Go deeper</h3>\n{deeper}\n'
+            f'<h3>Related free frameworks</h3>\n<ul>\n{related}\n</ul>\n</section>'
+        )
+    parts.append(
+        '<section class="pp-sec" id="pp-toolkit" aria-labelledby="pp-toolkit-title">\n'
+        f'<h2 id="pp-toolkit-title">Toolkit</h2>\n<p class="lede">{t(book["toolkit"]["intro"])}</p>\n'
+        + "\n".join(toolkit_inner(book, prompts, None, paths, "", print_view=True)) + "\n</section>"
+    )
+    parts.append(
+        '<section class="pp-sec" id="pp-prompts" aria-labelledby="pp-prompts-title">\n'
+        f'<h2 id="pp-prompts-title">All 16 prompts</h2>\n<p class="lede">{t(book["prompts_page"]["intro"])}</p>\n'
+        f'<h3>{t(book["prompts_page"]["tips_title"])}</h3>\n<ol>\n'
+        + "\n".join(f"<li>{t(x)}</li>" for x in book["prompts_page"]["tips"]) + "\n</ol>\n"
+        + "\n".join(prompt_card(p, None, level=3, print_view=True) for p in prompts) + "\n</section>"
+    )
+    parts.append(
+        '<section class="pp-sec pp-close" id="pp-help" aria-labelledby="pp-help-title">\n'
+        f'<h2 id="pp-help-title">{t(o["help"]["heading"])}</h2>\n<p class="lede">{t(o["help"]["line"])}</p>\n'
+        f"{plans_table(plans)}\n"
+        f'<p class="pp-book">Book a 30-minute call: <span class="pp-url">{t(tax.calcom)}</span></p>\n'
+        f'<p class="fw-license">{bf.license_html(tax)}</p>\n'
+        f'<p class="pp-source">The playbook online: <span class="pp-url">{t(SITE)}/start/</span></p>\n</section>'
+    )
+    return shell("print", items, f"{book['name']} (print view) | Summerville Labs",
+                 f"{book['name']} on one page, for printing and the PDF.", path, header, footer_line, tax,
+                 "\n\n".join(parts), noindex=True)
+
+
+# ---------- The prompt pack ----------
+
+def prompt_pack(book: dict, prompts: list[dict], tax: Taxonomy) -> str:
+    lines = [f"# {book['name']}: the 16 prompts", "", f"{book['subtitle']}", "",
+             book["prompts_page"]["intro"], ""]
+    for p in prompts:
+        lines += [f"## P{p['number']:02d} · {p['title']}", "", f"Phase: {p['phase_label']}", "",
+                  f"When to use it: {p['when']}", "", f"What you'll get: {p['get']}", "",
+                  "```text", p["prompt"], "```", ""]
+    lines += ["---", "", bf.LICENSE_TEXT, "", f"Source: {SITE}/start/prompts/", ""]
+    return "\n".join(lines)
+
+
+# ---------- Build ----------
+
+def build(header: str, footer_line: str, tax: Taxonomy, paths: dict[str, str], plans: dict) -> dict[str, str]:
+    """Every HTML and Markdown output of the playbook (the PDF is rendered separately)."""
+    book, prompts = load()
+    items = pages(book)
+    out = {"start/index.html": overview_html(book, prompts, items, plans, tax, paths, header, footer_line)}
+    for ph in book["phases"]:
+        out[rel_of(f"/start/{ph['slug']}/")] = phase_html(ph, book, prompts, items, plans, tax, paths, header, footer_line)
+    out["start/prompts/index.html"] = prompts_html(book, prompts, items, tax, header, footer_line)
+    out["start/toolkit/index.html"] = toolkit_html(book, prompts, items, tax, paths, header, footer_line)
+    out[PRINT_FILE] = print_html(book, prompts, items, plans, tax, paths, header, footer_line)
+    out[PACK_FILE] = prompt_pack(book, prompts, tax)
+    return out
+
+
+# ---------- The PDF ----------
+
+FOOTER = ('<div style="width:100%;font-family:Arial,sans-serif;font-size:8px;color:#4b5563;padding:0 16mm;'
+          'display:flex;justify-content:space-between;"><span>The AI Launch Playbook · summervillelabs.com/start/</span>'
+          '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>')
+
+
+def render_pdf(site_root: Path, out_pdf: Path) -> None:
+    """Render start/print/ from site_root into out_pdf. Two passes: the first finds the page each
+    section starts on, the second writes those numbers into the table of contents."""
+    import functools
+    import http.server
+    import socketserver
+    import threading
+
+    from playwright.sync_api import sync_playwright
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):  # noqa: D401
+            pass
+
+    srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(site_root)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{srv.server_address[1]}/start/print/"
+    opts = dict(format="Letter", print_background=True, display_header_footer=True,
+                header_template="<span></span>", footer_template=FOOTER,
+                margin={"top": "16mm", "bottom": "18mm", "left": "16mm", "right": "16mm"})
+    try:
+        with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
+            browser = p.chromium.launch()
+            page = browser.new_page()
+            # Only this server: the Umami tag and anything else outside it is not loaded.
+            page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(url.split("/start/")[0]) else r.abort())
+            page.goto(url, wait_until="load")
+            page.emulate_media(media="print")
+            ids = page.eval_on_selector_all(".toc-page", "els => els.map(e => e.dataset.for)")
+            first = Path(tmp) / "first.pdf"
+            page.pdf(path=str(first), **opts)
+            numbers = section_pages(first, page.eval_on_selector_all(
+                ".pp-sec", "els => els.map(e => [e.id, e.querySelector('h2').textContent])"))
+            page.evaluate("nums => document.querySelectorAll('.toc-page').forEach(e => { e.textContent = nums[e.dataset.for] || ''; })",
+                          {k: str(v) for k, v in numbers.items()})
+            missing = [i for i in ids if i not in numbers]
+            if missing:
+                raise SystemExit(f"PDF: no page found for {missing}")
+            page.pdf(path=str(out_pdf), **opts)
+            browser.close()
+    finally:
+        srv.shutdown()
+
+
+def pdf_pages(pdf: Path) -> int:
+    info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, check=True).stdout
+    return int(re.search(r"Pages:\s+(\d+)", info).group(1))
+
+
+def pdf_text(pdf: Path) -> str:
+    return subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+
+
+def section_pages(pdf: Path, sections: list[list[str]]) -> dict[str, int]:
+    """The page each section starts on. Each section opens a new page, in order, after the title page and
+    the contents: the first later page whose first six lines hold the section's heading."""
+    pages_ = pdf_text(pdf).split("\f")
+    out, after = {}, 2
+    for sid, heading in sections:
+        for n in range(after + 1, len(pages_) + 1):
+            top = [x.strip() for x in pages_[n - 1].splitlines() if x.strip()][:6]
+            if heading.strip() in top:
+                out[sid] = after = n
+                break
+    return out
+
+
+def check_pdf() -> list[str]:
+    """Render the PDF from the committed site and compare it with the committed PDF."""
+    committed = ROOT / PDF_FILE
+    if not committed.exists():
+        return [f"missing: {PDF_FILE}"]
+    with tempfile.TemporaryDirectory() as tmp:
+        fresh = Path(tmp) / "fresh.pdf"
+        render_pdf(ROOT, fresh)
+        problems = []
+        if pdf_pages(fresh) != pdf_pages(committed):
+            problems.append(f"differs: {PDF_FILE} has {pdf_pages(committed)} pages, a fresh render {pdf_pages(fresh)}")
+        if pdf_text(fresh) != pdf_text(committed):
+            problems.append(f"differs: {PDF_FILE} text (pdftotext) differs from a fresh render")
+        return problems
+
+
+def main(argv: list[str]) -> int:
+    if "--pdf" in argv:
+        render_pdf(ROOT, ROOT / PDF_FILE)
+        print(f"wrote {PDF_FILE}: {pdf_pages(ROOT / PDF_FILE)} pages, {(ROOT / PDF_FILE).stat().st_size} bytes")
+        return 0
+    if "--check" in argv:
+        status = bf.check(bf.build())
+        problems = check_pdf()
+        for p in problems:
+            print(p)
+        print(f"{PDF_FILE}: " + ("FAIL" if problems else f"OK, {pdf_pages(ROOT / PDF_FILE)} pages, text matches a fresh render"))
+        return 1 if status or problems else 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

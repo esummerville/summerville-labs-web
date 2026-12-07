@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt library | The AI Launch Playbook</title>
+<meta name="description" content="All 16 prompts of the free AI Launch Playbook, grouped by phase, ready to paste into Claude or another AI assistant.">
+<meta name="author" content="Evan Summerville">
+<meta name="theme-color" content="#0a111e">
+<link rel="canonical" href="https://summervillelabs.com/start/prompts/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Summerville Labs">
+<meta property="og:title" content="Prompt library | The AI Launch Playbook">
+<meta property="og:description" content="All 16 prompts of the free AI Launch Playbook, grouped by phase, ready to paste into Claude or another AI assistant.">
+<meta property="og:url" content="https://summervillelabs.com/start/prompts/">
+<meta property="og:image" content="https://summervillelabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prompt library | The AI Launch Playbook">
+<meta name="twitter:description" content="All 16 prompts of the free AI Launch Playbook, grouped by phase, ready to paste into Claude or another AI assistant.">
+<meta name="twitter:image" content="https://summervillelabs.com/og.png">
+<meta name="twitter:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
+<link rel="stylesheet" href="/style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b8c263b6-3905-41fb-ad2a-570bc6dd49e2" data-domains="summervillelabs.com"></script>
+</head>
+<body class="landing fw start">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+<div class="wrap">
+<a class="wordmark" href="/">SUMMERVILLE LABS</a>
+<nav class="nav-desktop" aria-label="Sections">
+<ul>
+<li><a href="/#problems">Solutions</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/frameworks/">Frameworks</a></li>
+<li><a href="/about/" data-umami-event="cta_click" data-umami-event-location="nav" data-umami-event-target="about">About</a></li>
+<li><a href="/#faq">FAQ</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+</nav>
+<a class="btn btn-primary btn-small header-cta" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="nav">Start a conversation<span class="sr-only"> (opens in a new tab)</span></a>
+<details class="nav-mobile">
+<summary>Menu</summary>
+<nav class="panel" aria-label="Sections">
+<ul>
+<li><a href="/#problems">Solutions</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/frameworks/">Frameworks</a></li>
+<li><a href="/about/" data-umami-event="cta_click" data-umami-event-location="nav" data-umami-event-target="about">About</a></li>
+<li><a href="/#faq">FAQ</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<a class="btn btn-primary btn-small" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="nav">Start a conversation<span class="sr-only"> (opens in a new tab)</span></a>
+</nav>
+</details>
+</div>
+</header>
+
+<main id="main">
+<nav class="stepper" aria-label="Playbook sections">
+<div class="wrap">
+<ol>
+<li><a href="/start/">Overview</a></li>
+<li><a href="/start/get-ready/"><span class="step-n">0</span> Get ready</a></li>
+<li><a href="/start/pick-the-problem/"><span class="step-n">1</span> Pick the problem</a></li>
+<li><a href="/start/make-it-safe/"><span class="step-n">2</span> Make it safe</a></li>
+<li><a href="/start/prove-it-small/"><span class="step-n">3</span> Prove it small</a></li>
+<li><a href="/start/launch-and-decide/"><span class="step-n">4</span> Launch and decide</a></li>
+<li><a href="/start/prompts/" aria-current="page">Prompts</a></li>
+<li><a href="/start/toolkit/">Toolkit</a></li>
+</ol>
+</div>
+</nav>
+<div class="wrap fw-wrap">
+<div class="fw-head start-head" id="top">
+<p class="eyebrow">THE AI LAUNCH PLAYBOOK</p>
+<h1>Prompt library</h1>
+<p class="lede">Paste any prompt into Claude or another AI assistant and fill in the [brackets]. Each prompt asks the assistant to check with you before it assumes, so expect a few questions. Don't paste confidential or regulated data unless your company has approved the tool for it.</p>
+<p class="start-updated">Last updated: December 2026</p>
+</div>
+
+<section class="fw-block start-block" id="tips" aria-labelledby="tips-title">
+<h2 id="tips-title">Tips for better answers</h2>
+<ol class="fw-steps">
+<li>Decide what a good answer looks like before you start.</li>
+<li>Give context the assistant can't know: your company, audience, and limits.</li>
+<li>Include an example when the format matters.</li>
+<li>Break big jobs into steps and feed each answer into the next.</li>
+<li>When an answer is off, change one thing and try again.</li>
+</ol>
+</section>
+
+<section class="fw-block start-block" id="phase-0" aria-labelledby="phase-0-title">
+<h2 id="phase-0-title">Phase 0 · Get ready</h2>
+<div class="prompt-cards">
+<article class="card prompt-card" id="p01" data-prompt="p01" data-phase="get-ready">
+<h3 class="prompt-title"><span class="prompt-num">P01</span> Explain AI options to your team</h3>
+<p class="prompt-phase">Phase 0</p>
+<p class="prompt-when"><strong>When to use it:</strong> before your team session, or when people mean different things by "AI".</p>
+<pre class="fw-prompt prompt-text">You are a practical advisor helping a business leader explain AI to their team in plain language.
+&lt;context&gt;
+Company: [size, industry, what you sell]
+Audience: [for example, my sales team of 12]
+What they do day to day: [a few examples]
+&lt;/context&gt;
+&lt;task&gt;
+Write a one-page explainer covering four kinds of AI solutions: rules or simple automation, predictive models, generative assistants, and agents. For each, give what it does, two examples from this team's work, what it needs to work, and its main risk. Add "When not to use AI" with three examples from their work where a simple rule or process fix is better. End with five questions to ask before trying any AI tool.
+&lt;/task&gt;
+&lt;rules&gt;
+- Plain language. Define any technical term in one line.
+- Under 500 words, with headings.
+- If something important is missing, ask me up to three questions first.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a one-page explainer written for your team.</p>
+</article>
+<article class="card prompt-card" id="p02" data-prompt="p02" data-phase="get-ready">
+<h3 class="prompt-title"><span class="prompt-num">P02</span> Find out what's in use, then build a tool list</h3>
+<p class="prompt-phase">Phase 0</p>
+<p class="prompt-when"><strong>When to use it:</strong> in your first week, before you write any policy.</p>
+<pre class="fw-prompt prompt-text">You are helping me learn which AI tools people at my company already use, without blaming anyone, and turn that into a tool list.
+&lt;context&gt;
+Company: [size, industry]
+Software we already approve: [for example, our email and office suite, CRM]
+Data we must protect: [for example, customer data, health or payment information]
+&lt;/context&gt;
+&lt;task&gt;
+Step 1: Write an anonymous survey of eight questions at most. Ask which AI tools people use, for which tasks, what kinds of data they put in, what has worked, and what they wish they could use. Keep the tone curious.
+Step 2: When I paste the results, build a table with these columns: Tool, Status (Approved, Blocked, Under review), Data allowed, Conditions, Reason, Review date. Add a three-step process for requesting a new tool, including who answers and how fast.
+&lt;/task&gt;
+&lt;rules&gt;
+- Do Step 1 now. Wait for my results before Step 2.
+- Flag any tool whose data handling you're unsure of, and tell me what to check.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a short survey, then a tool list and request process.</p>
+</article>
+<article class="card prompt-card" id="p03" data-prompt="p03" data-phase="get-ready">
+<h3 class="prompt-title"><span class="prompt-num">P03</span> Draft a one-page AI use policy</h3>
+<p class="prompt-phase">Phase 0</p>
+<p class="prompt-when"><strong>When to use it:</strong> once you know what's in use and which data you must protect.</p>
+<pre class="fw-prompt prompt-text">You are helping me draft a one-page AI use policy that people will actually read.
+&lt;context&gt;
+Company: [size, industry, where we operate]
+Data classes: [Public, Internal, Confidential, Regulated, with examples]
+Approved tools: [list, or "see our tool list"]
+Who answers questions: [name or role]
+&lt;/context&gt;
+&lt;task&gt;
+Draft a one-page policy with these sections: why we use AI; what's encouraged; data that never goes into AI tools; checking AI output before you rely on it; saying when AI drafted something for customers; how to request a new tool; who to ask. Then list anything that needs legal or compliance review.
+&lt;/task&gt;
+&lt;rules&gt;
+- Plain language, under 450 words.
+- Encourage safe use instead of listing threats.
+- Mark it at the top as a draft for review, not legal advice.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a plain-language policy and a list of points for legal review.</p>
+</article>
+</div>
+</section>
+
+<section class="fw-block start-block" id="phase-1" aria-labelledby="phase-1-title">
+<h2 id="phase-1-title">Phase 1 · Pick the problem</h2>
+<div class="prompt-cards">
+<article class="card prompt-card" id="p04" data-prompt="p04" data-phase="pick-the-problem">
+<h3 class="prompt-title"><span class="prompt-num">P04</span> Map a workflow</h3>
+<p class="prompt-phase">Phase 1</p>
+<p class="prompt-when"><strong>When to use it:</strong> in your discovery session, one workflow at a time.</p>
+<pre class="fw-prompt prompt-text">You are an operations analyst helping me map a workflow to see where AI could help.
+&lt;context&gt;
+Workflow: [describe it from start to finish]
+Volume: [for example, 200 quotes a month]
+People involved: [roles]
+Systems used: [tools, and where the data lives]
+What hurts: [delays, errors, rework, boredom]
+&lt;/context&gt;
+&lt;task&gt;
+Break the workflow into five to ten steps. For each step, list who does it, roughly how long it takes, its inputs and outputs, the systems involved, and the pain. Tag each step:
+- Human: needs empathy, judgment on a single case, or a relationship.
+- Shared: AI drafts or flags, a person decides.
+- AI candidate: high volume, repeatable, or pattern-based.
+Show it as a table. Then name the top three AI candidate steps and why.
+&lt;/task&gt;
+&lt;rules&gt;
+- Ask me up to five questions first if the workflow is unclear.
+- List your assumptions.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a step-by-step map with each step tagged.</p>
+</article>
+<article class="card prompt-card" id="p05" data-prompt="p05" data-phase="pick-the-problem">
+<h3 class="prompt-title"><span class="prompt-num">P05</span> Rules or AI? Pick the right tool</h3>
+<p class="prompt-phase">Phase 1</p>
+<p class="prompt-when"><strong>When to use it:</strong> for each AI candidate step from P04.</p>
+<pre class="fw-prompt prompt-text">You are helping me choose the simplest tool that will do each job.
+&lt;context&gt;
+Steps to check: [paste the AI candidate steps]
+Data available: [the records or documents that exist]
+&lt;/context&gt;
+&lt;task&gt;
+For each step, ask these questions in order and stop at the first yes:
+1. Can the right answer be written down in advance, and will it stay true? Then use rules or simple automation.
+2. Does it predict a number, label, or ranking from past records? Then use a predictive model.
+3. Does it read, write, or summarize text? Then use a generative assistant.
+4. Must it act in other systems without a person approving each step? Then it needs an agent. Explain why nothing simpler will do.
+Give a table: Step, Solution type, Why, Data needed, What would change your answer.
+&lt;/task&gt;
+&lt;rules&gt;
+- When it's close, choose the simpler option.
+- Say so plainly if a step doesn't need AI.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> the simplest tool for each step, with the reason.</p>
+</article>
+<article class="card prompt-card" id="p06" data-prompt="p06" data-phase="pick-the-problem">
+<h3 class="prompt-title"><span class="prompt-num">P06</span> Write the use case brief</h3>
+<p class="prompt-phase">Phase 1</p>
+<p class="prompt-when"><strong>When to use it:</strong> once you've picked a candidate.</p>
+<pre class="fw-prompt prompt-text">You are helping me write a one-page use case brief that a busy executive can approve or reject.
+&lt;context&gt;
+The problem: [describe it]
+Who it affects: [teams, customers]
+How we measure it today: [or "we don't yet"]
+Limits: [budget range, deadline, data limits]
+&lt;/context&gt;
+&lt;task&gt;
+Draft the brief:
+1. Outcome: one sentence with no technology in it.
+2. What the AI does.
+3. How the work changes.
+4. The main business measure, how we'll record a baseline (measure today's process the same way for two to four weeks), and the target.
+5. Two measures that must not get worse.
+6. Stop criteria: the result and date that would make us stop.
+7. Owner, users, and the data needed.
+8. Top three risks.
+9. The first 30 days.
+&lt;/task&gt;
+&lt;rules&gt;
+- Push back if my outcome is vague or my target can't be measured.
+- Ask me up to five questions first if anything important is missing.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a one-page brief your sponsor can approve.</p>
+</article>
+<article class="card prompt-card" id="p07" data-prompt="p07" data-phase="pick-the-problem">
+<h3 class="prompt-title"><span class="prompt-num">P07</span> Score and rank your use cases</h3>
+<p class="prompt-phase">Phase 1</p>
+<p class="prompt-when"><strong>When to use it:</strong> when you have three or more candidates.</p>
+<pre class="fw-prompt prompt-text">You are a skeptical advisor helping me rank AI use cases. Don't flatter the ideas.
+&lt;context&gt;
+Candidates: [paste each one with its one-line outcome]
+Our strategy this year: [one or two sentences]
+Our appetite for risk: [low, medium, or high]
+&lt;/context&gt;
+&lt;task&gt;
+Score each candidate from 1 to 5 on:
+- Value: what it earns or saves.
+- Feasibility today: the data, skills, systems, and time we have now.
+- Sustainability: whether we can run, fund, and maintain it long term.
+- Fit: whether it serves our strategy and suits our risk appetite.
+Explain each score in one line, list the assumptions I should check, rank the candidates, and recommend one. Say what would change the ranking.
+&lt;/task&gt;
+&lt;rules&gt;
+- If two candidates are close, say so instead of forcing a winner.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a ranked list with honest reasons.</p>
+</article>
+<article class="card prompt-card" id="p08" data-prompt="p08" data-phase="pick-the-problem">
+<h3 class="prompt-title"><span class="prompt-num">P08</span> Build, buy, or partner</h3>
+<p class="prompt-phase">Phase 1</p>
+<p class="prompt-when"><strong>When to use it:</strong> after you've chosen the use case.</p>
+<pre class="fw-prompt prompt-text">You are helping me decide whether to build, buy, or partner for an AI use case.
+&lt;context&gt;
+Use case brief: [paste it]
+Budget range: [amount, or "unknown"]
+Deadline: [date, or "flexible"]
+Skills in house: [who we have]
+Products we've seen: [names, or "none yet"]
+Rules that apply: [for example, health or financial data, or "none known"]
+&lt;/context&gt;
+&lt;task&gt;
+Start by saying where the advantage comes from: our own data or process, or a common capability anyone can buy. Recommend build, buy, or partner on that basis, then check whether budget, deadline, skills, available products, or regulation change the answer. Give the reasons, the main risks of each path, questions to ask vendors or partners, and what would change the decision.
+&lt;/task&gt;
+&lt;rules&gt;
+- If we lack the skills, recommend buying or partnering instead of waiting to hire.
+- For a first project, favor buying or configuring unless the advantage is clearly ours.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a recommendation with the trade-offs.</p>
+</article>
+</div>
+</section>
+
+<section class="fw-block start-block" id="phase-2" aria-labelledby="phase-2-title">
+<h2 id="phase-2-title">Phase 2 · Make it safe</h2>
+<div class="prompt-cards">
+<article class="card prompt-card" id="p09" data-prompt="p09" data-phase="make-it-safe">
+<h3 class="prompt-title"><span class="prompt-num">P09</span> Check your data</h3>
+<p class="prompt-phase">Phase 2</p>
+<p class="prompt-when"><strong>When to use it:</strong> before you commit to a design.</p>
+<pre class="fw-prompt prompt-text">You are reviewing whether our data is ready for an AI use case. Interview me, then rate it.
+&lt;context&gt;
+Use case: [one-line outcome]
+Data sources: [systems, documents, spreadsheets]
+&lt;/context&gt;
+&lt;task&gt;
+Ask me one question at a time, ten at most. Then rate each area as Ready, Needs work, or Blocker, with the evidence:
+- Complete: are the needed fields filled in?
+- Consistent: does each customer have one ID across systems?
+- Current: does it reflect how the work is done today?
+- Representative: does it cover everyone the system will serve?
+- Reachable: can the system get to it with proper access controls?
+- Owned: is one person accountable for it?
+Give a table, the fixes in order, who should own each fix, and whether to go ahead, narrow the scope, or pause.
+&lt;/task&gt;
+&lt;rules&gt;
+- Don't assume the data is fine. "Nobody knows" counts as Needs work.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a rating for each area, with fixes in order.</p>
+</article>
+<article class="card prompt-card" id="p10" data-prompt="p10" data-phase="make-it-safe">
+<h3 class="prompt-title"><span class="prompt-num">P10</span> Set the risk tier and safeguards</h3>
+<p class="prompt-phase">Phase 2</p>
+<p class="prompt-when"><strong>When to use it:</strong> before you build, and again whenever the use changes.</p>
+<pre class="fw-prompt prompt-text">You are helping me assess the risk of an AI use case and design safeguards. This is not legal advice.
+&lt;context&gt;
+Use case brief: [paste it]
+Who is affected: [employees, customers, the public]
+Data involved: [data classes, including any regulated data]
+Who acts on the output: [a person reviews it, or the system acts on its own]
+&lt;/context&gt;
+&lt;task&gt;
+Assess the worst realistic wrong outcome, whether it can be undone, how often it might happen, and who acts on the output. Then give:
+1. A risk tier (Low, Medium, High, or Critical) and the reason.
+2. Where a person must review, and the rules for escalating.
+3. Safeguards, each written as Measure, Threshold, Owner, Action.
+4. What to log.
+5. Questions for legal or compliance.
+&lt;/task&gt;
+&lt;rules&gt;
+- Anything that affects decisions about people (hiring, credit, housing, insurance, health care, education) or uses regulated data is at least High.
+- Ask me up to five questions first if needed.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a risk tier, where people review, and safeguards with owners.</p>
+</article>
+<article class="card prompt-card" id="p11" data-prompt="p11" data-phase="make-it-safe">
+<h3 class="prompt-title"><span class="prompt-num">P11</span> Vet a vendor</h3>
+<p class="prompt-phase">Phase 2</p>
+<p class="prompt-when"><strong>When to use it:</strong> before you sign anything.</p>
+<pre class="fw-prompt prompt-text">You are helping me check an AI vendor before we sign.
+&lt;context&gt;
+Vendor and product: [name]
+What we'll use it for: [use case]
+Data it will touch: [data classes]
+Industry rules that apply: [for example, health information, or "none known"]
+&lt;/context&gt;
+&lt;task&gt;
+Write up to 20 questions covering: how long they keep our data; whether they train on it, by default and by contract; security certifications (for example SOC 2 Type II or ISO/IEC 42001); where data is stored and processed; subprocessors; single sign-on and admin controls; audit logs; whether the product respects each user's existing permissions; what drives the price and whether we can cap it; how we leave and get our data deleted; protection if the output infringes someone's rights; and, if health information is involved, whether they'll sign a business associate agreement. For each question, say what a good answer and a red flag look like. When I paste their answers, score them and list the gaps.
+&lt;/task&gt;
+&lt;rules&gt;
+- Marketing pages don't count as answers. Ask for contract terms or documentation.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a questionnaire and a scoring sheet.</p>
+</article>
+<article class="card prompt-card" id="p12" data-prompt="p12" data-phase="make-it-safe">
+<h3 class="prompt-title"><span class="prompt-num">P12</span> Plan the pilot and build a test set</h3>
+<p class="prompt-phase">Phases 2 and 3</p>
+<p class="prompt-when"><strong>When to use it:</strong> once the design is settled.</p>
+<pre class="fw-prompt prompt-text">You are helping me plan a small AI pilot that gives honest results.
+&lt;context&gt;
+Use case brief: [paste it]
+Possible pilot users: [teams and roles]
+Real examples: [paste five to ten, with private details removed]
+&lt;/context&gt;
+&lt;task&gt;
+1. Draft the pilot plan: scope; a group of 5 to 20 people who represent real users, not only enthusiasts; a four-week timeline; training by role; weekly measures with pass marks; an issue log format; and exit criteria.
+2. From my examples, draft 20 starter test cases: Input, Expected answer, What counts as wrong, Difficulty. I'll swap in real cases.
+&lt;/task&gt;
+&lt;rules&gt;
+- Set pass marks before testing starts.
+- Ask me up to five questions first if needed.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a pilot plan and 20 starter test cases.</p>
+</article>
+<article class="card prompt-card" id="p13" data-prompt="p13" data-phase="make-it-safe">
+<h3 class="prompt-title"><span class="prompt-num">P13</span> Model the cost and value</h3>
+<p class="prompt-phase">Phases 2 and 3</p>
+<p class="prompt-when"><strong>When to use it:</strong> at the "Safe to build" gate, then again with real pilot numbers.</p>
+<pre class="fw-prompt prompt-text">You are a careful financial analyst helping me model the cost and value of an AI use case. Don't round in my favor.
+&lt;context&gt;
+Volume: [tasks per month]
+Time per task today: [minutes]
+Cost per hour, including overhead: [amount]
+Tool pricing: [per seat, per use, or per task]
+Review time per task with AI: [minutes, estimated]
+Other running costs: [upkeep, monitoring, the owner's time]
+&lt;/context&gt;
+&lt;task&gt;
+Build a monthly model with hours saved, review hours, rework hours, and running costs. Net value is the value of hours saved, minus review and rework time, minus running costs. Show the math. Give low, expected, and high scenarios, the payback time, and the three assumptions that move the result most.
+&lt;/task&gt;
+&lt;rules&gt;
+- Include running costs as well as setup.
+- List every assumption.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a monthly model with the math shown.</p>
+</article>
+</div>
+</section>
+
+<section class="fw-block start-block" id="phase-3" aria-labelledby="phase-3-title">
+<h2 id="phase-3-title">Phase 3 · Prove it small</h2>
+<div class="prompt-cards">
+<article class="card prompt-card" id="p14" data-prompt="p14" data-phase="prove-it-small">
+<h3 class="prompt-title"><span class="prompt-num">P14</span> Tell your team</h3>
+<p class="prompt-phase">Phases 3 and 4</p>
+<p class="prompt-when"><strong>When to use it:</strong> before the pilot starts, and again before the rollout.</p>
+<pre class="fw-prompt prompt-text">You are helping me tell my team about an AI change clearly and honestly.
+&lt;context&gt;
+What's changing: [describe it]
+Who's affected: [teams, roles]
+Dates: [pilot or rollout dates]
+What it means for roles: [what changes, what stays, or "not decided yet"]
+Where to ask questions: [person or channel]
+&lt;/context&gt;
+&lt;task&gt;
+Draft:
+1. A short announcement: what's changing, why, the dates, what stays the same, what it means for roles, and where to ask.
+2. An FAQ with eight honest questions and answers, including "Will this replace my job?".
+3. A one-page brief for champions: their role, the time they get for it, and how to raise problems.
+&lt;/task&gt;
+&lt;rules&gt;
+- Plain and specific. No hype.
+- If something isn't decided, say so and give the date it will be.
+- Don't promise results we can't stand behind.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> an announcement, an honest FAQ, and a brief for champions.</p>
+</article>
+</div>
+</section>
+
+<section class="fw-block start-block" id="all-phases" aria-labelledby="all-phases-title">
+<h2 id="all-phases-title">All phases</h2>
+<div class="prompt-cards">
+<article class="card prompt-card" id="p15" data-prompt="p15">
+<h3 class="prompt-title"><span class="prompt-num">P15</span> Run a gate review or the Day 90 decision</h3>
+<p class="prompt-phase">All phases</p>
+<p class="prompt-when"><strong>When to use it:</strong> at the end of each phase, and at Day 90.</p>
+<pre class="fw-prompt prompt-text">You are an impartial reviewer running a stage gate for an AI project.
+&lt;context&gt;
+Gate: [0 Permission to explore, 1 Worth doing, 2 Safe to build, 3 Proven in pilot, or 4 Ready to run]
+Gate evidence required: [paste it from the playbook]
+Evidence we have: [paste or describe it]
+&lt;/context&gt;
+&lt;task&gt;
+Mark each requirement Met (cite the evidence), Not met, or Unknown. Unknown counts as Not met. List each gap with a suggested owner and fix, then recommend pass or hold. At Gate 4, recommend SCALE (fund the rollout and the running cost), PAUSE (name the gap, the fix, and the date to decide again), or STOP (record why and free the budget), and draft a one-page decision memo.
+&lt;/task&gt;
+&lt;rules&gt;
+- Don't assume evidence I haven't given you.
+- Money already spent is not a reason to continue.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a gate check, the gaps, and a decision memo.</p>
+</article>
+</div>
+</section>
+
+<section class="fw-block start-block" id="toolkit" aria-labelledby="toolkit-title">
+<h2 id="toolkit-title">Toolkit</h2>
+<div class="prompt-cards">
+<article class="card prompt-card" id="p16" data-prompt="p16">
+<h3 class="prompt-title"><span class="prompt-num">P16</span> Build a scorecard</h3>
+<p class="prompt-phase">Toolkit</p>
+<p class="prompt-when"><strong>When to use it:</strong> when you set targets, and when you report progress.</p>
+<pre class="fw-prompt prompt-text">You are helping me build a scorecard that shows early and honestly whether an AI use case is working.
+&lt;context&gt;
+Use case brief: [paste it, including the main measure and target]
+Who reads the scorecard: [for example, the sponsor, monthly]
+&lt;/context&gt;
+&lt;task&gt;
+Build a scorecard with two parts:
+- Early signals: use in the real workflow, quality against the test set, escalation rate, cost per task, and milestones.
+- Results: the main business measure against its baseline, the measures that must not get worse, and any effect on cost or revenue.
+For each measure, give a definition, data source, owner, baseline, target, how often it's reviewed, and green, amber, and red thresholds. Then flag any vanity measures (logins, prompt counts, licenses bought, training hours) and replace them.
+&lt;/task&gt;
+&lt;rules&gt;
+- Budget spent so far doesn't show progress.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a scorecard with definitions, owners, and thresholds.</p>
+</article>
+</div>
+</section>
+
+<section class="start-download" id="download" aria-labelledby="download-title">
+<h2 id="download-title">Take the whole playbook with you</h2>
+<p>The PDF, all 16 prompts in one file, and every framework download. Free with one short form.</p>
+<p class="actions"><a class="btn btn-primary" href="https://tally.so/r/Gedyjk?intent=download&amp;item=ai-launch-playbook&amp;problem_area=ai-readiness&amp;page=%2Fstart%2Fprompts%2F" target="_blank" rel="noopener" data-umami-event="download_request" data-umami-event-framework="ai-launch-playbook" data-umami-event-problem="ai-readiness">Get the PDF and prompt pack<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</section>
+
+<nav class="prev-next" aria-label="Previous and next">
+<a class="pn-prev" href="/start/launch-and-decide/"><span class="pn-dir"><span class="arrow" aria-hidden="true">&larr;</span> Previous</span><span class="pn-label">Phase 4: Launch and decide</span></a>
+<a class="pn-next" href="/start/toolkit/"><span class="pn-dir">Next <span class="arrow" aria-hidden="true">&rarr;</span></span><span class="pn-label">Toolkit</span></a>
+</nav>
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<p>&copy; 2026 Summerville Labs · <a href="/privacy" data-umami-event="cta_click" data-umami-event-location="footer" data-umami-event-target="privacy">Privacy</a> · Built and operated by Evan Summerville.</p>
+</div>
+</footer>
+<script>
+/* Adds a Copy prompt button under each prompt, and after the first copy on this page a line
+   offering the free pack under that prompt. Without this script nothing is added: each prompt
+   stays on the page to select and copy. Nothing is stored. */
+(function () {
+  var cards = document.querySelectorAll(".prompt-card[data-prompt]");
+  if (!cards.length || !window.getSelection || !document.createRange) { return; }
+  var shown = false;
+  var N = {"text": "Want all 16 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fprompts%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
+  function nudge(card) {
+    if (shown) { return; }
+    shown = true;
+    var p = document.createElement("p");
+    p.className = "start-nudge";
+    p.appendChild(document.createTextNode(N.text + " "));
+    var link = document.createElement("a");
+    link.href = N.href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    for (var i = 0; i < N.attrs.length; i++) { link.setAttribute(N.attrs[i][0], N.attrs[i][1]); }
+    link.appendChild(document.createTextNode(N.link));
+    var note = document.createElement("span");
+    note.className = "sr-only";
+    note.textContent = " (opens in a new tab)";
+    link.appendChild(note);
+    p.appendChild(link);
+    card.appendChild(p);
+  }
+  Array.prototype.forEach.call(cards, function (card) {
+    var pre = card.querySelector("pre");
+    var attrs = {"p01":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p01"],["data-umami-event-phase","get-ready"]],"p02":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p02"],["data-umami-event-phase","get-ready"]],"p03":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p03"],["data-umami-event-phase","get-ready"]],"p04":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p04"],["data-umami-event-phase","pick-the-problem"]],"p05":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p05"],["data-umami-event-phase","pick-the-problem"]],"p06":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p06"],["data-umami-event-phase","pick-the-problem"]],"p07":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p07"],["data-umami-event-phase","pick-the-problem"]],"p08":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p08"],["data-umami-event-phase","pick-the-problem"]],"p09":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p09"],["data-umami-event-phase","make-it-safe"]],"p10":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p10"],["data-umami-event-phase","make-it-safe"]],"p11":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p11"],["data-umami-event-phase","make-it-safe"]],"p12":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p12"],["data-umami-event-phase","make-it-safe"]],"p13":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p13"],["data-umami-event-phase","make-it-safe"]],"p14":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p14"],["data-umami-event-phase","prove-it-small"]],"p15":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p15"]],"p16":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p16"]]}[card.id];
+    if (!pre || !attrs) { return; }
+    var bar = document.createElement("p");
+    bar.className = "fw-tools";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-small";
+    b.textContent = "Copy prompt";
+    for (var i = 0; i < attrs.length; i++) { b.setAttribute(attrs[i][0], attrs[i][1]); }
+    var status = document.createElement("span");
+    status.className = "fw-status";
+    status.setAttribute("role", "status");
+    function said(ok) {
+      status.textContent = ok ? "Prompt copied." : "Copy did not work here. The prompt is selected: press Ctrl+C or Cmd+C.";
+      nudge(card);
+    }
+    function select() {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    b.addEventListener("click", function () {
+      var text = pre.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { said(true); }, function () { select(); said(false); });
+        return;
+      }
+      select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      said(ok);
+    });
+    bar.appendChild(b);
+    bar.appendChild(status);
+    pre.parentNode.insertBefore(bar, pre.nextSibling);
+  });
+})();
+</script>
+</body>
+</html>
