@@ -6,7 +6,7 @@ Paste any prompt into Claude or another AI assistant and fill in the [brackets].
 
 ## P01 · Explain AI options to your team
 
-Phase: Phase 0
+Phase 0
 
 When to use it: before your team session, or when people mean different things by "AI".
 
@@ -31,7 +31,7 @@ Write a one-page explainer covering four kinds of AI solutions: rules or simple 
 
 ## P02 · Find out what's in use, then build a tool list
 
-Phase: Phase 0
+Phase 0
 
 When to use it: in your first week, before you write any policy.
 
@@ -56,7 +56,7 @@ Step 2: When I paste the results, build a table with these columns: Tool, Status
 
 ## P03 · Draft a one-page AI use policy
 
-Phase: Phase 0
+Phase 0
 
 When to use it: once you know what's in use and which data you must protect.
 
@@ -82,7 +82,7 @@ Draft a one-page policy with these sections: why we use AI; what's encouraged; d
 
 ## P04 · Map a workflow
 
-Phase: Phase 1
+Phase 1
 
 When to use it: in your discovery session, one workflow at a time.
 
@@ -112,7 +112,7 @@ Show it as a table. Then name the top three AI candidate steps and why.
 
 ## P05 · Rules or AI? Pick the right tool
 
-Phase: Phase 1
+Phase 1
 
 When to use it: for each AI candidate step from P04.
 
@@ -140,7 +140,7 @@ Give a table: Step, Solution type, Why, Data needed, What would change your answ
 
 ## P06 · Write the use case brief
 
-Phase: Phase 1
+Phase 1
 
 When to use it: once you've picked a candidate.
 
@@ -174,7 +174,7 @@ Draft the brief:
 
 ## P07 · Score and rank your use cases
 
-Phase: Phase 1
+Phase 1
 
 When to use it: when you have three or more candidates.
 
@@ -202,7 +202,7 @@ Explain each score in one line, list the assumptions I should check, rank the ca
 
 ## P08 · Build, buy, or partner
 
-Phase: Phase 1
+Phase 1
 
 When to use it: after you've chosen the use case.
 
@@ -229,7 +229,7 @@ Start by saying where the advantage comes from: our own data or process, or a co
 
 ## P09 · Check your data
 
-Phase: Phase 2
+Phase 2
 
 When to use it: before you commit to a design.
 
@@ -258,7 +258,7 @@ Give a table, the fixes in order, who should own each fix, and whether to go ahe
 
 ## P10 · Set the risk tier and safeguards
 
-Phase: Phase 2
+Phase 2
 
 When to use it: before you build, and again whenever the use changes.
 
@@ -288,7 +288,7 @@ Assess the worst realistic wrong outcome, whether it can be undone, how often it
 
 ## P11 · Vet a vendor
 
-Phase: Phase 2
+Phase 2
 
 When to use it: before you sign anything.
 
@@ -312,7 +312,7 @@ Write up to 20 questions covering: how long they keep our data; whether they tra
 
 ## P12 · Plan the pilot and build a test set
 
-Phase: Phases 2 and 3
+Phases 2 and 3
 
 When to use it: once the design is settled.
 
@@ -337,7 +337,7 @@ Real examples: [paste five to ten, with private details removed]
 
 ## P13 · Model the cost and value
 
-Phase: Phases 2 and 3
+Phases 2 and 3
 
 When to use it: at the "Safe to build" gate, then again with real pilot numbers.
 
@@ -364,7 +364,7 @@ Build a monthly model with hours saved, review hours, rework hours, and running 
 
 ## P14 · Tell your team
 
-Phase: Phases 3 and 4
+Phases 3 and 4
 
 When to use it: before the pilot starts, and again before the rollout.
 
@@ -394,7 +394,7 @@ Draft:
 
 ## P15 · Run a gate review or the Day 90 decision
 
-Phase: All phases
+All phases
 
 When to use it: at the end of each phase, and at Day 90.
 
@@ -418,7 +418,7 @@ Mark each requirement Met (cite the evidence), Not met, or Unknown. Unknown coun
 
 ## P16 · Build a scorecard
 
-Phase: Toolkit
+Toolkit
 
 When to use it: when you set targets, and when you report progress.
 

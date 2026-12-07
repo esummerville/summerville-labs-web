@@ -43,6 +43,19 @@ Companies of 10 to 250 people. Evan is based in Dallas-Fort Worth and works remo
 - [Companies after an acquisition](https://summervillelabs.com/for/acquirers/): PE-backed and search-fund-acquired companies in their first year after close, with systems and data still to bring together.
 - [MSPs and advisors](https://summervillelabs.com/for/partners/): partners whose clients are asking about AI. Assessments and builds delivered alongside the partner or under its name.
 
+## Start here: The AI Launch Playbook
+
+A free 90-day playbook for technical and non-technical leaders: [Launch your first AI solution](https://summervillelabs.com/start/). Five phases, each ending in a gate, each with prompts to paste into Claude or another AI assistant:
+
+- [Phase 0: Get ready](https://summervillelabs.com/start/get-ready/), days 0 to 10. Gate: Permission to explore.
+- [Phase 1: Pick the problem](https://summervillelabs.com/start/pick-the-problem/), days 10 to 30. Gate: Worth doing.
+- [Phase 2: Make it safe](https://summervillelabs.com/start/make-it-safe/), days 30 to 45. Gate: Safe to build.
+- [Phase 3: Prove it small](https://summervillelabs.com/start/prove-it-small/), days 45 to 75. Gate: Proven in pilot.
+- [Phase 4: Launch and decide](https://summervillelabs.com/start/launch-and-decide/), days 75 to 90. Gate: Ready to run.
+- [All 16 prompts](https://summervillelabs.com/start/prompts/) and the [toolkit](https://summervillelabs.com/start/toolkit/): scorecards, templates, a glossary, and the rules that may apply.
+
+The PDF and all 16 prompts in one file are free after one short form.
+
 ## Free frameworks
 
 Free to read on the site and to use and adapt under CC BY 4.0. Each one is also a Markdown download, with a prompt that runs it, after one short form.

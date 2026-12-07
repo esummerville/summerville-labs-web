@@ -27,6 +27,7 @@ KITS_END = "<!-- /generated: kits -->"
 HOME_LOCATIONS = {
     "header": "nav",
     "top": "hero",
+    "start-band": "hero",
     "method": "method",
     "frameworks": "frameworks",
     "services": "services",
@@ -302,6 +303,10 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
         return "outbound_click", {"target": "linkedin"}, ""
     if href.startswith(("https://", "http://")):
         return "outbound_click", {"target": "reference"}, ""
+    if href == "/start/" and where == "frameworks":
+        # The playbook's card among the frameworks opens it as a framework; elsewhere /start/ is a call to action.
+        return "framework_open", {"framework": "ai-launch-playbook", "problem": tax.framework_problem("ai-launch-playbook"),
+                                  "location": location}, ""
     if href in by_path:
         fw = by_path[href]
         if service:
@@ -312,7 +317,7 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
         if "btn" in cls.split() and location:
             return "cta_click", {"location": location, "target": href[1:]}, ""
         return None, {}, "jump to a section of the same page"
-    targets = {"/frameworks/": "hub", "/privacy": "privacy", "/about/": "about"}
+    targets = {"/frameworks/": "hub", "/privacy": "privacy", "/about/": "about", "/start/": "start"}
     targets.update({tax.buyer_path(b): f"for-{b}" for b in tax.buyers})
     target = targets.get(href)
     if target and location:

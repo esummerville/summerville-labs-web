@@ -2294,9 +2294,10 @@ details.more > :last-child {
   font-size: clamp(2.4rem, 6.5vw, 4.4rem);
 }
 
-/* Rows with a lone last card: the seven frameworks fill 2+1, 3, 1+2; the five kits fill 3 + 2 */
+/* Rows with a lone last card: the playbook takes the first row, the seven frameworks fill 2+1, 3, 1+2;
+   the five kits fill 3 + 2 */
 @media (min-width: 60rem) {
-  .fw-cards-home > li:first-child,
+  .fw-cards-home > li:nth-child(2),
   .fw-cards-home > li:last-child {
     grid-column: span 2;
   }
@@ -3255,5 +3256,57 @@ details.start-deeper > summary:focus-visible {
 
   .dg-flow .dg-narrow {
     display: none;
+  }
+}
+
+/* Start here: the band under the homepage hero, and the playbook's card among the frameworks */
+
+.start-band {
+  padding: 2rem 0;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  border-image: var(--grad) 1;
+  background: var(--ink-raised);
+}
+
+.start-band-inner {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .start-band-inner {
+    grid-template-columns: 1fr auto;
+    gap: 2.5rem;
+  }
+}
+
+.start-band h2.eyebrow {
+  margin: 0 0 0.5rem;
+}
+
+.start-band-line {
+  max-width: 48rem;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.start-band-cta {
+  margin: 0;
+}
+
+.fw-cards-home > li.fw-card-start,
+.fw-cards > li.fw-card-start {
+  grid-column: 1 / -1;
+}
+
+@media screen {
+  body .card.fw-card-start {
+    border: 1px solid transparent;
+    background: linear-gradient(#0d1422, #0d1422) padding-box, var(--grad) border-box;
   }
 }

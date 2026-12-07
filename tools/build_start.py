@@ -561,7 +561,7 @@ def prompt_pack(book: dict, prompts: list[dict], tax: Taxonomy) -> str:
     lines = [f"# {book['name']}: the 16 prompts", "", f"{book['subtitle']}", "",
              book["prompts_page"]["intro"], ""]
     for p in prompts:
-        lines += [f"## P{p['number']:02d} · {p['title']}", "", f"Phase: {p['phase_label']}", "",
+        lines += [f"## P{p['number']:02d} · {p['title']}", "", p["phase_label"], "",
                   f"When to use it: {p['when']}", "", f"What you'll get: {p['get']}", "",
                   "```text", p["prompt"], "```", ""]
     lines += ["---", "", bf.LICENSE_TEXT, "", f"Source: {SITE}/start/prompts/", ""]

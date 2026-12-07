@@ -554,7 +554,15 @@ def tools_script(tax: Taxonomy, slug: str) -> str:
 def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_line: str, tax: Taxonomy) -> str:
     url = f"{SITE}/frameworks/"
     how = "\n".join(f"<li><strong>{t(h['label'])}:</strong> {t(h['text'])}</li>" for h in hub["how"])
-    cards = []
+    pb = tax.attrs("framework_open", framework="ai-launch-playbook",
+                   problem=tax.framework_problem("ai-launch-playbook"), location="hub")
+    cards = [  # The AI Launch Playbook (tools/build_start.py) comes first, marked Start here.
+        '<li class="card fw-card-start">\n'
+        '<p class="card-badge"><span class="badge badge-teal">Start here</span></p>\n'
+        f'<h3><a href="/start/"{pb}>The AI Launch Playbook&nbsp;{ARROW_R}</a></h3>\n'
+        "<p>A free 90-day playbook for technical and non-technical leaders</p>\n"
+        "</li>"
+    ]
     for fw in frameworks:
         open_ = tax.attrs("framework_open", framework=fw["slug"],
                           problem=tax.framework_problem(fw["slug"]), location="hub")
