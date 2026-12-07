@@ -3190,3 +3190,51 @@ details.start-deeper > summary:focus-visible {
     overflow: visible;
   }
 }
+
+/* The playbook's diagrams (tools/start_diagrams.py) */
+
+.dg-start {
+  max-width: 62.5rem;
+}
+
+.dg-g-narrow {
+  max-width: 32rem;
+}
+
+.dg-g1-compact {
+  max-width: 50rem;
+}
+
+.dg-h1 { fill: var(--amber); fill-opacity: 0.06; }
+.dg-h2 { fill: var(--amber); fill-opacity: 0.18; }
+.dg-h3 { fill: var(--amber); fill-opacity: 0.34; }
+.dg-h4 { fill: var(--amber); fill-opacity: 0.55; }
+
+.dg-mark {
+  stroke: var(--amber);
+  stroke-width: 2;
+}
+
+.dg-box.dg-bar {
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+
+.start-g1-list .g1-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.start-g1-list a {
+  font-weight: 700;
+}
+
+@media print {
+  .dg-flow .dg-wide {
+    display: block;
+  }
+
+  .dg-flow .dg-narrow {
+    display: none;
+  }
+}
