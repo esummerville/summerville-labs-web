@@ -472,9 +472,11 @@ def plans_table(plans: dict) -> str:
         price = p["price"] + (f" {p['price_suffix']}" if p.get("price_suffix") else "")
         rows.append(f'<tr><th scope="row">{t(p["name"])}</th><td>{t(p["format"])}</td><td>{t(price)}</td>'
                     f'<td>{t(p["outcome"])}</td></tr>')
-    return ('<table class="start-table pp-plans">\n<thead><tr><th scope="col">Plan</th><th scope="col">Format</th>'
+    # wrapped like the toolkit's table: on a narrow screen the table scrolls inside itself, not the page
+    return ('<div class="table-scroll" tabindex="0" role="region" aria-label="Plans">\n'
+            '<table class="start-table pp-plans">\n<thead><tr><th scope="col">Plan</th><th scope="col">Format</th>'
             '<th scope="col">Price</th><th scope="col">Outcome</th></tr></thead>\n<tbody>\n'
-            + "\n".join(rows) + "\n</tbody>\n</table>")
+            + "\n".join(rows) + "\n</tbody>\n</table>\n</div>")
 
 
 def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> str:

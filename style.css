@@ -1785,6 +1785,8 @@ details.more > :last-child {
 
 .dg-fig {
   margin: 0 0 2rem;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 .dg {
@@ -2349,10 +2351,12 @@ details.more > :last-child {
   }
 }
 
+/* Each plan card spans eleven rows of the grid (band, outcome, the seven feature rows, button, foot) and
+   takes them as a subgrid, so every row, the buttons included, lines up across the cards side by side. */
 .card.plan {
   position: relative;
   display: grid;
-  grid-row: span 5;
+  grid-row: span 11;
   grid-template-rows: subgrid;
   gap: 0;
   margin: 0 0 1.5rem;
@@ -2441,6 +2445,9 @@ details.more > :last-child {
 }
 
 .card.plan > .plan-features {
+  display: grid;
+  grid-row: span 7;
+  grid-template-rows: subgrid;
   padding-top: 1.25rem;
   padding-bottom: 0.5rem;
   list-style: none;
@@ -2550,12 +2557,6 @@ details.more > :last-child {
 
   body .card.plan-recommended:hover {
     background: linear-gradient(#111b2d, #111b2d) padding-box, var(--grad) border-box;
-  }
-}
-
-@media (min-width: 68.75rem) {
-  .plan-grid > .plan-recommended {
-    transform: translateY(-0.5rem);
   }
 }
 
