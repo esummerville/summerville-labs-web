@@ -293,10 +293,11 @@ def start_script(cards: list[tuple[str, str | None]], book: dict, tax: Taxonomy,
 # ---------- Pages ----------
 
 def shell(page_key: str, items: list[dict], title: str, description: str, path: str, header: str,
-          footer_line: str, tax: Taxonomy, content: str, script: str = "", noindex: bool = False) -> str:
+          footer_line: str, tax: Taxonomy, content: str, script: str = "", noindex: bool = False,
+          body_class: str = "start") -> str:
     here = header.replace('<a href="/start/" ', '<a href="/start/" aria-current="page" ')
     nav = stepper(items, page_key)
-    body = bf.page_shell("start", here, content, footer_line, script)
+    body = bf.page_shell(body_class, here, content, footer_line, script)
     body = body.replace('<main id="main">\n', f'<main id="main">\n{nav}\n', 1)
     return bf.head(title, description, SITE + path, tax, noindex=noindex) + body
 
@@ -551,7 +552,7 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
     )
     return shell("print", items, f"{book['name']} (print view) | Summerville Labs",
                  f"{book['name']} on one page, for printing and the PDF.", path, header, footer_line, tax,
-                 "\n\n".join(parts), noindex=True)
+                 "\n\n".join(parts), noindex=True, body_class="start start-print")
 
 
 # ---------- The prompt pack ----------

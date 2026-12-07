@@ -3143,6 +3143,25 @@ details.start-deeper > summary:focus-visible {
     padding: 0;
   }
 
+  /* The PDF: a smaller base size, the four "On one page" cards two by two */
+  :root:has(body.start-print) {
+    font-size: 12.5px;
+  }
+
+  .pp-one {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pp-sec .prompt-card {
+    margin: 0 0 1rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .pp-sec .prompt-card .fw-prompt {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
   .pp-title {
     display: flex;
     flex-direction: column;

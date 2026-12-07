@@ -596,6 +596,16 @@ def downloads_html(frameworks: list[dict], hub: dict, header: str, footer_line: 
             f'{tax.attrs("download_file", framework=fw["slug"])}>{t(fw["name"])} (Markdown)</a>'
             f'<span class="fw-file-note">{t(fw["card_purpose"])}.</span></li>'
         )
+    # The AI Launch Playbook: its PDF and its prompt pack (tools/build_start.py), first.
+    pb = tax.attrs("download_file", framework="ai-launch-playbook")
+    rows[:0] = [
+        f'<li><a class="text-link" href="/{DOWNLOADS}/ai-launch-playbook.pdf" download target="_blank" rel="noopener"'
+        f'{pb}>The AI Launch Playbook (PDF)</a><span class="fw-file-note">A free 90-day playbook for technical and '
+        "non-technical leaders.</span></li>",
+        f'<li><a class="text-link" href="/{DOWNLOADS}/ai-launch-prompts.md" download target="_blank" rel="noopener"'
+        f'{pb}>The AI Launch Playbook: all 16 prompts (Markdown)</a><span class="fw-file-note">Every prompt with its '
+        "phase and when to use it.</span></li>",
+    ]
     d = hub["downloads"]
     content = "\n\n".join([
         '<div class="fw-head" id="top">\n'
