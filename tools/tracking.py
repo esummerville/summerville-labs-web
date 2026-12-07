@@ -263,12 +263,14 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
     by_path = {p: s for s, p in framework_paths.items()}
     service = None
     if where == "services":
+        # A link inside a plan card speaks for that service; one under the cards (the booking line) does not.
         art = page.rfind('<article class="card', 0, start)
-        h3 = re.search(r"<h3>(.*?)</h3>", page[art:start], re.S)
-        name = _text(h3.group(1)) if h3 else ""
-        if name not in tax.service_by_name:
-            raise SystemExit(f"index.html: service card {name!r} is not in the taxonomy")
-        service = tax.service_by_name[name]
+        if art >= 0 and page.find("</article>", art) > start:
+            h3 = re.search(r"<h3[^>]*>(.*?)</h3>", page[art:start], re.S)
+            name = _text(h3.group(1)) if h3 else ""
+            if name not in tax.service_by_name:
+                raise SystemExit(f"index.html: service card {name!r} is not in the taxonomy")
+            service = tax.service_by_name[name]
     if "skip" in cls.split():
         return None, {}, "skip link for keyboard users; not a choice about content"
     if href.startswith(tax.tally):

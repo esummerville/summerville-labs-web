@@ -1,0 +1,79 @@
+{
+ "about": "The one source of the services: names, prices, formats, scope and feature rows. tools/services.py renders the homepage plan grid and the playbook's help cards from it; the FAQ cost list, the JSON-LD offers, llms.txt and the buyer pages are checked against it at build time. The price is the format's price; the pill is format, a middle dot, then price.",
+ "features": [
+  "Hands-on team training",
+  "Tool, data, and risk review",
+  "One-page AI use policy",
+  "90-day roadmap",
+  "Workflows built and launched",
+  "Approvals, monitoring, and runbook",
+  "Ongoing ownership and reporting"
+ ],
+ "badge": "Recommended first step",
+ "plans": [
+  {
+   "slug": "team-ai-workshop",
+   "outcome": "Train your team to use AI safely with your own tools and data rules.",
+   "format": "Half day",
+   "price": "from $1,500",
+   "start_free": "value-and-kill-criteria",
+   "start_free_label": "Value and kill criteria worksheet",
+   "included": "A half-day session built around your own tools and data policy: where AI helps in each role, what never goes into a prompt, and how to tell whether it paid off. Remote, or on site in Dallas-Fort Worth.",
+   "features": [true, false, false, false, false, false, false]
+  },
+  {
+   "slug": "readiness-risk-assessment",
+   "badge": true,
+   "outcome": "Find where AI pays off and what it risks, and leave with a 90-day roadmap.",
+   "format": "2 to 3 weeks",
+   "price": "from $2,500",
+   "start_free": "ai-readiness-scorecard",
+   "start_free_label": "AI workflow readiness scorecard",
+   "included": "An inventory of the AI tools and data your team already uses; the top three workflows worth automating, each with an ROI estimate; a one-page AI use policy; risk notes aligned to the NIST AI Risk Management Framework and Texas TRAIGA (not legal advice); and a 90-day roadmap. The fee is credited toward a Workflow Automation Sprint booked within 60 days.",
+   "credit_note": "The fee is credited toward a Workflow Automation Sprint booked within 60 days.",
+   "features": [false, true, true, true, false, false, false]
+  },
+  {
+   "slug": "automation-sprint",
+   "outcome": "Build one or two workflows with approvals and monitoring, then take them live.",
+   "format": "4 to 6 weeks",
+   "price": "from $7,500",
+   "start_free": "launch-gate-checklist",
+   "start_free_label": "The launch gate checklist",
+   "included": "Built in n8n or the tools you already pay for, with a person approving anything that writes, sends, or spends. You get a runbook, monitoring, and a go-live gate review before anything runs on its own.",
+   "features": [false, false, false, false, true, true, false]
+  },
+  {
+   "slug": "fractional-ai-ops",
+   "outcome": "A part-time owner for your AI roadmap, vendors, and governance.",
+   "format": "Monthly, 3-month minimum",
+   "price": "from $3,000",
+   "price_suffix": "a month",
+   "start_free": "operating-cadence",
+   "start_free_label": "Operating cadence blueprint",
+   "included": "8 to 16 hours a month. I own the AI roadmap, review vendors and tools, ship or verify one workflow each month, and report return every quarter. Includes the intake, status, and governance work of a program management office, sized for your team.",
+   "features": [false, false, false, false, true, false, true],
+   "features_changed": {
+    "90-day roadmap": "The brief marks it yes; the Fractional copy names an AI roadmap that the lead owns, not a 90-day roadmap.",
+    "Approvals, monitoring, and runbook": "The brief marks it yes; the Fractional copy names roadmap, vendors, one workflow a month, quarterly reporting and PMO work, not approvals, monitoring or a runbook."
+   }
+  }
+ ],
+ "specialized": {
+  "slug": "post-acquisition-integration",
+  "label": "Specialized",
+  "outcome": "Integrate an acquired company's systems and data, with Day 1 and Day 100 gates and early AI wins.",
+  "format": "100-day plan",
+  "price": "from $10,000",
+  "start_free": "ma-integration-checklist",
+  "start_free_label": "M&A technical integration checklist",
+  "who": "For PE and search-fund buyers of companies with $5M to $50M in revenue.",
+  "scope": [
+   "A systems and data inventory across both companies",
+   "An integration runbook with Day 1 and Day 100 gates",
+   "AI quick wins, and the controls that keep them safe"
+  ],
+  "scope_note": "Built on hands-on experience leading technical integration for acquisitions.",
+  "included": "For PE and search-fund buyers of companies with $5M to $50M in revenue: a systems and data inventory across both companies, an integration runbook with Day 1 and Day 100 gates, AI quick wins, and the controls that keep them safe. Built on hands-on experience leading technical integration for acquisitions."
+ }
+}

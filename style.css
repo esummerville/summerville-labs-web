@@ -2321,3 +2321,326 @@ details.more > :last-child {
 .site-header a[aria-current="page"] {
   color: var(--teal);
 }
+
+/* ---------- Plans: the services side by side (tools/services.py) ----------
+   Four across from 1100px, two from 700px, one below. Each card is a subgrid of five rows (band,
+   outcome, features, button, the rest), so the outcome, the feature rows and the buttons line up
+   across a row of cards. The header bands step
+   from the teal to the amber with dark text (AA or better on every band). */
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 1.5rem;
+  row-gap: 0;
+  margin: 2.5rem 0 0;
+}
+
+@media (min-width: 43.75rem) {
+  .plan-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 68.75rem) {
+  .plan-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card.plan {
+  position: relative;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  gap: 0;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.card.plan > * {
+  margin: 0;
+  padding: 0 1.25rem;
+}
+
+.card.plan > .plan-band {
+  padding: 1.25rem;
+}
+
+@supports not (grid-template-rows: subgrid) {
+  .card.plan {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card.plan > .plan-cta {
+    margin-top: auto;
+  }
+}
+
+.plan-band {
+  color: #05080f;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.band-1 { background: #34d1bd; }
+.band-2 { background: #73c287; }
+.band-3 { background: #b3b251; }
+.band-4 { background: #f2a31b; }
+
+.band-special {
+  background: var(--grad);
+}
+
+.plan-band .plan-name,
+.plan-band .plan-kind {
+  margin: 0 0 0.75rem;
+  color: #05080f;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.plan-band .plan-kind {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.plan-band .plan-price {
+  margin: 0;
+  color: #05080f;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.plan-band .plan-per {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.plan-band .plan-unit {
+  margin: 0.35rem 0 0;
+  color: #05080f;
+  font-size: 0.88rem;
+}
+
+.card.plan > .plan-outcome {
+  padding-top: 1.25rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.card.plan > .plan-features {
+  padding-top: 1.25rem;
+  padding-bottom: 0.5rem;
+  list-style: none;
+}
+
+.plan-features li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.93rem;
+  line-height: 1.4;
+}
+
+.plan-features li:first-child {
+  border-top: 0;
+}
+
+.plan-features .mark {
+  flex: none;
+  margin-top: 0.15rem;
+}
+
+.plan-features .yes .mark {
+  color: var(--teal);
+}
+
+.plan-features .no {
+  color: var(--muted);
+}
+
+.plan-features .no .mark {
+  color: var(--line-strong);
+}
+
+.card.plan > .plan-cta {
+  padding-top: 1.25rem;
+}
+
+.plan-cta .btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.card.plan > .plan-foot {
+  padding-bottom: 1.25rem;
+}
+
+.plan-foot > * {
+  margin: 0.9rem 0 0;
+}
+
+.plan-foot > .plan-note {
+  margin-top: 0.6rem;
+  color: var(--soft);
+  font-size: 0.86rem;
+}
+
+.plan-foot > .plan-free {
+  font-size: 0.9rem;
+}
+
+.plan-scope > summary {
+  cursor: pointer;
+  color: var(--link);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.plan-scope > summary:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.plan-scope > p {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+}
+
+.plan-badge {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 1.25rem;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+.card.plan > .plan-badge {
+  padding: 0;
+}
+
+.plan-badge .badge {
+  border: 0;
+  background: #05080f;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+@media screen {
+  body .card.plan-recommended {
+    border: 2px solid transparent;
+    background: linear-gradient(#0d1422, #0d1422) padding-box, var(--grad) border-box;
+  }
+
+  body .card.plan-recommended:hover {
+    background: linear-gradient(#111b2d, #111b2d) padding-box, var(--grad) border-box;
+  }
+}
+
+@media (min-width: 68.75rem) {
+  .plan-grid > .plan-recommended {
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* The specialized plan: one card across the row, the band on the left */
+
+.card.plan-special {
+  display: grid;
+  grid-template-rows: none;
+  grid-row: auto;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 56rem) {
+  .card.plan-special {
+    grid-template-columns: 19rem 1fr;
+  }
+}
+
+.card.plan-special > .plan-special-body {
+  padding: 1.25rem;
+}
+
+.plan-special-body > p,
+.plan-special-body > ul {
+  margin: 0 0 0.8rem;
+}
+
+.plan-special-body .plan-who {
+  color: var(--soft);
+  font-size: 0.93rem;
+}
+
+.plan-special-body .plan-outcome {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.plan-scope-list {
+  padding-left: 1.2rem;
+  font-size: 0.93rem;
+}
+
+.plan-scope-note {
+  color: var(--soft);
+  font-size: 0.88rem;
+}
+
+.plan-special-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+}
+
+.plan-special-links > p {
+  margin: 0;
+  padding: 0;
+}
+
+.services-help {
+  margin: 0.4rem 0 0;
+  font-weight: 600;
+}
+
+/* Compact plans: one or two in a help block */
+
+.plan-grid-compact {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 23rem));
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 68.75rem) {
+  .plan-grid-compact {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 23rem));
+  }
+}
+
+.plan-grid-compact > .card.plan {
+  grid-row: span 3;
+}
+
+.plan-grid-compact > .card.plan > .plan-cta {
+  padding-bottom: 1.25rem;
+}
+
+.plan-all {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}

@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import diagrams  # noqa: E402
 from tracking import NEW_TAB, NEW_TAB_NOTE, Taxonomy, tag_home, tag_page, with_umami  # noqa: E402
 import art  # noqa: E402
+import services  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "frameworks"
@@ -632,21 +633,31 @@ def load_buyers(tax: Taxonomy) -> list[dict]:
     return buyers
 
 
-def service_formats(page: str, tax: Taxonomy) -> dict[str, str]:
-    """Each service's format pill on the homepage, by slug. The buyer pages read prices from here; the
-    FAQ "What does it cost?" list, the JSON-LD makesOffer and llms.txt repeat them by hand, and
-    check_prices refuses a build where any of those differs from the pill."""
+def service_formats(page: str, data: dict, tax: Taxonomy) -> dict[str, str]:
+    """Each service's format and price, by slug, from src/services.json (tools/services.py). The buyer pages
+    read prices from here; the FAQ "What does it cost?" list, the JSON-LD makesOffer and llms.txt repeat them
+    by hand, and check_prices refuses a build where any of those differs. The homepage card of each service
+    must show its price, name and unit line as the source gives them."""
     sec = re.search(r'<section id="services".*?</section>', page, re.S)
     if not sec:
         raise SystemExit("index.html: no services section")
-    out = {}
+    seen = set()
     for art in re.findall(r'<article class="card.*?</article>', sec.group(0), re.S):
-        name = html.unescape(re.search(r"<h3>(.*?)</h3>", art, re.S).group(1))
-        pill = re.search(r'<span class="pill"><span class="sr-only">Format: </span>(.*?)</span>', art, re.S)
-        if name not in tax.service_by_name or not pill:
-            raise SystemExit(f"index.html: service card {name!r} without a taxonomy entry or a format pill")
-        out[tax.service_by_name[name]["slug"]] = html.unescape(pill.group(1))
-    return out
+        name = html.unescape(re.search(r"<h3[^>]*>(.*?)</h3>", art, re.S).group(1))
+        slug = tax.service_by_name.get(name, {}).get("slug")
+        e = data["by_slug"].get(slug)
+        price = re.search(r'<p class="plan-price">(.*?)</p>', art, re.S)
+        unit = re.search(r'<p class="plan-unit">(.*?)</p>', art, re.S)
+        if not e or not price or not unit:
+            raise SystemExit(f"index.html: service card {name!r} without a source entry, a price or a unit line")
+        shown = re.sub(r"<[^>]+>", "", html.unescape(price.group(1)))
+        want = e["price"] + (f" {e['price_suffix']}" if e.get("price_suffix") else "")
+        if shown != want or html.unescape(unit.group(1)) != e["unit"]:
+            raise SystemExit(f"index.html: {name!r} shows {shown!r}, the source says {want!r}")
+        seen.add(slug)
+    if seen != set(data["by_slug"]):
+        raise SystemExit(f"index.html: service cards {sorted(seen)} differ from src/services.json")
+    return services.formats(data)
 
 
 # The automation card starts with the launch gate checklist: its automation checks are the gate before a workflow
@@ -664,7 +675,7 @@ def check_problems(page: str, tax: Taxonomy, paths: dict[str, str]) -> None:
     services = re.search(r'<section id="services".*?</section>', page, re.S).group(0)
     ids = {}
     for art in re.findall(r'<article class="card[^"]*"[^>]*>.*?</article>', services, re.S):
-        name = html.unescape(re.search(r"<h3>(.*?)</h3>", art, re.S).group(1))
+        name = html.unescape(re.search(r"<h3[^>]*>(.*?)</h3>", art, re.S).group(1))
         m = re.match(r'<article class="card[^"]*" id="svc-([a-z0-9-]+)"', art)
         if not m or tax.service_by_name.get(name, {}).get("slug") != m.group(1):
             raise SystemExit(f"index.html: service card {name!r} needs id=\"svc-<its taxonomy slug>\"")
@@ -901,7 +912,9 @@ def build() -> dict[str, str]:
     tax = Taxonomy()
     outputs: dict[str, str] = {}
     paths = {fw["slug"]: fw["url_path"] for fw in frameworks}
+    plans = services.load(tax)
     home = diagrams.fill_home((ROOT / "index.html").read_text(encoding="utf-8"))
+    home = services.fill_home(home, plans, tax, paths)
     outputs["index.html"], _ = tag_home(home, tax, paths)
     outputs["404.html"] = with_umami((ROOT / "404.html").read_text(encoding="utf-8"), tax)
     header, email, footer_line = homepage_parts(outputs["index.html"])
@@ -912,7 +925,7 @@ def build() -> dict[str, str]:
         outputs[f"{DOWNLOADS}/{fw['slug']}.md"] = framework_md(fw, paths)
     outputs[HUB_FILE] = hub_html(frameworks, hub, header, email, footer_line, tax)
     outputs[DOWNLOADS_FILE] = downloads_html(frameworks, hub, header, footer_line, tax)
-    formats = service_formats(outputs["index.html"], tax)
+    formats = service_formats(outputs["index.html"], plans, tax)
     check_prices(outputs["index.html"], (ROOT / "llms.txt").read_text(encoding="utf-8"), formats, tax)
     check_problems(outputs["index.html"], tax, paths)
     for b in load_buyers(tax):
@@ -966,8 +979,10 @@ def tracking_plan() -> list[dict]:
     """The homepage links: the event each carries, or why it carries none."""
     frameworks, _ = load()
     paths = {fw["slug"]: fw["url_path"] for fw in frameworks}
+    tax = Taxonomy()
     home = diagrams.fill_home((ROOT / "index.html").read_text(encoding="utf-8"))
-    return tag_home(home, Taxonomy(), paths)[1]
+    home = services.fill_home(home, services.load(tax), tax, paths)
+    return tag_home(home, tax, paths)[1]
 
 
 def main(argv: list[str]) -> int:
