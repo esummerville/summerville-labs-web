@@ -27,13 +27,13 @@ Certifications: PMP, PMI-ACP, AWS Cloud Practitioner, PSM I, ITIL v3 Foundations
 
 ## Services (booking now)
 
-Fixed fee, scoped on our call: every engagement is quoted after a free 30-minute intro call, and you know the full cost before any work starts.
+Each engagement is a fixed fee, agreed after a free 30-minute intro call, and you know the full cost before any work starts. In order, the assessment first:
 
-- AI Operations Readiness and Risk Assessment: know which workflows to automate first, and what your AI use has to control. 2 to 3 weeks. The fee is credited toward a Workflow Automation Sprint booked within 60 days.
-- Workflow Automation Sprint: one or two workflows automated, with approvals and monitoring built in. 4 to 6 weeks.
-- Fractional AI Ops Lead: a part-time owner for your AI roadmap, vendors, and results. Monthly, 3-month minimum.
-- Post-Acquisition AI and Systems Integration: a 100-day plan that brings systems and data together after close. 100-day plan.
-- Team AI Workshop: your team learns to use AI safely on its own tools and data. Half day.
+- AI Operations Readiness and Risk Assessment: know which workflows to automate first, and what your AI use has to control. 2 to 3 weeks. From $4,500, fixed fee. The fee is credited toward a Workflow Automation Sprint booked within 60 days.
+- Workflow Automation Sprint: one workflow, built and handed over, with a person approving anything that writes, sends, or spends. 2 to 4 weeks. From $7,500, fixed fee. The assessment fee is credited if the sprint is booked within 60 days.
+- Fractional AI Ops Lead: a part-time owner for your AI roadmap, launch gates, vendors, and operating cadence. 12 to 16 hours a month, 3-month minimum. Scoped on our call.
+- Post-Acquisition AI and Systems Integration: a 2 to 3 week assessment of both companies' systems and a sequenced integration plan; delivery support is scoped after. Scoped on our call.
+- Team AI Workshop: a hands-on half day built around your team's real workflows, and an AI use policy they leave with. On site in Texas, or remote. From $2,000 per half day.
 
 ## Who I work with
 

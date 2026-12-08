@@ -1,33 +1,17 @@
 {
- "about": "The one source of the services: names, formats and scope. No price is written anywhere on the site: every service shows 'fee' instead, and the fee is quoted after the intro call. tools/services.py renders the homepage services pane (one service at a time: the fee, what's included as a list, and How it works as numbered steps) and the playbook's help cards from it; the build refuses a dollar amount for a service anywhere it writes, and checks the FAQ cost answer, the JSON-LD (no offers with prices), llms.txt and the buyer pages. The pill is format, a middle dot, then the fee. 'tab' is the service's short name on its tab, made of words of its full name. 'included' is the scope as written; 'lead', 'scope' and 'note' (for the specialized service 'who', 'scope' and 'scope_note') are the same words set as a list, and the build refuses a word in them that is not in 'included' or a word of 'included' they leave out. 'how' is the steps: 3 to 5 short labels, each made of words of the service's own copy; a step is a label, {\"gate\": label} for a gate, or {\"step\": label, \"repeat\": true} for one that recurs; 'accent' is the step the service ends on.",
+ "about": "The one source of the services: names, formats, scope and the fee line each shows. 'price_display' says which services show a price: 'recommended' shows the 'price' of the services that carry one and 'scoped' for the rest; 'all' needs a 'price' on every service; 'none' shows 'fee' on every service. A price that is not shown is not written here either: this file is served with the site. 'order' is the order of the services pane, the recommended first step first. tools/services.py renders the homepage services pane (one service at a time: the fee line, what's included as a list, and How it works as numbered steps) and the playbook's help cards from it; the build refuses any other dollar amount for a service anywhere it writes, and checks the FAQ cost answer, the JSON-LD (no offers), llms.txt and the buyer pages. The pill is format, a middle dot, then the fee line. 'tab' is the service's short name on its tab, made of words of its full name. 'included' is the scope as written; 'lead', 'scope' and 'note' (for the specialized service 'who', 'scope' and 'scope_note') are the same words set as a list, and the build refuses a word in them that is not in 'included' or a word of 'included' they leave out. 'how' is the steps: 3 to 5 short labels, each made of words of the service's own copy; a step is a label, {\"gate\": label} for a gate, or {\"step\": label, \"repeat\": true} for one that recurs; 'accent' is the step the service ends on.",
  "badge": "Recommended first step",
+ "price_display": "recommended",
  "fee": "Fixed fee, scoped on our call",
+ "scoped": "Scoped on our call",
+ "order": [
+  "readiness-risk-assessment",
+  "automation-sprint",
+  "fractional-ai-ops",
+  "post-acquisition-integration",
+  "team-ai-workshop"
+ ],
  "plans": [
-  {
-   "slug": "team-ai-workshop",
-   "tab": "Team AI Workshop",
-   "outcome": "Train your team to use AI safely with your own tools and data rules.",
-   "format": "Half day",
-   "start_free": "value-and-kill-criteria",
-   "start_free_label": "Value and kill criteria worksheet",
-   "included": "A half-day session built around your own tools and data policy: where AI helps in each role, what never goes into a prompt, and how to tell whether it paid off. Remote, or on site in Dallas-Fort Worth.",
-   "lead": "A half-day session built around your own tools and data policy:",
-   "scope": [
-    "Where AI helps in each role",
-    "What never goes into a prompt",
-    "How to tell whether it paid off"
-   ],
-   "note": "Remote, or on site in Dallas-Fort Worth.",
-   "how": {
-    "steps": [
-     "Your tools and data policy",
-     "Where AI helps",
-     "What never goes into a prompt",
-     "Whether it paid off"
-    ],
-    "accent": 3
-   }
-  },
   {
    "slug": "readiness-risk-assessment",
    "tab": "Readiness Assessment",
@@ -36,13 +20,13 @@
    "format": "2 to 3 weeks",
    "start_free": "ai-readiness-scorecard",
    "start_free_label": "AI workflow readiness scorecard",
-   "included": "An inventory of the AI tools and data your team already uses; the top three workflows worth automating, each with an ROI estimate; a one-page AI use policy; risk notes aligned to the NIST AI Risk Management Framework and Texas TRAIGA (not legal advice); and a 90-day roadmap. The fee is credited toward a Workflow Automation Sprint booked within 60 days.",
+   "included": "An inventory of the AI tools and data your team already uses; the top three workflows worth automating, each with an ROI estimate; a one-page AI use policy; risk notes aligned to the NIST AI Risk Management Framework and Texas TRAIGA (not legal advice); and a 90-day roadmap with launch gates. The fee is credited toward a Workflow Automation Sprint booked within 60 days.",
    "scope": [
     "An inventory of the AI tools and data your team already uses",
     "The top three workflows worth automating, each with an ROI estimate",
     "A one-page AI use policy",
     "Risk notes aligned to the NIST AI Risk Management Framework and Texas TRAIGA (not legal advice)",
-    "A 90-day roadmap"
+    "A 90-day roadmap with launch gates"
    ],
    "how": {
     "steps": [
@@ -53,32 +37,36 @@
     ],
     "accent": 3
    },
-   "credit_note": "The fee is credited toward a Workflow Automation Sprint booked within 60 days."
+   "credit_note": "The fee is credited toward a Workflow Automation Sprint booked within 60 days.",
+   "price": "From $4,500, fixed fee"
   },
   {
    "slug": "automation-sprint",
    "tab": "Automation Sprint",
-   "outcome": "Build one or two workflows with approvals and monitoring, then take them live.",
-   "format": "4 to 6 weeks",
+   "outcome": "Build one workflow with approvals and monitoring, then take it live and hand it over.",
+   "format": "2 to 4 weeks",
    "start_free": "launch-gate-checklist",
    "start_free_label": "The launch gate checklist",
-   "included": "Built in n8n or the tools you already pay for, with a person approving anything that writes, sends, or spends. You get a runbook, monitoring, and a go-live gate review before anything runs on its own.",
+   "included": "One workflow, built in n8n or the tools you already pay for, with a person approving anything that writes, sends, or spends. You get a runbook, monitoring, and a go-live gate review before anything runs on its own, and the workflow is handed over to your team. Your Readiness Assessment fee is credited if you book within 60 days.",
    "scope": [
-    "Built in n8n or the tools you already pay for",
+    "One workflow, built in n8n or the tools you already pay for",
     "A person approving anything that writes, sends, or spends",
     "A runbook and monitoring",
-    "A go-live gate review before anything runs on its own"
+    "A go-live gate review before anything runs on its own",
+    "The workflow is handed over to your team"
    ],
    "how": {
     "steps": [
-     "Build one or two workflows",
+     "Build one workflow",
      "Approvals and monitoring",
      "Runbook",
      "Go-live gate review",
-     "Take them live"
+     "Take it live and hand it over"
     ],
     "accent": 4
-   }
+   },
+   "price": "From $7,500, fixed fee",
+   "credit_note": "Your Readiness Assessment fee is credited if you book within 60 days."
   },
   {
    "slug": "fractional-ai-ops",
@@ -87,14 +75,14 @@
    "format": "Monthly, 3-month minimum",
    "start_free": "operating-cadence",
    "start_free_label": "Operating cadence blueprint",
-   "included": "8 to 16 hours a month. I own the AI roadmap, review vendors and tools, ship or verify one workflow each month, and report return every quarter. Includes the intake, status, and governance work of a program management office, sized for your team.",
-   "lead": "8 to 16 hours a month.",
+   "included": "12 to 16 hours a month. I own the AI roadmap and its launch gates, review vendors and tools, ship or verify one workflow each month, and report return every quarter. Includes the operating cadence, intake, status, and governance work of a program management office, sized for your team.",
+   "lead": "12 to 16 hours a month.",
    "scope": [
-    "I own the AI roadmap",
+    "I own the AI roadmap and its launch gates",
     "I review vendors and tools",
     "I ship or verify one workflow each month",
     "I report return every quarter",
-    "The intake, status, and governance work of a program management office, sized for your team"
+    "The operating cadence, intake, status, and governance work of a program management office, sized for your team"
    ],
    "how": {
     "steps": [
@@ -111,6 +99,34 @@
     ],
     "accent": 3
    }
+  },
+  {
+   "slug": "team-ai-workshop",
+   "tab": "Team AI Workshop",
+   "outcome": "Train your team to use AI safely with your own tools and data rules.",
+   "format": "Half day",
+   "start_free": "value-and-kill-criteria",
+   "start_free_label": "Value and kill criteria worksheet",
+   "included": "A hands-on half-day session built around your team's real workflows and tools: where AI helps in each role, what never goes into a prompt, how to tell whether it paid off, and an AI use policy your team leaves with. On site in Texas, or remote.",
+   "lead": "A hands-on half-day session built around your team's real workflows and tools:",
+   "scope": [
+    "Where AI helps in each role",
+    "What never goes into a prompt",
+    "How to tell whether it paid off",
+    "An AI use policy your team leaves with"
+   ],
+   "note": "On site in Texas, or remote.",
+   "how": {
+    "steps": [
+     "Your team's real workflows",
+     "Where AI helps",
+     "What never goes into a prompt",
+     "Whether it paid off",
+     "AI use policy your team leaves with"
+    ],
+    "accent": 4
+   },
+   "price": "From $2,000 per half day"
   }
  ],
  "specialized": {
@@ -118,21 +134,21 @@
   "tab": "Post-Acquisition Integration",
   "label": "Specialized",
   "outcome": "Integrate an acquired company's systems and data, with Day 1 and Day 100 gates and early AI wins.",
-  "format": "100-day plan",
+  "format": "2 to 3 week assessment",
   "start_free": "ma-integration-checklist",
   "start_free_label": "M&A technical integration checklist",
   "who": "For PE and search-fund buyers of companies with $5M to $50M in revenue.",
   "scope": [
-   "A systems and data inventory across both companies",
-   "An integration runbook with Day 1 and Day 100 gates",
+   "A 2 to 3 week assessment of systems and data across both companies",
+   "A sequenced integration plan with Day 1 and Day 100 gates",
    "AI quick wins, and the controls that keep them safe"
   ],
-  "scope_note": "Built on hands-on experience leading technical integration for acquisitions.",
-  "included": "For PE and search-fund buyers of companies with $5M to $50M in revenue: a systems and data inventory across both companies, an integration runbook with Day 1 and Day 100 gates, AI quick wins, and the controls that keep them safe. Built on hands-on experience leading technical integration for acquisitions.",
+  "scope_note": "Delivery support is scoped after the assessment. Built on hands-on experience leading technical integration for acquisitions.",
+  "included": "For PE and search-fund buyers of companies with $5M to $50M in revenue: a 2 to 3 week assessment of systems and data across both companies, a sequenced integration plan with Day 1 and Day 100 gates, AI quick wins, and the controls that keep them safe. Delivery support is scoped after the assessment. Built on hands-on experience leading technical integration for acquisitions.",
   "how": {
    "steps": [
-    "Systems and data inventory",
-    "Integration runbook",
+    "Systems and data assessment",
+    "Sequenced integration plan",
     {
      "gate": "Day 1"
     },

@@ -726,29 +726,41 @@ def check_problems(page: str, tax: Taxonomy, paths: dict[str, str]) -> None:
             raise SystemExit(f"index.html problems: {problem!r} has an unexpected link")
 
 
-COST_ANSWER = ("It depends on the size of the problem, so I scope each engagement on a free 30-minute call and "
-               "quote a fixed fee after it. You'll know the full cost before any work starts.")
-# What a service price looks like. The site shows none; the framework content may still name amounts (a
-# law's penalties, a worked example), which are not prices of a service and do not match these.
-SERVICE_PRICE = re.compile(r"[Ff]rom \$\s?\d|[Ss]tarting at|\$[\d,]+\s?/\s?mo(?:nth)?\b"
-                           r"|minPrice|priceSpecification|\"price\"\s*:|plan-price|svc-tab-price")
+COST_ANSWER = ("The AI Operations Readiness and Risk Assessment starts at $4,500 and the Workflow Automation Sprint at "
+               "$7,500, each a fixed fee. The Team AI Workshop starts at $2,000 per half day. Fractional and "
+               "post-acquisition work are scoped on our call. You'll know the full cost before any work starts.")
+# What a service price looks like. The site shows only the prices src/services.json gives (tools/services.py
+# fee_line), each where the services are shown; the framework content may still name amounts (a law's penalties,
+# a worked example), which are not prices of a service and do not match these.
+FROM_PRICE = re.compile(r"[Ff]rom \$\s?[\d,]+[^<\n.]*")
+OTHER_PRICE = re.compile(r"[Ss]tarting at \$|\$[\d,]+\s?/\s?mo(?:nth)?\b|[Ff]ounding[- ]client"
+                         r"|minPrice|priceSpecification|\"price\"\s*:|plan-price|svc-tab-price")
 
 
 def check_prices(outputs: dict[str, str], llms: str, data: dict) -> None:
-    """No service price anywhere: the FAQ answers "What does it cost?" with COST_ANSWER, the JSON-LD makes no
-    offers, llms.txt and every output carry no starting price, monthly price or price markup."""
+    """Only the prices src/services.json shows: the FAQ answers "What does it cost?" with COST_ANSWER, which names
+    each shown price's amount and no other; the JSON-LD makes no offers; every "From $..." in llms.txt and every
+    output is one of the shown fee lines; no monthly or founding-client price or price markup anywhere."""
+    shown = {e["fee"] for e in data["by_slug"].values() if e["fee"].startswith("From $")}
     page = outputs["index.html"]
     if f"<summary>What does it cost?</summary>\n<p>{t(COST_ANSWER)}</p>\n</details>" not in page:
         raise SystemExit("index.html FAQ: What does it cost? must be answered with COST_ANSWER")
+    money = re.compile(r"\$\d{1,3}(?:,\d{3})*")
+    amounts = set(money.findall(COST_ANSWER))
+    if amounts != {money.search(p).group(0) for p in shown}:
+        raise SystemExit(f"COST_ANSWER names {sorted(amounts)}; the services show {sorted(shown)}")
     for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
         if '"makesOffer"' in raw or '"offers"' in raw:
-            raise SystemExit("index.html JSON-LD: no offers; prices are discussed after the intro call")
+            raise SystemExit("index.html JSON-LD: no offers")
     for rel, text in [("llms.txt", llms), *outputs.items()]:
         if not rel.endswith((".html", ".md", ".txt")):
             continue
-        m = SERVICE_PRICE.search(text)
+        m = OTHER_PRICE.search(text)
         if m:
-            raise SystemExit(f"{rel}: a service price or price markup ({m.group(0)!r}); the site shows none")
+            raise SystemExit(f"{rel}: a price the site does not show, or price markup ({m.group(0)!r})")
+        for m in FROM_PRICE.finditer(text):
+            if not any(m.group(0).lower().startswith(p.lower()) for p in shown):
+                raise SystemExit(f"{rel}: {m.group(0)!r} is not one of the shown prices {sorted(shown)}")
     for e in data["by_slug"].values():
         if e["fee"] not in llms:
             raise SystemExit(f"llms.txt: {e['name']!r} should say {e['fee']!r}")

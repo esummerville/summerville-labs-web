@@ -11,8 +11,9 @@ Two views:
   compact  one or two named plans for the playbook's help blocks: the header band, the
            outcome, the button and "See all plans".
 
-The site shows no price: every service carries the one fee line from here ("Fixed fee, scoped on
-our call"). tools/build_frameworks.py refuses a service price anywhere it writes.
+Each service shows one fee line, set by price_display in src/services.json: its price ("From $4,500,
+fixed fee"), or "Scoped on our call" for a service that shows none, or the one fee line "Fixed fee, scoped
+on our call" for all. tools/build_frameworks.py refuses any other service price anywhere it writes.
 
 Python 3 standard library only.
 """
@@ -61,6 +62,20 @@ def words(text: str) -> set[str]:
     return set(re.findall(r"[a-z0-9$]+(?:[-'][a-z0-9]+)*", text.lower()))
 
 
+DISPLAYS = ("recommended", "all", "none")
+PRICE = re.compile(r"^From \$\d{1,3}(?:,\d{3})*(?:, fixed fee| per half day| a month| for the [a-z ]+)$")
+
+
+def fee_line(data: dict, e: dict) -> str:
+    """The one line of what a service costs, as price_display says."""
+    mode = data["price_display"]
+    if mode == "none":
+        return data["fee"]
+    if mode == "all" and not e.get("price"):
+        raise SystemExit(f"src/services.json: price_display all, and {e['slug']} has no price")
+    return e.get("price") or data["scoped"]
+
+
 def load(tax: Taxonomy) -> dict:
     """src/services.json, checked against the taxonomy: every service once, the four plans and the
     specialized one, a badge on one plan only, each list the scope's own words and none of them left out,
@@ -79,10 +94,15 @@ def load(tax: Taxonomy) -> dict:
         e["problem"] = tax.services[e["slug"]]["problem"]
         if e["start_free"] not in tax.frameworks:
             raise SystemExit(f"src/services.json: {e['slug']} starts free with an unknown framework")
-        # No price anywhere: every service shows the one fee line, quoted after the intro call.
-        if {"price", "price_suffix"} & set(e) or re.search(r"\$\s?\d", json.dumps(e["outcome"] + e["format"])):
-            raise SystemExit(f"src/services.json: {e['slug']} carries a price; the site shows the fee line only")
-        e["fee"] = data["fee"]
+        # A price only in "price", in one of the shapes the site uses; never in the outcome or the format,
+        # and never a founding-client price.
+        if "price_suffix" in e or re.search(r"\$\s?\d", e["outcome"] + e["format"]):
+            raise SystemExit(f"src/services.json: {e['slug']} carries a price outside 'price'")
+        if "price" in e and not PRICE.match(e["price"]):
+            raise SystemExit(f"src/services.json: {e['slug']} price {e['price']!r} is not 'From $N, fixed fee' or alike")
+        if "founding" in json.dumps(e).lower():
+            raise SystemExit(f"src/services.json: {e['slug']} mentions a founding-client price; the site shows none")
+        e["fee"] = fee_line(data, e)
         e["pill"] = f"{e['format']} · {e['fee']}"
         e["unit"] = e["format"]
         if e.get("credit_note") and e["credit_note"] not in e["included"]:
@@ -114,12 +134,16 @@ def load(tax: Taxonomy) -> dict:
                                  f"{sorted(words(label) - own)}, not in its copy")
         if not 0 <= how["accent"] < len(how["steps"]):
             raise SystemExit(f"src/services.json: {e['slug']} steps accent out of range")
+    if data["price_display"] not in DISPLAYS:
+        raise SystemExit(f"src/services.json: price_display must be one of {DISPLAYS}")
+    if sorted(data["order"]) != sorted(slugs) or data["order"][0] != next(p["slug"] for p in data["plans"] if p.get("badge")):
+        raise SystemExit("src/services.json: order lists every service once, the recommended first step first")
     data["by_slug"] = {e["slug"]: e for e in entries}
     return data
 
 
 def formats(data: dict) -> dict[str, str]:
-    """Each service's format and fee as one line ("2 to 3 weeks · Fixed fee, scoped on our call"), by slug."""
+    """Each service's format and fee as one line ("2 to 3 weeks · From $4,500, fixed fee"), by slug."""
     return {slug: e["pill"] for slug, e in data["by_slug"].items()}
 
 
@@ -177,7 +201,7 @@ def steps(e: dict) -> str:
     return '<ol class="svc-steps" role="list">\n' + "\n".join(items) + "\n</ol>"
 
 
-def _panel(data: dict, e: dict, i: int, tax: Taxonomy, paths: dict[str, str]) -> str:
+def _panel(data: dict, e: dict, tax: Taxonomy, paths: dict[str, str]) -> str:
     """One service's panel: the band (badge or kind, name, fee, format, buttons), the outcome, what's
     included, and How it works."""
     flag = ""
@@ -190,7 +214,7 @@ def _panel(data: dict, e: dict, i: int, tax: Taxonomy, paths: dict[str, str]) ->
     note = f'<p class="svc-note">{t(e["note"])}</p>\n' if e["note"] else ""
     credit = f'<p class="svc-credit">{t(e["credit_note"])}</p>\n' if e.get("credit_note") else ""
     return (
-        f'<article class="card svc-panel {PANE_COLORS[i]}" id="svc-{e["slug"]}">\n'
+        f'<article class="card svc-panel {color(data, e)}" id="svc-{e["slug"]}">\n'
         '<div class="svc-head">\n'
         f"{flag}"
         f'<h3 class="plan-name">{t(e["name"])}</h3>\n'
@@ -216,10 +240,16 @@ def _panel(data: dict, e: dict, i: int, tax: Taxonomy, paths: dict[str, str]) ->
 
 
 def order(data: dict, special: bool = True) -> list[dict]:
-    """The pane's services in order: the recommended first step first (it is also the panel shown when the
-    page opens), then the others as listed, the specialized one last."""
-    plans = sorted(data["plans"], key=lambda p: not p.get("badge"))
-    return plans + ([data["specialized"]] if special else [])
+    """The pane's services in the source's order: the recommended first step first (it is also the panel shown
+    when the page opens). special=False leaves the specialized service out."""
+    return [data["by_slug"][s] for s in data["order"] if special or s != data["specialized"]["slug"]]
+
+
+def color(data: dict, e: dict) -> str:
+    """A plan's pane color by its place among the plans (teal to amber); the specialized one the full gradient."""
+    if e is data["specialized"]:
+        return PANE_COLORS[4]
+    return PANE_COLORS[[s for s in data["order"] if s != data["specialized"]["slug"]].index(e["slug"])]
 
 
 def pane(data: dict, tax: Taxonomy, paths: dict[str, str], location: str, special: bool = True) -> str:
@@ -228,14 +258,14 @@ def pane(data: dict, tax: Taxonomy, paths: dict[str, str], location: str, specia
     (services on the homepage). Each link holds the short name, the format and, for the recommended first
     step, the badge's words; the tabs show the name only."""
     tabs, panels = [], []
-    for i, e in enumerate(order(data, special)):
+    for e in order(data, special):
         flag = f'<span class="svc-tab-flag">{t(data["badge"])}</span> ' if e.get("badge") else ""
         attrs = tax.attrs("service_tab", service=e["slug"], location=location)
         # spaces between the parts, so the link reads "Readiness Assessment 2 to 3 weeks", not "Assessment2"
-        tabs.append(f'<a class="svc-tab {PANE_COLORS[i]}" href="#svc-{e["slug"]}"{attrs}>{flag}'
+        tabs.append(f'<a class="svc-tab {color(data, e)}" href="#svc-{e["slug"]}"{attrs}>{flag}'
                     f'<span class="svc-tab-name">{t(e["tab"])}</span> '
                     f'<span class="svc-tab-format">{t(e["format"])}</span></a>')
-        panels.append(_panel(data, e, i, tax, paths))
+        panels.append(_panel(data, e, tax, paths))
     return (
         '<div class="svc-pane">\n'
         '<div class="svc-tabs" data-label="Services">\n' + "\n".join(tabs) + "\n</div>\n"
