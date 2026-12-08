@@ -25,7 +25,7 @@
   "cta_click": {"required": ["location", "target"], "optional": []},
   "more_toggle": {"required": ["location", "problem"], "optional": []}
  },
- "locations": ["hero", "nav", "frameworks", "services", "products", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page", "problems", "record", "about", "start", "phase_page", "start_prompts", "start_toolkit"],
+ "locations": ["hero", "nav", "frameworks", "services", "products", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page", "problems", "about", "start", "phase_page", "start_prompts", "start_toolkit"],
  "actions": ["framework", "book"],
  "outbound_targets": ["linkedin", "reference"],
  "cta_targets": ["hub", "work", "privacy", "for-accounting-firms", "for-acquirers", "for-partners", "problems", "about", "start", "services"],

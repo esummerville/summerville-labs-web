@@ -275,7 +275,13 @@
 
 <section class="credentials" id="credentials" aria-labelledby="credentials-title">
 <div class="wrap">
-<h2 class="eyebrow" id="credentials-title">Credentials</h2>
+<h2 class="eyebrow" id="credentials-title">Track record and credentials</h2>
+<dl class="stats">
+<div><dt>years in program and IT leadership</dt><dd>12+</dd></div>
+<div><dt>companies</dt><dd>5</dd></div>
+<div><dt>certifications</dt><dd>6</dd></div>
+<div><dt>agentic systems built</dt><dd>3</dd></div>
+</dl>
 <ul class="tags" aria-label="Certifications">
 <li>PMP</li>
 <li>PMI-ACP</li>

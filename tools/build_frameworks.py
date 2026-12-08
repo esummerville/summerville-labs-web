@@ -750,7 +750,7 @@ def check_prices(page: str, llms: str, formats: dict[str, str], tax: Taxonomy) -
 ABOUT_FILE = "about/index.html"
 ABOUT_TITLE = "About | Summerville Labs"
 ABOUT_DESCRIPTION = ("Evan Summerville founded Summerville Labs after 12+ years leading delivery, IT, and M&A technical "
-                     "integration. The mission, the method, how he builds, selected builds, and credentials.")
+                     "integration. The mission, the method, how he builds, selected builds, his track record and credentials.")
 
 
 def about_html(header: str, footer_line: str, tax: Taxonomy, paths: dict[str, str]) -> str:

@@ -33,7 +33,6 @@ HOME_LOCATIONS = {
     "services": "services",
     "who": "who",
     "problems": "problems",
-    "record": "record",
     "products": "products",
     "faq": "faq",
     "contact": "contact",

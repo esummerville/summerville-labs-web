@@ -710,6 +710,11 @@ section {
   margin-top: 0;
 }
 
+/* The track record's numbers lead the About page's credentials: the certifications follow them. */
+.credentials .stats {
+  margin: 0 0 2.5rem;
+}
+
 .credentials .tags li {
   padding: 0.35rem 0.9rem;
   color: var(--text);
@@ -2264,25 +2269,6 @@ details.more > :last-child {
   .card.tile:hover .tile-art {
     transform: scale(1.04);
   }
-}
-
-/* Track record */
-
-.record .stats {
-  margin-top: 0;
-}
-
-.record .delivered {
-  margin: 2rem 0 0.75rem;
-}
-
-.record-note {
-  color: var(--soft);
-}
-
-.record-more {
-  margin: 1.5rem 0 0;
-  font-weight: 700;
 }
 
 /* About page */
