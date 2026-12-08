@@ -3873,3 +3873,42 @@ details.start-deeper > summary:focus-visible {
     font-size: 0.85rem;
   }
 }
+
+/* Tap targets of 44px on touch and narrow screens. Buttons and the Menu grow; a link that stands on its own
+   (the wordmark, a text link, the hero's and a plan's link, a link alone in a list item, an About More) keeps
+   its look and gets a 44px tall hit area. A card's title link and a problem tile's Read more already cover
+   their card. */
+@media (max-width: 63.99rem), (pointer: coarse) {
+  .btn-small,
+  .nav-mobile summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .wordmark,
+  .text-link,
+  .hero-note a,
+  .plan-free a,
+  .home a,
+  li > a:only-child,
+  body.about details.more > summary {
+    position: relative;
+  }
+
+  .wordmark::before,
+  .text-link::before,
+  .hero-note a::before,
+  .plan-free a::before,
+  .home a::before,
+  li > a:only-child::before,
+  body.about details.more > summary::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
