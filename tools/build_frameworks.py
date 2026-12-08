@@ -869,6 +869,9 @@ def moved_html(old_file: str, new_path: str, name: str) -> str:
 
 
 MOVED = {"launch-gate-checklist.html": "launch-gate-checklist"}
+# Buyer pages that were narrowed away (the site names one primary audience and the partner page): each old
+# address sends the reader to the homepage.
+GONE = {"for/accounting-firms/index.html": "/", "for/acquirers/index.html": "/"}
 
 
 def buyer_html(b: dict, frameworks: list[dict], formats: dict[str, str],
@@ -1039,6 +1042,10 @@ def build() -> dict[str, str]:
     for b in load_buyers(tax):
         rel = tax.buyer_path(b["slug"]).strip("/") + "/index.html"
         outputs[rel] = buyer_html(b, frameworks, formats, header, footer_line, tax)
+    for old, new in GONE.items():
+        if old in outputs:
+            raise SystemExit(f"{old}: a buyer page again; remove it from GONE")
+        outputs[old] = moved_html(old, new, "This page")
     outputs[ABOUT_FILE] = about_html(header, footer_line, tax, paths)
     outputs[ASSISTANT_FILE] = assistant_html(header, footer_line, tax)
     by_slug = {fw["slug"]: fw for fw in frameworks}

@@ -23,13 +23,13 @@
 <line x1="376" y1="40" x2="376" y2="360" stroke="url(#g)" stroke-width="1.6" opacity="0.34"/>
 <line x1="488" y1="40" x2="488" y2="360" stroke="url(#g)" stroke-width="1.6" opacity="0.34"/>
 <line x1="600" y1="40" x2="600" y2="360" stroke="url(#g)" stroke-width="1.6" opacity="0.34"/>
-<rect x="386" y="126" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="162" y="259.3" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="498" y="72.7" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="386" y="179.3" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
 <rect x="162" y="46" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
-<rect x="274" y="259.3" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
-<rect x="386" y="312.7" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
 <rect x="274" y="99.3" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
-<rect x="50" y="206" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
-<rect x="274" y="259.3" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
-<rect x="162" y="46" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="50" y="232.7" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="162" y="339.3" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
+<rect x="162" y="259.3" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
 <rect x="386" y="259.3" width="92" height="14.7" fill="#f2a31b" opacity="0.52"/>
 </svg>

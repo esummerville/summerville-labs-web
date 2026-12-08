@@ -11,7 +11,7 @@
  ],
  "offers": [
   {"service": "readiness-risk-assessment", "text": "For a client who needs to know where AI fits and what its AI use has to control."},
-  {"service": "automation-sprint", "text": "For a client ready to automate one or two workflows, with approvals and monitoring built in."}
+  {"service": "automation-sprint", "text": "For a client ready to automate one workflow, with approvals and monitoring built in."}
  ],
  "offers_note": "Both are delivered alongside you or white-label, with a referral fee on work delivered.",
  "frameworks": ["ai-readiness-scorecard", "launch-gate-checklist"],

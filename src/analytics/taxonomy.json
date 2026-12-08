@@ -1,5 +1,5 @@
 {
- "about": "The one source for analytics labels. tools/build_frameworks.py reads it to write every data-umami-event attribute on the site, and refuses any event, property or value not listed here. Property values are lowercase slugs, except page: the path of the page the click happened on (for example /for/acquirers/), which the build adds to every conversion click (booking, email, form and download links).",
+ "about": "The one source for analytics labels. tools/build_frameworks.py reads it to write every data-umami-event attribute on the site, and refuses any event, property or value not listed here. Property values are lowercase slugs, except page: the path of the page the click happened on (for example /for/partners/), which the build adds to every conversion click (booking, email, form and download links).",
  "problems": [
   {"slug": "launches", "label": "Launching releases, migrations, or automations safely"},
   {"slug": "ai-readiness", "label": "Deciding where AI fits and how much it may do"},
@@ -28,8 +28,8 @@
  "locations": ["hero", "nav", "frameworks", "services", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page", "problems", "about", "start", "phase_page", "start_prompts", "start_toolkit"],
  "actions": ["framework", "book"],
  "outbound_targets": ["linkedin", "reference"],
- "cta_targets": ["hub", "work", "privacy", "assistant", "for-accounting-firms", "for-acquirers", "for-partners", "problems", "about", "start", "services"],
- "buyers": ["accounting-firms", "acquirers", "partners"],
+ "cta_targets": ["hub", "work", "privacy", "assistant", "for-partners", "problems", "about", "start", "services"],
+ "buyers": ["partners"],
  "frameworks": [
   {"slug": "ai-launch-playbook", "problem": "ai-readiness", "kind": "playbook"},
   {"slug": "launch-gate-checklist", "problem": "launches"},

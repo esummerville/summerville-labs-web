@@ -37,10 +37,8 @@ Each engagement is a fixed fee, agreed after a free 30-minute intro call, and yo
 
 ## Who I work with
 
-Companies of 10 to 250 people: accounting and fractional-CFO firms, companies in their first year after an acquisition, community banks and credit unions, and MSPs and advisors. Evan is based in Dallas-Fort Worth and works remotely across the US.
+20 to 250 person tech-enabled, SaaS, and fintech companies. Evan also partners with MSPs and advisors whose clients ask about AI, and helps PE and search-fund buyers bring systems together after an acquisition. He is based in Dallas-Fort Worth and works remotely across the US.
 
-- [Accounting and fractional-CFO firms](https://summervillelabs.com/for/accounting-firms/): firms of 10 to 100 people using AI for research and client work, without a policy for client data yet.
-- [Companies after an acquisition](https://summervillelabs.com/for/acquirers/): PE-backed and search-fund-acquired companies in their first year after close, with systems and data still to bring together.
 - [MSPs and advisors](https://summervillelabs.com/for/partners/): partners whose clients are asking about AI. Assessments and builds delivered alongside the partner or under its name.
 
 ## Start here: The AI Launch Playbook
