@@ -1,10 +1,15 @@
-"""The services: one source (src/services.json) and the plan grid rendered from it.
+"""The services: one source (src/services.json) and the views rendered from it.
 
-Two modes share one card:
-  full     the homepage Services section: four plan cards with seven feature rows, the
-           specialized card under them;
+Two views:
+  pane     the homepage Services section: one service at a time. The recommended first step comes
+           first. Each panel shows the price band (with the buttons), the outcome, what's included as a
+           list, and How it works as numbered steps. Without the page script the tabs are a list of links
+           and every panel shows, one under another; with it (TABS_JS) one panel shows at a time: a row of
+           tabs from BREAK up, and below BREAK a header per service that opens it in place. The playbook
+           overview's help block uses the same pane with no page script: every panel shows, under the
+           list of links;
   compact  one or two named plans for the playbook's help blocks: the header band, the
-           outcome, the button and "See all plans", no feature rows.
+           outcome, the button and "See all plans".
 
 Every price on the site comes from here. tools/build_frameworks.py checks the FAQ cost
 list, the JSON-LD offers, llms.txt and the buyer pages against it.
@@ -25,13 +30,23 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "src" / "services.json"
 PLANS_BEGIN = "<!-- generated: plans (tools/services.py) -->"
 PLANS_END = "<!-- /generated: plans -->"
+TABS_BEGIN = "/* generated: tabs (tools/services.py) */"
+TABS_END = "/* /generated: tabs */"
 ARROW_R = '<span class="arrow" aria-hidden="true">&rarr;</span>'
 # The four header bands step from the site's teal to its amber, left to right (dark text on each, AA or better).
 BANDS = ("band-1", "band-2", "band-3", "band-4")
+# The pane's colors by place in the row: the same four steps, and the full gradient for the specialized service.
+PANE_COLORS = ("svc-c1", "svc-c2", "svc-c3", "svc-c4", "svc-c5")
+# Where the pane turns from one header a service (narrower) into a row of tabs (wider): the script and
+# style.css must agree, and fill_home checks that they do.
+BREAK = "56rem"
+REPEAT = ('<svg class="svc-rep" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">'
+          '<path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.8" '
+          'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+# Words of 'included' that its list form may leave out (the list replaces them).
+LIST_DROPS = {"with", "get", "includes"}
 CHECK = ('<svg class="mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">'
          '<path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>')
-CROSS = ('<svg class="mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">'
-         '<path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>')
 
 
 def t(text: str) -> str:
@@ -42,16 +57,21 @@ def a(text: str) -> str:
     return html.escape(text, quote=True)
 
 
+def words(text: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9$]+(?:[-'][a-z0-9]+)*", text.lower()))
+
+
 def load(tax: Taxonomy) -> dict:
     """src/services.json, checked against the taxonomy: every service once, the four plans and the
-    specialized one, seven rows a plan, a badge on one plan only."""
+    specialized one, a badge on one plan only, each list the scope's own words and none of them left out,
+    each tab a few words of its name, each step label made of the service's own words."""
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     entries = data["plans"] + [data["specialized"]]
     slugs = [e["slug"] for e in entries]
     if sorted(slugs) != sorted(tax.services) or len(set(slugs)) != len(slugs):
         raise SystemExit(f"src/services.json: services {slugs} must be the taxonomy's, once each")
-    if len(data["plans"]) != 4 or len(data["features"]) != 7:
-        raise SystemExit("src/services.json: four plans and seven feature rows")
+    if len(data["plans"]) != 4:
+        raise SystemExit("src/services.json: four plans")
     if sum(1 for p in data["plans"] if p.get("badge")) != 1 or data["badge"] != "Recommended first step":
         raise SystemExit("src/services.json: one plan carries the one allowed badge")
     for e in entries:
@@ -65,9 +85,33 @@ def load(tax: Taxonomy) -> dict:
         e["unit"] = "fixed fee · " + e["format"][0].lower() + e["format"][1:]
         if e.get("credit_note") and e["credit_note"] not in e["included"]:
             raise SystemExit(f"src/services.json: {e['slug']} credit note is not in its What's included copy")
-    for p in data["plans"]:
-        if len(p["features"]) != 7 or not all(isinstance(x, bool) for x in p["features"]):
-            raise SystemExit(f"src/services.json: {p['slug']} needs seven yes/no rows")
+        e["lead"] = e.get("lead", e.get("who", ""))
+        e["note"] = e.get("note", e.get("scope_note", ""))
+        listed = " ".join([e["lead"], *e["scope"], e["note"], e.get("credit_note", "")])
+        extra = words(listed) - words(e["included"])
+        missing = words(e["included"]) - words(listed) - LIST_DROPS
+        if extra or missing or not e["scope"]:
+            raise SystemExit(f"src/services.json: {e['slug']} list differs from its scope: "
+                             f"added {sorted(extra)}, left out {sorted(missing)}")
+        tab = e.get("tab", "")
+        if not tab or len(tab) > 28 or words(tab) - words(e["name"]):
+            raise SystemExit(f"src/services.json: {e['slug']} tab {tab!r} must be a few words of its name "
+                             f"{e['name']!r} (28 characters at most)")
+        own = words(" ".join([e["name"], e["outcome"], e["format"], e["price"], e["included"]]))
+        how = e["how"]
+        if set(how) - {"steps", "accent"} or not 3 <= len(how["steps"]) <= 5:
+            raise SystemExit(f"src/services.json: {e['slug']} how is 3 to 5 steps and an accent, nothing else")
+        for s in how["steps"]:
+            ok = isinstance(s, str) or (isinstance(s, dict) and (set(s) == {"gate"} or set(s) == {"step", "repeat"}))
+            label = s if isinstance(s, str) else s.get("gate", s.get("step", "")) if isinstance(s, dict) else ""
+            if not ok or not isinstance(label, str) or not label or len(label) > 40:
+                raise SystemExit(f"src/services.json: {e['slug']} step {s!r} must be a label of 40 characters "
+                                 "at most, {\"gate\": label} or {\"step\": label, \"repeat\": true}")
+            if words(label) - own:
+                raise SystemExit(f"src/services.json: {e['slug']} step {label!r} uses "
+                                 f"{sorted(words(label) - own)}, not in its copy")
+        if not 0 <= how["accent"] < len(how["steps"]):
+            raise SystemExit(f"src/services.json: {e['slug']} steps accent out of range")
     data["by_slug"] = {e["slug"]: e for e in entries}
     return data
 
@@ -104,62 +148,99 @@ def _free(e: dict, tax: Taxonomy, paths: dict[str, str]) -> str:
             f'{t(e["start_free_label"])}</a></p>')
 
 
-def _features(data: dict, p: dict) -> str:
-    rows = []
-    for label, yes in zip(data["features"], p["features"]):
-        state, mark, note = ("yes", CHECK, "Included: ") if yes else ("no", CROSS, "Not included: ")
-        rows.append(f'<li class="{state}">{mark}<span class="sr-only">{note}</span>{t(label)}</li>')
-    return '<ul class="plan-features">\n' + "\n".join(rows) + "\n</ul>"
+def steps(e: dict) -> str:
+    """How it works: the service's steps as a numbered list. Each step has a mark (its number, or a diamond
+    for a gate) and its label; the step the service ends on is filled and bold; a recurring step carries a
+    small return arrow. style.css lays the list out in a row when there is room, else in a column."""
+    how = e["how"]
+    items, n = [], 0
+    for i, s in enumerate(how["steps"]):
+        cls = ["svc-step"]
+        if i == how["accent"]:
+            cls.append("svc-key")
+        if isinstance(s, dict) and "gate" in s:
+            cls.append("svc-gate")
+            mark = '<span class="svc-mark" aria-hidden="true"></span>'
+            label = f'{t(s["gate"])} gate'
+        else:
+            n += 1
+            mark = f'<span class="svc-mark">{n:02d}</span>'
+            label = t(s if isinstance(s, str) else s["step"])
+            if isinstance(s, dict) and s.get("repeat"):
+                # the arrow stays on the line of the last word: alone on a line it reads as a mark of its own
+                first, _, last = label.rpartition(" ")
+                label = (first + " " if first else "") + f'<span class="svc-nw">{last} {REPEAT}</span>'
+        # the space keeps number and label apart in plain text (a reader view, a text fetcher); the grid
+        # does not draw it
+        items.append(f'<li class="{" ".join(cls)}">{mark} <span class="svc-step-t">{label}</span></li>')
+    return '<ol class="svc-steps" role="list">\n' + "\n".join(items) + "\n</ol>"
 
 
-def plan_card(data: dict, p: dict, i: int, tax: Taxonomy, paths: dict[str, str]) -> str:
-    badge = p.get("badge")
-    cls = "card plan" + (" plan-recommended" if badge else "")
-    flag = f'<p class="plan-badge"><span class="badge">{t(data["badge"])}</span></p>\n' if badge else ""
-    note = f'<p class="plan-note">{t(p["credit_note"])}</p>\n' if p.get("credit_note") else ""
+def _panel(data: dict, e: dict, i: int, tax: Taxonomy, paths: dict[str, str]) -> str:
+    """One service's panel: the band (badge or kind, name, price, unit, buttons), the outcome, what's
+    included, and How it works."""
+    flag = ""
+    if e.get("badge"):
+        flag = f'<p class="svc-flag"><span class="badge">{t(data["badge"])}</span></p>\n'
+    elif e.get("label"):
+        flag = f'<p class="plan-kind">{t(e["label"])}</p>\n'
+    lead = f'<p class="svc-lead">{t(e["lead"])}</p>\n' if e["lead"] else ""
+    items = "\n".join(f"<li>{CHECK}{t(x)}</li>" for x in e["scope"])
+    note = f'<p class="svc-note">{t(e["note"])}</p>\n' if e["note"] else ""
+    credit = f'<p class="svc-credit">{t(e["credit_note"])}</p>\n' if e.get("credit_note") else ""
     return (
-        f'<article class="{cls}" id="svc-{p["slug"]}">\n'
-        f"{flag}{_band(p, BANDS[i], 'h3')}\n"
-        f'<p class="plan-outcome">{t(p["outcome"])}</p>\n'
-        f"{_features(data, p)}\n"
-        f'<p class="plan-cta">{_talk(p, tax)}</p>\n'
-        f'<div class="plan-foot">\n{note}'
-        f"{_free(p, tax, paths)}\n"
-        '<details class="plan-scope">\n<summary>Full scope</summary>\n'
-        f'<p>{t(p["included"])}</p>\n</details>\n'
-        "</div>\n</article>"
-    )
-
-
-def special_card(data: dict, tax: Taxonomy, paths: dict[str, str]) -> str:
-    s = data["specialized"]
-    scope = "\n".join(f"<li>{t(x)}</li>" for x in s["scope"])
-    return (
-        f'<article class="card plan plan-special" id="svc-{s["slug"]}">\n'
-        f'<div class="plan-band band-special">\n'
-        f'<p class="plan-kind">{t(s["label"])}</p>\n'
-        f'<h3 class="plan-name">{t(s["name"])}</h3>\n'
-        f"{_price(s)}\n"
-        f'<p class="plan-unit">{t(s["unit"])}</p>\n'
+        f'<article class="card svc-panel {PANE_COLORS[i]}" id="svc-{e["slug"]}">\n'
+        '<div class="svc-head">\n'
+        f"{flag}"
+        f'<h3 class="plan-name">{t(e["name"])}</h3>\n'
+        f"{_price(e)}\n"
+        f'<p class="plan-unit">{t(e["unit"])}</p>\n'
+        '<div class="svc-actions">\n'
+        f'<p class="plan-cta">{_talk(e, tax)}</p>\n'
+        f"{_free(e, tax, paths)}\n"
         "</div>\n"
-        '<div class="plan-special-body">\n'
-        f'<p class="plan-who">{t(s["who"])}</p>\n'
-        f'<p class="plan-outcome">{t(s["outcome"])}</p>\n'
-        f'<ul class="plan-scope-list">\n{scope}\n</ul>\n'
-        f'<p class="plan-scope-note">{t(s["scope_note"])}</p>\n'
-        f'<div class="plan-special-links">\n<p class="plan-cta">{_talk(s, tax)}</p>\n{_free(s, tax, paths)}\n</div>\n'
+        "</div>\n"
+        '<div class="svc-body">\n'
+        f'<p class="svc-outcome">{t(e["outcome"])}</p>\n'
+        '<h4 class="svc-sub">What\'s included</h4>\n'
+        f'{lead}<ul class="svc-list">\n{items}\n</ul>\n'
+        f"{note}{credit}"
+        "</div>\n"
+        '<div class="svc-how">\n'
+        '<h4 class="svc-sub">How it works</h4>\n'
+        f"{steps(e)}\n"
         "</div>\n"
         "</article>"
     )
 
 
-def full_grid(data: dict, tax: Taxonomy, paths: dict[str, str], special: bool = True) -> str:
-    """The four plans side by side, and the specialized card under them (the homepage)."""
-    cards = "\n".join(plan_card(data, p, i, tax, paths) for i, p in enumerate(data["plans"]))
-    out = f'<div class="plan-grid">\n{cards}\n</div>'
-    if special:
-        out += "\n" + special_card(data, tax, paths)
-    return out
+def order(data: dict, special: bool = True) -> list[dict]:
+    """The pane's services in order: the recommended first step first (it is also the panel shown when the
+    page opens), then the others as listed, the specialized one last."""
+    plans = sorted(data["plans"], key=lambda p: not p.get("badge"))
+    return plans + ([data["specialized"]] if special else [])
+
+
+def pane(data: dict, tax: Taxonomy, paths: dict[str, str], location: str, special: bool = True) -> str:
+    """The services as one pane: a list of links to the panels (on the homepage the page script makes them
+    tabs, or a header above each panel on narrow screens), then one panel a service. location is the links' analytics location
+    (services on the homepage). Each link holds the short name, the price and, for the recommended first
+    step, the badge's words; the tabs show the name only."""
+    tabs, panels = [], []
+    for i, e in enumerate(order(data, special)):
+        flag = f'<span class="svc-tab-flag">{t(data["badge"])}</span> ' if e.get("badge") else ""
+        price = e["price"] + (f" {e['price_suffix']}" if e.get("price_suffix") else "")
+        attrs = tax.attrs("service_tab", service=e["slug"], location=location)
+        # spaces between the parts, so the link reads "Readiness Assessment from $2,500", not "Assessmentfrom"
+        tabs.append(f'<a class="svc-tab {PANE_COLORS[i]}" href="#svc-{e["slug"]}"{attrs}>{flag}'
+                    f'<span class="svc-tab-name">{t(e["tab"])}</span> '
+                    f'<span class="svc-tab-price">{t(price)}</span></a>')
+        panels.append(_panel(data, e, i, tax, paths))
+    return (
+        '<div class="svc-pane">\n'
+        '<div class="svc-tabs" data-label="Services">\n' + "\n".join(tabs) + "\n</div>\n"
+        + "\n".join(panels) + "\n</div>"
+    )
 
 
 def compact(data: dict, slugs: list[str], tax: Taxonomy, location: str) -> str:
@@ -186,8 +267,335 @@ def compact(data: dict, slugs: list[str], tax: Taxonomy, location: str) -> str:
 
 
 def fill_home(page: str, data: dict, tax: Taxonomy, paths: dict[str, str]) -> str:
-    """index.html with the plan grid written between its markers."""
+    """index.html with the services pane written between its markers and the tabs script in the page script.
+    style.css must switch the pane at the script's breakpoint."""
+    css = (ROOT / "style.css").read_text(encoding="utf-8")
+    block = css[css.find("/* ---------- Services: one pane"):css.find("/* ---------- Compact plans")]
+    if f"@media (min-width: {BREAK})" not in block or f"(min-width: {BREAK})" not in TABS_JS:
+        raise SystemExit(f"style.css and the tabs script must both switch the services pane at {BREAK}")
     b, e = page.find(PLANS_BEGIN), page.find(PLANS_END)
     if b < 0 or e < b:
         raise SystemExit("index.html: plans markers missing")
-    return page[:b] + PLANS_BEGIN + "\n" + full_grid(data, tax, paths) + "\n" + page[e:]
+    page = page[:b] + PLANS_BEGIN + "\n" + pane(data, tax, paths, "services") + "\n" + page[e:]
+    b, e = page.find(TABS_BEGIN), page.find(TABS_END)
+    if b < 0 or e < b:
+        raise SystemExit("index.html: tabs script markers missing from the page script")
+    return page[:b] + TABS_BEGIN + "\n" + TABS_JS + TABS_END + page[e + len(TABS_END):]
+
+
+# ---------- The tabs script: the homepage's existing page script carries it (no other script) ----------
+
+TABS_JS = """/* The services pane: one service at a time. From 56rem up each link above the panels becomes a tab (a
+   button with the same analytics attributes); below it each panel gets a header (the same, inside a
+   heading) that opens it in place, one at a time. A link to #svc-<slug> opens that service. The analytics
+   event stays only on a control that would open another service, so a click on the open one counts
+   nothing. Without this script the links are a list and every panel shows, one under another. Nothing is
+   stored. */
+(function () {
+  function init() {
+    var list = document.querySelector(".svc-tabs");
+    if (!list || !list.querySelectorAll || !window.addEventListener) { return; }
+    var tabs = [], heads = [], panels = [], events = [];
+    function button(a, cls) {
+      var b = document.createElement("button");
+      b.type = "button";
+      for (var i = 0; i < a.attributes.length; i++) {
+        var at = a.attributes[i];
+        if (at.name !== "href" && at.name !== "class") { b.setAttribute(at.name, at.value); }
+      }
+      b.className = a.className.replace("svc-tab", cls);
+      b.innerHTML = a.innerHTML;
+      return b;
+    }
+    Array.prototype.forEach.call(list.querySelectorAll("a.svc-tab"), function (a) {
+      var panel = document.getElementById((a.getAttribute("href") || "").slice(1));
+      if (!panel) { return; }
+      var head = button(a, "svc-acc"), h = document.createElement("div");
+      head.id = "acc-" + panel.id;
+      head.setAttribute("aria-controls", panel.id);
+      head.insertAdjacentHTML("beforeend", '<span class="svc-acc-icon" aria-hidden="true"></span>');
+      h.className = "svc-acc-h";
+      h.setAttribute("role", "heading");
+      h.setAttribute("aria-level", "3");
+      h.appendChild(head);
+      panel.parentNode.insertBefore(h, panel);
+      var tab = button(a, "svc-tab");
+      tab.id = "tab-" + panel.id;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panel.id);
+      events.push(a.getAttribute("data-umami-event"));
+      a.parentNode.replaceChild(tab, a);
+      tabs.push(tab);
+      heads.push(head);
+      panels.push(panel);
+    });
+    if (!tabs.length) { return; }
+    list.setAttribute("role", "tablist");
+    list.setAttribute("aria-label", list.getAttribute("data-label") || "Services");
+    list.parentNode.className += " svc-on";
+    var mq = window.matchMedia ? window.matchMedia("(min-width: 56rem)") : null;
+    var wide = !mq || mq.matches, cur = -1, moved = false;
+    function render() {
+      for (var j = 0; j < panels.length; j++) {
+        var on = j === cur, p = panels[j];
+        tabs[j].setAttribute("aria-selected", on ? "true" : "false");
+        tabs[j].tabIndex = on || (cur < 0 && j === 0) ? 0 : -1;
+        heads[j].setAttribute("aria-expanded", on ? "true" : "false");
+        p.hidden = !on;
+        if (wide) {
+          p.setAttribute("role", "tabpanel");
+          p.setAttribute("aria-labelledby", tabs[j].id);
+          p.tabIndex = 0;
+        } else {
+          p.removeAttribute("role");
+          p.removeAttribute("aria-labelledby");
+          p.removeAttribute("tabindex");
+        }
+        [tabs[j], heads[j]].forEach(function (b) {
+          if (on || !events[j]) { b.removeAttribute("data-umami-event"); } else { b.setAttribute("data-umami-event", events[j]); }
+        });
+      }
+    }
+    function focus(el) {
+      try { el.focus({ preventScroll: true }); } catch (err) { el.focus(); }
+    }
+    function which(el) { return Math.max(tabs.indexOf(el), heads.indexOf(el), panels.indexOf(el)); }
+    /* The layout changed (a turned tablet, a zoom): the control that had the focus is not shown any more,
+       so the focus goes to the one for the same service. The browser may have taken the focus away
+       already, when it hid the control: lost remembers which one that was. */
+    var lost = -1;
+    list.parentNode.addEventListener("focusout", function (e) {
+      var k = which(e.target);
+      lost = k >= 0 && !e.relatedTarget && !e.target.getClientRects().length ? k : -1;
+    });
+    list.parentNode.addEventListener("focusin", function () { lost = -1; });
+    /* Whether the pane is on screen. An observer reports after the layout change that calls mode(), so
+       there it still says where the reader was before. */
+    var near = true;
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) { near = es[es.length - 1].isIntersecting; }).observe(list.parentNode);
+    }
+    function mode() {
+      var a = document.activeElement, k = which(a);
+      if (k < 0 && (!a || a === document.body)) { k = lost; }
+      lost = -1;
+      wide = !mq || mq.matches;
+      if (wide && cur < 0) { cur = k >= 0 ? k : 0; }
+      render();
+      /* The page reflows a long way: a plain focus brings the control into view with it, for a reader at
+         the pane. One who has scrolled away, with any input, stays where they are, and Tab goes on from it. */
+      if (k >= 0) {
+        var to = wide ? tabs[cur] : heads[k];
+        if (near) { to.focus(); } else { focus(to); }
+      }
+    }
+    if (mq && mq.addEventListener) { mq.addEventListener("change", mode); } else if (mq && mq.addListener) { mq.addListener(mode); }
+    tabs.forEach(function (b, n) {
+      b.addEventListener("click", function () { moved = true; cur = n; render(); });
+      /* An arrow opens the next service with a click, so it is counted like one. */
+      b.addEventListener("keydown", function (e) {
+        var k = e.key, m = -1, last = tabs.length - 1;
+        /* With Alt, Ctrl or Cmd it is the browser's (Alt+Left is Back): leave it alone. */
+        if (e.altKey || e.ctrlKey || e.metaKey) { return; }
+        if (k === "ArrowRight") { m = n === last ? 0 : n + 1; }
+        else if (k === "ArrowLeft") { m = n === 0 ? last : n - 1; }
+        else if (k === "Home") { m = 0; }
+        else if (k === "End") { m = last; }
+        if (m < 0) { return; }
+        e.preventDefault();
+        tabs[m].focus();
+        tabs[m].click();
+      });
+    });
+    /* A header opens its service and closes the one that was open. Closing one above it would pull the
+       header up the page: keep it where the reader tapped it. */
+    heads.forEach(function (b, n) {
+      b.addEventListener("click", function () {
+        var top = b.getBoundingClientRect().top;
+        moved = true;
+        cur = cur === n ? -1 : n;
+        render();
+        var d = b.getBoundingClientRect().top - top;
+        if (d) { jump(window.pageYOffset + d); }
+      });
+    });
+    function jump(y) {
+      try { window.scrollTo({ top: y, left: window.pageXOffset, behavior: "instant" }); }
+      catch (err) { window.scrollTo(window.pageXOffset, y); }
+    }
+    function find(id) {
+      for (var j = 0; j < panels.length; j++) { if (panels[j].id === id) { return j; } }
+      return -1;
+    }
+    /* A link to one service (the problems section's "How I help", a shared link) opens it and shows the
+       tabs, or its header, at the top of the screen; with take, the focus goes there too. */
+    function open(j, take) {
+      cur = j;
+      render();
+      if (take) { focus(wide ? panels[j] : heads[j]); }
+      (wide ? list : heads[j]).scrollIntoView();
+    }
+    /* Back and Forward return to an entry the reader has seen: only the service changes, and the page goes
+       back where the reader was. With the browser's Navigation API the page knows Back and Forward from a
+       followed link, and notes, in memory, where the reader left each entry and what they had focused there
+       (the browser may keep only where a service's address first landed). Without it, a
+       link the reader followed is told from Back or Forward by the click just before it, and the browser
+       keeps the place. Nothing is stored. */
+    var hist = window.navigation && window.navigation.currentEntry ? window.navigation : null;
+    var places = {}, froms = {}, back = false, clicked = false;
+    function entry() { return hist && hist.currentEntry ? hist.currentEntry.key : ""; }
+    function end() { return list.parentNode.getBoundingClientRect().bottom + window.pageYOffset; }
+    if (hist && hist.addEventListener) {
+      hist.addEventListener("navigate", function (e) {
+        var a = document.activeElement, d = e.destination, j = find(location.hash.slice(1));
+        /* The latest navigation's, kept until the next one: Back pressed twice before the first hashchange
+           gives two hashchanges after both, and each must see a return. */
+        back = e.navigationType === "traverse";
+        /* Every entry, a service's or not, and where the pane ended too: a service opened, closed or changed
+           since then moves what is under it. */
+        places[entry()] = [window.pageYOffset, end()];
+        /* Not a link in the sticky header: it is on screen at every place, but Tab goes on from it at the
+           top of the page. */
+        if (a && a !== document.body && !(a.closest && a.closest(".site-header"))) { froms[entry()] = a; }
+        /* Back or Forward to a service's entry: show that service now, before the browser puts back the place
+           it kept, a place in the page with that service open. Opened after it (at hashchange, which can come
+           a frame later on a slow phone), it would push that place a whole panel down. */
+        var t = back && d && d.sameDocument ? find(d.url.split("#")[1] || "") : -1;
+        if (t >= 0 && t !== cur) { cur = t; render(); end(); }
+        /* The address the page is on, once more (typed, or a bookmark): no hashchange follows, so open its
+           service here, as a click on the same link does. */
+        if (!back && j >= 0 && d && d.sameDocument && d.url === location.href) {
+          setTimeout(function () { open(j, true); }, 0);
+        }
+      });
+    }
+    /* The last control that ends above the top of the view (under the sticky header), in the page's order:
+       Tab goes on from it to the first one the reader sees, even one cut by the header. The header's own
+       controls count, so at the top of the page Tab goes into the page; the closed menu's links keep their
+       boxes but are not shown. */
+    function above() {
+      var hd = document.querySelector(".site-header"), top = hd ? hd.getBoundingClientRect().bottom : 0, last = null;
+      var q = "a[href], button, summary, input, select, textarea, [tabindex]", all = document.querySelectorAll(q);
+      for (var i = 0; i < all.length; i++) {
+        var c = all[i], r;
+        if (c.tabIndex < 0 || !c.getClientRects().length || (c.checkVisibility && !c.checkVisibility())) { continue; }
+        r = c.getBoundingClientRect();
+        /* One that crosses the line and holds others (the open panel) is passed into: what is in view is inside it. */
+        if (r.bottom > top && !(r.top < top && c.querySelector(q))) { break; }
+        last = c;
+      }
+      return last;
+    }
+    function restore(k) {
+      var p = places[k], el = froms[k];
+      /* After a reload the page has no notes: the place is the browser's, and only where Tab starts is set. */
+      if (p) {
+        var y = p[0] + (p[0] + window.innerHeight / 2 > p[1] ? end() - p[1] : 0);
+        jump(y);
+        /* A smooth scroll still running when Back was pressed would carry the page on: once more after it. */
+        if (window.requestAnimationFrame) {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { if (entry() === k) { jump(y); } });
+          });
+        }
+      }
+      /* The browser starts Tab from the service's panel, or the top of the page: start it from what the
+         reader last focused here, or else from the last control above what they see. */
+      function start() {
+        var r = el && el.isConnected && el.getClientRects().length ? el.getBoundingClientRect() : null;
+        var to = r && r.bottom > 0 && r.top < window.innerHeight ? el : above();
+        if (to) { focus(to); to.blur(); }
+      }
+      start();
+      /* With nothing noted (after a reload) the browser restores the place itself, smoothly when motion is
+         allowed, and after this event: once more where that scroll ends, unless the reader has moved on. */
+      if (!p && "onscrollend" in window) {
+        var t, again = function () {
+          var a = document.activeElement;
+          window.removeEventListener("scrollend", again);
+          clearTimeout(t);
+          if (entry() === k && (!a || a === document.body)) { start(); }
+        };
+        window.addEventListener("scrollend", again);
+        t = setTimeout(function () { window.removeEventListener("scrollend", again); }, 1500);
+      }
+    }
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+    var first = find(location.hash.slice(1));
+    if (first >= 0 && !(nav && (nav.type === "reload" || nav.type === "back_forward"))) {
+      open(first);
+      /* Images above may still move the page until it has loaded: open it once more then, unless the
+         reader has scrolled, typed, picked a service or moved the focus out of the pane since (assistive
+         technology can move it with no key the page sees). That scroll moves where Tab starts to the tabs,
+         or the header: with nothing focused, put it back on the panel at every width, so that Shift+Tab
+         reaches the service's own control (the focusin below takes the focus away again at once). */
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (t) {
+        window.addEventListener(t, function () { moved = true; }, { capture: true, passive: true });
+      });
+      window.addEventListener("load", function () {
+        var j = find(location.hash.slice(1)), a = document.activeElement;
+        if (moved || j < 0 || (a && a !== document.body && !list.parentNode.contains(a))) { return; }
+        open(j);
+        if (!a || a === document.body) {
+          if (!wide) { panels[j].tabIndex = -1; }
+          focus(panels[j]);
+          if (!wide) { panels[j].removeAttribute("tabindex"); }
+        }
+      });
+      /* The browser focuses the named panel as it goes there; before any key or click that would draw a
+         keyboard ring around it. Tab still goes on from the panel. */
+      list.parentNode.addEventListener("focusin", function (e) {
+        if (!moved && panels.indexOf(e.target) >= 0) { e.target.blur(); }
+      });
+    } else {
+      /* A reload or Back keeps the place the browser restores; the named service is still the open one. */
+      if (first >= 0) { cur = first; }
+      mode();
+    }
+    window.addEventListener("hashchange", function () {
+      var j = find(location.hash.slice(1)), k = entry(), was = hist ? back : !clicked;
+      clicked = false;
+      /* Back to an entry with no service (the page's own address, a section): the service stays, and the
+         page goes back where the reader was. */
+      if (j < 0) {
+        if (hist && was) { restore(k); }
+        return;
+      }
+      if (was) {
+        cur = j;
+        render();
+        restore(k);
+        return;
+      }
+      open(j);
+    });
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) { return; }
+      var a = e.target && e.target.closest ? e.target.closest("a[href^='#svc-']") : null;
+      var j = a ? find(a.getAttribute("href").slice(1)) : -1;
+      if (j < 0) { return; }
+      if (a.getAttribute("href") !== location.hash) {
+        /* The browser follows the link (so Back returns here) to the service, shown now; hashchange then
+           brings the tabs, or the header, into view. */
+        clicked = true;
+        cur = j;
+        render();
+        return;
+      }
+      /* The same address again would not scroll the page back: open it here, and move the focus there
+         as the link would. */
+      e.preventDefault();
+      open(j, true);
+    });
+  }
+  /* Start when the page has been read, before the deferred analytics script runs: DOMContentLoaded waits
+     for it, and a slow one would leave every panel showing, then fold them under the reader. */
+  if (document.readyState !== "loading") { init(); } else {
+    document.addEventListener("readystatechange", function go() {
+      if (document.readyState === "loading") { return; }
+      document.removeEventListener("readystatechange", go);
+      init();
+    });
+  }
+})();
+"""

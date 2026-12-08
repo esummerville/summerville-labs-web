@@ -313,6 +313,11 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
             return "service_interest", {"service": service["slug"], "problem": service["problem"], "action": "framework"}, ""
         # In the problems section a framework link reports the card's problem: the card is what the reader chose.
         return "framework_open", {"framework": fw, "problem": problem or tax.framework_problem(fw), "location": location}, ""
+    if href.startswith("#svc-") and "svc-tab" in cls.split():
+        # A tab of the services pane: which service the reader opened.
+        if where != "services" or href[5:] not in tax.services:
+            raise SystemExit(f"index.html: service tab {href!r} outside the services pane or not a service")
+        return "service_tab", {"service": href[5:], "location": location}, ""
     if href.startswith("#"):
         if "btn" in cls.split() and location:
             return "cta_click", {"location": location, "target": href[1:]}, ""

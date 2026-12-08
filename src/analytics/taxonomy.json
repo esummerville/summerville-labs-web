@@ -17,6 +17,7 @@
   "prompt_copy": {"required": ["framework"], "optional": ["prompt", "phase"]},
   "print": {"required": ["framework"], "optional": []},
   "service_interest": {"required": ["service", "problem", "action"], "optional": []},
+  "service_tab": {"required": ["service", "location"], "optional": []},
   "waitlist_click": {"required": ["kit", "problem"], "optional": []},
   "book_click": {"required": ["location"], "optional": ["problem", "buyer"]},
   "email_click": {"required": ["location"], "optional": []},

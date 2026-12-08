@@ -1396,7 +1396,7 @@ section {
 }
 
 .fw-cards {
-  margin-top: 0.5rem;
+  margin-top: 1.5rem;
 }
 
 .fw main .fw-cards .card h3 {
@@ -1416,10 +1416,6 @@ section {
 .who-cards .card h3 a:hover {
   color: var(--link);
   text-decoration: underline;
-}
-
-.fw-cards .tags {
-  margin-top: 0.5rem;
 }
 
 /* Homepage: the free frameworks section and the "Start free" lines */
@@ -2303,14 +2299,8 @@ details.more > :last-child {
   font-size: clamp(2.4rem, 6.5vw, 4.4rem);
 }
 
-/* Rows with a lone last card: the playbook takes the first row, the seven frameworks fill 2+1, 3, 1+2;
-   the five kits fill 3 + 2 */
+/* Rows with a lone last card: the five kits fill 3 + 2 */
 @media (min-width: 60rem) {
-  .fw-cards-home > li:nth-child(2),
-  .fw-cards-home > li:last-child {
-    grid-column: span 2;
-  }
-
   .kits {
     grid-template-columns: repeat(6, 1fr);
   }
@@ -2332,38 +2322,704 @@ details.more > :last-child {
   color: var(--teal);
 }
 
-/* ---------- Plans: the services side by side (tools/services.py) ----------
-   Four across from 1100px, two from 700px, one below. Each card is a subgrid of eleven rows (band,
-   outcome, the seven feature rows, button, the rest), so the outcome, each feature row and the buttons
-   line up across a row of cards. The header bands step
-   from the teal to the amber with dark text (AA or better on every band). */
+/* ---------- Services: one pane, one service at a time (tools/services.py) ----------
+   Without the page script: a list of links (short name, price), then every service one under another.
+   With it (.svc-on): from 56rem a row of tabs over one panel, the selected tab joined to it; below 56rem
+   a header per service that opens it in place, one at a time. 56rem is the script's switch too
+   (tools/services.py, BREAK). Each service has its color (--svc) by place in the row: four steps from
+   the teal to the amber, and the full gradient for the specialized service. Text on a color is dark
+   (AA or better on every one). */
+
+.svc-c1 { --svc: #34d1bd; }
+.svc-c2 { --svc: #73c287; }
+.svc-c3 { --svc: #b3b251; }
+.svc-c4 { --svc: #f2a31b; }
+.svc-c5 { --svc: linear-gradient(90deg, #34d1bd, #f2a31b); }
+
+.svc-pane {
+  margin: 2.5rem 0 0;
+  container: svc-pane / inline-size;
+}
+
+/* The links (no script), the tabs (wide) and the headers (narrow) share one look: a dark box with the
+   service's color as a bar on one side, the name, and the price (under the name in a link and in a header
+   up to 30rem, beside it in a wider header). */
+.svc-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.svc-tab,
+.svc-acc {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.2rem 1rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.85rem 1rem 0.85rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--soft);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.svc-tab::before,
+.svc-acc::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -1px;
+  width: 4px;
+  background: var(--svc);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.svc-tab:hover,
+.svc-acc:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.svc-tab:focus-visible,
+.svc-acc:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.svc-tab-flag {
+  grid-column: 1 / -1;
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.svc-tab-name {
+  color: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.svc-tab-price {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* Narrow, with the script: a header above each panel opens it (the row of tabs is not shown). The
+   header is a button inside a heading (.svc-acc-h), so a heading list finds every service. */
+.svc-acc {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  width: 100%;
+  min-height: 3.5rem;
+  margin: 0 0 0.6rem;
+  color: var(--text);
+  scroll-margin-top: 1rem;
+}
+
+.svc-acc .svc-tab-price {
+  max-width: 9.5rem;
+  white-space: normal;
+  text-align: right;
+}
+
+.svc-acc-icon {
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: 0 0.2rem 0.25rem 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.svc-acc[aria-expanded="true"] {
+  margin-bottom: 0;
+  border-color: var(--line-strong);
+  border-bottom-color: transparent;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  background: var(--card);
+  color: #ffffff;
+}
+
+.svc-acc[aria-expanded="true"]::before {
+  width: 8px;
+}
+
+.svc-acc[aria-expanded="true"] .svc-acc-icon {
+  margin-bottom: -0.25rem;
+  transform: rotate(-135deg);
+}
+
+.svc-acc[aria-expanded="true"] .svc-tab-price {
+  color: var(--text);
+}
+
+/* On a phone the price goes under the name, so a long name and a long price do not squeeze each other. After
+   the rules above, so its chevron place wins over theirs. */
+@media (max-width: 30rem) {
+  .svc-acc {
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 2.9rem;
+  }
+
+  .svc-acc .svc-tab-price {
+    max-width: none;
+    text-align: left;
+  }
+
+  .svc-acc-icon {
+    position: absolute;
+    top: calc(50% - 0.45rem);
+    right: 1.25rem;
+    margin: 0;
+  }
+
+  .svc-acc[aria-expanded="true"] .svc-acc-icon {
+    top: calc(50% - 0.1rem);
+    margin: 0;
+  }
+}
+
+.svc-on .svc-tabs {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .svc-on .svc-acc-h {
+    display: none;
+  }
+
+  /* Wide, with the script: a row of tabs on the panel, the selected one open into it. A tab shows the
+     short name only (the price and the badge are in the panel); the selected one is the panel's color,
+     with a thicker bar and white text. */
+  .svc-on .svc-tabs {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    gap: 0;
+    margin-bottom: 0;
+  }
+
+  .svc-on .svc-tab {
+    display: block;
+    padding: 1.15rem 1rem 1rem;
+    border-radius: 0;
+    border-bottom-color: var(--line-strong);
+    font-size: 0.97rem;
+  }
+
+  .svc-on .svc-tab + .svc-tab {
+    border-left: 0;
+  }
+
+  .svc-on .svc-tab .svc-tab-flag,
+  .svc-on .svc-tab .svc-tab-price {
+    display: none;
+  }
+
+  .svc-on .svc-tab .svc-tab-name {
+    font-weight: 600;
+  }
+
+  .svc-on .svc-tab::before {
+    right: -1px;
+    bottom: auto;
+    width: auto;
+    height: 3px;
+  }
+
+  .svc-on .svc-tab[aria-selected="true"] {
+    z-index: 1;
+    border-color: var(--line-strong);
+    border-bottom-color: transparent;
+    background: var(--card);
+    color: #ffffff;
+  }
+
+  /* A tab's left edge is the right border of the one before it: bring it up with the other three (forced
+     colors draw no shadow, so the forced-colors block below gives a hovered tab a border of its own) */
+  .svc-on .svc-tab + .svc-tab:hover,
+  .svc-on .svc-tab + .svc-tab[aria-selected="true"] {
+    box-shadow: -1px 0 0 var(--line-strong);
+  }
+
+  .svc-on .svc-tab[aria-selected="true"] .svc-tab-name {
+    font-weight: 800;
+  }
+
+  .svc-on .svc-tab[aria-selected="true"]::before {
+    height: 7px;
+  }
+
+}
+
+/* The panel. It does not lift on hover like other cards (it would come away from its tab), and it keeps
+   the selected tab's background on the landing page too. */
+.svc-pane .card.svc-panel {
+  display: grid;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  scroll-margin-top: 1rem;
+}
+
+.svc-pane .card.svc-panel:hover {
+  border-color: var(--line-strong);
+  background: var(--card);
+  transform: none;
+}
+
+/* With the script, the one panel shown is joined to its tab or its open header */
+@media screen {
+  .svc-pane.svc-on .card.svc-panel {
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+
+.svc-pane .card.svc-panel[hidden] {
+  display: none;
+}
+
+.svc-pane .card.svc-panel:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@container svc-pane (min-width: 50rem) {
+  .svc-pane .card.svc-panel {
+    grid-template-columns: 19rem 1fr;
+  }
+
+  .svc-how {
+    grid-column: 1 / -1;
+  }
+}
+
+.svc-head {
+  padding: 1.5rem;
+  background: var(--svc);
+  color: #05080f;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.svc-head > *,
+.card .svc-head p {
+  margin: 0;
+  color: #05080f;
+}
+
+.svc-head .svc-flag,
+.svc-head .plan-kind {
+  margin-bottom: 0.9rem;
+}
+
+.svc-head .svc-flag .badge {
+  border: 0;
+  background: #05080f;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.svc-head .plan-kind {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.svc-head .plan-name {
+  margin-bottom: 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.svc-head .plan-price {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.svc-head .plan-per {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.svc-head .plan-unit {
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+}
+
+/* The buttons sit with the price: a dark button on the color, and a dark link */
+.svc-head > .svc-actions {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+  margin-top: 1.4rem;
+}
+
+.svc-actions > p {
+  margin: 0;
+}
+
+.svc-head .btn-primary,
+.svc-head .btn-primary:hover {
+  border-color: #05080f;
+  background: #05080f;
+  color: #ffffff;
+  filter: none;
+}
+
+.svc-head .btn-primary:hover {
+  background: #1d2940;
+}
+
+.svc-head a:focus-visible {
+  outline: 2px solid #05080f;
+  outline-offset: 3px;
+}
+
+.card .svc-head .plan-free {
+  font-size: 0.93rem;
+}
+
+.svc-head .plan-free a,
+.svc-head .plan-free a:hover {
+  color: #05080f;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.svc-body {
+  padding: 1.5rem;
+}
+
+.svc-body > * {
+  margin: 0 0 0.9rem;
+}
+
+.svc-body > :last-child {
+  margin-bottom: 0;
+}
+
+.svc-outcome {
+  color: var(--text);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.svc-sub {
+  margin: 1.4rem 0 0.6rem;
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.svc-lead {
+  color: var(--soft);
+}
+
+.svc-list {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-list li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  line-height: 1.45;
+}
+
+.svc-list .mark {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--teal);
+}
+
+.svc-note,
+.svc-credit {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+.svc-credit {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--amber);
+}
+
+/* How it works: numbered steps joined by a line, in a column, or in a row when there is room. The step
+   the service ends on has a filled mark and a bold label; a gate's mark is a diamond. */
+.svc-how {
+  container: svc-how / inline-size;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.svc-how > .svc-sub {
+  margin-top: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.svc-steps {
+  --mark: 2.25rem;
+  --gap: 1.6rem;
+  display: grid;
+  gap: var(--gap);
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--mark) 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  margin: 0;
+}
+
+.svc-mark {
+  display: grid;
+  place-items: center;
+  width: var(--mark);
+  height: var(--mark);
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.svc-step-t {
+  padding-top: 0.4rem;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.svc-nw {
+  white-space: nowrap;
+}
+
+.svc-rep {
+  display: inline-block;
+  margin-left: 0.15rem;
+  color: var(--teal);
+  vertical-align: -0.12em;
+}
+
+.svc-gate .svc-mark {
+  border: 0;
+}
+
+.svc-gate .svc-mark::before {
+  content: "";
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--amber);
+  transform: rotate(45deg);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.svc-gate .svc-step-t {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.svc-key .svc-mark {
+  border-color: transparent;
+  background: var(--svc);
+  color: #05080f;
+}
+
+.svc-key.svc-gate .svc-mark {
+  background: none;
+}
+
+.svc-key.svc-gate .svc-mark::before {
+  border-color: transparent;
+  background: var(--svc);
+}
+
+.svc-key .svc-step-t {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* The line to the next step, ending in an arrowhead: down the column */
+.svc-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--mark) + 0.3rem);
+  bottom: calc(0.3rem - var(--gap));
+  left: calc(var(--mark) / 2 - 1px);
+  border-left: 2px solid var(--line-strong);
+}
+
+.svc-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  bottom: calc(0.3rem - var(--gap));
+  left: calc(var(--mark) / 2 - 5px);
+  border-top: 7px solid var(--line-strong);
+  border-right: 5px solid transparent;
+  border-left: 5px solid transparent;
+}
+
+/* ... or along the row */
+@container svc-how (min-width: 36rem) {
+  .svc-steps {
+    --gap: 1.1rem;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+  }
+
+  .svc-step {
+    grid-template-columns: none;
+    grid-template-rows: var(--mark) auto;
+    gap: 0.7rem;
+  }
+
+  .svc-step-t {
+    padding: 0 0.25rem 0 0;
+  }
+
+  .svc-step:not(:last-child)::after {
+    top: calc(var(--mark) / 2 - 1px);
+    right: calc(0.3rem - var(--gap));
+    bottom: auto;
+    left: calc(var(--mark) + 0.3rem);
+    border-top: 2px solid var(--line-strong);
+    border-left: 0;
+  }
+
+  .svc-step:not(:last-child)::before {
+    top: calc(var(--mark) / 2 - 5px);
+    right: calc(0.3rem - var(--gap));
+    bottom: auto;
+    left: auto;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 7px solid var(--line-strong);
+    border-right: 0;
+  }
+}
+
+/* Windows high contrast and other forced colors: the color bars and fills are gone, so the selected tab,
+   the open header and the last step get a system-color border and an underline instead. */
+@media (forced-colors: active) {
+  .svc-tab::before,
+  .svc-acc::before,
+  .svc-step::before {
+    display: none;
+  }
+
+  .svc-on .svc-tab[aria-selected="true"],
+  .svc-acc[aria-expanded="true"] {
+    border: 3px solid Highlight;
+  }
+
+  .svc-on .svc-tab[aria-selected="true"] .svc-tab-name,
+  .svc-acc[aria-expanded="true"] .svc-tab-name,
+  .svc-key .svc-step-t {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .svc-key:not(.svc-gate) .svc-mark,
+  .svc-key.svc-gate .svc-mark::before {
+    border: 3px solid Highlight;
+  }
+
+  /* A hovered tab's own left edge, over its neighbour's, in the hover color of its other three */
+  .svc-on .svc-tab + .svc-tab:not([aria-selected="true"]):hover {
+    margin-left: -1px;
+    border-left: 1px solid;
+  }
+}
+
+@media print {
+  /* Every service prints, one under another, each with its row of steps */
+  .svc-pane .svc-tabs,
+  .svc-pane .svc-acc-h {
+    display: none;
+  }
+
+  .svc-pane .card.svc-panel[hidden] {
+    display: grid;
+  }
+
+  .svc-pane .card.svc-panel {
+    break-inside: avoid;
+  }
+
+  .svc-key .svc-step-t {
+    color: var(--text);
+  }
+}
+
+.services-help {
+  margin: 0.4rem 0 0;
+  font-weight: 600;
+}
+
+/* ---------- Compact plans: one or two in a playbook help block (tools/services.py) ----------
+   The header bands step from the teal to the amber with dark text (AA or better on every band). Each
+   card is a subgrid of three rows (band, outcome, button), so the buttons line up side by side. */
 
 .plan-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 23rem));
   column-gap: 1.5rem;
   row-gap: 0;
-  margin: 2.5rem 0 0;
+  margin: 1.25rem 0 0;
 }
 
-@media (min-width: 43.75rem) {
-  .plan-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 68.75rem) {
-  .plan-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* Each plan card spans eleven rows of the grid (band, outcome, the seven feature rows, button, foot) and
-   takes them as a subgrid, so every row, the buttons included, lines up across the cards side by side. */
 .card.plan {
   position: relative;
   display: grid;
-  grid-row: span 11;
+  grid-row: span 3;
   grid-template-rows: subgrid;
   gap: 0;
   margin: 0 0 1.5rem;
@@ -2401,12 +3057,7 @@ details.more > :last-child {
 .band-3 { background: #b3b251; }
 .band-4 { background: #f2a31b; }
 
-.band-special {
-  background: var(--grad);
-}
-
-.plan-band .plan-name,
-.plan-band .plan-kind {
+.plan-band .plan-name {
   margin: 0 0 0.75rem;
   color: #05080f;
   font-family: var(--mono);
@@ -2415,11 +3066,6 @@ details.more > :last-child {
   line-height: 1.4;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-
-.plan-band .plan-kind {
-  margin-bottom: 0.4rem;
-  font-weight: 600;
 }
 
 .plan-band .plan-price {
@@ -2451,205 +3097,15 @@ details.more > :last-child {
   font-weight: 600;
 }
 
-.card.plan > .plan-features {
-  display: grid;
-  grid-row: span 7;
-  grid-template-rows: subgrid;
-  padding-top: 1.25rem;
-  padding-bottom: 0.5rem;
-  list-style: none;
-}
-
-.plan-features li {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-  padding: 0.45rem 0;
-  border-top: 1px solid var(--line);
-  font-size: 0.93rem;
-  line-height: 1.4;
-}
-
-.plan-features li:first-child {
-  border-top: 0;
-}
-
-.plan-features .mark {
-  flex: none;
-  margin-top: 0.15rem;
-}
-
-.plan-features .yes .mark {
-  color: var(--teal);
-}
-
-.plan-features .no {
-  color: var(--muted);
-}
-
-.plan-features .no .mark {
-  color: var(--line-strong);
-}
-
 .card.plan > .plan-cta {
   padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
 }
 
 .plan-cta .btn {
   width: 100%;
   justify-content: center;
   text-align: center;
-}
-
-.card.plan > .plan-foot {
-  padding-bottom: 1.25rem;
-}
-
-.plan-foot > * {
-  margin: 0.9rem 0 0;
-}
-
-.plan-foot > .plan-note {
-  margin-top: 0.6rem;
-  color: var(--soft);
-  font-size: 0.86rem;
-}
-
-.plan-foot > .plan-free {
-  font-size: 0.9rem;
-}
-
-.plan-scope > summary {
-  cursor: pointer;
-  color: var(--link);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.plan-scope > summary:focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 2px;
-}
-
-.plan-scope > p {
-  margin: 0.6rem 0 0;
-  font-size: 0.9rem;
-}
-
-.plan-badge {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 1.25rem;
-  margin: 0;
-  transform: translateY(-50%);
-}
-
-.card.plan > .plan-badge {
-  padding: 0;
-}
-
-.plan-badge .badge {
-  border: 0;
-  background: #05080f;
-  color: #ffffff;
-  font-weight: 700;
-}
-
-@media screen {
-  /* The brief's "slight lift": a resting shadow raises the card without moving it, so its rows and
-     button stay in line with the other three (a translateY would shift them). */
-  body .card.plan-recommended {
-    border: 2px solid transparent;
-    background: linear-gradient(#0d1422, #0d1422) padding-box, var(--grad) border-box;
-    box-shadow: 0 0.75rem 1.75rem rgba(52, 209, 189, 0.16), 0 0.25rem 0.5rem rgba(0, 0, 0, 0.5);
-  }
-
-  body .card.plan-recommended:hover {
-    background: linear-gradient(#111b2d, #111b2d) padding-box, var(--grad) border-box;
-  }
-}
-
-/* The specialized plan: one card across the row, the band on the left */
-
-.card.plan-special {
-  display: grid;
-  grid-template-rows: none;
-  grid-row: auto;
-  margin-top: 0.5rem;
-}
-
-@media (min-width: 56rem) {
-  .card.plan-special {
-    grid-template-columns: 19rem 1fr;
-  }
-}
-
-.card.plan-special > .plan-special-body {
-  padding: 1.25rem;
-}
-
-.plan-special-body > p,
-.plan-special-body > ul {
-  margin: 0 0 0.8rem;
-}
-
-.plan-special-body .plan-who {
-  color: var(--soft);
-  font-size: 0.93rem;
-}
-
-.plan-special-body .plan-outcome {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.plan-scope-list {
-  padding-left: 1.2rem;
-  font-size: 0.93rem;
-}
-
-.plan-scope-note {
-  color: var(--soft);
-  font-size: 0.88rem;
-}
-
-.plan-special-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  align-items: center;
-}
-
-.plan-special-links > p {
-  margin: 0;
-  padding: 0;
-}
-
-.services-help {
-  margin: 0.4rem 0 0;
-  font-weight: 600;
-}
-
-/* Compact plans: one or two in a help block */
-
-.plan-grid-compact {
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 23rem));
-  margin-top: 1.25rem;
-}
-
-@media (min-width: 68.75rem) {
-  .plan-grid-compact {
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 23rem));
-  }
-}
-
-.plan-grid-compact > .card.plan {
-  grid-row: span 3;
-}
-
-.plan-grid-compact > .card.plan > .plan-cta {
-  padding-bottom: 1.25rem;
 }
 
 .plan-all {
@@ -3310,14 +3766,127 @@ details.start-deeper > summary:focus-visible {
   margin: 0;
 }
 
-.fw-cards-home > li.fw-card-start,
-.fw-cards > li.fw-card-start {
-  grid-column: 1 / -1;
+/* ---------- Framework cards, on the homepage and the hub: eight cards of one size ----------
+   One column on phones, two from 44rem, four from 72rem (the full page width), so the eight cards (the playbook and the seven
+   frameworks) always fill whole rows. From 44rem every row is as tall as the tallest card, so every card
+   is the same size. The hub's "Best for" line sits at the bottom of its card, and the playbook's Start
+   here label sits centered on the card's top edge, so the titles line up across a row. The whole card
+   opens its link: the link's own ::after covers the card and its label, so a click anywhere on it is the
+   link's click. The trade, on purpose: a card's text cannot be selected, and a double-click opens it. */
+
+.fw-cards-home > li,
+.fw-cards > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
+.fw-cards-home > li > :last-child,
+.fw-cards > li > :last-child {
+  margin-bottom: 0;
+}
+
+.fw-cards > li > .tags {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+/* The header bar stays on screen (sticky) inside the root's scroll padding: focusing one of its controls
+   must not scroll the page to show it. Not the open menu's links: they scroll inside the menu's own box. */
+.site-header .wordmark,
+.site-header .header-cta,
+.nav-desktop a,
+.nav-mobile summary {
+  scroll-margin-top: -5rem;
+}
+
+/* The title's link covers the card and its 1px edge (measured from inside the edge, hence -1px) */
+.fw-cards-home .card h3 a::after,
+.fw-cards .card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+}
+
+.fw-cards-home .fw-card-start h3 a::after,
+.fw-cards .fw-card-start h3 a::after {
+  top: -0.75rem;
+}
+
+/* A flex box is exactly as tall as the label inside it, so half of it sits above the edge */
+.fw-cards-home .fw-card-start .card-badge,
+.fw-cards .fw-card-start .card-badge {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  margin: 0;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.fw-card-start .card-badge .badge {
+  background: #05080f;
+}
+
+@media (min-width: 44rem) {
+  .grid.fw-cards-home,
+  .grid.fw-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+}
+
+@media (min-width: 72rem) {
+  .grid.fw-cards-home,
+  .grid.fw-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* The arrow stays on the title's last word (an inline-block arrow could wrap onto a line of its own) */
+.fw-cards-home .card h3 .arrow,
+.fw-cards .card h3 .arrow {
+  display: inline;
+}
+
+/* A lifted card leaves a strip under it: the link covers that too while hovered (the 4px lift and the
+   1px edge, -1px above, which the link reaches over: measured from inside it, so the three change together) */
+@media (prefers-reduced-motion: no-preference) {
+  .fw-cards-home > li:hover h3 a::after,
+  .fw-cards > li:hover h3 a::after {
+    bottom: -5px;
+  }
+}
+
+@media print {
+  .fw-card-start .card-badge .badge {
+    background: #ffffff;
+  }
+
+  /* On paper the label goes back inside the card, so a page break cannot cut it in two */
+  .fw-cards-home .fw-card-start .card-badge,
+  .fw-cards .fw-card-start .card-badge {
+    position: static;
+    transform: none;
+    margin: 0 0 0.9rem;
+  }
+}
+
+/* Every card has the same 1px edge, clear on screen, so the titles line up across a row; in forced
+   colors the edge shows, so each card can be seen. The start card's edge is its gradient. */
 @media screen {
+  body.landing .fw-cards-home > li.card,
+  body.landing .fw-cards > li.card {
+    border: 1px solid transparent;
+  }
+
   body .card.fw-card-start {
     border: 1px solid transparent;
     background: linear-gradient(#0d1422, #0d1422) padding-box, var(--grad) border-box;
+  }
+
+  body.landing .card.fw-card-start:hover {
+    background: linear-gradient(#111b2d, #111b2d) padding-box, var(--grad) border-box;
   }
 }

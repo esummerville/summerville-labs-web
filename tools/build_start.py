@@ -189,7 +189,7 @@ def framework_link(tax: Taxonomy, paths: dict[str, str], slug: str, label: str, 
 
 def help_block(help_: dict, plans: dict, tax: Taxonomy, paths: dict[str, str], location: str) -> str:
     if help_.get("mode") == "full":
-        grid = services.full_grid(plans, tax, paths, special=False)
+        grid = services.pane(plans, tax, paths, location, special=False)
     else:
         grid = services.compact(plans, help_["plans"], tax, location)
     return (
@@ -326,6 +326,8 @@ def overview_html(book, prompts, items, plans, tax, paths, header, footer_line) 
         help_block(o["help"], plans, tax, paths, LOCATIONS["overview"]),
         prev_next(items, "overview"),
     ]
+    # No page script here (only the Umami tag, as on every page): the overview had no inline script, and the
+    # site adds none. Its services pane is the no-script form, a list of links over every panel.
     return shell("overview", items, f"{book['title']} | Summerville Labs", book["subtitle"] + " " + o["intro"].split(". ")[0] + ".",
                  path, header, footer_line, tax, "\n\n".join(parts))
 
