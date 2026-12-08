@@ -814,59 +814,6 @@ def problem_line(tax: Taxonomy, path: str, location: str, problem: str = "", buy
             f'{NEW_TAB}{tax.attrs("problem_form", **props)}>{t(PROBLEM_LINE[1])}{NEW_TAB_NOTE}</a></p>')
 
 
-WORK_FILE = "work/index.html"
-WORK_TITLE = "Selected Work | Summerville Labs"
-WORK_DESCRIPTION = ("Selected work: 12+ years leading technical programs and IT, launch readiness and go/no-go gates at "
-                    "Alkami Technology and Twilio, and programs under PCI, SOC, SOX, and ITAR controls.")
-# The proof, as Evan wrote it (typos fixed only). No testimonials, no outcome figures. The homepage proof block
-# shows the first four lines and links here; check_work keeps the two in step.
-WORK_LINES = (
-    "12+ years leading technical programs and IT across satellite imaging, identity verification, online auctions, "
-    "digital banking, and cloud communications.",
-    "Most recently Senior Manager, Technical Program Management at Twilio, leading a team of TPMs.",
-    "Ran launch readiness and go/no-go gates for product releases at Alkami Technology and Twilio.",
-    "Delivered programs under PCI, SOC, SOX, and ITAR controls; M&A technical integration experience.",
-    "Earlier roles at Google, Jumio, Copart, and Skybox Imaging.",
-    "PMP, PMI-ACP, PSM I, ITIL v3 Foundations, AWS Cloud Practitioner.",
-    "Builds with Claude, Claude Code, n8n, and Docker. Self-built systems: a job search pipeline, publishing agents, "
-    "and a trading research system, run as open-ended research.",
-)
-HOME_PROOF = 4
-
-
-def work_html(header: str, footer_line: str, tax: Taxonomy) -> str:
-    """/work/: Selected work, in the nav and linked from the homepage proof block."""
-    path = "/work/"
-    here = '<a href="/work/" '
-    if header.count(here) != 2:
-        raise SystemExit("work page: the header should have two Selected work links")
-    header = header.replace(here, '<a href="/work/" aria-current="page" ')
-    lines = "\n".join(f"<li>{t(x)}</li>" for x in WORK_LINES)
-    book = tax.attrs("book_click", location="work")
-    content = "\n\n".join([
-        '<div class="fw-head" id="top">\n<p class="eyebrow">Proof</p>\n<h1>Selected work</h1>\n'
-        '<p class="lede">The experience behind Summerville Labs.</p>\n</div>',
-        f'<section class="fw-block" id="record" aria-label="Selected work">\n<ul class="proof-list">\n{lines}\n</ul>\n'
-        f'<p>More on how I work on the <a href="/about/"{tax.attrs("cta_click", location="work", target="about")}>'
-        "About page</a>.</p>\n</section>",
-        '<section class="fw-cta" aria-label="Book a call">\n<p>Have a problem like these slowing your team down?</p>\n'
-        f'<div class="actions">\n<a class="btn btn-primary" href="{a(tax.calcom)}"{NEW_TAB}{book}>'
-        f"Book 30 minutes{NEW_TAB_NOTE} {ARROW_R}</a>\n</div>\n"
-        f"{problem_line(tax, path, 'work')}\n</section>",
-    ])
-    return head(WORK_TITLE, WORK_DESCRIPTION, SITE + path, tax) + page_shell("fw-work", header, content, footer_line)
-
-
-def check_work(page: str) -> None:
-    """The homepage proof block shows the first HOME_PROOF lines of WORK_LINES, word for word, and links to /work/."""
-    sec = re.search(r'<section id="proof".*?</section>', page, re.S)
-    if not sec:
-        raise SystemExit("index.html: no proof section")
-    shown = [html.unescape(x) for x in re.findall(r"<li>(.*?)</li>", sec.group(0))]
-    if shown != list(WORK_LINES[:HOME_PROOF]) or 'href="/work/"' not in sec.group(0):
-        raise SystemExit("index.html proof: the first lines of WORK_LINES and a link to /work/")
-
-
 ASSISTANT_FILE = "assistant/index.html"
 ASSISTANT_TITLE = "Summerville Labs Assistant | Summerville Labs"
 ASSISTANT_DESCRIPTION = "Summerville Labs Assistant, an internal operations tool. Not offered to the public."
@@ -909,7 +856,7 @@ def moved_html(old_file: str, new_path: str, name: str) -> str:
 <meta http-equiv="refresh" content="0; url={a(new_path)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
-<script>location.replace({json.dumps(new_path)} + location.hash);</script>
+<script>location.replace({json.dumps(new_path)}{"" if "#" in new_path else " + location.hash"});</script>
 </head>
 <body>
 <main id="main">
@@ -922,9 +869,11 @@ def moved_html(old_file: str, new_path: str, name: str) -> str:
 
 
 MOVED = {"launch-gate-checklist.html": "launch-gate-checklist"}
-# Buyer pages that were narrowed away (the site names one primary audience and the partner page): each old
-# address sends the reader to the homepage.
-GONE = {"for/accounting-firms/index.html": "/", "for/acquirers/index.html": "/"}
+# Pages that were folded into others: the buyer pages narrowed away (the site names one primary audience and
+# the partner page) send the reader to the homepage, Selected work to the About page's track record.
+GONE = {"for/accounting-firms/index.html": "/", "for/acquirers/index.html": "/",
+        # Selected work was merged into the About page's track record
+        "work/index.html": "/about/#record"}
 
 
 def buyer_html(b: dict, frameworks: list[dict], formats: dict[str, str],
@@ -1101,8 +1050,6 @@ def build() -> dict[str, str]:
         outputs[old] = moved_html(old, new, "This page")
     outputs[ABOUT_FILE] = about_html(header, footer_line, tax, paths)
     outputs[ASSISTANT_FILE] = assistant_html(header, footer_line, tax)
-    check_work(outputs["index.html"])
-    outputs[WORK_FILE] = work_html(header, footer_line, tax)
     by_slug = {fw["slug"]: fw for fw in frameworks}
     for old, slug in MOVED.items():
         if old in outputs:

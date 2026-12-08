@@ -8,7 +8,7 @@
 <h1 id="about-title">About Summerville Labs</h1>
 <p class="lede">I founded Summerville Labs to help 20 to 250 person tech-enabled, SaaS, and fintech companies move AI from experiments into daily operations: value defined up front, risk gated by design, and return measured after launch. I bring 12+ years leading delivery, IT, and M&amp;A technical integration from startups to FAANG, most recently as a senior leader in technical program management at Twilio.</p>
 <p class="about-record">Programs delivered from startups to FAANG.</p>
-<p class="delivered"><strong>Delivered at</strong> Twilio · Alkami · Copart · Jumio · Google</p>
+<p class="delivered"><strong>Delivered at</strong> Twilio · Alkami · Copart · Jumio · Google · Skybox Imaging</p>
 </div>
 </section>
 
@@ -208,11 +208,17 @@
 <h2 class="eyebrow" id="record-title">Track record</h2>
 <dl class="stats">
 <div><dt>years in program and IT leadership</dt><dd>12+</dd></div>
-<div><dt>companies</dt><dd>5</dd></div>
+<div><dt>companies</dt><dd>6</dd></div>
 <div><dt>certifications</dt><dd>6</dd></div>
 <div><dt>agentic systems built</dt><dd>3</dd></div>
 </dl>
-<p class="education"><strong>Compliance experience</strong> <a href="#compliance">PCI DSS · SOC 2 · SOX · ITAR</a></p>
+<ul class="proof-list">
+<li>12+ years leading technical programs and IT across satellite imaging, identity verification, online auctions, digital banking, and cloud communications.</li>
+<li>Most recently Senior Manager, Technical Program Management at Twilio, leading a team of TPMs.</li>
+<li>Ran launch readiness and go/no-go gates for product releases at Alkami Technology and Twilio.</li>
+<li>Delivered programs under <a href="#compliance">PCI, SOC, SOX, and ITAR controls</a>; M&amp;A technical integration experience.</li>
+<li>Earlier roles at Google, Jumio, Copart, and Skybox Imaging.</li>
+</ul>
 </div>
 </section>
 

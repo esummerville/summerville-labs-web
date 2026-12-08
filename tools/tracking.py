@@ -32,7 +32,6 @@ HOME_LOCATIONS = {
     "frameworks": "frameworks",
     "services": "services",
     "who": "who",
-    "proof": "proof",
     "problems": "problems",
     "faq": "faq",
     "contact": "contact",

@@ -3853,7 +3853,7 @@ details.start-deeper > summary:focus-visible {
   }
 }
 
-/* Selected work: the homepage proof block and /work/ */
+/* The About page's track record list */
 .proof-list {
   display: grid;
   gap: 0.7rem;
@@ -3861,17 +3861,6 @@ details.start-deeper > summary:focus-visible {
   margin: 0 0 1.5rem;
   padding-left: 1.2rem;
   line-height: 1.55;
-}
-
-/* Eight nav links: between 64rem and 72rem they sit closer, so the booking button stays on the header row */
-@media (min-width: 64rem) and (max-width: 71.99rem) {
-  .nav-desktop ul {
-    gap: 1rem;
-  }
-
-  .nav-desktop a {
-    font-size: 0.85rem;
-  }
 }
 
 /* Tap targets of 44px on touch and narrow screens. Buttons and the Menu grow; a link that stands on its own
