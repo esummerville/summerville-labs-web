@@ -22,8 +22,6 @@ SLUG = re.compile(r"^[a-z0-9]+(?:[-_][a-z0-9]+)*$")
 PAGE_PATH = re.compile(r"^/(?:[a-z0-9-]+/?)*$")
 NEW_TAB = ' target="_blank" rel="noopener"'
 NEW_TAB_NOTE = '<span class="sr-only"> (opens in a new tab)</span>'
-KITS_BEGIN = "<!-- generated: kits (tools/build_frameworks.py) -->"
-KITS_END = "<!-- /generated: kits -->"
 
 # Where a link sits on the homepage, by the id of its section, and the location value it reports.
 HOME_LOCATIONS = {
@@ -35,7 +33,6 @@ HOME_LOCATIONS = {
     "services": "services",
     "who": "who",
     "problems": "problems",
-    "products": "products",
     "faq": "faq",
     "contact": "contact",
     "footer": "footer",
@@ -54,7 +51,6 @@ class Taxonomy:
         self.playbooks = {f["slug"] for f in tax["frameworks"] if f.get("kind") == "playbook"}
         self.services = {s["slug"]: s for s in tax["services"]}
         self.service_by_name = {s["name"]: s for s in tax["services"]}
-        self.kits = tax["kits"]
         self.buyers = list(tax["buyers"])
         self.allowed = {
             "problem": set(self.problems),
@@ -62,7 +58,6 @@ class Taxonomy:
             "location": set(tax["locations"]),
             "action": set(tax["actions"]),
             "service": set(self.services),
-            "kit": {k["slug"] for k in self.kits},
             "buyer": set(self.buyers),
             "prompt": set(tax["prompts"]),
             "phase": set(tax["phases"]),
@@ -72,8 +67,6 @@ class Taxonomy:
         self.umami_domains = ends["umami_domains"]
         self.tally = ends["tally_form_url"]
         self.calcom = ends["calcom_url"]
-        for k in self.kits:
-            self.need(k["problem"] in self.allowed["problem"], f"kit {k['slug']}: unknown problem")
         for s in self.services.values():
             self.need(s["problem"] in self.allowed["problem"], f"service {s['slug']}: unknown problem")
         for f, p in self.frameworks.items():
@@ -155,29 +148,6 @@ def with_umami(page: str, tax: Taxonomy) -> str:
 
 # ---------- The homepage ----------
 
-def kits_html(tax: Taxonomy) -> str:
-    cards = []
-    for k in tax.kits:
-        href = tax.tally_url("waitlist", k["slug"], k["problem"], "/")
-        cards.append(
-            '<li class="card reveal">\n'
-            '<p class="card-badge"><span class="badge">Coming soon</span></p>\n'
-            f'<h4>{html.escape(k["name"], quote=False)}</h4>\n'
-            f'<p>{html.escape(k["text"], quote=False)}</p>\n'
-            f'<p class="kit-join"><a class="text-link" href="{html.escape(href)}"{NEW_TAB}'
-            f'{tax.attrs("waitlist_click", kit=k["slug"], problem=k["problem"])}>Join the waitlist'
-            f'{NEW_TAB_NOTE}&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>\n'
-            "</li>"
-        )
-    title = html.escape(tax.tax["kits_title"], quote=False)
-    line = html.escape(tax.tax["kits_line"], quote=False)
-    return (
-        f'{KITS_BEGIN}\n<h3 class="subhead" id="kits-title">{title}</h3>\n'
-        '<ul class="grid cols-4 kits" aria-labelledby="kits-title">\n' + "\n".join(cards) + "\n</ul>\n"
-        f'<p class="kits-line">{line}</p>\n{KITS_END}'
-    )
-
-
 ATTR = re.compile(r'\s([a-zA-Z][\w-]*)(?:="([^"]*)")?')
 
 
@@ -197,17 +167,12 @@ def _text(fragment: str) -> str:
 
 
 def tag_home(page: str, tax: Taxonomy, framework_paths: dict[str, str]) -> tuple[str, list[dict]]:
-    """index.html with the kits block written and every link tagged from the taxonomy.
+    """index.html with every link tagged from the taxonomy.
 
     Returns the page and one record per link: where it is, its text, its href, and
     either the event and properties it carries or why it carries none.
     """
-    b, e = page.find(KITS_BEGIN), page.find(KITS_END)
-    if b < 0 or e < b:
-        raise SystemExit("index.html: kits markers missing")
-    page = page[:b] + kits_html(tax) + page[e + len(KITS_END):]
     page = with_umami(page, tax)
-    kits_span = (page.find(KITS_BEGIN), page.find(KITS_END))
     regions = _regions(page)
     records: list[dict] = []
     out, last = [], 0
@@ -221,10 +186,6 @@ def tag_home(page: str, tax: Taxonomy, framework_paths: dict[str, str]) -> tuple
         href = html.unescape(dict(attrs).get("href", ""))
         rec = {"page": "index.html", "section": where, "text": text, "href": href}
         records.append(rec)
-        if kits_span[0] <= start < kits_span[1]:
-            props = dict(re.findall(r'data-umami-event-([\w-]+)="([^"]*)"', m.group(0)))
-            rec.update(event="waitlist_click", props=props)
-            continue
         keep = [(k, v) for k, v in attrs if not k.startswith("data-umami-event")]
         new_tab = href == tax.calcom or href.startswith(tax.tally)
         if new_tab:
@@ -291,7 +252,7 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
         return None, {}, "skip link for keyboard users; not a choice about content"
     if href.startswith(tax.tally):
         if href != tax.problem_form_url("/") or not location:
-            raise SystemExit("index.html: a Tally link outside the kits block that is not the problem form")
+            raise SystemExit("index.html: a Tally link that is not the problem form")
         return "problem_form", {"location": location}, ""
     problem = None
     if where == "problems":

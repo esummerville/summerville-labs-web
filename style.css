@@ -1491,21 +1491,6 @@ section {
   font-size: 0.95rem;
 }
 
-/* Products: kits in the lab (generated from src/analytics/taxonomy.json) */
-
-#products .subhead {
-  margin-top: 0;
-}
-
-.kits .card p {
-  font-size: 0.98rem;
-}
-
-.kits .card .kit-join {
-  margin-top: 0.9rem;
-}
-
-.kits-line,
 .services-line {
   max-width: 46rem;
   margin: 1.5rem 0 2.5rem;
@@ -2304,25 +2289,6 @@ details.more > :last-child {
 .about-hero h1 {
   max-width: 18ch;
   font-size: clamp(2.4rem, 6.5vw, 4.4rem);
-}
-
-/* Rows with a lone last card: the five kits fill 3 + 2 */
-@media (min-width: 60rem) {
-  .kits {
-    grid-template-columns: repeat(6, 1fr);
-  }
-
-  .kits > li {
-    grid-column: span 2;
-  }
-
-  .kits > li:nth-child(n + 4) {
-    grid-column: span 3;
-  }
-}
-
-.products-now {
-  grid-template-columns: 1fr;
 }
 
 .site-header a[aria-current] {

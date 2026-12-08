@@ -18,7 +18,6 @@
   "print": {"required": ["framework"], "optional": []},
   "service_interest": {"required": ["service", "problem", "action"], "optional": ["page"]},
   "service_tab": {"required": ["service", "location"], "optional": []},
-  "waitlist_click": {"required": ["kit", "problem"], "optional": ["page"]},
   "book_click": {"required": ["location"], "optional": ["problem", "buyer", "page"]},
   "email_click": {"required": ["location"], "optional": ["page"]},
   "problem_form": {"required": ["location"], "optional": ["problem", "buyer", "page"]},
@@ -26,7 +25,7 @@
   "cta_click": {"required": ["location", "target"], "optional": []},
   "more_toggle": {"required": ["location", "problem"], "optional": []}
  },
- "locations": ["hero", "nav", "frameworks", "services", "products", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page", "problems", "about", "start", "phase_page", "start_prompts", "start_toolkit"],
+ "locations": ["hero", "nav", "frameworks", "services", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page", "problems", "about", "start", "phase_page", "start_prompts", "start_toolkit"],
  "actions": ["framework", "book"],
  "outbound_targets": ["linkedin", "reference"],
  "cta_targets": ["hub", "work", "privacy", "assistant", "for-accounting-firms", "for-acquirers", "for-partners", "problems", "about", "start", "services"],
@@ -49,14 +48,5 @@
   {"slug": "fractional-ai-ops", "name": "Fractional AI Ops Lead", "problem": "operating-cadence"},
   {"slug": "post-acquisition-integration", "name": "Post-Acquisition AI and Systems Integration", "problem": "ma-integration"},
   {"slug": "team-ai-workshop", "name": "Team AI Workshop", "problem": "ai-readiness"}
- ],
- "kits_title": "Kits in the lab",
- "kits_line": "Tell me which one to build first. Join a waitlist and I will build in the order you ask.",
- "kits": [
-  {"slug": "weekly-status-autopilot", "name": "Weekly status autopilot", "text": "Drafts your weekly status one-pager from Jira or Linear. You edit and send.", "problem": "operating-cadence"},
-  {"slug": "agent-approval-gate", "name": "Agent approval gate", "text": "Puts a human approve or reject step in front of any AI agent action, in Slack or Discord.", "problem": "automation"},
-  {"slug": "launch-gate-kit", "name": "Launch gate kit", "text": "The launch gate checklist as a Jira or Linear template, plus a Claude reviewer that flags missing evidence.", "problem": "launches"},
-  {"slug": "integration-tracker", "name": "Integration tracker", "text": "A Diligence, Day 1, and Day 100 tracker for acquisitions, with a RAID log and status roll-up.", "problem": "ma-integration"},
-  {"slug": "ai-policy-kit", "name": "AI policy kit", "text": "A small-business AI use policy, an AI tool inventory, and a vendor review checklist, ready to adapt.", "problem": "ai-governance"}
  ]
 }
