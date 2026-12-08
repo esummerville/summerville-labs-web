@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The launch gate checklist | Summerville Labs</title>
+<meta name="description" content="Decide go or no-go before any release, migration, or automation goes live, on evidence instead of confidence.">
+<meta name="author" content="Evan Summerville">
+<meta name="theme-color" content="#0a111e">
+<link rel="canonical" href="https://summervillelabs.com/frameworks/launch-gate-checklist/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Summerville Labs">
+<meta property="og:title" content="The launch gate checklist | Summerville Labs">
+<meta property="og:description" content="Decide go or no-go before any release, migration, or automation goes live, on evidence instead of confidence.">
+<meta property="og:url" content="https://summervillelabs.com/frameworks/launch-gate-checklist/">
+<meta property="og:image" content="https://summervillelabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The launch gate checklist | Summerville Labs">
+<meta name="twitter:description" content="Decide go or no-go before any release, migration, or automation goes live, on evidence instead of confidence.">
+<meta name="twitter:image" content="https://summervillelabs.com/og.png">
+<meta name="twitter:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
+<link rel="stylesheet" href="/style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b8c263b6-3905-41fb-ad2a-570bc6dd49e2" data-domains="summervillelabs.com"></script>
+</head>
+<body class="landing fw fw-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+<div class="wrap">
+<a class="wordmark" href="/">SUMMERVILLE LABS</a>
+<nav class="nav-desktop" aria-label="Sections">
+<ul>
+<li><a href="/start/" data-umami-event="cta_click" data-umami-event-location="nav" data-umami-event-target="start">Start here</a></li>
+<li><a href="/#problems">Solutions</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/frameworks/">Frameworks</a></li>
+<li><a href="/about/" data-umami-event="cta_click" data-umami-event-location="nav" data-umami-event-target="about">About</a></li>
+<li><a href="/#faq">FAQ</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+</nav>
+<a class="btn btn-primary btn-small header-cta" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="nav" data-umami-event-problem="launches" data-umami-event-page="/frameworks/launch-gate-checklist/">Start a conversation<span class="sr-only"> (opens in a new tab)</span></a>
+<details class="nav-mobile">
+<summary>Menu</summary>
+<nav class="panel" aria-label="Sections">
+<ul>
+<li><a href="/start/" data-umami-event="cta_click" data-umami-event-location="nav" data-umami-event-target="start">Start here</a></li>
+<li><a href="/#problems">Solutions</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/frameworks/">Frameworks</a></li>
+<li><a href="/about/" data-umami-event="cta_click" data-umami-event-location="nav" data-umami-event-target="about">About</a></li>
+<li><a href="/#faq">FAQ</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<a class="btn btn-primary btn-small" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="nav" data-umami-event-problem="launches" data-umami-event-page="/frameworks/launch-gate-checklist/">Start a conversation<span class="sr-only"> (opens in a new tab)</span></a>
+</nav>
+</details>
+</div>
+</header>
+
+<main id="main">
+<div class="wrap fw-wrap">
+<div class="fw-head fw-head-split" id="top">
+<div class="fw-head-text">
+<p class="eyebrow">Free framework</p>
+<h1>The launch gate checklist</h1>
+<p class="lede">Decide go or no-go before any release, migration, or automation goes live, on evidence instead of confidence.</p>
+<dl class="fw-meta">
+<div><dt>When to use</dt><dd>Before anything ships that users, customers, data, or money depend on.</dd></div>
+<div><dt>Who is in the room</dt><dd>Business owner, launch owner, the builder, a reviewer who is not the builder, and the support lead. For Tier 3, add security, compliance, and the data owner.</dd></div>
+<div><dt>Format</dt><dd>34 core checks plus 9 for AI and automation, sized by tier.</dd></div>
+</dl>
+</div>
+<figure class="dg-fig dg-lenses-compact" data-diagram="D2">
+<svg class="dg" viewBox="0 0 340 202" width="100%" role="img" aria-labelledby="d2c-t d2c-d" focusable="false">
+<title id="d2c-t">The five lenses</title>
+<desc id="d2c-d">Value at the center, joined to five lenses: People, Process, Data, Architecture, Technology.</desc>
+<path class="dg-line" d="M 170 108 L 170 20"/>
+<path class="dg-line" d="M 170 108 L 274.6 80.8"/>
+<path class="dg-line" d="M 170 108 L 234.7 179.2"/>
+<path class="dg-line" d="M 170 108 L 105.3 179.2"/>
+<path class="dg-line" d="M 170 108 L 65.4 80.8"/>
+<circle class="dg-box dg-acc" cx="170" cy="108" r="32"/>
+<text class="dg-label dg-strong" x="170" y="112.9" font-size="14" text-anchor="middle">Value</text>
+<rect class="dg-box" x="116" y="6" width="108" height="28" rx="14"/>
+<text class="dg-label" x="170" y="24.6" font-size="13" text-anchor="middle">People</text>
+<rect class="dg-box" x="220.6" y="66.8" width="108" height="28" rx="14"/>
+<text class="dg-label" x="274.6" y="85.4" font-size="13" text-anchor="middle">Process</text>
+<rect class="dg-box" x="180.7" y="165.2" width="108" height="28" rx="14"/>
+<text class="dg-label" x="234.7" y="183.7" font-size="13" text-anchor="middle">Data</text>
+<rect class="dg-box" x="51.3" y="165.2" width="108" height="28" rx="14"/>
+<text class="dg-label" x="105.3" y="183.7" font-size="13" text-anchor="middle">Architecture</text>
+<rect class="dg-box" x="11.4" y="66.8" width="108" height="28" rx="14"/>
+<text class="dg-label" x="65.4" y="85.4" font-size="13" text-anchor="middle">Technology</text>
+</svg>
+<ul class="sr-only">
+<li>Value</li>
+<li>People</li>
+<li>Process</li>
+<li>Data</li>
+<li>Architecture</li>
+<li>Technology</li>
+</ul>
+<figcaption class="dg-cap">The operations frameworks start with value, then check five lenses.</figcaption>
+</figure>
+</div>
+
+<section class="fw-block" id="how" aria-labelledby="how-title">
+<h2 id="how-title">How to use it</h2>
+<ol class="fw-steps">
+<li>Pick the tier. Use the highest tier that any one condition triggers.</li>
+<li>Work through every item at or below your tier. Skip the rest.</li>
+<li>For each item, link the evidence. A checked box is a claim; the evidence is what makes it true.</li>
+<li>Apply the decision rule and record the call.</li>
+<li>Book the post-launch review before you launch.</li>
+</ol>
+</section>
+
+<section class="fw-block" id="tiers" aria-labelledby="tiers-title">
+<h2 id="tiers-title">Tiers</h2>
+<div class="fw-split">
+<div class="fw-split-text">
+<dl class="fw-tiers">
+<div class="fw-tier"><dt>Tier 1 · Contained</dt><dd>internal, reversible in minutes, no sensitive data.</dd></div>
+<div class="fw-tier"><dt>Tier 2 · Customer-facing</dt><dd>users or customers see it, or it writes business data.</dd></div>
+<div class="fw-tier"><dt>Tier 3 · High stakes</dt><dd>regulated or sensitive data (payments, financial, health, export-controlled), money movement, an irreversible migration, or many teams or customers at once.</dd></div>
+</dl>
+</div>
+<figure class="dg-fig dg-side" data-diagram="D3">
+<svg class="dg" viewBox="0 0 360 272" width="100%" role="img" aria-labelledby="d3-t d3-d" focusable="false">
+<title id="d3-t">Launch gate tiers</title>
+<desc id="d3-d">Tier 1 · Contained: 11 core checks, 15 with AI. Tier 2 · Customer-facing: 29 core checks, 38 with AI. Tier 3 · High stakes: 34 core checks, 43 with AI.</desc>
+<text class="dg-label" x="10" y="28" font-size="15">Tier 1 · Contained</text>
+<rect class="dg-core" x="10" y="38" width="87" height="22" rx="6"/>
+<rect class="dg-ai" x="97" y="38" width="31.6" height="22" rx="6"/>
+<text class="dg-sub" x="10" y="79" font-size="14">11 core checks, 15 with AI</text>
+<text class="dg-label" x="10" y="106" font-size="15">Tier 2 · Customer-facing</text>
+<rect class="dg-core" x="10" y="116" width="229.3" height="22" rx="6"/>
+<rect class="dg-ai" x="239.3" y="116" width="71.2" height="22" rx="6"/>
+<text class="dg-sub" x="10" y="157" font-size="14">29 core checks, 38 with AI</text>
+<text class="dg-label" x="10" y="184" font-size="15">Tier 3 · High stakes</text>
+<rect class="dg-core" x="10" y="194" width="268.8" height="22" rx="6"/>
+<rect class="dg-ai" x="278.8" y="194" width="71.2" height="22" rx="6"/>
+<text class="dg-sub" x="10" y="235" font-size="14">34 core checks, 43 with AI</text>
+<rect class="dg-core" x="10" y="251" width="16" height="13" rx="3"/>
+<text class="dg-sub" x="33" y="262" font-size="13">core checks</text>
+<rect class="dg-ai" x="150" y="251" width="16" height="13" rx="3"/>
+<text class="dg-sub" x="173" y="262" font-size="13">with AI</text>
+</svg>
+<ul class="sr-only">
+<li>Tier 1 · Contained: 11 core checks, 15 with AI</li>
+<li>Tier 2 · Customer-facing: 29 core checks, 38 with AI</li>
+<li>Tier 3 · High stakes: 34 core checks, 43 with AI</li>
+</ul>
+<figcaption class="dg-cap">Size the gate to the risk.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="fw-block" id="checks" aria-labelledby="checks-title">
+<h2 id="checks-title">The checks</h2>
+<p class="fw-note">The checkboxes are for your own use on this page: nothing is saved or sent.</p>
+<h3 id="lens-value">Value</h3>
+<table class="fw-table fw-items" aria-labelledby="lens-value">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-VA1"><span class="fw-box" aria-hidden="true"></span>VA1</th><td class="fw-check"><label for="cb-VA1">Outcome and acceptance criteria are written and agreed before build</label></td><td data-label="Evidence">A short brief with measurable acceptance criteria, approved</td><td data-label="Owner">Business owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-VA2"><span class="fw-box" aria-hidden="true"></span>VA2</th><td class="fw-check"><label for="cb-VA2">Scope is signed off by the people who own the outcome</label></td><td data-label="Evidence">Named approvers and a date on the scope</td><td data-label="Owner">Business owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-VA3"><span class="fw-box" aria-hidden="true"></span>VA3</th><td class="fw-check"><label for="cb-VA3">Success and stop thresholds are set in advance</label></td><td data-label="Evidence">The metric that proves it worked, the result that triggers rollback or retirement, and a review date (see the value and kill criteria worksheet)</td><td data-label="Owner">Business owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+</tbody>
+</table>
+<h3 id="lens-people">People</h3>
+<table class="fw-table fw-items" aria-labelledby="lens-people">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PE1"><span class="fw-box" aria-hidden="true"></span>PE1</th><td class="fw-check"><label for="cb-PE1">A named launch owner is reachable for the whole launch window, with a deputy who can make the call</label></td><td data-label="Evidence">Names and contact paths in the runbook</td><td data-label="Owner">Launch owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PE2"><span class="fw-box" aria-hidden="true"></span>PE2</th><td class="fw-check"><label for="cb-PE2">Support knows it is coming and can handle the first questions</label></td><td data-label="Evidence">Walkthrough held; known issues and the escalation path published where support works</td><td data-label="Owner">Support lead</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PE3"><span class="fw-box" aria-hidden="true"></span>PE3</th><td class="fw-check"><label for="cb-PE3">Responders have the access they need now, not on request during an incident</label></td><td data-label="Evidence">Each responder has tested their production access</td><td data-label="Owner">Operations lead</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PE4"><span class="fw-box" aria-hidden="true"></span>PE4</th><td class="fw-check"><label for="cb-PE4">Stakeholders, users, and customers know what is changing and when</label></td><td data-label="Evidence">Comms plan with send times, plus a holding statement for when something goes wrong</td><td data-label="Owner">Comms owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PE5"><span class="fw-box" aria-hidden="true"></span>PE5</th><td class="fw-check"><label for="cb-PE5">People whose daily work changes have what they need on day one</label></td><td data-label="Evidence">Short guide or training delivered before launch</td><td data-label="Owner">Business owner</td><td data-label="Gate" class="gate-advisory">Advisory</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PE6"><span class="fw-box" aria-hidden="true"></span>PE6</th><td class="fw-check"><label for="cb-PE6">More than one person can run the deploy and the rollback</label></td><td data-label="Evidence">A second operator completed a dry run</td><td data-label="Owner">Launch owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T3</td></tr>
+</tbody>
+</table>
+<h3 id="lens-process">Process</h3>
+<table class="fw-table fw-items" aria-labelledby="lens-process">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PR1"><span class="fw-box" aria-hidden="true"></span>PR1</th><td class="fw-check"><label for="cb-PR1">A written runbook covers deploy, verify, and rollback, and someone other than its author has followed it</label></td><td data-label="Evidence">Runbook link and the name of who tested it</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PR2"><span class="fw-box" aria-hidden="true"></span>PR2</th><td class="fw-check"><label for="cb-PR2">Rollback is tested in practice, with a defined trigger and a named person who can call it</label></td><td data-label="Evidence">Dry-run date, measured time to roll back, and the trigger metric</td><td data-label="Owner">Launch owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PR3"><span class="fw-box" aria-hidden="true"></span>PR3</th><td class="fw-check"><label for="cb-PR3">The go or no-go decision is recorded</label></td><td data-label="Evidence">Decision log entry with date, attendees, conditions, and owners</td><td data-label="Owner">Launch owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PR4"><span class="fw-box" aria-hidden="true"></span>PR4</th><td class="fw-check"><label for="cb-PR4">A post-launch review is booked</label></td><td data-label="Evidence">Calendar holds at 7 and 30 days to compare results with the thresholds in VA3</td><td data-label="Owner">Launch owner</td><td data-label="Gate" class="gate-advisory">Advisory</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PR5"><span class="fw-box" aria-hidden="true"></span>PR5</th><td class="fw-check"><label for="cb-PR5">The change is approved through your normal change process and clears any freeze window</label></td><td data-label="Evidence">Change record reference</td><td data-label="Owner">Launch owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PR6"><span class="fw-box" aria-hidden="true"></span>PR6</th><td class="fw-check"><label for="cb-PR6">Rollout is staged: a pilot, then waves, with a checkpoint between each</label></td><td data-label="Evidence">Wave plan with entry and exit criteria for each wave</td><td data-label="Owner">Launch owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-PR7"><span class="fw-box" aria-hidden="true"></span>PR7</th><td class="fw-check"><label for="cb-PR7">Audit evidence is captured as you go wherever the change touches a control</label></td><td data-label="Evidence">Approvals, test results, and access changes saved where auditors will look for them</td><td data-label="Owner">Compliance owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T3</td></tr>
+</tbody>
+</table>
+<h3 id="lens-data">Data</h3>
+<table class="fw-table fw-items" aria-labelledby="lens-data">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-DA1"><span class="fw-box" aria-hidden="true"></span>DA1</th><td class="fw-check"><label for="cb-DA1">You know what data it reads, writes, stores, and sends, and how sensitive each item is</label></td><td data-label="Evidence">Data flow table with a classification for each item</td><td data-label="Owner">Data owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-DA2"><span class="fw-box" aria-hidden="true"></span>DA2</th><td class="fw-check"><label for="cb-DA2">A backup exists and a restore has been tested before the change</label></td><td data-label="Evidence">Restore test timestamp</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-DA3"><span class="fw-box" aria-hidden="true"></span>DA3</th><td class="fw-check"><label for="cb-DA3">Rollback covers the data, not only the code</label></td><td data-label="Evidence">A written answer for records created or changed between launch and rollback</td><td data-label="Owner">Data owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-DA4"><span class="fw-box" aria-hidden="true"></span>DA4</th><td class="fw-check"><label for="cb-DA4">If data is migrated, it is reconciled before cutover is declared done</label></td><td data-label="Evidence">Counts, totals, and sample checks signed off by the data owner</td><td data-label="Owner">Data owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-DA5"><span class="fw-box" aria-hidden="true"></span>DA5</th><td class="fw-check"><label for="cb-DA5">Retention, deletion, and privacy rules are applied, and no production personal data sits in test environments</label></td><td data-label="Evidence">Retention settings or a policy reference</td><td data-label="Owner">Data owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-DA6"><span class="fw-box" aria-hidden="true"></span>DA6</th><td class="fw-check"><label for="cb-DA6">Downstream consumers are told and tested</label></td><td data-label="Evidence">List of reports, dashboards, and integrations that use this data, each confirmed</td><td data-label="Owner">Data owner</td><td data-label="Gate" class="gate-advisory">Advisory</td><td data-label="Tier">T2</td></tr>
+</tbody>
+</table>
+<h3 id="lens-architecture">Architecture</h3>
+<table class="fw-table fw-items" aria-labelledby="lens-architecture">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AR1"><span class="fw-box" aria-hidden="true"></span>AR1</th><td class="fw-check"><label for="cb-AR1">Security and data review is done by someone other than the builder</label></td><td data-label="Evidence">Review sign-off with each finding fixed or formally accepted</td><td data-label="Owner">Security reviewer</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AR2"><span class="fw-box" aria-hidden="true"></span>AR2</th><td class="fw-check"><label for="cb-AR2">Dependencies are mapped, each with an owner and a known failure behavior</label></td><td data-label="Evidence">Dependency list stating what happens when each one is down</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AR3"><span class="fw-box" aria-hidden="true"></span>AR3</th><td class="fw-check"><label for="cb-AR3">It can be switched off without a deploy</label></td><td data-label="Evidence">Feature flag or kill switch, toggled in a test</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AR4"><span class="fw-box" aria-hidden="true"></span>AR4</th><td class="fw-check"><label for="cb-AR4">Timeouts, retries, and graceful degradation are designed, not left at defaults</label></td><td data-label="Evidence">Design note covering each external call</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-advisory">Advisory</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AR5"><span class="fw-box" aria-hidden="true"></span>AR5</th><td class="fw-check"><label for="cb-AR5">It handles expected load plus the launch spike</label></td><td data-label="Evidence">Load test result against a stated target</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T3</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AR6"><span class="fw-box" aria-hidden="true"></span>AR6</th><td class="fw-check"><label for="cb-AR6">Key design decisions are written down with the options considered</label></td><td data-label="Evidence">Decision record, aligned with any architecture review board you have</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-advisory">Advisory</td><td data-label="Tier">T3</td></tr>
+</tbody>
+</table>
+<h3 id="lens-technology">Technology</h3>
+<table class="fw-table fw-items" aria-labelledby="lens-technology">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-TE1"><span class="fw-box" aria-hidden="true"></span>TE1</th><td class="fw-check"><label for="cb-TE1">Monitoring and alerts are live before launch and reach the person on call</label></td><td data-label="Evidence">A test alert fired and was received</td><td data-label="Owner">Operations lead</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-TE2"><span class="fw-box" aria-hidden="true"></span>TE2</th><td class="fw-check"><label for="cb-TE2">Spend is capped or alerted</label></td><td data-label="Evidence">Budget alert or usage cap configured</td><td data-label="Owner">Launch owner</td><td data-label="Gate" class="gate-advisory">Advisory</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-TE3"><span class="fw-box" aria-hidden="true"></span>TE3</th><td class="fw-check"><label for="cb-TE3">Production configuration matches what was tested, with no manual-only steps</label></td><td data-label="Evidence">Configuration diff or infrastructure-as-code reference</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-TE4"><span class="fw-box" aria-hidden="true"></span>TE4</th><td class="fw-check"><label for="cb-TE4">Access follows least privilege, and temporary launch access has an expiry</label></td><td data-label="Evidence">Access list and a revoke date</td><td data-label="Owner">Security reviewer</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-TE5"><span class="fw-box" aria-hidden="true"></span>TE5</th><td class="fw-check"><label for="cb-TE5">Vendor contracts, licenses, and support contacts are in place for third-party tools</label></td><td data-label="Evidence">Contract or SLA reference and the vendor escalation contact</td><td data-label="Owner">Launch owner</td><td data-label="Gate" class="gate-advisory">Advisory</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-TE6"><span class="fw-box" aria-hidden="true"></span>TE6</th><td class="fw-check"><label for="cb-TE6">Logs record who did what, and they are retained</label></td><td data-label="Evidence">Sample log entry and the retention setting</td><td data-label="Owner">Operations lead</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T3</td></tr>
+</tbody>
+</table>
+<h3 id="lens-ai-and-automation-add-on">AI and automation add-on</h3>
+<p class="fw-note">Apply when the release includes an AI agent or an automation; tiers still apply.</p>
+<table class="fw-table fw-items" aria-labelledby="lens-ai-and-automation-add-on">
+<thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">Gate</th><th scope="col">Tier</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AI1"><span class="fw-box" aria-hidden="true"></span>AI1</th><td class="fw-check"><label for="cb-AI1">The action ladder is defined: what it may read, draft, write, send, or spend</label></td><td data-label="Evidence">Permissions table, with a person approving every write, send, and spend until the agent earns more</td><td data-label="Owner">Business owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AI2"><span class="fw-box" aria-hidden="true"></span>AI2</th><td class="fw-check"><label for="cb-AI2">It is tested on real examples against a pass mark agreed before testing</label></td><td data-label="Evidence">Evaluation set, results, and the threshold</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AI3"><span class="fw-box" aria-hidden="true"></span>AI3</th><td class="fw-check"><label for="cb-AI3">Code handles the cases with known answers; the model handles judgment</label></td><td data-label="Evidence">Design note showing which steps are rules and which are model calls</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-advisory">Advisory</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AI4"><span class="fw-box" aria-hidden="true"></span>AI4</th><td class="fw-check"><label for="cb-AI4">Net value is measured, and the workflow is retired if it does not pay</label></td><td data-label="Evidence">Time saved minus review and rework, checked at 30 days</td><td data-label="Owner">Business owner</td><td data-label="Gate" class="gate-advisory">Advisory</td><td data-label="Tier">T1</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AI5"><span class="fw-box" aria-hidden="true"></span>AI5</th><td class="fw-check"><label for="cb-AI5">Model and prompt versions are pinned, and changes go through review</label></td><td data-label="Evidence">Version references and the change path</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AI6"><span class="fw-box" aria-hidden="true"></span>AI6</th><td class="fw-check"><label for="cb-AI6">It fails safe when the model is down or its output fails validation</label></td><td data-label="Evidence">Tested fallback path</td><td data-label="Owner">Builder</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AI7"><span class="fw-box" aria-hidden="true"></span>AI7</th><td class="fw-check"><label for="cb-AI7">You know what data goes to model providers and how they keep it</label></td><td data-label="Evidence">Data sent per call, with provider retention and training settings verified</td><td data-label="Owner">Data owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AI8"><span class="fw-box" aria-hidden="true"></span>AI8</th><td class="fw-check"><label for="cb-AI8">Untrusted input cannot trigger actions</label></td><td data-label="Evidence">A test showing instructions inside emails, pages, or documents are treated as data</td><td data-label="Owner">Security reviewer</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+<tr><th scope="row" class="fw-id"><input type="checkbox" class="fw-cb" id="cb-AI9"><span class="fw-box" aria-hidden="true"></span>AI9</th><td class="fw-check"><label for="cb-AI9">Run cost has a ceiling and an alert</label></td><td data-label="Evidence">Per-run and daily caps configured</td><td data-label="Owner">Launch owner</td><td data-label="Gate" class="gate-blocker">Blocker</td><td data-label="Tier">T2</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="fw-block" id="decision" aria-labelledby="decision-title">
+<h2 id="decision-title">Decision rule</h2>
+<ul class="fw-rules">
+<li><strong>GO:</strong> every Blocker at or below your tier has evidence.</li>
+<li><strong>GO WITH CONDITIONS:</strong> every Blocker passes; each open Advisory has an owner and a date.</li>
+<li><strong>NO-GO:</strong> any Blocker without evidence.</li>
+</ul>
+<p>Unknown counts as no.</p>
+</section>
+
+<section class="fw-block" id="claude" aria-labelledby="claude-title">
+<h2 id="claude-title">Run it with Claude</h2>
+<pre class="fw-prompt"><code>Run a launch gate review using the attached checklist. Here is what we are launching: [describe the change, who it affects, and what data it touches]. Decide the tier and say why. For every item at or below that tier, mark PASS only where I have given evidence; otherwise mark UNKNOWN. Unknown counts as not passed. Then give me: the blockers, the advisories with a suggested owner role, your call (GO, GO WITH CONDITIONS, or NO-GO), and the specific evidence I need to clear each blocker. Do not assume evidence I have not given you.</code></pre>
+<div class="fw-get">
+<p><a class="btn btn-primary" href="https://tally.so/r/Gedyjk?intent=download&amp;item=launch-gate-checklist&amp;problem_area=launches&amp;page=%2Fframeworks%2Flaunch-gate-checklist%2F" target="_blank" rel="noopener" data-umami-event="download_request" data-umami-event-framework="launch-gate-checklist" data-umami-event-problem="launches" data-umami-event-page="/frameworks/launch-gate-checklist/">Get the Claude-ready version<span class="sr-only"> (opens in a new tab)</span> <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="fw-note">Free. One short form unlocks every download: Markdown with evidence and status columns, ready for Claude or your tracker.</p>
+</div>
+</section>
+
+<section class="fw-block" id="source" aria-labelledby="source-title">
+<h2 id="source-title">Where this comes from</h2>
+<p>Built from the release gates I have set up and run across fintech and SaaS delivery portfolios, extended for AI agents and automation.</p>
+</section>
+
+<section class="fw-block" id="reading" aria-labelledby="reading-title">
+<h2 id="reading-title">Further reading</h2>
+<p class="fw-note">Public references for background, not endorsements.</p>
+<ul>
+<li><a href="https://docs.aws.amazon.com/wellarchitected/latest/operational-readiness-reviews/wa-operational-readiness-reviews.html" rel="noopener" data-umami-event="outbound_click" data-umami-event-target="reference">AWS Operational Readiness Reviews</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener" data-umami-event="outbound_click" data-umami-event-target="reference">NIST AI Risk Management Framework</a></li>
+</ul>
+</section>
+
+<section class="fw-cta" aria-label="Book a call or send an email">
+<p>Want a second set of eyes?</p>
+<div class="actions">
+<a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="framework_page" data-umami-event-problem="launches" data-umami-event-page="/frameworks/launch-gate-checklist/">Book 30 minutes<span class="sr-only"> (opens in a new tab)</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<a class="btn" href="mailto:evan.p.summerville@gmail.com?subject=Launch%20gate%20review" data-umami-event="email_click" data-umami-event-location="framework_page" data-umami-event-page="/frameworks/launch-gate-checklist/">Email <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<a class="btn" href="/frameworks/" data-umami-event="cta_click" data-umami-event-location="framework_page" data-umami-event-target="hub"><span class="arrow" aria-hidden="true">&larr;</span> All frameworks</a>
+</div>
+</section>
+
+<p class="fw-license">Free to use and adapt under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" data-umami-event="outbound_click" data-umami-event-target="reference">CC BY 4.0</a>. Please keep this credit: Summerville Labs, summervillelabs.com.</p>
+<p class="fw-print-url">https://summervillelabs.com/frameworks/launch-gate-checklist/</p>
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<p>&copy; 2026 Summerville Labs · <a href="/privacy" data-umami-event="cta_click" data-umami-event-location="footer" data-umami-event-target="privacy">Privacy</a> · <a href="/assistant/" data-umami-event="cta_click" data-umami-event-location="footer" data-umami-event-target="assistant">Assistant</a> · Built and operated by Evan Summerville.</p>
+</div>
+</footer>
+<script>
+/* Adds the Copy prompt and Print buttons under the prompt. Without this script they are
+   not shown: the prompt stays on the page to select and copy, and the browser can print.
+   Nothing is stored. */
+(function () {
+  var pre = document.querySelector(".fw-prompt");
+  if (!pre || !window.getSelection || !document.createRange) { return; }
+  var bar = document.createElement("p");
+  bar.className = "fw-tools";
+  var status = document.createElement("span");
+  status.className = "fw-status";
+  status.setAttribute("role", "status");
+  function button(label, attrs) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-small";
+    b.textContent = label;
+    for (var i = 0; i < attrs.length; i++) { b.setAttribute(attrs[i][0], attrs[i][1]); }
+    bar.appendChild(b);
+    return b;
+  }
+  function selectPrompt() {
+    var range = document.createRange();
+    range.selectNodeContents(pre);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  function said(ok) {
+    status.textContent = ok ? "Prompt copied." : "Copy did not work here. The prompt is selected: press Ctrl+C or Cmd+C.";
+  }
+  button("Copy prompt", [["data-umami-event", "prompt_copy"], ["data-umami-event-framework", "launch-gate-checklist"]]).addEventListener("click", function () {
+    var text = pre.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { said(true); }, function () { selectPrompt(); said(false); });
+      return;
+    }
+    selectPrompt();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    said(ok);
+  });
+  button("Print", [["data-umami-event", "print"], ["data-umami-event-framework", "launch-gate-checklist"]]).addEventListener("click", function () { window.print(); });
+  bar.appendChild(status);
+  pre.parentNode.insertBefore(bar, pre.nextSibling);
+})();
+</script>
+</body>
+</html>

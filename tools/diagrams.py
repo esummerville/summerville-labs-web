@@ -320,8 +320,11 @@ def marker(name: str) -> tuple[str, str]:
     return f"<!-- generated: diagram {name} (tools/diagrams.py) -->", f"<!-- /generated: diagram {name} -->"
 
 
-HOME = {"D7": d7_engagement}
-ABOUT = {"D1": d1_method}
+# The engagement flow (D7) and the method flow (D1) are no longer placed: the numbered steps under them said
+# the same words, so a reader saw each step twice and a screen reader heard it twice. Each page shows its
+# steps once, as the numbered list.
+HOME: dict = {}
+ABOUT: dict = {}
 
 
 def fill(page: str, which: dict, label: str) -> str:

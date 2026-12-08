@@ -2,7 +2,7 @@
 
 Two views:
   pane     the homepage Services section: one service at a time. The recommended first step comes
-           first. Each panel shows the price band (with the buttons), the outcome, what's included as a
+           first. Each panel shows the fee band (with the buttons), the outcome, what's included as a
            list, and How it works as numbered steps. Without the page script the tabs are a list of links
            and every panel shows, one under another; with it (TABS_JS) one panel shows at a time: a row of
            tabs from BREAK up, and below BREAK a header per service that opens it in place. The playbook
@@ -11,8 +11,8 @@ Two views:
   compact  one or two named plans for the playbook's help blocks: the header band, the
            outcome, the button and "See all plans".
 
-Every price on the site comes from here. tools/build_frameworks.py checks the FAQ cost
-list, the JSON-LD offers, llms.txt and the buyer pages against it.
+The site shows no price: every service carries the one fee line from here ("Fixed fee, scoped on
+our call"). tools/build_frameworks.py refuses a service price anywhere it writes.
 
 Python 3 standard library only.
 """
@@ -79,10 +79,12 @@ def load(tax: Taxonomy) -> dict:
         e["problem"] = tax.services[e["slug"]]["problem"]
         if e["start_free"] not in tax.frameworks:
             raise SystemExit(f"src/services.json: {e['slug']} starts free with an unknown framework")
-        if not re.fullmatch(r"from \$[\d,]+", e["price"]):
-            raise SystemExit(f"src/services.json: {e['slug']} price must read 'from $N'")
-        e["pill"] = f"{e['format']} · {e['price']}" + (f" {e['price_suffix']}" if e.get("price_suffix") else "")
-        e["unit"] = "fixed fee · " + e["format"][0].lower() + e["format"][1:]
+        # No price anywhere: every service shows the one fee line, quoted after the intro call.
+        if {"price", "price_suffix"} & set(e) or re.search(r"\$\s?\d", json.dumps(e["outcome"] + e["format"])):
+            raise SystemExit(f"src/services.json: {e['slug']} carries a price; the site shows the fee line only")
+        e["fee"] = data["fee"]
+        e["pill"] = f"{e['format']} · {e['fee']}"
+        e["unit"] = e["format"]
         if e.get("credit_note") and e["credit_note"] not in e["included"]:
             raise SystemExit(f"src/services.json: {e['slug']} credit note is not in its What's included copy")
         e["lead"] = e.get("lead", e.get("who", ""))
@@ -97,7 +99,7 @@ def load(tax: Taxonomy) -> dict:
         if not tab or len(tab) > 28 or words(tab) - words(e["name"]):
             raise SystemExit(f"src/services.json: {e['slug']} tab {tab!r} must be a few words of its name "
                              f"{e['name']!r} (28 characters at most)")
-        own = words(" ".join([e["name"], e["outcome"], e["format"], e["price"], e["included"]]))
+        own = words(" ".join([e["name"], e["outcome"], e["format"], e["included"]]))
         how = e["how"]
         if set(how) - {"steps", "accent"} or not 3 <= len(how["steps"]) <= 5:
             raise SystemExit(f"src/services.json: {e['slug']} how is 3 to 5 steps and an accent, nothing else")
@@ -117,20 +119,19 @@ def load(tax: Taxonomy) -> dict:
 
 
 def formats(data: dict) -> dict[str, str]:
-    """Each service's format and price as one line ("2 to 3 weeks · from $2,500"), by slug."""
+    """Each service's format and fee as one line ("2 to 3 weeks · Fixed fee, scoped on our call"), by slug."""
     return {slug: e["pill"] for slug, e in data["by_slug"].items()}
 
 
-def _price(e: dict) -> str:
-    suffix = f' <span class="plan-per">{t(e["price_suffix"])}</span>' if e.get("price_suffix") else ""
-    return f'<p class="plan-price">{t(e["price"])}{suffix}</p>'
+def _fee(e: dict) -> str:
+    return f'<p class="plan-fee">{t(e["fee"])}</p>'
 
 
 def _band(e: dict, band: str, heading: str) -> str:
     return (
         f'<div class="plan-band {band}">\n'
         f'<{heading} class="plan-name">{t(e["name"])}</{heading}>\n'
-        f'{_price(e)}\n'
+        f'{_fee(e)}\n'
         f'<p class="plan-unit">{t(e["unit"])}</p>\n'
         "</div>"
     )
@@ -177,7 +178,7 @@ def steps(e: dict) -> str:
 
 
 def _panel(data: dict, e: dict, i: int, tax: Taxonomy, paths: dict[str, str]) -> str:
-    """One service's panel: the band (badge or kind, name, price, unit, buttons), the outcome, what's
+    """One service's panel: the band (badge or kind, name, fee, format, buttons), the outcome, what's
     included, and How it works."""
     flag = ""
     if e.get("badge"):
@@ -193,7 +194,7 @@ def _panel(data: dict, e: dict, i: int, tax: Taxonomy, paths: dict[str, str]) ->
         '<div class="svc-head">\n'
         f"{flag}"
         f'<h3 class="plan-name">{t(e["name"])}</h3>\n'
-        f"{_price(e)}\n"
+        f"{_fee(e)}\n"
         f'<p class="plan-unit">{t(e["unit"])}</p>\n'
         '<div class="svc-actions">\n'
         f'<p class="plan-cta">{_talk(e, tax)}</p>\n'
@@ -224,17 +225,16 @@ def order(data: dict, special: bool = True) -> list[dict]:
 def pane(data: dict, tax: Taxonomy, paths: dict[str, str], location: str, special: bool = True) -> str:
     """The services as one pane: a list of links to the panels (on the homepage the page script makes them
     tabs, or a header above each panel on narrow screens), then one panel a service. location is the links' analytics location
-    (services on the homepage). Each link holds the short name, the price and, for the recommended first
+    (services on the homepage). Each link holds the short name, the format and, for the recommended first
     step, the badge's words; the tabs show the name only."""
     tabs, panels = [], []
     for i, e in enumerate(order(data, special)):
         flag = f'<span class="svc-tab-flag">{t(data["badge"])}</span> ' if e.get("badge") else ""
-        price = e["price"] + (f" {e['price_suffix']}" if e.get("price_suffix") else "")
         attrs = tax.attrs("service_tab", service=e["slug"], location=location)
-        # spaces between the parts, so the link reads "Readiness Assessment from $2,500", not "Assessmentfrom"
+        # spaces between the parts, so the link reads "Readiness Assessment 2 to 3 weeks", not "Assessment2"
         tabs.append(f'<a class="svc-tab {PANE_COLORS[i]}" href="#svc-{e["slug"]}"{attrs}>{flag}'
                     f'<span class="svc-tab-name">{t(e["tab"])}</span> '
-                    f'<span class="svc-tab-price">{t(price)}</span></a>')
+                    f'<span class="svc-tab-format">{t(e["format"])}</span></a>')
         panels.append(_panel(data, e, i, tax, paths))
     return (
         '<div class="svc-pane">\n'

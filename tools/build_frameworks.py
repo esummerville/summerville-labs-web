@@ -30,7 +30,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import diagrams  # noqa: E402
-from tracking import NEW_TAB, NEW_TAB_NOTE, Taxonomy, tag_home, tag_page, with_umami  # noqa: E402
+from tracking import NEW_TAB, NEW_TAB_NOTE, Taxonomy, page_path, tag_home, tag_page, with_page, with_umami  # noqa: E402
 import art  # noqa: E402
 import services  # noqa: E402
 
@@ -58,7 +58,7 @@ FURTHER_READING_NOTE = "Public references for background, not endorsements."
 CHECKBOX_NOTE = "The checkboxes are for your own use on this page: nothing is saved or sent."
 GET_LABEL = "Get the Claude-ready version"
 GET_NOTE = (
-    "Free. One short form unlocks all seven downloads: Markdown with evidence and status columns, "
+    "Free. One short form unlocks every download: Markdown with evidence and status columns, "
     "ready for Claude or your tracker."
 )
 LENS_ORDER = ("Value", "People", "Process", "Data", "Architecture", "Technology")
@@ -581,10 +581,13 @@ def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_
         block("how", hub["how_title"],
               f'{diagrams.d2_lenses()}\n<ol class="fw-steps">\n{how}\n</ol>'),
         block("list", hub["cards_title"], '<ul class="grid cols-3 fw-cards">\n' + "\n".join(cards) + "\n</ul>"),
-        '<section class="fw-cta" aria-label="Start a conversation">\n'
+        # Book 30 minutes first and email second, like every other page's help block
+        '<section class="fw-cta" aria-label="Book a call or send an email">\n'
         f"<p>{t(hub['close_text'])}</p>\n"
-        f'<div class="actions">\n<a class="btn btn-primary" href="{a(mailto)}"{tax.attrs("email_click", location="hub")}>'
-        f"{t(hub['close_link'].rstrip('.'))} {ARROW_R}</a>\n</div>\n</section>",
+        f'<div class="actions">\n<a class="btn btn-primary" href="{a(tax.calcom)}"{NEW_TAB}'
+        f'{tax.attrs("book_click", location="hub")}>Book 30 minutes{NEW_TAB_NOTE} {ARROW_R}</a>\n'
+        f'<a class="btn" href="{a(mailto)}"{tax.attrs("email_click", location="hub")}>Email {ARROW_R}</a>\n'
+        "</div>\n</section>",
         f'<p class="fw-license">{license_html(tax)}</p>\n<p class="fw-print-url">{t(url)}</p>',
     ])
     return head(hub["title"], hub["meta_description"], url, tax) + page_shell(
@@ -652,10 +655,9 @@ def load_buyers(tax: Taxonomy) -> list[dict]:
 
 
 def service_formats(page: str, data: dict, tax: Taxonomy) -> dict[str, str]:
-    """Each service's format and price, by slug, from src/services.json (tools/services.py). The buyer pages
-    read prices from here; the FAQ "What does it cost?" list, the JSON-LD makesOffer and llms.txt repeat them
-    by hand, and check_prices refuses a build where any of those differs. The homepage card of each service
-    must show its price, name and unit line as the source gives them."""
+    """Each service's format and fee line, by slug, from src/services.json (tools/services.py). The buyer pages
+    read them from here. The homepage card of each service must show its fee, name and format line as the
+    source gives them."""
     sec = re.search(r'<section id="services".*?</section>', page, re.S)
     if not sec:
         raise SystemExit("index.html: no services section")
@@ -664,12 +666,12 @@ def service_formats(page: str, data: dict, tax: Taxonomy) -> dict[str, str]:
         name = html.unescape(re.search(r"<h3[^>]*>(.*?)</h3>", art, re.S).group(1))
         slug = tax.service_by_name.get(name, {}).get("slug")
         e = data["by_slug"].get(slug)
-        price = re.search(r'<p class="plan-price">(.*?)</p>', art, re.S)
+        fee = re.search(r'<p class="plan-fee">(.*?)</p>', art, re.S)
         unit = re.search(r'<p class="plan-unit">(.*?)</p>', art, re.S)
-        if not e or not price or not unit:
-            raise SystemExit(f"index.html: service card {name!r} without a source entry, a price or a unit line")
-        shown = re.sub(r"<[^>]+>", "", html.unescape(price.group(1)))
-        want = e["price"] + (f" {e['price_suffix']}" if e.get("price_suffix") else "")
+        if not e or not fee or not unit:
+            raise SystemExit(f"index.html: service card {name!r} without a source entry, a fee or a format line")
+        shown = re.sub(r"<[^>]+>", "", html.unescape(fee.group(1)))
+        want = e["fee"]
         if shown != want or html.unescape(unit.group(1)) != e["unit"]:
             raise SystemExit(f"index.html: {name!r} shows {shown!r}, the source says {want!r}")
         seen.add(slug)
@@ -724,33 +726,39 @@ def check_problems(page: str, tax: Taxonomy, paths: dict[str, str]) -> None:
             raise SystemExit(f"index.html problems: {problem!r} has an unexpected link")
 
 
-def check_prices(page: str, llms: str, formats: dict[str, str], tax: Taxonomy) -> None:
-    """Every hand-written copy of a starting-at price matches the service's format pill."""
-    ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
-    graph = json.loads(ld.group(1))["@graph"] if ld else []
-    offers = next((n.get("makesOffer", []) for n in graph if n.get("@type") == "ProfessionalService"), [])
-    by_name = {o["itemOffered"]["name"]: o for o in offers}
-    if set(by_name) != {tax.services[s]["name"] for s in formats}:
-        raise SystemExit(f"index.html JSON-LD makesOffer names {sorted(by_name)} differ from the service cards")
-    for slug, pill in formats.items():
-        name = tax.services[slug]["name"]
-        m = re.search(r"from \$([\d,]+)", pill)
-        if not m:
-            raise SystemExit(f"index.html: no starting-at price in the {name!r} pill")
-        amount = m.group(1)
-        if by_name[name]["priceSpecification"]["minPrice"] != int(amount.replace(",", "")):
-            raise SystemExit(f"index.html JSON-LD: {name!r} minPrice differs from its pill")
-        if f"<li>{t(name)}: from ${amount}" not in page:
-            raise SystemExit(f"index.html FAQ: {name!r} price differs from its pill")
-        line = next((x for x in llms.splitlines() if x.startswith(f"- {name}:")), "")
-        if not re.search(rf"[Ff]rom \${re.escape(amount)}\b", line):
-            raise SystemExit(f"llms.txt: {name!r} price differs from its pill")
+COST_ANSWER = ("It depends on the size of the problem, so I scope each engagement on a free 30-minute call and "
+               "quote a fixed fee after it. You'll know the full cost before any work starts.")
+# What a service price looks like. The site shows none; the framework content may still name amounts (a
+# law's penalties, a worked example), which are not prices of a service and do not match these.
+SERVICE_PRICE = re.compile(r"[Ff]rom \$\s?\d|[Ss]tarting at|\$[\d,]+\s?/\s?mo(?:nth)?\b"
+                           r"|minPrice|priceSpecification|\"price\"\s*:|plan-price|svc-tab-price")
+
+
+def check_prices(outputs: dict[str, str], llms: str, data: dict) -> None:
+    """No service price anywhere: the FAQ answers "What does it cost?" with COST_ANSWER, the JSON-LD makes no
+    offers, llms.txt and every output carry no starting price, monthly price or price markup."""
+    page = outputs["index.html"]
+    if f"<summary>What does it cost?</summary>\n<p>{t(COST_ANSWER)}</p>\n</details>" not in page:
+        raise SystemExit("index.html FAQ: What does it cost? must be answered with COST_ANSWER")
+    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+        if '"makesOffer"' in raw or '"offers"' in raw:
+            raise SystemExit("index.html JSON-LD: no offers; prices are discussed after the intro call")
+    for rel, text in [("llms.txt", llms), *outputs.items()]:
+        if not rel.endswith((".html", ".md", ".txt")):
+            continue
+        m = SERVICE_PRICE.search(text)
+        if m:
+            raise SystemExit(f"{rel}: a service price or price markup ({m.group(0)!r}); the site shows none")
+    for e in data["by_slug"].values():
+        if e["fee"] not in llms:
+            raise SystemExit(f"llms.txt: {e['name']!r} should say {e['fee']!r}")
 
 
 ABOUT_FILE = "about/index.html"
 ABOUT_TITLE = "About | Summerville Labs"
 ABOUT_DESCRIPTION = ("Evan Summerville founded Summerville Labs after 12+ years leading delivery, IT, and M&A technical "
-                     "integration. The mission, the method, how he builds, selected builds, his track record and credentials.")
+                     "integration. The mission, the method, how he builds, selected builds, his track record, "
+                     "certifications and education.")
 
 
 def about_html(header: str, footer_line: str, tax: Taxonomy, paths: dict[str, str]) -> str:
@@ -782,6 +790,73 @@ def about_html(header: str, footer_line: str, tax: Taxonomy, paths: dict[str, st
 </body>
 </html>
 """
+
+
+PROBLEM_LINE = ("Not ready for a call?", "Tell me what's slowing your team down.")
+
+
+def problem_line(tax: Taxonomy, path: str, location: str, problem: str = "", buyer: str = "") -> str:
+    """The low-commitment path under a booking button: the Tally form, with intent=problem and the page's path."""
+    props = {"location": location, **({"problem": problem} if problem else {}), **({"buyer": buyer} if buyer else {})}
+    return (f'<p class="contact-alt">{t(PROBLEM_LINE[0])} <a class="text-link" href="{a(tax.problem_form_url(path))}"'
+            f'{NEW_TAB}{tax.attrs("problem_form", **props)}>{t(PROBLEM_LINE[1])}{NEW_TAB_NOTE}</a></p>')
+
+
+ASSISTANT_FILE = "assistant/index.html"
+ASSISTANT_TITLE = "Summerville Labs Assistant | Summerville Labs"
+ASSISTANT_DESCRIPTION = "Summerville Labs Assistant, an internal operations tool. Not offered to the public."
+# The note moved here from the homepage FAQ, word for word. It is the home page of the Google OAuth app.
+ASSISTANT_NOTE = (
+    "<p>Internal tools: Summerville Labs Assistant, an internal operations tool. Not offered to the public.</p>\n"
+    "<p>With an authorized user's permission, Summerville Labs Assistant reads that user's Gmail, Google Calendar, "
+    'and Google Tasks to help with internal scheduling, task planning, and email triage. See the <a href="/privacy">'
+    "privacy policy</a> for how it handles Google data.</p>"
+)
+
+
+def assistant_html(header: str, footer_line: str, tax: Taxonomy) -> str:
+    """/assistant/: the internal tool's note, noindex and not in the sitemap; the footer and the privacy
+    policy link to it."""
+    url = SITE + "/assistant/"
+    content = (
+        '<div class="fw-head" id="top">\n<p class="eyebrow">Internal tools</p>\n'
+        "<h1>Summerville Labs Assistant</h1>\n</div>\n\n"
+        f'<section class="fw-block assistant-note" aria-label="About the assistant">\n{ASSISTANT_NOTE}\n</section>'
+    )
+    return head(ASSISTANT_TITLE, ASSISTANT_DESCRIPTION, url, tax, noindex=True) + page_shell(
+        "fw-assistant", header, content, footer_line
+    )
+
+
+# The launch gate checklist moved to /frameworks/launch-gate-checklist/. GitHub Pages sends no server
+# redirects, so the old addresses (/launch-gate-checklist and /launch-gate-checklist.html, one file) are a
+# page that sends the reader on at once: a script that keeps any #anchor, and a meta refresh without it.
+def moved_html(old_file: str, new_path: str, name: str) -> str:
+    url = SITE + new_path
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{t(name)} has moved | Summerville Labs</title>
+<link rel="canonical" href="{a(url)}">
+<meta http-equiv="refresh" content="0; url={a(new_path)}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script>location.replace({json.dumps(new_path)} + location.hash);</script>
+</head>
+<body>
+<main id="main">
+<h1>{t(name)} has moved</h1>
+<p>It is now at <a href="{a(new_path)}">{t(url.replace("https://", ""))}</a>.</p>
+</main>
+</body>
+</html>
+"""
+
+
+MOVED = {"launch-gate-checklist.html": "launch-gate-checklist"}
 
 
 def buyer_html(b: dict, frameworks: list[dict], formats: dict[str, str],
@@ -817,14 +892,18 @@ def buyer_html(b: dict, frameworks: list[dict], formats: dict[str, str],
         '<section class="fw-cta" aria-label="Book a call">\n'
         f"<p>{t(b['cta_text'])}</p>\n"
         f'<div class="actions">\n<a class="btn btn-primary" href="{a(tax.calcom)}"{NEW_TAB}{book}>'
-        f"Book 30 minutes{NEW_TAB_NOTE} {ARROW_R}</a>\n</div>\n</section>",
+        f"Book 30 minutes{NEW_TAB_NOTE} {ARROW_R}</a>\n</div>\n"
+        f"{problem_line(tax, path, 'buyer_page', b['problem'], b['slug'])}\n</section>",
     ])
     # The header's booking links also carry the page's problem and buyer, like a framework page's.
     nav_book = tax.attrs("book_click", location="nav")
     if header.count(nav_book) != 2:
         raise SystemExit("index.html header: expected two booking links")
     header = header.replace(nav_book, tax.attrs("book_click", location="nav", problem=b["problem"], buyer=b["slug"]))
-    title = f"{b['h1']} | Summerville Labs"
+    # the tab title is the heading, or a shorter "title" where the heading would pass about 65 characters
+    title = f"{b.get('title', b['h1'])} | Summerville Labs"
+    if len(title) > 65:
+        raise SystemExit(f"{b['slug']}: page title {title!r} is over 65 characters; give the buyer a short title")
     return head(title, b["description"], url, tax) + page_shell("fw-buyer", header, content, footer_line)
 
 
@@ -944,23 +1023,48 @@ def build() -> dict[str, str]:
     outputs[HUB_FILE] = hub_html(frameworks, hub, header, email, footer_line, tax)
     outputs[DOWNLOADS_FILE] = downloads_html(frameworks, hub, header, footer_line, tax)
     formats = service_formats(outputs["index.html"], plans, tax)
-    check_prices(outputs["index.html"], (ROOT / "llms.txt").read_text(encoding="utf-8"), formats, tax)
     check_problems(outputs["index.html"], tax, paths)
     for b in load_buyers(tax):
         rel = tax.buyer_path(b["slug"]).strip("/") + "/index.html"
         outputs[rel] = buyer_html(b, frameworks, formats, header, footer_line, tax)
     outputs[ABOUT_FILE] = about_html(header, footer_line, tax, paths)
+    outputs[ASSISTANT_FILE] = assistant_html(header, footer_line, tax)
+    by_slug = {fw["slug"]: fw for fw in frameworks}
+    for old, slug in MOVED.items():
+        if old in outputs:
+            raise SystemExit(f"{old}: still a page of its own; it should only send readers on")
+        outputs[old] = moved_html(old, by_slug[slug]["url_path"], by_slug[slug]["name"][:1].upper() + by_slug[slug]["name"][1:])
     outputs.update(art.outputs())
     import build_start
     outputs.update(build_start.build(header, footer_line, tax, paths, plans))
+    check_prices(outputs, (ROOT / "llms.txt").read_text(encoding="utf-8"), plans)
     if set(tax.frameworks) - tax.playbooks != {fw["slug"] for fw in frameworks}:
         raise SystemExit("src/analytics/taxonomy.json frameworks differ from src/frameworks")
+    for rel in list(outputs):
+        if rel.endswith(".html"):
+            outputs[rel] = with_page(outputs[rel], page_path(rel), tax)
+    check_sitemap(outputs)
     for rel, text in outputs.items():
         if chr(0x2014) in text or chr(0x2013) in text:
             raise SystemExit(f"{rel}: contains an em or en dash")
         if rel.endswith(".html"):
             check_jsonld(rel, text)
     return outputs
+
+
+def check_sitemap(outputs: dict[str, str]) -> None:
+    """sitemap.xml lists every page a search engine may index (no noindex), once, and nothing else; the
+    privacy policy is listed as /privacy. robots.txt exists and points to the sitemap."""
+    xml = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    listed = re.findall(r"<loc>https://summervillelabs\.com([^<]*)</loc>", xml)
+    pages = {page_path(rel) for rel, text in outputs.items()
+             if rel.endswith(".html") and rel != "404.html" and '<meta name="robots" content="noindex">' not in text}
+    pages.add("/privacy")
+    if sorted(listed) != sorted(pages) or len(set(listed)) != len(listed):
+        raise SystemExit(f"sitemap.xml: missing {sorted(pages - set(listed))}, extra {sorted(set(listed) - pages)}")
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    if "Sitemap: https://summervillelabs.com/sitemap.xml" not in robots:
+        raise SystemExit("robots.txt: no Sitemap line")
 
 
 def write(outputs: dict[str, str], root: Path) -> None:

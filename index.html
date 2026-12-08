@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Summerville Labs · Fix what slows your team down, and use AI only where it pays off</title>
+<title>AI Operations Consulting, Dallas-Fort Worth | Summerville Labs</title>
 <meta name="description" content="Summerville Labs helps companies of 10 to 250 people fix manual workflows, AI use without rules, scattered status, and integration after an acquisition, using AI only where it pays off.">
 <meta name="author" content="Evan Summerville">
 <meta name="theme-color" content="#0a111e">
@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Summerville Labs">
-<meta property="og:title" content="Summerville Labs · Fix what slows your team down, and use AI only where it pays off">
+<meta property="og:title" content="AI Operations Consulting, Dallas-Fort Worth | Summerville Labs">
 <meta property="og:description" content="Fix what slows your team down, and use AI only where it pays off.">
 <meta property="og:url" content="https://summervillelabs.com/">
 <meta property="og:image" content="https://summervillelabs.com/og.png">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Summerville Labs · Fix what slows your team down, and use AI only where it pays off">
+<meta name="twitter:title" content="AI Operations Consulting, Dallas-Fort Worth | Summerville Labs">
 <meta name="twitter:description" content="Fix what slows your team down, and use AI only where it pays off.">
 <meta name="twitter:image" content="https://summervillelabs.com/og.png">
 <meta name="twitter:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
@@ -60,11 +60,17 @@
    "@id": "https://summervillelabs.com/#labs",
    "name": "Summerville Labs",
    "url": "https://summervillelabs.com/",
-   "description": "Operations and delivery, built with AI.",
-   "areaServed": {
-    "@type": "Country",
-    "name": "United States"
-   },
+   "description": "AI operations consulting for companies of 10 to 250 people: fix the manual work, scattered status, and unwritten AI rules that slow a team down, and use AI only where it pays off.",
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "Dallas-Fort Worth"
+    },
+    {
+     "@type": "Country",
+     "name": "United States"
+    }
+   ],
    "knowsAbout": [
     "Technical program management",
     "IT operations",
@@ -82,82 +88,10 @@
     "NIST AI Risk Management Framework"
    ],
    "founder": {
-    "@id": "https://summervillelabs.com/#evan"
+    "@type": "Person",
+    "@id": "https://summervillelabs.com/#evan",
+    "name": "Evan Summerville"
    },
-   "makesOffer": [
-    {
-     "@type": "Offer",
-     "description": "2 to 3 weeks, from $2,500",
-     "itemOffered": {
-      "@type": "Service",
-      "name": "AI Operations Readiness and Risk Assessment",
-      "description": "Know which workflows to automate first, and what your AI use has to control."
-     },
-     "priceSpecification": {
-      "@type": "PriceSpecification",
-      "minPrice": 2500,
-      "priceCurrency": "USD"
-     }
-    },
-    {
-     "@type": "Offer",
-     "description": "4 to 6 weeks, from $7,500",
-     "itemOffered": {
-      "@type": "Service",
-      "name": "Workflow Automation Sprint",
-      "description": "One or two workflows automated, with approvals and monitoring built in."
-     },
-     "priceSpecification": {
-      "@type": "PriceSpecification",
-      "minPrice": 7500,
-      "priceCurrency": "USD"
-     }
-    },
-    {
-     "@type": "Offer",
-     "description": "Monthly, 3-month minimum, from $3,000 a month",
-     "itemOffered": {
-      "@type": "Service",
-      "name": "Fractional AI Ops Lead",
-      "description": "A part-time owner for your AI roadmap, vendors, and results."
-     },
-     "priceSpecification": {
-      "@type": "UnitPriceSpecification",
-      "minPrice": 3000,
-      "priceCurrency": "USD",
-      "unitCode": "MON",
-      "unitText": "per month"
-     }
-    },
-    {
-     "@type": "Offer",
-     "description": "100-day plan, from $10,000",
-     "itemOffered": {
-      "@type": "Service",
-      "name": "Post-Acquisition AI and Systems Integration",
-      "description": "A 100-day plan that brings systems and data together after close."
-     },
-     "priceSpecification": {
-      "@type": "PriceSpecification",
-      "minPrice": 10000,
-      "priceCurrency": "USD"
-     }
-    },
-    {
-     "@type": "Offer",
-     "description": "Half day, from $1,500",
-     "itemOffered": {
-      "@type": "Service",
-      "name": "Team AI Workshop",
-      "description": "Your team learns to use AI safely on its own tools and data."
-     },
-     "priceSpecification": {
-      "@type": "PriceSpecification",
-      "minPrice": 1500,
-      "priceCurrency": "USD"
-     }
-    }
-   ],
    "sameAs": [
     "https://www.linkedin.com/in/evansummerville"
    ]
@@ -174,13 +108,18 @@
    with reduced motion there is no fade-in. */
 (function () {
   /* These sections moved to /about/; a bookmark or shared link to /#method still finds them. The track
-     record joined the credentials there. */
+     record is there too. */
   if (/^#(mission|method|build|work|credentials|compliance)$/.test(location.hash)) {
     location.replace("/about/" + location.hash);
     return;
   }
   if (location.hash === "#record") {
-    location.replace("/about/#credentials");
+    location.replace("/about/#record");
+    return;
+  }
+  /* The note on the internal assistant moved to its own page. */
+  if (location.hash === "#labs") {
+    location.replace("/assistant/");
     return;
   }
   var root = document.documentElement;
@@ -551,7 +490,7 @@
 <li><a href="#contact">Contact</a></li>
 </ul>
 </nav>
-<a class="btn btn-primary btn-small header-cta" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="nav">Start a conversation<span class="sr-only"> (opens in a new tab)</span></a>
+<a class="btn btn-primary btn-small header-cta" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="nav" data-umami-event-page="/">Start a conversation<span class="sr-only"> (opens in a new tab)</span></a>
 <details class="nav-mobile">
 <summary>Menu</summary>
 <nav class="panel" aria-label="Sections">
@@ -564,7 +503,7 @@
 <li><a href="#faq">FAQ</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
-<a class="btn btn-primary btn-small" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="nav">Start a conversation<span class="sr-only"> (opens in a new tab)</span></a>
+<a class="btn btn-primary btn-small" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="nav" data-umami-event-page="/">Start a conversation<span class="sr-only"> (opens in a new tab)</span></a>
 </nav>
 </details>
 </div>
@@ -583,7 +522,7 @@
 <p class="lede">Hours lost to manual work, AI tools with no rules, status spread across five places, an acquisition that still runs as two companies. I help companies of 10 to 250 people fix problems like these, with a person approving anything that writes, sends, or spends.</p>
 <div class="actions">
 <a class="btn btn-primary" href="#problems" data-umami-event="cta_click" data-umami-event-location="hero" data-umami-event-target="problems">Find where to start <span class="arrow" aria-hidden="true">&darr;</span></a>
-<a class="btn" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="hero">Start a conversation<span class="sr-only"> (opens in a new tab)</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<a class="btn" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="hero" data-umami-event-page="/">Start a conversation<span class="sr-only"> (opens in a new tab)</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
 </div>
 <p class="hero-note"><a href="/frameworks/" data-umami-event="cta_click" data-umami-event-location="hero" data-umami-event-target="hub">Free frameworks <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </div>
@@ -615,7 +554,7 @@
 <summary data-umami-event="more_toggle" data-umami-event-location="problems" data-umami-event-problem="automation">Read more</summary>
 <p>I automate one or two of those workflows, with a person approving anything that writes, sends, or spends, and monitoring so you can see it working.</p>
 <p class="how">How I help: <a href="#svc-automation-sprint">Workflow Automation Sprint</a></p>
-<p class="start-free">Start free: <a href="/launch-gate-checklist" data-umami-event="framework_open" data-umami-event-framework="launch-gate-checklist" data-umami-event-problem="automation" data-umami-event-location="problems">The launch gate checklist</a></p>
+<p class="start-free">Start free: <a href="/frameworks/launch-gate-checklist/" data-umami-event="framework_open" data-umami-event-framework="launch-gate-checklist" data-umami-event-problem="automation" data-umami-event-location="problems">The launch gate checklist</a></p>
 </details>
 </div>
 </li>
@@ -680,7 +619,7 @@
 <summary data-umami-event="more_toggle" data-umami-event-location="problems" data-umami-event-problem="launches">Read more</summary>
 <p>I bring the governance a program office would, sized for your team, so each launch I oversee has an owner and a go or no-go check before it goes live.</p>
 <p class="how">How I help: <a href="#svc-fractional-ai-ops">Fractional AI Ops Lead</a></p>
-<p class="start-free">Start free: <a href="/launch-gate-checklist" data-umami-event="framework_open" data-umami-event-framework="launch-gate-checklist" data-umami-event-problem="launches" data-umami-event-location="problems">The launch gate checklist</a></p>
+<p class="start-free">Start free: <a href="/frameworks/launch-gate-checklist/" data-umami-event="framework_open" data-umami-event-framework="launch-gate-checklist" data-umami-event-problem="launches" data-umami-event-location="problems">The launch gate checklist</a></p>
 </details>
 </div>
 </li>
@@ -703,7 +642,7 @@
 <p class="tile-label">Anything else</p>
 <h3>Something else is in the way.</h3>
 <p>Tell me about it in a 30-minute call. If it is not something I can help with, I will say so.</p>
-<p class="talk"><a class="text-link" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="problems" data-umami-event-problem="other">Start a conversation<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="talk"><a class="text-link" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="problems" data-umami-event-problem="other" data-umami-event-page="/">Start a conversation<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </div>
 </li>
 </ul>
@@ -750,21 +689,21 @@
 <!-- generated: plans (tools/services.py) -->
 <div class="svc-pane">
 <div class="svc-tabs" data-label="Services">
-<a class="svc-tab svc-c1" href="#svc-readiness-risk-assessment" data-umami-event="service_tab" data-umami-event-service="readiness-risk-assessment" data-umami-event-location="services"><span class="svc-tab-flag">Recommended first step</span> <span class="svc-tab-name">Readiness Assessment</span> <span class="svc-tab-price">from $2,500</span></a>
-<a class="svc-tab svc-c2" href="#svc-team-ai-workshop" data-umami-event="service_tab" data-umami-event-service="team-ai-workshop" data-umami-event-location="services"><span class="svc-tab-name">Team AI Workshop</span> <span class="svc-tab-price">from $1,500</span></a>
-<a class="svc-tab svc-c3" href="#svc-automation-sprint" data-umami-event="service_tab" data-umami-event-service="automation-sprint" data-umami-event-location="services"><span class="svc-tab-name">Automation Sprint</span> <span class="svc-tab-price">from $7,500</span></a>
-<a class="svc-tab svc-c4" href="#svc-fractional-ai-ops" data-umami-event="service_tab" data-umami-event-service="fractional-ai-ops" data-umami-event-location="services"><span class="svc-tab-name">Fractional AI Ops Lead</span> <span class="svc-tab-price">from $3,000 a month</span></a>
-<a class="svc-tab svc-c5" href="#svc-post-acquisition-integration" data-umami-event="service_tab" data-umami-event-service="post-acquisition-integration" data-umami-event-location="services"><span class="svc-tab-name">Post-Acquisition Integration</span> <span class="svc-tab-price">from $10,000</span></a>
+<a class="svc-tab svc-c1" href="#svc-readiness-risk-assessment" data-umami-event="service_tab" data-umami-event-service="readiness-risk-assessment" data-umami-event-location="services"><span class="svc-tab-flag">Recommended first step</span> <span class="svc-tab-name">Readiness Assessment</span> <span class="svc-tab-format">2 to 3 weeks</span></a>
+<a class="svc-tab svc-c2" href="#svc-team-ai-workshop" data-umami-event="service_tab" data-umami-event-service="team-ai-workshop" data-umami-event-location="services"><span class="svc-tab-name">Team AI Workshop</span> <span class="svc-tab-format">Half day</span></a>
+<a class="svc-tab svc-c3" href="#svc-automation-sprint" data-umami-event="service_tab" data-umami-event-service="automation-sprint" data-umami-event-location="services"><span class="svc-tab-name">Automation Sprint</span> <span class="svc-tab-format">4 to 6 weeks</span></a>
+<a class="svc-tab svc-c4" href="#svc-fractional-ai-ops" data-umami-event="service_tab" data-umami-event-service="fractional-ai-ops" data-umami-event-location="services"><span class="svc-tab-name">Fractional AI Ops Lead</span> <span class="svc-tab-format">Monthly, 3-month minimum</span></a>
+<a class="svc-tab svc-c5" href="#svc-post-acquisition-integration" data-umami-event="service_tab" data-umami-event-service="post-acquisition-integration" data-umami-event-location="services"><span class="svc-tab-name">Post-Acquisition Integration</span> <span class="svc-tab-format">100-day plan</span></a>
 </div>
 <article class="card svc-panel svc-c1" id="svc-readiness-risk-assessment">
 <div class="svc-head">
 <p class="svc-flag"><span class="badge">Recommended first step</span></p>
 <h3 class="plan-name">AI Operations Readiness and Risk Assessment</h3>
-<p class="plan-price">from $2,500</p>
-<p class="plan-unit">fixed fee · 2 to 3 weeks</p>
+<p class="plan-fee">Fixed fee, scoped on our call</p>
+<p class="plan-unit">2 to 3 weeks</p>
 <div class="svc-actions">
-<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="readiness-risk-assessment" data-umami-event-problem="ai-readiness" data-umami-event-action="book">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
-<p class="plan-free">Start free: <a href="/frameworks/ai-readiness-scorecard" data-umami-event="service_interest" data-umami-event-service="readiness-risk-assessment" data-umami-event-problem="ai-readiness" data-umami-event-action="framework">AI workflow readiness scorecard</a></p>
+<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="readiness-risk-assessment" data-umami-event-problem="ai-readiness" data-umami-event-action="book" data-umami-event-page="/">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="plan-free">Start free: <a href="/frameworks/ai-readiness-scorecard" data-umami-event="service_interest" data-umami-event-service="readiness-risk-assessment" data-umami-event-problem="ai-readiness" data-umami-event-action="framework" data-umami-event-page="/">AI workflow readiness scorecard</a></p>
 </div>
 </div>
 <div class="svc-body">
@@ -792,11 +731,11 @@
 <article class="card svc-panel svc-c2" id="svc-team-ai-workshop">
 <div class="svc-head">
 <h3 class="plan-name">Team AI Workshop</h3>
-<p class="plan-price">from $1,500</p>
-<p class="plan-unit">fixed fee · half day</p>
+<p class="plan-fee">Fixed fee, scoped on our call</p>
+<p class="plan-unit">Half day</p>
 <div class="svc-actions">
-<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="team-ai-workshop" data-umami-event-problem="ai-readiness" data-umami-event-action="book">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
-<p class="plan-free">Start free: <a href="/frameworks/value-and-kill-criteria" data-umami-event="service_interest" data-umami-event-service="team-ai-workshop" data-umami-event-problem="ai-readiness" data-umami-event-action="framework">Value and kill criteria worksheet</a></p>
+<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="team-ai-workshop" data-umami-event-problem="ai-readiness" data-umami-event-action="book" data-umami-event-page="/">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="plan-free">Start free: <a href="/frameworks/value-and-kill-criteria" data-umami-event="service_interest" data-umami-event-service="team-ai-workshop" data-umami-event-problem="ai-readiness" data-umami-event-action="framework" data-umami-event-page="/">Value and kill criteria worksheet</a></p>
 </div>
 </div>
 <div class="svc-body">
@@ -823,11 +762,11 @@
 <article class="card svc-panel svc-c3" id="svc-automation-sprint">
 <div class="svc-head">
 <h3 class="plan-name">Workflow Automation Sprint</h3>
-<p class="plan-price">from $7,500</p>
-<p class="plan-unit">fixed fee · 4 to 6 weeks</p>
+<p class="plan-fee">Fixed fee, scoped on our call</p>
+<p class="plan-unit">4 to 6 weeks</p>
 <div class="svc-actions">
-<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="automation-sprint" data-umami-event-problem="automation" data-umami-event-action="book">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
-<p class="plan-free">Start free: <a href="/launch-gate-checklist" data-umami-event="service_interest" data-umami-event-service="automation-sprint" data-umami-event-problem="automation" data-umami-event-action="framework">The launch gate checklist</a></p>
+<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="automation-sprint" data-umami-event-problem="automation" data-umami-event-action="book" data-umami-event-page="/">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="plan-free">Start free: <a href="/frameworks/launch-gate-checklist/" data-umami-event="service_interest" data-umami-event-service="automation-sprint" data-umami-event-problem="automation" data-umami-event-action="framework" data-umami-event-page="/">The launch gate checklist</a></p>
 </div>
 </div>
 <div class="svc-body">
@@ -854,11 +793,11 @@
 <article class="card svc-panel svc-c4" id="svc-fractional-ai-ops">
 <div class="svc-head">
 <h3 class="plan-name">Fractional AI Ops Lead</h3>
-<p class="plan-price">from $3,000 <span class="plan-per">a month</span></p>
-<p class="plan-unit">fixed fee · monthly, 3-month minimum</p>
+<p class="plan-fee">Fixed fee, scoped on our call</p>
+<p class="plan-unit">Monthly, 3-month minimum</p>
 <div class="svc-actions">
-<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="fractional-ai-ops" data-umami-event-problem="operating-cadence" data-umami-event-action="book">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
-<p class="plan-free">Start free: <a href="/frameworks/operating-cadence" data-umami-event="service_interest" data-umami-event-service="fractional-ai-ops" data-umami-event-problem="operating-cadence" data-umami-event-action="framework">Operating cadence blueprint</a></p>
+<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="fractional-ai-ops" data-umami-event-problem="operating-cadence" data-umami-event-action="book" data-umami-event-page="/">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="plan-free">Start free: <a href="/frameworks/operating-cadence" data-umami-event="service_interest" data-umami-event-service="fractional-ai-ops" data-umami-event-problem="operating-cadence" data-umami-event-action="framework" data-umami-event-page="/">Operating cadence blueprint</a></p>
 </div>
 </div>
 <div class="svc-body">
@@ -887,11 +826,11 @@
 <div class="svc-head">
 <p class="plan-kind">Specialized</p>
 <h3 class="plan-name">Post-Acquisition AI and Systems Integration</h3>
-<p class="plan-price">from $10,000</p>
-<p class="plan-unit">fixed fee · 100-day plan</p>
+<p class="plan-fee">Fixed fee, scoped on our call</p>
+<p class="plan-unit">100-day plan</p>
 <div class="svc-actions">
-<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="post-acquisition-integration" data-umami-event-problem="ma-integration" data-umami-event-action="book">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
-<p class="plan-free">Start free: <a href="/frameworks/ma-integration-checklist" data-umami-event="service_interest" data-umami-event-service="post-acquisition-integration" data-umami-event-problem="ma-integration" data-umami-event-action="framework">M&amp;A technical integration checklist</a></p>
+<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="service_interest" data-umami-event-service="post-acquisition-integration" data-umami-event-problem="ma-integration" data-umami-event-action="book" data-umami-event-page="/">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="plan-free">Start free: <a href="/frameworks/ma-integration-checklist" data-umami-event="service_interest" data-umami-event-service="post-acquisition-integration" data-umami-event-problem="ma-integration" data-umami-event-action="framework" data-umami-event-page="/">M&amp;A technical integration checklist</a></p>
 </div>
 </div>
 <div class="svc-body">
@@ -919,7 +858,7 @@
 </div>
 <!-- /generated: plans -->
 <p class="services-line">Every engagement is a fixed fee, agreed after a 30-minute intro call.</p>
-<p class="services-help">Not sure which fits? <a class="text-link" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="services">Book 30 minutes and we'll pick together.<span class="sr-only"> (opens in a new tab)</span></a></p>
+<p class="services-help">Not sure which fits? <a class="text-link" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="services" data-umami-event-page="/">Book 30 minutes and we'll pick together.<span class="sr-only"> (opens in a new tab)</span></a></p>
 </div>
 </section>
 
@@ -929,61 +868,6 @@
 <div class="wrap">
 <p class="eyebrow">Engagement</p>
 <h2 class="section-title" id="engagement-title">How we'd work together</h2>
-<!-- generated: diagram D7 (tools/diagrams.py) -->
-<figure class="dg-fig dg-flow" data-diagram="D7">
-<svg class="dg dg-wide" viewBox="0 0 960 132" width="100%" role="img" aria-labelledby="d7w-t d7w-d" focusable="false">
-<title id="d7w-t">Engagement path</title>
-<desc id="d7w-d">01 Conversation, then 02 Assessment, then 03 Roadmap, then 04 Build and measure.</desc>
-<rect class="dg-box dg-acc" x="12" y="24" width="214" height="84" rx="10"/>
-<text class="dg-num dg-acc-t" x="30" y="54" font-size="14">01</text>
-<text class="dg-label" x="30" y="84" font-size="16">Conversation</text>
-<path class="dg-line" d="M 230 66 H 248"/>
-<path class="dg-line" d="M 242.1 69.7 L 248 66 L 242.1 62.3"/>
-<rect class="dg-box" x="252" y="24" width="214" height="84" rx="10"/>
-<text class="dg-num" x="270" y="54" font-size="14">02</text>
-<text class="dg-label" x="270" y="84" font-size="16">Assessment</text>
-<path class="dg-line" d="M 470 66 H 488"/>
-<path class="dg-line" d="M 482.1 69.7 L 488 66 L 482.1 62.3"/>
-<rect class="dg-box" x="492" y="24" width="214" height="84" rx="10"/>
-<text class="dg-num" x="510" y="54" font-size="14">03</text>
-<text class="dg-label" x="510" y="84" font-size="16">Roadmap</text>
-<path class="dg-line" d="M 710 66 H 728"/>
-<path class="dg-line" d="M 722.1 69.7 L 728 66 L 722.1 62.3"/>
-<rect class="dg-box" x="732" y="24" width="214" height="84" rx="10"/>
-<text class="dg-num" x="750" y="54" font-size="14">04</text>
-<text class="dg-label" x="750" y="84" font-size="16">Build and measure</text>
-</svg>
-<svg class="dg dg-narrow" viewBox="0 0 358 210" width="100%" role="img" aria-labelledby="d7n-t d7n-d" focusable="false">
-<title id="d7n-t">Engagement path</title>
-<desc id="d7n-d">01 Conversation, then 02 Assessment, then 03 Roadmap, then 04 Build and measure.</desc>
-<rect class="dg-box dg-acc" x="26" y="10" width="148" height="76" rx="10"/>
-<text class="dg-num dg-acc-t" x="40" y="34" font-size="13">01</text>
-<text class="dg-label" x="40" y="56" font-size="14">Conversation</text>
-<rect class="dg-box" x="202" y="10" width="148" height="76" rx="10"/>
-<text class="dg-num" x="216" y="34" font-size="13">02</text>
-<text class="dg-label" x="216" y="56" font-size="14">Assessment</text>
-<rect class="dg-box" x="26" y="124" width="148" height="76" rx="10"/>
-<text class="dg-num" x="40" y="148" font-size="13">03</text>
-<text class="dg-label" x="40" y="170" font-size="14">Roadmap</text>
-<rect class="dg-box" x="202" y="124" width="148" height="76" rx="10"/>
-<text class="dg-num" x="216" y="148" font-size="13">04</text>
-<text class="dg-label" x="216" y="170" font-size="14">Build and</text>
-<text class="dg-label" x="216" y="188" font-size="14">measure</text>
-<path class="dg-line" d="M 178 48 H 198"/>
-<path class="dg-line" d="M 192.1 51.7 L 198 48 L 192.1 44.3"/>
-<path class="dg-line" d="M 276 90 V 99 Q 276 105 270 105 H 106 Q 100 105 100 111 V 120"/>
-<path class="dg-line" d="M 96.3 114.1 L 100 120 L 103.7 114.1"/>
-<path class="dg-line" d="M 178 162 H 198"/>
-<path class="dg-line" d="M 192.1 165.7 L 198 162 L 192.1 158.3"/>
-</svg>
-<ul class="sr-only">
-<li>01 Conversation</li>
-<li>02 Assessment</li>
-<li>03 Roadmap</li>
-<li>04 Build and measure</li>
-</ul>
-</figure>
-<!-- /generated: diagram D7 -->
 <ol class="grid cols-4 flow-steps">
 <li class="flow-step reveal">
 <span class="step">01</span>
@@ -1023,7 +907,7 @@
 <p>A free 90-day playbook for technical and non-technical leaders</p>
 </li>
 <li class="card reveal">
-<h3><a href="/launch-gate-checklist" data-umami-event="framework_open" data-umami-event-framework="launch-gate-checklist" data-umami-event-problem="launches" data-umami-event-location="frameworks">The launch gate checklist&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></h3>
+<h3><a href="/frameworks/launch-gate-checklist/" data-umami-event="framework_open" data-umami-event-framework="launch-gate-checklist" data-umami-event-problem="launches" data-umami-event-location="frameworks">The launch gate checklist&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></h3>
 <p>Go or no-go on evidence before any release, migration, or automation</p>
 </li>
 <li class="card reveal">
@@ -1067,31 +951,31 @@
 <p class="card-badge"><span class="badge">Coming soon</span></p>
 <h4>Weekly status autopilot</h4>
 <p>Drafts your weekly status one-pager from Jira or Linear. You edit and send.</p>
-<p class="kit-join"><a class="text-link" href="https://tally.so/r/Gedyjk?intent=waitlist&amp;item=weekly-status-autopilot&amp;problem_area=operating-cadence&amp;page=%2F" target="_blank" rel="noopener" data-umami-event="waitlist_click" data-umami-event-kit="weekly-status-autopilot" data-umami-event-problem="operating-cadence">Join the waitlist<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="kit-join"><a class="text-link" href="https://tally.so/r/Gedyjk?intent=waitlist&amp;item=weekly-status-autopilot&amp;problem_area=operating-cadence&amp;page=%2F" target="_blank" rel="noopener" data-umami-event="waitlist_click" data-umami-event-kit="weekly-status-autopilot" data-umami-event-problem="operating-cadence" data-umami-event-page="/">Join the waitlist<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </li>
 <li class="card reveal">
 <p class="card-badge"><span class="badge">Coming soon</span></p>
 <h4>Agent approval gate</h4>
 <p>Puts a human approve or reject step in front of any AI agent action, in Slack or Discord.</p>
-<p class="kit-join"><a class="text-link" href="https://tally.so/r/Gedyjk?intent=waitlist&amp;item=agent-approval-gate&amp;problem_area=automation&amp;page=%2F" target="_blank" rel="noopener" data-umami-event="waitlist_click" data-umami-event-kit="agent-approval-gate" data-umami-event-problem="automation">Join the waitlist<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="kit-join"><a class="text-link" href="https://tally.so/r/Gedyjk?intent=waitlist&amp;item=agent-approval-gate&amp;problem_area=automation&amp;page=%2F" target="_blank" rel="noopener" data-umami-event="waitlist_click" data-umami-event-kit="agent-approval-gate" data-umami-event-problem="automation" data-umami-event-page="/">Join the waitlist<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </li>
 <li class="card reveal">
 <p class="card-badge"><span class="badge">Coming soon</span></p>
 <h4>Launch gate kit</h4>
 <p>The launch gate checklist as a Jira or Linear template, plus a Claude reviewer that flags missing evidence.</p>
-<p class="kit-join"><a class="text-link" href="https://tally.so/r/Gedyjk?intent=waitlist&amp;item=launch-gate-kit&amp;problem_area=launches&amp;page=%2F" target="_blank" rel="noopener" data-umami-event="waitlist_click" data-umami-event-kit="launch-gate-kit" data-umami-event-problem="launches">Join the waitlist<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="kit-join"><a class="text-link" href="https://tally.so/r/Gedyjk?intent=waitlist&amp;item=launch-gate-kit&amp;problem_area=launches&amp;page=%2F" target="_blank" rel="noopener" data-umami-event="waitlist_click" data-umami-event-kit="launch-gate-kit" data-umami-event-problem="launches" data-umami-event-page="/">Join the waitlist<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </li>
 <li class="card reveal">
 <p class="card-badge"><span class="badge">Coming soon</span></p>
 <h4>Integration tracker</h4>
 <p>A Diligence, Day 1, and Day 100 tracker for acquisitions, with a RAID log and status roll-up.</p>
-<p class="kit-join"><a class="text-link" href="https://tally.so/r/Gedyjk?intent=waitlist&amp;item=integration-tracker&amp;problem_area=ma-integration&amp;page=%2F" target="_blank" rel="noopener" data-umami-event="waitlist_click" data-umami-event-kit="integration-tracker" data-umami-event-problem="ma-integration">Join the waitlist<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="kit-join"><a class="text-link" href="https://tally.so/r/Gedyjk?intent=waitlist&amp;item=integration-tracker&amp;problem_area=ma-integration&amp;page=%2F" target="_blank" rel="noopener" data-umami-event="waitlist_click" data-umami-event-kit="integration-tracker" data-umami-event-problem="ma-integration" data-umami-event-page="/">Join the waitlist<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </li>
 <li class="card reveal">
 <p class="card-badge"><span class="badge">Coming soon</span></p>
 <h4>AI policy kit</h4>
 <p>A small-business AI use policy, an AI tool inventory, and a vendor review checklist, ready to adapt.</p>
-<p class="kit-join"><a class="text-link" href="https://tally.so/r/Gedyjk?intent=waitlist&amp;item=ai-policy-kit&amp;problem_area=ai-governance&amp;page=%2F" target="_blank" rel="noopener" data-umami-event="waitlist_click" data-umami-event-kit="ai-policy-kit" data-umami-event-problem="ai-governance">Join the waitlist<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+<p class="kit-join"><a class="text-link" href="https://tally.so/r/Gedyjk?intent=waitlist&amp;item=ai-policy-kit&amp;problem_area=ai-governance&amp;page=%2F" target="_blank" rel="noopener" data-umami-event="waitlist_click" data-umami-event-kit="ai-policy-kit" data-umami-event-problem="ai-governance" data-umami-event-page="/">Join the waitlist<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </li>
 </ul>
 <p class="kits-line">Tell me which one to build first. Join a waitlist and I will build in the order you ask.</p>
@@ -1114,23 +998,16 @@
 <h2 class="eyebrow" id="faq-title">FAQ</h2>
 <details class="reveal">
 <summary>Who do you work with?</summary>
-<p>Companies of 10 to 250 people. I start with accounting and fractional-CFO firms, companies in their first year after an acquisition, and community banks and credit unions. I'm based in Dallas-Fort Worth and work remotely across the US.</p>
+<p>Companies of 10 to 250 people: accounting and fractional-CFO firms, companies in their first year after an acquisition, community banks and credit unions, and MSPs and advisors. I'm based in Dallas-Fort Worth and work remotely across the US.</p>
 <p>More on working with <a href="/for/accounting-firms/" data-umami-event="cta_click" data-umami-event-location="faq" data-umami-event-target="for-accounting-firms">accounting and fractional-CFO firms</a>, <a href="/for/acquirers/" data-umami-event="cta_click" data-umami-event-location="faq" data-umami-event-target="for-acquirers">companies after an acquisition</a>, and <a href="/for/partners/" data-umami-event="cta_click" data-umami-event-location="faq" data-umami-event-target="for-partners">MSPs and advisors</a>.</p>
 </details>
 <details class="reveal">
 <summary>Are services available now?</summary>
-<p>Yes, I'm booking now. <a href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="faq">Book 30 minutes<span class="sr-only"> (opens in a new tab)</span></a> and we'll see if there's a fit. Every engagement is a fixed fee, agreed after the intro call, and the assessment fee is credited toward a sprint booked within 60 days.</p>
+<p>Yes, I'm booking now. <a href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="faq" data-umami-event-page="/">Book 30 minutes<span class="sr-only"> (opens in a new tab)</span></a> and we'll see if there's a fit. Every engagement is a fixed fee, agreed after the intro call, and the assessment fee is credited toward a sprint booked within 60 days.</p>
 </details>
 <details class="reveal">
 <summary>What does it cost?</summary>
-<p>Starting prices:</p>
-<ul>
-<li>AI Operations Readiness and Risk Assessment: from $2,500</li>
-<li>Workflow Automation Sprint: from $7,500</li>
-<li>Fractional AI Ops Lead: from $3,000 a month, 3-month minimum</li>
-<li>Post-Acquisition AI and Systems Integration: from $10,000</li>
-<li>Team AI Workshop: from $1,500</li>
-</ul>
+<p>It depends on the size of the problem, so I scope each engagement on a free 30-minute call and quote a fixed fee after it. You'll know the full cost before any work starts.</p>
 </details>
 <details class="reveal">
 <summary>Is your TRAIGA work legal advice?</summary>
@@ -1159,13 +1036,6 @@
 </div>
 </section>
 
-<section class="labs-note" id="labs" aria-label="Internal tools">
-<div class="wrap">
-<p>Internal tools: Summerville Labs Assistant, an internal operations tool. Not offered to the public.</p>
-<p>With an authorized user's permission, Summerville Labs Assistant reads that user's Gmail, Google Calendar, and Google Tasks to help with internal scheduling, task planning, and email triage. See the <a href="/privacy">privacy policy</a> for how it handles Google data.</p>
-</div>
-</section>
-
 <hr class="rule">
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
@@ -1173,10 +1043,11 @@
 <h2 id="contact-title">Let's talk.</h2>
 <p>Tell me where your operations feel heavy. I'll tell you honestly whether AI belongs there.</p>
 <div class="actions">
-<a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="contact">Book 30 minutes<span class="sr-only"> (opens in a new tab)</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
-<a class="btn" href="mailto:evan.p.summerville@gmail.com" data-umami-event="email_click" data-umami-event-location="contact">Email <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="contact" data-umami-event-page="/">Book 30 minutes<span class="sr-only"> (opens in a new tab)</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<a class="btn" href="mailto:evan.p.summerville@gmail.com" data-umami-event="email_click" data-umami-event-location="contact" data-umami-event-page="/">Email <span class="arrow" aria-hidden="true">&rarr;</span></a>
 <a class="btn" href="https://www.linkedin.com/in/evansummerville" rel="noopener" data-umami-event="outbound_click" data-umami-event-target="linkedin">LinkedIn <span class="arrow" aria-hidden="true">&rarr;</span></a>
 </div>
+<p class="contact-alt">Not ready for a call? <a class="text-link" href="https://tally.so/r/Gedyjk?intent=problem&amp;source=%2F&amp;page=%2F" target="_blank" rel="noopener" data-umami-event="problem_form" data-umami-event-location="contact" data-umami-event-page="/">Tell me what's slowing your team down.<span class="sr-only"> (opens in a new tab)</span></a></p>
 </div>
 </section>
 
@@ -1184,7 +1055,7 @@
 
 <footer>
 <div class="wrap">
-<p>&copy; 2026 Summerville Labs · <a href="/privacy" data-umami-event="cta_click" data-umami-event-location="footer" data-umami-event-target="privacy">Privacy</a> · Built and operated by Evan Summerville.</p>
+<p>&copy; 2026 Summerville Labs · <a href="/privacy" data-umami-event="cta_click" data-umami-event-location="footer" data-umami-event-target="privacy">Privacy</a> · <a href="/assistant/" data-umami-event="cta_click" data-umami-event-location="footer" data-umami-event-target="assistant">Assistant</a> · Built and operated by Evan Summerville.</p>
 </div>
 </footer>
 </body>

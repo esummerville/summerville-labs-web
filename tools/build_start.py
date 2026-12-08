@@ -480,13 +480,13 @@ def toolkit_html(book, prompts, items, tax, paths, header, footer_line) -> str:
 def plans_table(plans: dict) -> str:
     rows = []
     for p in plans["plans"]:
-        price = p["price"] + (f" {p['price_suffix']}" if p.get("price_suffix") else "")
-        rows.append(f'<tr><th scope="row">{t(p["name"])}</th><td>{t(p["format"])}</td><td>{t(price)}</td>'
+        # no price column: the site shows no prices, every plan is a fixed fee quoted after the intro call
+        rows.append(f'<tr><th scope="row">{t(p["name"])}</th><td>{t(p["format"])}</td>'
                     f'<td>{t(p["outcome"])}</td></tr>')
     # wrapped like the toolkit's table: on a narrow screen the table scrolls inside itself, not the page
     return ('<div class="table-scroll" tabindex="0" role="region" aria-label="Plans">\n'
             '<table class="start-table pp-plans">\n<thead><tr><th scope="col">Plan</th><th scope="col">Format</th>'
-            '<th scope="col">Price</th><th scope="col">Outcome</th></tr></thead>\n<tbody>\n'
+            '<th scope="col">Outcome</th></tr></thead>\n<tbody>\n'
             + "\n".join(rows) + "\n</tbody>\n</table>\n</div>")
 
 
@@ -558,6 +558,7 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
     parts.append(
         '<section class="pp-sec pp-close" id="pp-help" aria-labelledby="pp-help-title">\n'
         f'<h2 id="pp-help-title">{t(o["help"]["heading"])}</h2>\n<p class="lede">{t(o["help"]["line"])}</p>\n'
+        f'<p class="pp-fee">{t(plans["fee"])}. Every plan is quoted after a free 30-minute call.</p>\n'
         f"{plans_table(plans)}\n"
         f'<p class="pp-book">Book a 30-minute call: <span class="pp-url">{t(tax.calcom)}</span></p>\n'
         f'<p class="fw-license">{bf.license_html(tax)}</p>\n'

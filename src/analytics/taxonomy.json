@@ -1,5 +1,5 @@
 {
- "about": "The one source for analytics labels. tools/build_frameworks.py reads it to write every data-umami-event attribute on the site, and refuses any event, property or value not listed here. Property values are lowercase slugs.",
+ "about": "The one source for analytics labels. tools/build_frameworks.py reads it to write every data-umami-event attribute on the site, and refuses any event, property or value not listed here. Property values are lowercase slugs, except page: the path of the page the click happened on (for example /for/acquirers/), which the build adds to every conversion click (booking, email, form and download links).",
  "problems": [
   {"slug": "launches", "label": "Launching releases, migrations, or automations safely"},
   {"slug": "ai-readiness", "label": "Deciding where AI fits and how much it may do"},
@@ -12,15 +12,16 @@
  ],
  "events": {
   "framework_open": {"required": ["framework", "problem", "location"], "optional": ["buyer"]},
-  "download_request": {"required": ["framework", "problem"], "optional": []},
-  "download_file": {"required": ["framework"], "optional": []},
+  "download_request": {"required": ["framework", "problem"], "optional": ["page"]},
+  "download_file": {"required": ["framework"], "optional": ["page"]},
   "prompt_copy": {"required": ["framework"], "optional": ["prompt", "phase"]},
   "print": {"required": ["framework"], "optional": []},
-  "service_interest": {"required": ["service", "problem", "action"], "optional": []},
+  "service_interest": {"required": ["service", "problem", "action"], "optional": ["page"]},
   "service_tab": {"required": ["service", "location"], "optional": []},
-  "waitlist_click": {"required": ["kit", "problem"], "optional": []},
-  "book_click": {"required": ["location"], "optional": ["problem", "buyer"]},
-  "email_click": {"required": ["location"], "optional": []},
+  "waitlist_click": {"required": ["kit", "problem"], "optional": ["page"]},
+  "book_click": {"required": ["location"], "optional": ["problem", "buyer", "page"]},
+  "email_click": {"required": ["location"], "optional": ["page"]},
+  "problem_form": {"required": ["location"], "optional": ["problem", "buyer", "page"]},
   "outbound_click": {"required": ["target"], "optional": []},
   "cta_click": {"required": ["location", "target"], "optional": []},
   "more_toggle": {"required": ["location", "problem"], "optional": []}
@@ -28,7 +29,7 @@
  "locations": ["hero", "nav", "frameworks", "services", "products", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page", "problems", "about", "start", "phase_page", "start_prompts", "start_toolkit"],
  "actions": ["framework", "book"],
  "outbound_targets": ["linkedin", "reference"],
- "cta_targets": ["hub", "work", "privacy", "for-accounting-firms", "for-acquirers", "for-partners", "problems", "about", "start", "services"],
+ "cta_targets": ["hub", "work", "privacy", "assistant", "for-accounting-firms", "for-acquirers", "for-partners", "problems", "about", "start", "services"],
  "buyers": ["accounting-firms", "acquirers", "partners"],
  "frameworks": [
   {"slug": "ai-launch-playbook", "problem": "ai-readiness", "kind": "playbook"},

@@ -1,8 +1,8 @@
 {
  "slug": "launch-gate-checklist",
- "url_path": "/launch-gate-checklist",
+ "url_path": "/frameworks/launch-gate-checklist/",
  "page_files": [
-  "launch-gate-checklist.html"
+  "frameworks/launch-gate-checklist/index.html"
  ],
  "name": "The launch gate checklist",
  "purpose": "Decide go or no-go before any release, migration, or automation goes live, on evidence instead of confidence.",

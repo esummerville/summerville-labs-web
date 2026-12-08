@@ -18,6 +18,8 @@ from urllib.parse import quote, urlencode
 ROOT = Path(__file__).resolve().parent.parent
 ANALYTICS = ROOT / "src" / "analytics"
 SLUG = re.compile(r"^[a-z0-9]+(?:[-_][a-z0-9]+)*$")
+# The page property: the path a click happened on, as the site serves it ("/", "/about/", "/frameworks/x").
+PAGE_PATH = re.compile(r"^/(?:[a-z0-9-]+/?)*$")
 NEW_TAB = ' target="_blank" rel="noopener"'
 NEW_TAB_NOTE = '<span class="sr-only"> (opens in a new tab)</span>'
 KITS_BEGIN = "<!-- generated: kits (tools/build_frameworks.py) -->"
@@ -93,6 +95,9 @@ class Taxonomy:
             self.need(bool(props.get(name)), f"{event}: missing {name}")
         for name, value in props.items():
             self.need(name in order, f"{event}: unknown property {name!r}")
+            if name == "page":
+                self.need(bool(PAGE_PATH.match(value)), f"{event}.page: {value!r} is not a site path")
+                continue
             self.need(bool(SLUG.match(value)), f"{event}.{name}: {value!r} is not a lowercase slug")
             if name == "target":
                 pool = self.tax["outbound_targets"] if event == "outbound_click" else self.tax["cta_targets"]
@@ -112,6 +117,13 @@ class Taxonomy:
             {"intent": intent, "item": item, "problem_area": problem, "page": page},
             quote_via=quote, safe="",
         )
+        return f"{self.tally}?{query}"
+
+    def problem_form_url(self, page: str) -> str:
+        """The form for a reader not ready for a call: intent=problem, and the page they came from as both
+        source and page (the form keeps page in a hidden field today)."""
+        self.need(bool(PAGE_PATH.match(page)), f"problem form link: {page!r} is not a site path")
+        query = urlencode({"intent": "problem", "source": page, "page": page}, quote_via=quote, safe="")
         return f"{self.tally}?{query}"
 
     def umami_tag(self) -> str:
@@ -278,7 +290,9 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
     if "skip" in cls.split():
         return None, {}, "skip link for keyboard users; not a choice about content"
     if href.startswith(tax.tally):
-        raise SystemExit("index.html: a Tally link outside the generated kits block")
+        if href != tax.problem_form_url("/") or not location:
+            raise SystemExit("index.html: a Tally link outside the kits block that is not the problem form")
+        return "problem_form", {"location": location}, ""
     problem = None
     if where == "problems":
         card = page.rfind('<li class="card', 0, start)
@@ -321,7 +335,8 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
         if "btn" in cls.split() and location:
             return "cta_click", {"location": location, "target": href[1:]}, ""
         return None, {}, "jump to a section of the same page"
-    targets = {"/frameworks/": "hub", "/privacy": "privacy", "/about/": "about", "/start/": "start"}
+    targets = {"/frameworks/": "hub", "/privacy": "privacy", "/about/": "about", "/start/": "start",
+               "/assistant/": "assistant"}
     targets.update({tax.buyer_path(b): f"for-{b}" for b in tax.buyers})
     target = targets.get(href)
     if target and location:
@@ -374,3 +389,32 @@ def tag_page(fragment: str, tax: Taxonomy, framework_paths: dict[str, str], loca
         last = m.end()
     out.append(fragment[last:])
     return "".join(out)
+
+
+# ---------- The page a click happened on ----------
+
+def page_path(rel: str) -> str:
+    """The path the site serves an output file at: index.html is /, about/index.html is /about/,
+    frameworks/x.html is /frameworks/x (GitHub Pages serves a .html file without its extension)."""
+    if rel == "index.html":
+        return "/"
+    if rel.endswith("/index.html"):
+        return "/" + rel[: -len("index.html")]
+    return "/" + rel[: -len(".html")]
+
+
+def with_page(page: str, path: str, tax: Taxonomy) -> str:
+    """Every conversion click on a page (an event that lists page as a property: booking, email, the forms
+    and downloads) carries the page's path, so Umami can break each one down by the page it came from."""
+    tax.need(bool(PAGE_PATH.match(path)), f"page {path!r} is not a site path")
+    takes = {name for name, spec in tax.events.items() if "page" in spec["optional"]}
+
+    def add(m: re.Match) -> str:
+        tag = m.group(0)
+        ev = re.search(r'\sdata-umami-event="([^"]+)"', tag)
+        if not ev or ev.group(1) not in takes or "data-umami-event-page=" in tag:
+            return tag
+        return tag[:-1] + f' data-umami-event-page="{html.escape(path)}">'
+
+    return re.sub(r"<a\s[^>]*>", add, page)
+

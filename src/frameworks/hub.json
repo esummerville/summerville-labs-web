@@ -30,13 +30,12 @@
  ],
  "cards_title": "The frameworks",
  "close_text": "Want help applying one?",
- "close_link": "Start a conversation.",
  "cta_subject": "Frameworks",
  "downloads": {
   "title": "Downloads | Summerville Labs",
-  "meta_description": "The seven Summerville Labs frameworks as Markdown files, each with evidence and status columns and a prompt that runs it with Claude.",
+  "meta_description": "The Summerville Labs frameworks as Markdown files, each with evidence and status columns and a prompt that runs it with Claude, and the AI Launch Playbook as a PDF.",
   "h1": "Downloads",
-  "line": "All seven frameworks as Markdown, with evidence and status columns and a prompt that runs each one with Claude or another AI assistant.",
+  "line": "Every framework as Markdown, with evidence and status columns and a prompt that runs each one with Claude or another AI assistant, and the AI Launch Playbook as a PDF.",
   "files_title": "The files"
  },
  "order": [

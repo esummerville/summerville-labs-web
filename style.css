@@ -700,7 +700,7 @@ section {
   font-variant-numeric: tabular-nums;
 }
 
-/* Credentials, labs note, contact, footer */
+/* Credentials, contact, footer */
 
 .credentials {
   padding: 3rem 0;
@@ -736,21 +736,29 @@ section {
   text-transform: uppercase;
 }
 
-.labs-note {
+/* The certifications and education: a compact block at the bottom of the About page */
+.creds-compact {
   padding: 0 0 3rem;
 }
 
-.labs-note p {
-  max-width: 52rem;
-  margin: 0;
-  padding-left: 1rem;
-  border-left: 2px solid var(--line-strong);
-  color: var(--muted);
-  font-size: 0.95rem;
+.creds-compact h2 {
+  margin-bottom: 0.75rem;
 }
 
-.labs-note p + p {
-  margin-top: 0.5rem;
+.creds-compact p {
+  max-width: 52rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.creds-compact p + p {
+  margin-top: 0.4rem;
+}
+
+.creds-compact strong {
+  margin-right: 0.5rem;
+  color: var(--soft);
 }
 
 .contact {
@@ -774,6 +782,19 @@ section {
 
 .contact .actions {
   justify-content: center;
+}
+
+/* The low-commitment path under the booking button: a plain line to the problem form */
+.contact .contact-alt,
+.fw-cta .contact-alt {
+  margin: 1.5rem auto 0;
+  color: var(--soft);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.fw-cta .contact-alt {
+  margin: 1.25rem 0 0;
 }
 
 .landing footer p {
@@ -2309,7 +2330,7 @@ details.more > :last-child {
 }
 
 /* ---------- Services: one pane, one service at a time (tools/services.py) ----------
-   Without the page script: a list of links (short name, price), then every service one under another.
+   Without the page script: a list of links (short name, format), then every service one under another.
    With it (.svc-on): from 56rem a row of tabs over one panel, the selected tab joined to it; below 56rem
    a header per service that opens it in place, one at a time. 56rem is the script's switch too
    (tools/services.py, BREAK). Each service has its color (--svc) by place in the row: four steps from
@@ -2328,7 +2349,7 @@ details.more > :last-child {
 }
 
 /* The links (no script), the tabs (wide) and the headers (narrow) share one look: a dark box with the
-   service's color as a bar on one side, the name, and the price (under the name in a link and in a header
+   service's color as a bar on one side, the name, and the format (under the name in a link and in a header
    up to 30rem, beside it in a wider header). */
 .svc-tabs {
   display: grid;
@@ -2399,7 +2420,7 @@ details.more > :last-child {
   overflow-wrap: break-word;
 }
 
-.svc-tab-price {
+.svc-tab-format {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.82rem;
@@ -2418,7 +2439,7 @@ details.more > :last-child {
   scroll-margin-top: 1rem;
 }
 
-.svc-acc .svc-tab-price {
+.svc-acc .svc-tab-format {
   max-width: 9.5rem;
   white-space: normal;
   text-align: right;
@@ -2452,11 +2473,11 @@ details.more > :last-child {
   transform: rotate(-135deg);
 }
 
-.svc-acc[aria-expanded="true"] .svc-tab-price {
+.svc-acc[aria-expanded="true"] .svc-tab-format {
   color: var(--text);
 }
 
-/* On a phone the price goes under the name, so a long name and a long price do not squeeze each other. After
+/* On a phone the format goes under the name, so a long name and a long format do not squeeze each other. After
    the rules above, so its chevron place wins over theirs. */
 @media (max-width: 30rem) {
   .svc-acc {
@@ -2464,7 +2485,7 @@ details.more > :last-child {
     padding-right: 2.9rem;
   }
 
-  .svc-acc .svc-tab-price {
+  .svc-acc .svc-tab-format {
     max-width: none;
     text-align: left;
   }
@@ -2492,7 +2513,7 @@ details.more > :last-child {
   }
 
   /* Wide, with the script: a row of tabs on the panel, the selected one open into it. A tab shows the
-     short name only (the price and the badge are in the panel); the selected one is the panel's color,
+     short name only (the format and the badge are in the panel); the selected one is the panel's color,
      with a thicker bar and white text. */
   .svc-on .svc-tabs {
     display: grid;
@@ -2516,7 +2537,7 @@ details.more > :last-child {
   }
 
   .svc-on .svc-tab .svc-tab-flag,
-  .svc-on .svc-tab .svc-tab-price {
+  .svc-on .svc-tab .svc-tab-format {
     display: none;
   }
 
@@ -2646,19 +2667,12 @@ details.more > :last-child {
   letter-spacing: -0.01em;
 }
 
-.svc-head .plan-price {
-  font-size: 2.1rem;
+/* The fee line, in words: the fee is quoted after the intro call */
+.svc-head .plan-fee {
+  font-size: 1.35rem;
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.svc-head .plan-per {
-  display: block;
-  margin-top: 0.2rem;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .svc-head .plan-unit {
@@ -2666,7 +2680,7 @@ details.more > :last-child {
   font-size: 0.92rem;
 }
 
-/* The buttons sit with the price: a dark button on the color, and a dark link */
+/* The buttons sit with the fee: a dark button on the color, and a dark link */
 .svc-head > .svc-actions {
   display: grid;
   gap: 0.85rem;
@@ -3054,21 +3068,13 @@ details.more > :last-child {
   text-transform: uppercase;
 }
 
-.plan-band .plan-price {
+.plan-band .plan-fee {
   margin: 0;
   color: #05080f;
-  font-size: 1.75rem;
+  font-size: 1.2rem;
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.plan-band .plan-per {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .plan-band .plan-unit {
