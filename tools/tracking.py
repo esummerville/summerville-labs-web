@@ -32,6 +32,7 @@ HOME_LOCATIONS = {
     "frameworks": "frameworks",
     "services": "services",
     "who": "who",
+    "proof": "proof",
     "problems": "problems",
     "faq": "faq",
     "contact": "contact",
@@ -297,7 +298,7 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
             return "cta_click", {"location": location, "target": href[1:]}, ""
         return None, {}, "jump to a section of the same page"
     targets = {"/frameworks/": "hub", "/privacy": "privacy", "/about/": "about", "/start/": "start",
-               "/assistant/": "assistant"}
+               "/assistant/": "assistant", "/work/": "work"}
     targets.update({tax.buyer_path(b): f"for-{b}" for b in tax.buyers})
     target = targets.get(href)
     if target and location:
