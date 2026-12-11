@@ -30,6 +30,30 @@
    "Every step has a prompt you can paste into Claude or another AI assistant.",
    "Low-risk projects can clear the gates in days. Anything that touches customers, money, or decisions about people needs every step."
   ],
+  "small_team": {
+   "title": "Running this with a small team",
+   "head": ["Role", "Stand-in"],
+   "rows": [
+    ["Sponsor", "You."],
+    [
+     "Owner",
+     "You, or the person closest to the work."
+    ],
+    [
+     "IT contact",
+     "Your IT provider, or the tool's admin settings."
+    ],
+    [
+     "Legal or compliance",
+     "An outside advisor who reviews your use policy once."
+    ],
+    [
+     "Pilot users",
+     "Two or three people who do the work."
+    ]
+   ],
+   "line": "In a team under 25, one person can be both sponsor and owner. Never skip naming who reviews AI output."
+  },
   "rules_title": "Ground rules",
   "rules": [
    "Run one use case through all five phases before starting a second.",
@@ -53,6 +77,7 @@
    "gate_name": "Permission to explore",
    "purpose": "Name who's in charge and set basic rules before anyone builds anything.",
    "who": "Your executive sponsor, the person who will own the solution, an IT or security contact, and one person from each team that will use it.",
+   "small_team": "Small team: you are the sponsor and the owner. Your IT provider, or the tool's admin settings, stands in for IT.",
    "do": [
     "Name one sponsor and one owner. The sponsor funds and defends the work; the owner runs it day to day.",
     "Survey which AI tools people already use, what for, and with what data. Keep it anonymous and blame-free.",
@@ -119,6 +144,7 @@
    "gate_name": "Worth doing",
    "purpose": "Find problems worth solving, check whether AI is the right tool, and choose one.",
    "who": "The owner, the sponsor, three to six people who do the work every day, and your IT contact.",
+   "small_team": "Small team: you and two or three people who do the work run the session. Your IT provider says what your tools can do.",
    "do": [
     "Run a 90-minute session. Each leader brings one painful workflow. Map it in five to ten steps and mark each step as human, shared, or a candidate for AI.",
     "For each candidate, check whether a simple rule could handle it. If one could, automate it without AI. Otherwise, name the kind of AI it needs.",
@@ -170,6 +196,7 @@
    "gate_name": "Safe to build",
    "purpose": "Settle the data, risks, safeguards, vendor, and design before you build, while changes are still cheap.",
    "who": "The owner, IT or security, the data owner, someone from legal or compliance (or an outside advisor), and the sponsor to sign off.",
+   "small_team": "Small team: you set the risk tier. Your IT provider or the tool's admin settings cover security, and an outside advisor reviews your use policy once.",
    "do": [
     "Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?",
     "Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.",
@@ -242,8 +269,9 @@
    "gate_name": "Proven in pilot",
    "purpose": "Run the smallest working version with a small group that represents real users, and compare the results to your baseline.",
    "who": "The owner, 5 to 20 pilot users, one champion per team, and whoever builds or configures it.",
+   "small_team": "Small team: two or three people who do the work are your pilot users, and you keep the weekly scorecard. With one team, compare against your baseline weeks.",
    "do": [
-    "Build or configure the smallest version that does the whole job.",
+    {"text": "Build or configure the smallest version that does the whole job. The Build page shows how, without code.", "link": "The Build page", "href": "/start/build/"},
     "Train pilot users by role: how to use it, how to check its work, and which data stays out.",
     "Decide which tasks stay with people, which become shared, and which move to AI.",
     "Each week, track real use, quality against the test set, escalations, cost per task, and user feedback.",
@@ -295,6 +323,7 @@
    "gate_name": "Ready to run",
    "purpose": "Roll out in stages with a way back, hand it to someone who runs it, and decide what happens next.",
    "who": "The sponsor, the owner, the person who will run it, team leads, and whoever handles internal communication.",
+   "small_team": "Small team: you are the run owner. A weekly check of ten outputs, logged in a shared sheet with a pass mark, is your monitoring. A short team meeting replaces the internal announcement.",
    "do": [
     "Roll out in waves. Keep the old process available until each wave meets its targets.",
     "Name a run owner who receives alerts. Monitor input changes, answer quality, results by group, escalations, and spending.",
@@ -338,6 +367,158 @@
    }
   }
  ],
+ "build": {
+  "slug": "build",
+  "name": "Build",
+  "eyebrow": "PHASE 3 · FIRST STEP",
+  "title": "Build your first version",
+  "purpose": "Set up the smallest working version yourself, without writing code.",
+  "intro": {
+   "text": "Pick your path from the Four ways to deliver it diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order.",
+   "link": "Four ways to deliver it",
+   "href": "/start/make-it-safe/#four-ways"
+  },
+  "before_title": "Have these from Phase 2",
+  "before": [
+   "Your risk tier.",
+   "Your data rule: what may go in, and what stays out.",
+   "Your test set, with pass marks.",
+   "A named owner."
+  ],
+  "who": "The owner, the person closest to the work, and your IT contact for sign-in and data settings.",
+  "prompts": ["p17", "p18"],
+  "paths": [
+   {
+    "letter": "a",
+    "title": "AI in tools you already use",
+    "best": "A task one person does at a time, with the AI assistant or AI features your team already has.",
+    "need": [
+     "A business or team plan where an admin controls the data settings and who can sign in.",
+     "Your data rule and your test set from Phase 2.",
+     "Two or three pilot users."
+    ],
+    "steps": [
+     "Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. If you can't find these settings, ask your IT provider or the tool's support.",
+     "Set who can use it: the pilot group only, signed in with their work accounts.",
+     {
+      "text": "Write one team prompt for the task with P17. Share it with the other prompts your team will use from the prompt library, in one shared document.",
+      "link": "prompt library",
+      "href": "/start/prompts/"
+     },
+     "Try it on five real examples. Take out card and account numbers first; nothing goes in that your data rule keeps out.",
+     "Record each result against your test set: pass or fail, and what you had to fix."
+    ],
+    "prompt": {
+     "id": "p17",
+     "line": "Use it to write the team prompt for your task. Save the result in your shared prompt list."
+    },
+    "done": [
+     "Training on your data is off, and you know how long data is kept.",
+     "Only the pilot group can use it.",
+     "The team prompt is saved where the pilot group can find it.",
+     "Five real examples are recorded against the test set."
+    ],
+    "watch": [
+     "Personal accounts. Use the business or team plan, where an admin controls the settings.",
+     "A test that breaks your data rule. A slip in testing is still a slip.",
+     "Judging by one good answer. Check all five against the pass marks."
+    ],
+    "diy": {
+     "line": "If it needs to write into your CRM, billing, or records system, or to use regulated data, get help before you go further.",
+     "plan": "automation-sprint"
+    }
+   },
+   {
+    "letter": "b",
+    "title": "Assistant that answers from your documents",
+    "best": "Questions people ask again and again, answered from your own policies, guides, or price lists.",
+    "need": [
+     "A business or team plan of your AI assistant with a project or workspace feature, where you add files and instructions.",
+     "The current version of each document it should use.",
+     "Your test set, including questions it should refuse.",
+     "A change log: one shared document or spreadsheet."
+    ],
+    "steps": [
+     "Create a project or workspace in your assistant for this one job.",
+     "Write its instructions with P17, and paste them into the project's instructions.",
+     "Add only documents everyone who will use it may see. Remove outdated versions, so it can't quote an old policy.",
+     "Test it with your test set, including questions it should refuse or hand to a person.",
+     "Share it with the pilot group only.",
+     "Keep a change log of instruction edits: the date, what changed, why, and the test result after."
+    ],
+    "prompt": {
+     "id": "p17",
+     "line": "Use it to write the project's instructions, including what to refuse and when to hand off to a person."
+    },
+    "done": [
+     "It holds only current documents that everyone using it may see.",
+     "It meets your pass marks on the test set.",
+     "It refuses, or hands to a person, the questions it should.",
+     "The pilot group has access, and no one else.",
+     "The change log has its first entry."
+    ],
+    "watch": [
+     "A document some users shouldn't see. Assume anyone who can use it can get answers from every file in it.",
+     "Old versions left in. It may quote the wrong policy.",
+     "Changing the instructions without testing again. Rerun the test set after every change."
+    ],
+    "diy": {
+     "line": "If people should see only some of the documents, or the documents hold regulated data, do-it-yourself stops here.",
+     "plan": "automation-sprint"
+    }
+   },
+   {
+    "letter": "c",
+    "title": "Automation with an AI step",
+    "best": "A repeated task that starts the same way each time, where AI drafts and a person approves before anything goes out.",
+    "need": [
+     "A no-code automation tool account that has a spending limit and error alerts.",
+     "An AI account the automation can use, with its own spending cap.",
+     "Your workflow map from P04, and your test set.",
+     "One person to approve each output, and one to get error alerts."
+    ],
+    "steps": [
+     "Draw the flow on paper first with P18. Show the trigger, the input it reads, the AI step, the person who approves, the action, and where it is logged.",
+     "Write the AI step's instructions with P17.",
+     "Build it in a no-code automation tool: connect the email, form, or spreadsheet it reads, add the AI step, then the approval. Put the approval before anything sends, writes, or spends.",
+     "For the approval, use the tool's approval or wait-for-a-person step. If it has none, send the draft to the approver, who sends it themselves.",
+     "Set a monthly spending cap on both the AI account and the automation account.",
+     "Run ten test cases end to end before turning it on.",
+     "Add an off switch: one step that pauses it, and who may use it. Name who gets error alerts."
+    ],
+    "prompt": {
+     "id": "p18",
+     "line": "Use it before you open the automation tool. Then use P17 for the AI step's instructions."
+    },
+    "diagram": "G10",
+    "done": [
+     "The flow is on paper, with the approval before anything sends, writes, or spends.",
+     "Both accounts have a monthly spending cap.",
+     "Ten test cases ran end to end and met the pass marks.",
+     "It pauses in one step, and a named person gets error alerts.",
+     "Every run is logged."
+    ],
+    "watch": [
+     "A flow that sends before a person approves.",
+     "No spending cap. A loop can run up a bill overnight.",
+     "Connecting it to a system of record. That is past do-it-yourself."
+    ],
+    "diy": {
+     "line": "If it writes to a system of record, such as your CRM, health records, billing, or accounting system, do-it-yourself stops here. So do regulated data and custom code.",
+     "plan": "automation-sprint"
+    }
+   },
+   {
+    "letter": "d",
+    "title": "Agent with approval steps",
+    "diy": {
+     "line": "An agent takes actions in your other systems. Setting its limits, approval steps, and monitoring is expert work, so do-it-yourself stops here.",
+     "plan": "automation-sprint"
+    }
+   }
+  ],
+  "small_team": "Small team: you, or the person closest to the work, set it up. Your IT provider can check the sign-in and data settings."
+ },
  "prompts_page": {
   "intro": "Paste any prompt into Claude or another AI assistant and fill in the [brackets]. Each prompt asks the assistant to check with you before it assumes, so expect a few questions. Don't paste confidential or regulated data unless your company has approved the tool for it.",
   "tips_title": "Tips for better answers",
