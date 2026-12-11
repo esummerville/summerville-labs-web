@@ -467,13 +467,15 @@ You are helping me write instructions for an AI assistant that will do one job f
 The job: [for example, draft follow-up emails from discovery-call notes]
 Who will use it: [roles]
 Where it will live: [a project in our AI assistant, a saved team prompt, or an automation's AI step]
+Company: [size, industry, what you sell]
+Data rule: [what may go in and what stays out, from Phase 2]
 </context>
 <task>
 First, interview me. Ask up to six questions, one at a time. Cover the job, the audience, allowed sources, tone, what to refuse, when to hand off to a person, and the output format.
 Then draft the instructions:
 1. A scope line: what it does, and what it doesn't.
 2. The sources it may use, and a rule to use nothing else.
-3. Refusal rules: what to refuse, and what to say instead.
+3. Refusal rules: what to refuse, and what to say instead, including input that breaks the data rule: ask for it again without that part.
 4. A rule to say when it's unsure, and to ask rather than guess.
 5. When to hand off to a person, and to whom.
 6. The output format: length, tone, and layout.
@@ -481,7 +483,7 @@ Then draft the instructions:
 </task>
 <rules>
 - Ask before assuming. Up to six questions.
-- Keep the instructions, examples included, under 400 words.
+- Keep the instructions under 400 words, not counting the three short examples.
 - Plain words. No jargon.
 - Use made-up names and details in the examples, never real customer data.
 </rules>
@@ -503,6 +505,8 @@ The step AI will do: [for example, draft the follow-up email]
 Risk tier: [Low, Medium, High, or Critical, from P10]
 Tools we already have: [for example, email, a spreadsheet, a CRM, an AI assistant, an automation tool]
 Who approves the output: [name or role]
+Automation tool: [its name, or "none yet"]
+Data rule: [what may go in and what stays out, from Phase 2]
 </context>
 <task>
 Write a one-page spec with these parts:
@@ -515,10 +519,11 @@ Write a one-page spec with these parts:
 7. Errors: what happens when a step fails, and who gets the alert.
 8. Spending cap: a monthly limit on the AI account and on the automation account.
 9. Off switch: how to pause it in one step, and who may do it.
-10. Ten test cases: everyday ones, odd ones, and two it should refuse or hand to a person.
+10. Ten test cases: everyday ones, odd ones, two it should refuse or hand to a person, and one whose input breaks the data rule.
 </task>
 <rules>
 - Ask me up to five questions first if anything is unclear. List your assumptions.
+- If a saved prompt in our AI assistant would do the whole job, say so first. Don't design an automation we don't need.
 - Label "Get help before building this" on any step that writes to a system of record: a CRM, health records, billing, or accounting.
 - Label regulated data steps the same way: health, card, or customer financial data.
 - Keep the approval step before anything sends, writes, or spends. Leave it out only if the risk tier is Low and I confirm.
@@ -540,11 +545,12 @@ The instructions: [paste them]
 The input: [what it was given]
 The bad output: [what it gave]
 The output I expected: [what a good answer looks like]
+My test set: [paste it, or the five cases closest to this one]
 </context>
 <task>
 1. Decide where the problem most likely is: the instructions, the source material, or the input. Explain why in two or three sentences.
 2. Propose ONE change, the cheapest that could fix it: instructions first, then source material, then the input.
-3. Write a test: the input to run again, and what the answer must contain to pass. Add two cases from my test set that must still pass after the change.
+3. Write a test: the input to run again, and what the answer must contain to pass. Add two cases from the test set I pasted that must still pass after the change. If I pasted none, ask for it; don't make cases up.
 </task>
 <rules>
 - Ask me up to three questions first if something is missing.

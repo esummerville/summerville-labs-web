@@ -34,7 +34,7 @@
    "title": "Short on time? Start here this week",
    "steps": [
     {
-     "text": "Check your AI tool's data settings and draft a use policy with P03.",
+     "text": "Check the data settings of the AI tool your team uses most. Turn off training on your data, and use a business or team plan. Then draft a use policy with P03.",
      "link": "P03",
      "href": "/start/get-ready/#p03"
     },
@@ -64,7 +64,7 @@
     ],
     [
      "Legal or compliance",
-     "An outside advisor who reviews your use policy once."
+     "An outside advisor who reviews your use policy once: a business lawyer, or a privacy consultant if you handle health data. Post the policy as a draft until then."
     ],
     [
      "Pilot users",
@@ -245,7 +245,7 @@
    ],
    "do": [
     "Run a 90-minute session. Each leader brings one painful workflow. Map it in five to ten steps and mark each step as human, shared, or a candidate for AI.",
-    "For each candidate, check whether a simple rule could handle it. If one could, automate it without AI. Otherwise, name the kind of AI it needs.",
+    "For each candidate, check whether a simple rule could handle it. If one could, automate it without AI. Otherwise, name the kind of AI it needs. Questions asked in people's own words need AI to read them, even when the answers are written down.",
     "Write each candidate's outcome in one line with no technology in it, such as \"Send quotes the same day instead of in three days.\"",
     "Score the candidates on value, feasibility, sustainability, and fit with your strategy, then plot value against feasibility.",
     "Choose one. Write a one-page brief and decide whether to build, buy, or partner."
@@ -316,7 +316,7 @@
     {
      "ol": [
       "Every draft waits for the rep. Measure: emails sent without a rep's edit. Threshold: zero. Owner: the VP of Sales.",
-      "Notes are checked before they go in. Measure: notes found with anything the data rule keeps out. Threshold: zero, deleted the same day. Owner: the sales manager."
+      "Reps check their notes for anything the data rule keeps out before they submit the form. Measure: slips found in the weekly log review. Threshold: zero. Owner: the sales manager, who deletes a slip from the log and the drafts that day. A second slip pauses the pilot."
      ]
     },
     {
@@ -324,15 +324,15 @@
     }
    ],
    "diy": {
-    "line": "If your use case touches health, card, or customer financial data, or makes decisions about people, get an assessment before you build. Patient data is never a do-it-yourself project.",
+    "line": "If your use case touches health, card, or customer financial data, or makes decisions about people, get an assessment before you build. Patient data is never a do-it-yourself project. Customer financial data means a customer's own account, card, or payment details. Keep those out; questions about your policies are fine.",
     "plan": "readiness-risk-assessment"
    },
    "do": [
     "Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?",
     "Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.",
     "Decide what data it may use, what it may do on its own, and how its results will be explained. Add human review wherever the stakes call for it.",
-    "Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers.",
-    "Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task. For a task that runs weekly, use every past example you have, at least ten."
+    {"text": "Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers. The Build page lists what each way needs.", "link": "The Build page", "href": "/start/build/"},
+    "Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task. For a task that runs weekly, use every past week you have, with what you actually sent as the known answer."
    ],
    "produce": "A data check, a risk tier, safeguards with owners, written vendor answers, a test set with pass marks, and a cost estimate.",
    "gate": {
@@ -399,7 +399,7 @@
    "gate_name": "Proven in pilot",
    "purpose": "Run the smallest working version with a small group that represents real users, and compare the results to your baseline.",
    "who": "The owner, 5 to 20 pilot users, one champion per team, and whoever builds or configures it.",
-   "small_team": "Small team: two or three people who do the work are your pilot users, and you keep the weekly scorecard. With one team, compare against your baseline weeks.",
+   "small_team": "Small team: two or three people who do the work are your pilot users, and you keep the weekly scorecard. On path a or b, they log each use in a shared sheet. With one team, compare against your baseline weeks.",
    "example": [
     {
      "h": "Weekly scorecard, week 3 of the pilot"
@@ -497,7 +497,7 @@
    "gate_name": "Ready to run",
    "purpose": "Roll out in stages with a way back, hand it to someone who runs it, and decide what happens next.",
    "who": "The sponsor, the owner, the person who will run it, team leads, and whoever handles internal communication.",
-   "small_team": "Small team: you are the run owner. A weekly check of ten outputs, logged in a shared sheet with a pass mark, is your monitoring. A short team meeting replaces the internal announcement.",
+   "small_team": "Small team: you are the run owner. A weekly check of ten outputs, or all of them if there are fewer, is your monitoring. Log it in a shared sheet with a pass mark. A short team meeting replaces the internal announcement.",
    "example": [
     {
      "h": "Decision memo, Day 90"
@@ -514,7 +514,7 @@
     }
    ],
    "diy": {
-    "line": "Rolling it out across several teams, or running more than one use case, needs someone who owns the roadmap, the vendors, and the rules.",
+    "line": "Rolling it out across several teams, or running several use cases at once, needs someone who owns the roadmap, the vendors, and the rules. One use case at a time, you can be that owner.",
     "plan": "fractional-ai-ops"
    },
    "do": [
@@ -568,7 +568,7 @@
   "title": "Build your first version",
   "purpose": "Set up the smallest working version yourself, without writing code.",
   "intro": {
-   "text": "Pick your path from the Four ways to deliver it diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order.",
+   "text": "Pick your path from the Four ways to deliver it diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order. The paths run from least to most setup, so the letters don't follow the diagram's numbers.",
    "link": "Four ways to deliver it",
    "href": "/start/make-it-safe/#four-ways"
   },
@@ -579,13 +579,13 @@
    "Your test set, with pass marks.",
    "A named owner."
   ],
-  "who": "The owner, the person closest to the work, and your IT contact for sign-in and data settings.",
+  "who": "The owner, the person closest to the work, and your IT contact for sign-in, data settings, and connecting company accounts.",
   "prompts": ["p17", "p18"],
   "paths": [
    {
     "letter": "a",
     "title": "AI in tools you already use",
-    "best": "A task one person does at a time, with the AI assistant or AI features your team already has.",
+    "best": "A task one person starts each time, by giving the input to the AI assistant or AI features your team already has.",
     "need": [
      "A business or team plan where an admin controls the data settings and who can sign in.",
      "Your data rule and your test set from Phase 2.",
@@ -593,13 +593,13 @@
     ],
     "steps": [
      "Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. If you can't find these settings, ask your IT provider or the tool's support.",
-     "Set who can use it: the pilot group only, signed in with their work accounts.",
+     "Set who can use it: the pilot group only, signed in with their work accounts. If others already use the tool, share the team prompt with the pilot group only.",
      {
       "text": "Write one team prompt for the task with P17. Share it with the other prompts your team will use from the prompt library, in one shared document.",
       "link": "prompt library",
       "href": "/start/prompts/"
      },
-     "Try it on five real examples. Take out card and account numbers first; nothing goes in that your data rule keeps out.",
+     "Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. For numbers, give it totals from your spreadsheet and check each figure.",
      "Record each result against your test set: pass or fail, and what you had to fix."
     ],
     "prompt": {
@@ -608,7 +608,7 @@
     },
     "done": [
      "Training on your data is off, and you know how long data is kept.",
-     "Only the pilot group can use it.",
+     "Only the pilot group uses it for this task.",
      "The team prompt is saved where the pilot group can find it.",
      "Five real examples are recorded against the test set."
     ],
@@ -638,6 +638,7 @@
      "Add only documents everyone who will use it may see. Remove outdated versions, so it can't quote an old policy.",
      "Test it with your test set, including questions it should refuse or hand to a person.",
      "Share it with the pilot group only.",
+     "Whoever uses it checks every answer before a customer sees it. Log each answer in a shared sheet: used as is, edited, or not used.",
      "Keep a change log of instruction edits: the date, what changed, why, and the test result after."
     ],
     "prompt": {
@@ -664,21 +665,21 @@
    {
     "letter": "c",
     "title": "Automation with an AI step",
-    "best": "A repeated task that starts the same way each time, where AI drafts and a person approves before anything goes out.",
+    "best": "A repeated task that should run by itself when something happens, such as a new form or a set time. AI drafts; a person approves before anything goes out.",
     "need": [
-     "A no-code automation tool account that has a spending limit and error alerts.",
-     "An AI account the automation can use, with its own spending cap.",
+     "A no-code automation tool account that has a spending limit and error alerts. It connects to your apps when you sign in to each one from inside it.",
+     "An AI account the automation can use, with its own spending cap. That is the tool's built-in AI step, or a business account with your AI provider, connected with a key from its settings. Its terms must also say your data isn't used for training.",
      "Your workflow map from P04, and your test set.",
      "One person to approve each output, and one to get error alerts."
     ],
     "steps": [
      "Draw the flow on paper first with P18. Show the trigger, the input it reads, the AI step, the person who approves, the action, and where it is logged.",
      "Write the AI step's instructions with P17.",
-     "Build it in a no-code automation tool: connect the email, form, or spreadsheet it reads, add the AI step, then the approval. Put the approval before anything sends, writes, or spends.",
+     "Build it in a no-code automation tool: connect the email, form, or spreadsheet it reads, add the AI step, then the approval. Put the approval before anything sends, writes, or spends. If a company mailbox asks for an admin's approval to connect, your IT provider gives it.",
      "For the approval, use the tool's approval or wait-for-a-person step. If it has none, send the draft to the approver, who sends it themselves.",
-     "Set a monthly spending cap on both the AI account and the automation account.",
+     "Set a monthly spending cap in the billing settings of both the AI account and the automation account.",
      "Run ten test cases end to end before turning it on.",
-     "Add an off switch: one step that pauses it, and who may use it. Name who gets error alerts."
+     "Add an off switch: the automation's own on and off setting, and who may use it. Turn on its error emails, and name who gets them."
     ],
     "prompt": {
      "id": "p18",
@@ -695,7 +696,7 @@
     "watch": [
      "A flow that sends before a person approves.",
      "No spending cap. A loop can run up a bill overnight.",
-     "Connecting it to a system of record. That is past do-it-yourself."
+     "Letting it write to a system of record. That is past do-it-yourself."
     ],
     "diy": {
      "line": "If it writes to a system of record, such as your CRM, health records, billing, or accounting system, do-it-yourself stops here. So do regulated data and custom code.",
@@ -711,10 +712,10 @@
     }
    }
   ],
-  "small_team": "Small team: you, or the person closest to the work, set it up. Your IT provider can check the sign-in and data settings.",
+  "small_team": "Small team: you, or the person closest to the work, set it up. Your IT provider can check the sign-in and data settings, and approve connections to company accounts.",
   "example": [
    {
-    "p": "Quillfield Health Services chose path c, an automation with an AI step."
+    "p": "Quillfield Health Services chose path c, an automation with an AI step. Every rep's notes go through one form, and its log feeds the weekly scorecard."
    },
    {
     "ol": [

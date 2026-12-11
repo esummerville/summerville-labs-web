@@ -118,7 +118,7 @@
 </ul>
 <h3>Short on time? Start here this week</h3>
 <ol>
-<li>Check your AI tool's data settings and draft a use policy with P03.</li>
+<li>Check the data settings of the AI tool your team uses most. Turn off training on your data, and use a business or team plan. Then draft a use policy with P03.</li>
 <li>Map one painful workflow with P04.</li>
 <li>Book 30 minutes with your team to pick one.</li>
 </ol>
@@ -247,7 +247,7 @@
 <tr><th scope="row">Sponsor</th><td>You.</td></tr>
 <tr><th scope="row">Owner</th><td>You, or the person closest to the work.</td></tr>
 <tr><th scope="row">IT contact</th><td>Your IT provider, or the tool's admin settings.</td></tr>
-<tr><th scope="row">Legal or compliance</th><td>An outside advisor who reviews your use policy once.</td></tr>
+<tr><th scope="row">Legal or compliance</th><td>An outside advisor who reviews your use policy once: a business lawyer, or a privacy consultant if you handle health data. Post the policy as a draft until then.</td></tr>
 <tr><th scope="row">Pilot users</th><td>Two or three people who do the work.</td></tr>
 </tbody>
 </table>
@@ -418,7 +418,7 @@
 <h3>What you do</h3>
 <ol>
 <li>Run a 90-minute session. Each leader brings one painful workflow. Map it in five to ten steps and mark each step as human, shared, or a candidate for AI.</li>
-<li>For each candidate, check whether a simple rule could handle it. If one could, automate it without AI. Otherwise, name the kind of AI it needs.</li>
+<li>For each candidate, check whether a simple rule could handle it. If one could, automate it without AI. Otherwise, name the kind of AI it needs. Questions asked in people's own words need AI to read them, even when the answers are written down.</li>
 <li>Write each candidate's outcome in one line with no technology in it, such as "Send quotes the same day instead of in three days."</li>
 <li>Score the candidates on value, feasibility, sustainability, and fit with your strategy, then plot value against feasibility.</li>
 <li>Choose one. Write a one-page brief and decide whether to build, buy, or partner.</li>
@@ -639,8 +639,8 @@
 <li>Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?</li>
 <li>Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.</li>
 <li>Decide what data it may use, what it may do on its own, and how its results will be explained. Add human review wherever the stakes call for it.</li>
-<li>Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers.</li>
-<li>Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task. For a task that runs weekly, use every past example you have, at least ten.</li>
+<li>Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers. The Build page lists what each way needs.</li>
+<li>Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task. For a task that runs weekly, use every past week you have, with what you actually sent as the known answer.</li>
 </ol>
 </div>
 <div class="pp-card">
@@ -663,7 +663,7 @@
 </div>
 <div class="pp-diy">
 <p class="pp-diy-title"><strong>Where do-it-yourself stops</strong></p>
-<p>If your use case touches health, card, or customer financial data, or makes decisions about people, get an assessment before you build. Patient data is never a do-it-yourself project.</p>
+<p>If your use case touches health, card, or customer financial data, or makes decisions about people, get an assessment before you build. Patient data is never a do-it-yourself project. Customer financial data means a customer's own account, card, or payment details. Keep those out; questions about your policies are fine.</p>
 <p>The plan for this: AI Operations Readiness and Risk Assessment, From $4,500, fixed fee.</p>
 </div>
 <figure class="dg-fig dg-start dg-g-narrow" data-diagram="g5">
@@ -904,8 +904,8 @@
 <div class="pp-one">
 <div class="pp-card">
 <h3>Who's involved</h3>
-<p>The owner, the person closest to the work, and your IT contact for sign-in and data settings.</p>
-<p class="start-small"><strong>Small team:</strong> you, or the person closest to the work, set it up. Your IT provider can check the sign-in and data settings.</p>
+<p>The owner, the person closest to the work, and your IT contact for sign-in, data settings, and connecting company accounts.</p>
+<p class="start-small"><strong>Small team:</strong> you, or the person closest to the work, set it up. Your IT provider can check the sign-in and data settings, and approve connections to company accounts.</p>
 </div>
 <div class="pp-card">
 <h3>Have these from Phase 2</h3>
@@ -917,9 +917,9 @@
 </ul>
 </div>
 </div>
-<p>Pick your path from the Four ways to deliver it diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order.</p>
+<p>Pick your path from the Four ways to deliver it diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order. The paths run from least to most setup, so the letters don't follow the diagram's numbers.</p>
 <h3>a. AI in tools you already use</h3>
-<p><strong>Best for:</strong> A task one person does at a time, with the AI assistant or AI features your team already has.</p>
+<p><strong>Best for:</strong> A task one person starts each time, by giving the input to the AI assistant or AI features your team already has.</p>
 <h4>What you need</h4>
 <ul>
 <li>A business or team plan where an admin controls the data settings and who can sign in.</li>
@@ -929,9 +929,9 @@
 <h4>Steps</h4>
 <ol>
 <li>Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. If you can't find these settings, ask your IT provider or the tool's support.</li>
-<li>Set who can use it: the pilot group only, signed in with their work accounts.</li>
+<li>Set who can use it: the pilot group only, signed in with their work accounts. If others already use the tool, share the team prompt with the pilot group only.</li>
 <li>Write one team prompt for the task with P17. Share it with the other prompts your team will use from the prompt library, in one shared document.</li>
-<li>Try it on five real examples. Take out card and account numbers first; nothing goes in that your data rule keeps out.</li>
+<li>Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. For numbers, give it totals from your spreadsheet and check each figure.</li>
 <li>Record each result against your test set: pass or fail, and what you had to fix.</li>
 </ol>
 <h4>The prompt</h4>
@@ -939,7 +939,7 @@
 <h4>Done when</h4>
 <ul>
 <li>Training on your data is off, and you know how long data is kept.</li>
-<li>Only the pilot group can use it.</li>
+<li>Only the pilot group uses it for this task.</li>
 <li>The team prompt is saved where the pilot group can find it.</li>
 <li>Five real examples are recorded against the test set.</li>
 </ul>
@@ -970,6 +970,7 @@
 <li>Add only documents everyone who will use it may see. Remove outdated versions, so it can't quote an old policy.</li>
 <li>Test it with your test set, including questions it should refuse or hand to a person.</li>
 <li>Share it with the pilot group only.</li>
+<li>Whoever uses it checks every answer before a customer sees it. Log each answer in a shared sheet: used as is, edited, or not used.</li>
 <li>Keep a change log of instruction edits: the date, what changed, why, and the test result after.</li>
 </ol>
 <h4>The prompt</h4>
@@ -994,11 +995,11 @@
 <p>The plan for this: Workflow Automation Sprint, From $7,500, fixed fee.</p>
 </div>
 <h3>c. Automation with an AI step</h3>
-<p><strong>Best for:</strong> A repeated task that starts the same way each time, where AI drafts and a person approves before anything goes out.</p>
+<p><strong>Best for:</strong> A repeated task that should run by itself when something happens, such as a new form or a set time. AI drafts; a person approves before anything goes out.</p>
 <h4>What you need</h4>
 <ul>
-<li>A no-code automation tool account that has a spending limit and error alerts.</li>
-<li>An AI account the automation can use, with its own spending cap.</li>
+<li>A no-code automation tool account that has a spending limit and error alerts. It connects to your apps when you sign in to each one from inside it.</li>
+<li>An AI account the automation can use, with its own spending cap. That is the tool's built-in AI step, or a business account with your AI provider, connected with a key from its settings. Its terms must also say your data isn't used for training.</li>
 <li>Your workflow map from P04, and your test set.</li>
 <li>One person to approve each output, and one to get error alerts.</li>
 </ul>
@@ -1006,11 +1007,11 @@
 <ol>
 <li>Draw the flow on paper first with P18. Show the trigger, the input it reads, the AI step, the person who approves, the action, and where it is logged.</li>
 <li>Write the AI step's instructions with P17.</li>
-<li>Build it in a no-code automation tool: connect the email, form, or spreadsheet it reads, add the AI step, then the approval. Put the approval before anything sends, writes, or spends.</li>
+<li>Build it in a no-code automation tool: connect the email, form, or spreadsheet it reads, add the AI step, then the approval. Put the approval before anything sends, writes, or spends. If a company mailbox asks for an admin's approval to connect, your IT provider gives it.</li>
 <li>For the approval, use the tool's approval or wait-for-a-person step. If it has none, send the draft to the approver, who sends it themselves.</li>
-<li>Set a monthly spending cap on both the AI account and the automation account.</li>
+<li>Set a monthly spending cap in the billing settings of both the AI account and the automation account.</li>
 <li>Run ten test cases end to end before turning it on.</li>
-<li>Add an off switch: one step that pauses it, and who may use it. Name who gets error alerts.</li>
+<li>Add an off switch: the automation's own on and off setting, and who may use it. Turn on its error emails, and name who gets them.</li>
 </ol>
 <figure class="dg-fig dg-start dg-flow" data-diagram="g10">
 <svg class="dg dg-wide" viewBox="0 0 980 300" width="100%" role="img" aria-labelledby="g10w-t g10w-d" focusable="false">
@@ -1107,7 +1108,7 @@
 <ul>
 <li>A flow that sends before a person approves.</li>
 <li>No spending cap. A loop can run up a bill overnight.</li>
-<li>Connecting it to a system of record. That is past do-it-yourself.</li>
+<li>Letting it write to a system of record. That is past do-it-yourself.</li>
 </ul>
 <div class="pp-diy">
 <p class="pp-diy-title"><strong>Where do-it-yourself stops</strong></p>
@@ -1135,7 +1136,7 @@
 <div class="pp-card">
 <h3>Who's involved</h3>
 <p>The owner, 5 to 20 pilot users, one champion per team, and whoever builds or configures it.</p>
-<p class="start-small"><strong>Small team:</strong> two or three people who do the work are your pilot users, and you keep the weekly scorecard. With one team, compare against your baseline weeks.</p>
+<p class="start-small"><strong>Small team:</strong> two or three people who do the work are your pilot users, and you keep the weekly scorecard. On path a or b, they log each use in a shared sheet. With one team, compare against your baseline weeks.</p>
 </div>
 <div class="pp-card">
 <h3>What you do</h3>
@@ -1238,7 +1239,7 @@
 <div class="pp-card">
 <h3>Who's involved</h3>
 <p>The sponsor, the owner, the person who will run it, team leads, and whoever handles internal communication.</p>
-<p class="start-small"><strong>Small team:</strong> you are the run owner. A weekly check of ten outputs, logged in a shared sheet with a pass mark, is your monitoring. A short team meeting replaces the internal announcement.</p>
+<p class="start-small"><strong>Small team:</strong> you are the run owner. A weekly check of ten outputs, or all of them if there are fewer, is your monitoring. Log it in a shared sheet with a pass mark. A short team meeting replaces the internal announcement.</p>
 </div>
 <div class="pp-card">
 <h3>What you do</h3>
@@ -1270,7 +1271,7 @@
 </div>
 <div class="pp-diy">
 <p class="pp-diy-title"><strong>Where do-it-yourself stops</strong></p>
-<p>Rolling it out across several teams, or running more than one use case, needs someone who owns the roadmap, the vendors, and the rules.</p>
+<p>Rolling it out across several teams, or running several use cases at once, needs someone who owns the roadmap, the vendors, and the rules. One use case at a time, you can be that owner.</p>
 <p>The plan for this: Fractional AI Ops Lead, Scoped on our call.</p>
 </div>
 <figure class="dg-fig dg-start dg-flow" data-diagram="g9">
@@ -1827,13 +1828,15 @@ For each measure, give a definition, data source, owner, baseline, target, how o
 The job: [for example, draft follow-up emails from discovery-call notes]
 Who will use it: [roles]
 Where it will live: [a project in our AI assistant, a saved team prompt, or an automation's AI step]
+Company: [size, industry, what you sell]
+Data rule: [what may go in and what stays out, from Phase 2]
 &lt;/context&gt;
 &lt;task&gt;
 First, interview me. Ask up to six questions, one at a time. Cover the job, the audience, allowed sources, tone, what to refuse, when to hand off to a person, and the output format.
 Then draft the instructions:
 1. A scope line: what it does, and what it doesn't.
 2. The sources it may use, and a rule to use nothing else.
-3. Refusal rules: what to refuse, and what to say instead.
+3. Refusal rules: what to refuse, and what to say instead, including input that breaks the data rule: ask for it again without that part.
 4. A rule to say when it's unsure, and to ask rather than guess.
 5. When to hand off to a person, and to whom.
 6. The output format: length, tone, and layout.
@@ -1841,7 +1844,7 @@ Then draft the instructions:
 &lt;/task&gt;
 &lt;rules&gt;
 - Ask before assuming. Up to six questions.
-- Keep the instructions, examples included, under 400 words.
+- Keep the instructions under 400 words, not counting the three short examples.
 - Plain words. No jargon.
 - Use made-up names and details in the examples, never real customer data.
 &lt;/rules&gt;</pre>
@@ -1858,6 +1861,8 @@ The step AI will do: [for example, draft the follow-up email]
 Risk tier: [Low, Medium, High, or Critical, from P10]
 Tools we already have: [for example, email, a spreadsheet, a CRM, an AI assistant, an automation tool]
 Who approves the output: [name or role]
+Automation tool: [its name, or "none yet"]
+Data rule: [what may go in and what stays out, from Phase 2]
 &lt;/context&gt;
 &lt;task&gt;
 Write a one-page spec with these parts:
@@ -1870,10 +1875,11 @@ Write a one-page spec with these parts:
 7. Errors: what happens when a step fails, and who gets the alert.
 8. Spending cap: a monthly limit on the AI account and on the automation account.
 9. Off switch: how to pause it in one step, and who may do it.
-10. Ten test cases: everyday ones, odd ones, and two it should refuse or hand to a person.
+10. Ten test cases: everyday ones, odd ones, two it should refuse or hand to a person, and one whose input breaks the data rule.
 &lt;/task&gt;
 &lt;rules&gt;
 - Ask me up to five questions first if anything is unclear. List your assumptions.
+- If a saved prompt in our AI assistant would do the whole job, say so first. Don't design an automation we don't need.
 - Label "Get help before building this" on any step that writes to a system of record: a CRM, health records, billing, or accounting.
 - Label regulated data steps the same way: health, card, or customer financial data.
 - Keep the approval step before anything sends, writes, or spends. Leave it out only if the risk tier is Low and I confirm.
@@ -1890,11 +1896,12 @@ The instructions: [paste them]
 The input: [what it was given]
 The bad output: [what it gave]
 The output I expected: [what a good answer looks like]
+My test set: [paste it, or the five cases closest to this one]
 &lt;/context&gt;
 &lt;task&gt;
 1. Decide where the problem most likely is: the instructions, the source material, or the input. Explain why in two or three sentences.
 2. Propose ONE change, the cheapest that could fix it: instructions first, then source material, then the input.
-3. Write a test: the input to run again, and what the answer must contain to pass. Add two cases from my test set that must still pass after the change.
+3. Write a test: the input to run again, and what the answer must contain to pass. Add two cases from the test set I pasted that must still pass after the change. If I pasted none, ask for it; don't make cases up.
 &lt;/task&gt;
 &lt;rules&gt;
 - Ask me up to three questions first if something is missing.
@@ -1961,11 +1968,11 @@ The output I expected: [what a good answer looks like]
 <h4>Two safeguards</h4>
 <ol>
 <li>Every draft waits for the rep. Measure: emails sent without a rep's edit. Threshold: zero. Owner: the VP of Sales.</li>
-<li>Notes are checked before they go in. Measure: notes found with anything the data rule keeps out. Threshold: zero, deleted the same day. Owner: the sales manager.</li>
+<li>Reps check their notes for anything the data rule keeps out before they submit the form. Measure: slips found in the weekly log review. Threshold: zero. Owner: the sales manager, who deletes a slip from the log and the drafts that day. A second slip pauses the pilot.</li>
 </ol>
 <p>Test set: Example: 30 past call notes, each with the follow-up a strong rep sent. Pass mark: Example: 7 in 10 drafts need only light edits.</p>
 <h3>Build: Build your first version</h3>
-<p>Quillfield Health Services chose path c, an automation with an AI step.</p>
+<p>Quillfield Health Services chose path c, an automation with an AI step. Every rep's notes go through one form, and its log feeds the weekly scorecard.</p>
 <ol>
 <li>Trigger: the rep fills in a short form with the call notes and the prospect's name.</li>
 <li>Read the input: the automation reads the form, nothing else.</li>
