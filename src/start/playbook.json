@@ -184,8 +184,8 @@
     {"title": "Sort your data before it goes into any AI tool", "body": [{"ul": [
      "Public: already published. Any approved tool.",
      "Internal: everyday business information. Approved tools only.",
-     "Confidential: customer lists, contracts, pricing, plans, employee records. Only tools approved for confidential data and covered by a business agreement.",
-     "Regulated: health records, card data, customer financial data, export-controlled data. Only tools approved for that specific data."
+     "Confidential: customer lists, contracts, pricing, plans, employee records. Only tools approved for confidential data and covered by a business agreement. That means a business or team plan whose terms say your data isn't used to train the AI.",
+     "Regulated: health records, card data, customer financial data, export-controlled data. Only tools approved for that specific data. For health records, that means a signed business associate agreement. Treat notes that mention a patient as regulated. Regulated data is past do-it-yourself: see Phase 2."
     ]}, {"p": "When in doubt, leave it out."}]},
     {"title": "The tool list", "body": [{"p": "One row per tool: tool, status, data allowed, conditions, reason, and review date. Post it where people work and name who answers requests, or people will stop asking."}]},
     {"title": "Learn from unapproved AI use", "body": [{"p": "People use unapproved tools when nobody answers \"can I use this?\". The survey shows where people already find AI useful, which is a good place to look for your first use case."}]},
@@ -196,7 +196,7 @@
      "Technology: your systems can reach the data and handle the load.",
      "Governance: everyone knows what's allowed, who's accountable, and how risk is judged."
     ]}]},
-    {"title": "The charter", "body": [{"p": "Purpose, sponsor, owner, budget range for the 90 days, who approves each gate, where decisions are recorded, and the date of the Day 90 review."}]}
+    {"title": "The charter", "body": [{"p": "Purpose, sponsor, owner, budget range for the 90 days, who approves each gate, where decisions are recorded, and the date of the Day 90 review. The budget can stay rough until Gate 2."}]}
    ],
    "related": [
     {"framework": "ai-use-policy-template", "label": "Small-business AI use policy template"},
@@ -267,7 +267,8 @@
     "Starting with a tool (\"let's get a chatbot\").",
     "Picking a safe internal pilot nobody cares about.",
     "Paying for AI where a simple rule would do.",
-    "Running more than one use case in the first 90 days."
+    "Running more than one use case in the first 90 days.",
+    "A first project that makes decisions about people, such as hiring, credit, insurance, or health care. Several US states regulate these uses."
    ],
    "deeper": [
     {"title": "Where good first use cases come from", "body": [{"p": "Repetitive, high-volume work such as routing requests or matching invoices. Work that means reading a lot before deciding, such as reviewing applications. Work where waiting costs money, such as quotes and refunds."}]},
@@ -330,8 +331,8 @@
     "Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?",
     "Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.",
     "Decide what data it may use, what it may do on its own, and how its results will be explained. Add human review wherever the stakes call for it.",
-    "Choose how you'll deliver it, and get the vendor's answers in writing.",
-    "Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task."
+    "Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers.",
+    "Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task. For a task that runs weekly, use every past example you have, at least ten."
    ],
    "produce": "A data check, a risk tier, safeguards with owners, written vendor answers, a test set with pass marks, and a cost estimate.",
    "gate": {
