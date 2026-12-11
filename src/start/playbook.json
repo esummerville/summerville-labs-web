@@ -78,6 +78,59 @@
    "purpose": "Name who's in charge and set basic rules before anyone builds anything.",
    "who": "Your executive sponsor, the person who will own the solution, an IT or security contact, and one person from each team that will use it.",
    "small_team": "Small team: you are the sponsor and the owner. Your IT provider, or the tool's admin settings, stands in for IT.",
+   "example": [
+    {
+     "p": "Quillfield Health Services is an invented 60-person healthcare services company. Its sales team wants AI to draft follow-up emails from discovery-call notes. The rep edits and sends every email."
+    },
+    {
+     "h": "The charter, in five lines"
+    },
+    {
+     "ol": [
+      "Goal: send better follow-ups, sooner, after every discovery call.",
+      "Sponsor: the CEO. Owner: the VP of Sales.",
+      "Scope: one use case, the sales team only, for 90 days.",
+      "Data: call notes only, in the company's approved AI assistant.",
+      "Rule: a rep reviews and sends every email. Nothing goes out on its own."
+     ]
+    },
+    {
+     "h": "Readiness scores (Example)"
+    },
+    {
+     "table": {
+      "head": [
+       "Area",
+       "Score (Example)"
+      ],
+      "rows": [
+       [
+        "Leadership",
+        "Example: 4"
+       ],
+       [
+        "Data",
+        "Example: 3"
+       ],
+       [
+        "Culture",
+        "Example: 3"
+       ],
+       [
+        "Technology",
+        "Example: 3"
+       ],
+       [
+        "Governance",
+        "Example: 2"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Overall readiness: Example: 2, the Governance score. Next step: the VP of Sales publishes the use policy this week, with the outside IT provider."
+    }
+   ],
    "do": [
     "Name one sponsor and one owner. The sponsor funds and defends the work; the owner runs it day to day.",
     "Survey which AI tools people already use, what for, and with what data. Keep it anonymous and blame-free.",
@@ -145,6 +198,32 @@
    "purpose": "Find problems worth solving, check whether AI is the right tool, and choose one.",
    "who": "The owner, the sponsor, three to six people who do the work every day, and your IT contact.",
    "small_team": "Small team: you and two or three people who do the work run the session. Your IT provider says what your tools can do.",
+   "example": [
+    {
+     "h": "The workflow map, tagged"
+    },
+    {
+     "ol": [
+      "The rep runs the discovery call and takes notes. Human.",
+      "The rep tidies the notes and saves them in the CRM. Shared.",
+      "The rep drafts the follow-up email from the notes. AI candidate.",
+      "The rep checks the names, the offer, and the next step in the draft. Human.",
+      "The rep sends the email and logs it in the CRM. Human.",
+      "The sales manager spot-checks follow-ups each week. Shared."
+     ]
+    },
+    {
+     "p": "Outcome: \"Send follow-ups within one business day instead of three.\""
+    },
+    {
+     "ul": [
+      "Baseline: Example: 3 business days, counted from call and email dates in the CRM for the last month.",
+      "Target: Example: 1 business day, with no drop in quality.",
+      "Stop criteria: Example: stop if fewer than 7 in 10 drafts are usable after four weeks.",
+      "Decision: buy. Use the AI assistant the company already licenses, plus a no-code automation tool."
+     ]
+    }
+   ],
    "do": [
     "Run a 90-minute session. Each leader brings one painful workflow. Map it in five to ten steps and mark each step as human, shared, or a candidate for AI.",
     "For each candidate, check whether a simple rule could handle it. If one could, automate it without AI. Otherwise, name the kind of AI it needs.",
@@ -197,6 +276,33 @@
    "purpose": "Settle the data, risks, safeguards, vendor, and design before you build, while changes are still cheap.",
    "who": "The owner, IT or security, the data owner, someone from legal or compliance (or an outside advisor), and the sponsor to sign off.",
    "small_team": "Small team: you set the risk tier. Your IT provider or the tool's admin settings cover security, and an outside advisor reviews your use policy once.",
+   "example": [
+    {
+     "p": "Risk tier: Medium."
+    },
+    {
+     "ul": [
+      "A wrong email could misstate an offer or a next step. That harms a sale, not a person.",
+      "A rep reads, edits, and sends every email, so a person acts on every output.",
+      "No decisions about people, and no regulated data."
+     ]
+    },
+    {
+     "p": "Data rule: \"Call notes only. No patient information.\""
+    },
+    {
+     "h": "Two safeguards"
+    },
+    {
+     "ol": [
+      "Every draft waits for the rep. Measure: emails sent without a rep's edit. Threshold: zero. Owner: the VP of Sales.",
+      "Notes are checked before they go in. Measure: notes found with anything the data rule keeps out. Threshold: zero, deleted the same day. Owner: the sales manager."
+     ]
+    },
+    {
+     "p": "Test set: Example: 30 past call notes, each with the follow-up a strong rep sent. Pass mark: Example: 7 in 10 drafts need only light edits."
+    }
+   ],
    "do": [
     "Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?",
     "Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.",
@@ -270,6 +376,50 @@
    "purpose": "Run the smallest working version with a small group that represents real users, and compare the results to your baseline.",
    "who": "The owner, 5 to 20 pilot users, one champion per team, and whoever builds or configures it.",
    "small_team": "Small team: two or three people who do the work are your pilot users, and you keep the weekly scorecard. With one team, compare against your baseline weeks.",
+   "example": [
+    {
+     "h": "Weekly scorecard, week 3 of the pilot"
+    },
+    {
+     "table": {
+      "head": [
+       "Measure",
+       "This week",
+       "Target"
+      ],
+      "rows": [
+       [
+        "Follow-ups sent with a draft",
+        "Example: 42",
+        "All pilot calls"
+       ],
+       [
+        "Business days to follow-up",
+        "Example: 1",
+        "Example: 1 (baseline 3)"
+       ],
+       [
+        "Drafts usable with light edits",
+        "Example: 34 of 42",
+        "Example: 7 in 10"
+       ],
+       [
+        "Data rule slips",
+        "Example: 0",
+        "0"
+       ],
+       [
+        "Cost per draft",
+        "Example: 6 cents",
+        "Example: under 10 cents"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Feedback: drafts often missed the next-step date. Fix: one line added to the instructions, then the test set run again. All passed."
+    }
+   ],
    "do": [
     {"text": "Build or configure the smallest version that does the whole job. The Build page shows how, without code.", "link": "The Build page", "href": "/start/build/"},
     "Train pilot users by role: how to use it, how to check its work, and which data stays out.",
@@ -324,6 +474,21 @@
    "purpose": "Roll out in stages with a way back, hand it to someone who runs it, and decide what happens next.",
    "who": "The sponsor, the owner, the person who will run it, team leads, and whoever handles internal communication.",
    "small_team": "Small team: you are the run owner. A weekly check of ten outputs, logged in a shared sheet with a pass mark, is your monitoring. A short team meeting replaces the internal announcement.",
+   "example": [
+    {
+     "h": "Decision memo, Day 90"
+    },
+    {
+     "ul": [
+      "Decision: Scale to the whole sales team, in two waves.",
+      "Why: Example: follow-ups went from 3 business days to 1 for six weeks running, with no data rule slips.",
+      "Run owner: the sales operations lead, who gets the error alerts.",
+      "Running cost: moved into the sales budget. Example: $70 a month.",
+      "Way back: reps can write follow-ups by hand at any time, and the automation pauses in one step.",
+      "Next review: Day 180."
+     ]
+    }
+   ],
    "do": [
     "Roll out in waves. Keep the old process available until each wave meets its targets.",
     "Name a run owner who receives alerts. Monitor input changes, answer quality, results by group, escalations, and spending.",
@@ -367,6 +532,7 @@
    }
   }
  ],
+ "example_name": "Example: Quillfield Health Services",
  "build": {
   "slug": "build",
   "name": "Build",
@@ -517,7 +683,29 @@
     }
    }
   ],
-  "small_team": "Small team: you, or the person closest to the work, set it up. Your IT provider can check the sign-in and data settings."
+  "small_team": "Small team: you, or the person closest to the work, set it up. Your IT provider can check the sign-in and data settings.",
+  "example": [
+   {
+    "p": "Quillfield Health Services chose path c, an automation with an AI step."
+   },
+   {
+    "ol": [
+     "Trigger: the rep fills in a short form with the call notes and the prospect's name.",
+     "Read the input: the automation reads the form, nothing else.",
+     "AI drafts: the AI step writes the email, following instructions written with P17.",
+     "Person approves: the draft goes to the rep, who edits it, then approves or rejects it.",
+     "Action: an approved email lands in the rep's drafts. The rep presses Send.",
+     "Log: each run adds a row to a spreadsheet: date, rep, approved or not."
+    ]
+   },
+   {
+    "ul": [
+     "Spending caps: Example: $40 a month on the AI account and $30 a month on the automation account.",
+     "Error alerts go to the VP of Sales, who can pause the automation in one step.",
+     "Ten test cases ran end to end before the pilot started. Example: 9 of 10 passed on the first run, and one instruction fix got the tenth."
+    ]
+   }
+  ]
  },
  "prompts_page": {
   "intro": "Paste any prompt into Claude or another AI assistant and fill in the [brackets]. Each prompt asks the assistant to check with you before it assumes, so expect a few questions. Don't paste confidential or regulated data unless your company has approved the tool for it.",
