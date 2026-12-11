@@ -245,8 +245,8 @@
 <p>Data rule: "Call notes only. No patient information."</p>
 <p class="ex-h"><strong>Two safeguards</strong></p>
 <ol>
-<li>Every draft waits for the rep. Measure: emails sent without a rep's edit. Threshold: zero. Owner: the VP of Sales.</li>
-<li>Reps check their notes for anything the data rule keeps out before they submit the form. Measure: slips found in the weekly log review. Threshold: zero. Owner: the sales manager, who deletes a slip from the log and the drafts that day. A second slip pauses the pilot.</li>
+<li>Every draft waits for the rep. Measure: emails sent that no rep reviewed. Threshold: zero. Owner: the VP of Sales.</li>
+<li>Reps check their notes for anything the data rule keeps out before they submit the form. Measure: slips found in the weekly log review. Threshold: zero. Owner: the sales manager, who deletes a slip from the log and the drafts that day and tells the compliance lead. A second slip pauses the pilot. When reps paste notes straight into the assistant, with no form, the manager and each rep review ten of the rep's chats weekly.</li>
 </ol>
 <p>Test set: Example: 30 past call notes, each with the follow-up a strong rep sent. Pass mark: Example: 7 in 10 drafts need only light edits.</p>
 </div>
@@ -256,7 +256,7 @@
 <section class="start-block" id="diy" aria-label="Where do-it-yourself stops">
 <aside class="start-diy" aria-labelledby="diy-title">
 <h2 id="diy-title" class="start-diy-title">Where do-it-yourself stops</h2>
-<p class="start-diy-line">If your use case touches health, card, or customer financial data, or makes decisions about people, get an assessment before you build. Patient data is never a do-it-yourself project. Customer financial data means a customer's own account, card, or payment details. Keep those out; questions about your policies are fine.</p>
+<p class="start-diy-line">If your use case touches health, card, or customer financial data, or makes decisions about people, get an assessment before you build. Reporting totals, such as hiring counts by stage, is not a decision about people. Ranking or screening named people is. Patient data is never a do-it-yourself project. Customer financial data means a customer's own account, card, or payment details. Keep those out; questions about your policies are fine.</p>
 <div class="plan-grid plan-grid-compact">
 <article class="card plan plan-compact">
 <div class="plan-band band-1">
@@ -480,6 +480,7 @@ Assess the worst realistic wrong outcome, whether it can be undone, how often it
 &lt;/task&gt;
 &lt;rules&gt;
 - Anything that affects decisions about people (hiring, credit, housing, insurance, health care, education) or uses regulated data is at least High.
+- Totals with no names, such as hiring counts, are reporting, not decisions about people.
 - Ask me up to five questions first if needed.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a risk tier, where people review, and safeguards with owners.</p>
@@ -501,7 +502,7 @@ Write up to 20 questions covering: how long they keep our data; whether they tra
 &lt;/task&gt;
 &lt;rules&gt;
 - Marketing pages don't count as answers. Ask for contract terms or documentation.
-- If we already pay for it or bought it self-serve, check its published terms, data processing agreement, and admin settings instead. Say which one answers each question.
+- If we already pay for it or bought it self-serve, ask me to paste its published terms, data processing agreement, and admin settings. Answer only from what I paste, and say which one answers each question.
 - If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a questionnaire and a scoring sheet.</p>

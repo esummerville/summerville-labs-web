@@ -82,7 +82,7 @@
 <div class="fw-head start-head" id="top">
 <p class="eyebrow">THE AI LAUNCH PLAYBOOK</p>
 <h1>Prompt library</h1>
-<p class="lede">Paste any prompt into Claude or another AI assistant and fill in the [brackets]. Each prompt asks the assistant to check with you before it assumes, so expect a few questions. Don't paste confidential or regulated data unless your company has approved the tool for it.</p>
+<p class="lede">Paste any prompt into Claude or another AI assistant and fill in the [brackets]. Each prompt asks the assistant to check with you before it assumes, so expect a few questions. Don't paste confidential data unless your company has approved the tool for it. Regulated data, such as health records or card data, needs more than approval and is past do-it-yourself: see Phase 2.</p>
 <p class="start-updated">Last updated: December 2026</p>
 </div>
 
@@ -346,6 +346,7 @@ Assess the worst realistic wrong outcome, whether it can be undone, how often it
 &lt;/task&gt;
 &lt;rules&gt;
 - Anything that affects decisions about people (hiring, credit, housing, insurance, health care, education) or uses regulated data is at least High.
+- Totals with no names, such as hiring counts, are reporting, not decisions about people.
 - Ask me up to five questions first if needed.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a risk tier, where people review, and safeguards with owners.</p>
@@ -367,7 +368,7 @@ Write up to 20 questions covering: how long they keep our data; whether they tra
 &lt;/task&gt;
 &lt;rules&gt;
 - Marketing pages don't count as answers. Ask for contract terms or documentation.
-- If we already pay for it or bought it self-serve, check its published terms, data processing agreement, and admin settings instead. Say which one answers each question.
+- If we already pay for it or bought it self-serve, ask me to paste its published terms, data processing agreement, and admin settings. Answer only from what I paste, and say which one answers each question.
 - If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a questionnaire and a scoring sheet.</p>

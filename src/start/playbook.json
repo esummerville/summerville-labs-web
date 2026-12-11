@@ -64,7 +64,7 @@
     ],
     [
      "Legal or compliance",
-     "An outside advisor who reviews your use policy once: a business lawyer, or a privacy consultant if you handle health data. Post the policy as a draft until then."
+     "An outside advisor who reviews your use policy once: a business lawyer, or a privacy consultant if you handle health data. Your own privacy or compliance officer can do it. Until then, post the policy as a draft. A pilot that uses no regulated data can go ahead under it."
     ],
     [
      "Pilot users",
@@ -147,7 +147,7 @@
      }
     },
     {
-     "p": "Overall readiness: Example: 2, the Governance score. Next step: the VP of Sales publishes the use policy this week, with the outside IT provider."
+     "p": "Overall readiness: Example: 2, the Governance score. Next step: the VP of Sales publishes the use policy this week, with the outside IT provider. The chart below shows a different example company."
     }
    ],
    "do": [
@@ -239,13 +239,13 @@
       "Baseline: Example: 3 business days, counted from call and email dates in the CRM for the last month.",
       "Target: Example: 1 business day, with no drop in quality.",
       "Stop criteria: Example: stop if fewer than 7 in 10 drafts are usable after four weeks.",
-      "Decision: buy. Use the AI assistant the company already licenses, plus a no-code automation tool."
+      "Decision: buy. Use the AI assistant the company already licenses. A no-code automation tool is optional; the team added one to log every draft."
      ]
     }
    ],
    "do": [
     "Run a 90-minute session. Each leader brings one painful workflow. Map it in five to ten steps and mark each step as human, shared, or a candidate for AI.",
-    "For each candidate, check whether a simple rule could handle it. If one could, automate it without AI. Otherwise, name the kind of AI it needs. Questions asked in people's own words need AI to read them, even when the answers are written down.",
+    "For each candidate, check whether a simple rule could handle it. If one could, automate it without AI. Spreadsheet formulas, a saved report, or a no-code automation tool usually do it, and it stays part of the same project. Otherwise, name the kind of AI it needs. Questions asked in people's own words need AI to read them, even when the answers are written down.",
     "Write each candidate's outcome in one line with no technology in it, such as \"Send quotes the same day instead of in three days.\"",
     "Score the candidates on value, feasibility, sustainability, and fit with your strategy, then plot value against feasibility.",
     "Choose one. Write a one-page brief and decide whether to build, buy, or partner."
@@ -315,8 +315,8 @@
     },
     {
      "ol": [
-      "Every draft waits for the rep. Measure: emails sent without a rep's edit. Threshold: zero. Owner: the VP of Sales.",
-      "Reps check their notes for anything the data rule keeps out before they submit the form. Measure: slips found in the weekly log review. Threshold: zero. Owner: the sales manager, who deletes a slip from the log and the drafts that day. A second slip pauses the pilot."
+      "Every draft waits for the rep. Measure: emails sent that no rep reviewed. Threshold: zero. Owner: the VP of Sales.",
+      "Reps check their notes for anything the data rule keeps out before they submit the form. Measure: slips found in the weekly log review. Threshold: zero. Owner: the sales manager, who deletes a slip from the log and the drafts that day and tells the compliance lead. A second slip pauses the pilot. When reps paste notes straight into the assistant, with no form, the manager and each rep review ten of the rep's chats weekly."
      ]
     },
     {
@@ -324,7 +324,7 @@
     }
    ],
    "diy": {
-    "line": "If your use case touches health, card, or customer financial data, or makes decisions about people, get an assessment before you build. Patient data is never a do-it-yourself project. Customer financial data means a customer's own account, card, or payment details. Keep those out; questions about your policies are fine.",
+    "line": "If your use case touches health, card, or customer financial data, or makes decisions about people, get an assessment before you build. Reporting totals, such as hiring counts by stage, is not a decision about people. Ranking or screening named people is. Patient data is never a do-it-yourself project. Customer financial data means a customer's own account, card, or payment details. Keep those out; questions about your policies are fine.",
     "plan": "readiness-risk-assessment"
    },
    "do": [
@@ -399,7 +399,7 @@
    "gate_name": "Proven in pilot",
    "purpose": "Run the smallest working version with a small group that represents real users, and compare the results to your baseline.",
    "who": "The owner, 5 to 20 pilot users, one champion per team, and whoever builds or configures it.",
-   "small_team": "Small team: two or three people who do the work are your pilot users, and you keep the weekly scorecard. On path a or b, they log each use in a shared sheet. With one team, compare against your baseline weeks.",
+   "small_team": "Small team: two or three people who do the work are your pilot users, and you keep the weekly scorecard. On path a or b, they log each use in a shared sheet. With one team, compare against your baseline weeks. If one person makes the output, the people who use it are the pilot users, and each rates it weekly. For a weekly task, also test it on past weeks, as in Phase 2.",
    "example": [
     {
      "h": "Weekly scorecard, week 3 of the pilot"
@@ -568,7 +568,7 @@
   "title": "Build your first version",
   "purpose": "Set up the smallest working version yourself, without writing code.",
   "intro": {
-   "text": "Pick your path from the Four ways to deliver it diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order. The paths run from least to most setup, so the letters don't follow the diagram's numbers.",
+   "text": "Pick your path from the Four ways to deliver it diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order. The paths run from least to most setup, so the letters don't follow the diagram's numbers. If a person starts the task each time, even weekly, path a is enough. Choose c when it should run without anyone starting it.",
    "link": "Four ways to deliver it",
    "href": "/start/make-it-safe/#four-ways"
   },
@@ -576,7 +576,7 @@
   "before": [
    "Your risk tier.",
    "Your data rule: what may go in, and what stays out.",
-   "Your test set, with pass marks.",
+   "Your test set, with pass marks. The whole set must meet them before pilot users start; the five or ten examples in each path are first checks.",
    "A named owner."
   ],
   "who": "The owner, the person closest to the work, and your IT contact for sign-in, data settings, and connecting company accounts.",
@@ -587,7 +587,7 @@
     "title": "AI in tools you already use",
     "best": "A task one person starts each time, by giving the input to the AI assistant or AI features your team already has.",
     "need": [
-     "A business or team plan where an admin controls the data settings and who can sign in.",
+     "A business or team plan where an admin controls the data settings and who can sign in. Seats for the pilot users are enough to start; add the rest at rollout.",
      "Your data rule and your test set from Phase 2.",
      "Two or three pilot users."
     ],
@@ -599,8 +599,8 @@
       "link": "prompt library",
       "href": "/start/prompts/"
      },
-     "Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. For numbers, give it totals from your spreadsheet and check each figure.",
-     "Record each result against your test set: pass or fail, and what you had to fix."
+     "Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure.",
+     "Record each result: pass or fail, and what you had to fix. Then run your whole test set before pilot users start."
     ],
     "prompt": {
      "id": "p17",
@@ -610,7 +610,7 @@
      "Training on your data is off, and you know how long data is kept.",
      "Only the pilot group uses it for this task.",
      "The team prompt is saved where the pilot group can find it.",
-     "Five real examples are recorded against the test set."
+     "Five real examples are recorded, and the whole test set meets the pass marks."
     ],
     "watch": [
      "Personal accounts. Use the business or team plan, where an admin controls the settings.",
@@ -627,7 +627,7 @@
     "title": "Assistant that answers from your documents",
     "best": "Questions people ask again and again, answered from your own policies, guides, or price lists.",
     "need": [
-     "A business or team plan of your AI assistant with a project or workspace feature, where you add files and instructions.",
+     "A business or team plan of your AI assistant with a project or workspace feature, where you add files and instructions. No plan yet? Check two or three plans' feature lists for projects, run P11 on each, and pick the one with the fewest gaps. Start with seats for the pilot users, if the plan allows.",
      "The current version of each document it should use.",
      "Your test set, including questions it should refuse.",
      "A change log: one shared document or spreadsheet."
@@ -667,8 +667,8 @@
     "title": "Automation with an AI step",
     "best": "A repeated task that should run by itself when something happens, such as a new form or a set time. AI drafts; a person approves before anything goes out.",
     "need": [
-     "A no-code automation tool account that has a spending limit and error alerts. It connects to your apps when you sign in to each one from inside it.",
-     "An AI account the automation can use, with its own spending cap. That is the tool's built-in AI step, or a business account with your AI provider, connected with a key from its settings. Its terms must also say your data isn't used for training.",
+     "A no-code automation tool account that has a spending limit and error alerts. It connects to your apps when you sign in to each one from inside it. It sees your data too, so check its terms with P11.",
+     "An AI account the automation can use, with its own spending cap. That is the tool's built-in AI step, or a business account with your AI provider. To connect that account, copy its API key, a password-like code, from its settings into the automation tool. Keep the key private. Its terms must also say your data isn't used for training.",
      "Your workflow map from P04, and your test set.",
      "One person to approve each output, and one to get error alerts."
     ],
@@ -715,7 +715,7 @@
   "small_team": "Small team: you, or the person closest to the work, set it up. Your IT provider can check the sign-in and data settings, and approve connections to company accounts.",
   "example": [
    {
-    "p": "Quillfield Health Services chose path c, an automation with an AI step. Every rep's notes go through one form, and its log feeds the weekly scorecard."
+    "p": "Quillfield Health Services chose path c, an automation with an AI step. Every rep's notes go through one form, and its log feeds the weekly scorecard. Path a would also work, with reps logging each use in a shared sheet. Quillfield chose c so the log fills in by itself."
    },
    {
     "ol": [
@@ -737,7 +737,7 @@
   ]
  },
  "prompts_page": {
-  "intro": "Paste any prompt into Claude or another AI assistant and fill in the [brackets]. Each prompt asks the assistant to check with you before it assumes, so expect a few questions. Don't paste confidential or regulated data unless your company has approved the tool for it.",
+  "intro": "Paste any prompt into Claude or another AI assistant and fill in the [brackets]. Each prompt asks the assistant to check with you before it assumes, so expect a few questions. Don't paste confidential data unless your company has approved the tool for it. Regulated data, such as health records or card data, needs more than approval and is past do-it-yourself: see Phase 2.",
   "tips_title": "Tips for better answers",
   "tips": [
    "Decide what a good answer looks like before you start.",

@@ -207,7 +207,7 @@
 <ul>
 <li>Your risk tier.</li>
 <li>Your data rule: what may go in, and what stays out.</li>
-<li>Your test set, with pass marks.</li>
+<li>Your test set, with pass marks. The whole set must meet them before pilot users start; the five or ten examples in each path are first checks.</li>
 <li>A named owner.</li>
 </ul>
 </li>
@@ -218,7 +218,7 @@
 <details class="start-deeper">
 <summary>Example: Quillfield Health Services</summary>
 <div class="start-deeper-body">
-<p>Quillfield Health Services chose path c, an automation with an AI step. Every rep's notes go through one form, and its log feeds the weekly scorecard.</p>
+<p>Quillfield Health Services chose path c, an automation with an AI step. Every rep's notes go through one form, and its log feeds the weekly scorecard. Path a would also work, with reps logging each use in a shared sheet. Quillfield chose c so the log fills in by itself.</p>
 <ol>
 <li>Trigger: the rep fills in a short form with the call notes and the prospect's name.</li>
 <li>Read the input: the automation reads the form, nothing else.</li>
@@ -238,7 +238,7 @@
 
 <section class="fw-block start-block" id="paths" aria-labelledby="paths-title">
 <h2 id="paths-title">Pick your path</h2>
-<p>Pick your path from the <a href="/start/make-it-safe/#four-ways">Four ways to deliver it</a> diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order. The paths run from least to most setup, so the letters don't follow the diagram's numbers.</p>
+<p>Pick your path from the <a href="/start/make-it-safe/#four-ways">Four ways to deliver it</a> diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order. The paths run from least to most setup, so the letters don't follow the diagram's numbers. If a person starts the task each time, even weekly, path a is enough. Choose c when it should run without anyone starting it.</p>
 <ul class="start-paths">
 <li><a href="#path-a"><span class="path-letter">a.</span> AI in tools you already use</a></li>
 <li><a href="#path-b"><span class="path-letter">b.</span> Assistant that answers from your documents</a></li>
@@ -252,7 +252,7 @@
 <p class="path-best"><strong>Best for:</strong> A task one person starts each time, by giving the input to the AI assistant or AI features your team already has.</p>
 <h3>What you need</h3>
 <ul class="path-need">
-<li>A business or team plan where an admin controls the data settings and who can sign in.</li>
+<li>A business or team plan where an admin controls the data settings and who can sign in. Seats for the pilot users are enough to start; add the rest at rollout.</li>
 <li>Your data rule and your test set from Phase 2.</li>
 <li>Two or three pilot users.</li>
 </ul>
@@ -261,8 +261,8 @@
 <li>Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. If you can't find these settings, ask your IT provider or the tool's support.</li>
 <li>Set who can use it: the pilot group only, signed in with their work accounts. If others already use the tool, share the team prompt with the pilot group only.</li>
 <li>Write one team prompt for the task with P17. Share it with the other prompts your team will use from the <a href="/start/prompts/">prompt library</a>, in one shared document.</li>
-<li>Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. For numbers, give it totals from your spreadsheet and check each figure.</li>
-<li>Record each result against your test set: pass or fail, and what you had to fix.</li>
+<li>Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure.</li>
+<li>Record each result: pass or fail, and what you had to fix. Then run your whole test set before pilot users start.</li>
 </ol>
 <h3>The prompt</h3>
 <p class="path-prompt"><a href="#p17">P17 · Write your assistant's instructions</a>. Use it to write the team prompt for your task. Save the result in your shared prompt list.</p>
@@ -271,7 +271,7 @@
 <li>Training on your data is off, and you know how long data is kept.</li>
 <li>Only the pilot group uses it for this task.</li>
 <li>The team prompt is saved where the pilot group can find it.</li>
-<li>Five real examples are recorded against the test set.</li>
+<li>Five real examples are recorded, and the whole test set meets the pass marks.</li>
 </ul>
 <h3>Watch out for</h3>
 <ul class="fw-rules">
@@ -301,7 +301,7 @@
 <p class="path-best"><strong>Best for:</strong> Questions people ask again and again, answered from your own policies, guides, or price lists.</p>
 <h3>What you need</h3>
 <ul class="path-need">
-<li>A business or team plan of your AI assistant with a project or workspace feature, where you add files and instructions.</li>
+<li>A business or team plan of your AI assistant with a project or workspace feature, where you add files and instructions. No plan yet? Check two or three plans' feature lists for projects, run P11 on each, and pick the one with the fewest gaps. Start with seats for the pilot users, if the plan allows.</li>
 <li>The current version of each document it should use.</li>
 <li>Your test set, including questions it should refuse.</li>
 <li>A change log: one shared document or spreadsheet.</li>
@@ -354,8 +354,8 @@
 <p class="path-best"><strong>Best for:</strong> A repeated task that should run by itself when something happens, such as a new form or a set time. AI drafts; a person approves before anything goes out.</p>
 <h3>What you need</h3>
 <ul class="path-need">
-<li>A no-code automation tool account that has a spending limit and error alerts. It connects to your apps when you sign in to each one from inside it.</li>
-<li>An AI account the automation can use, with its own spending cap. That is the tool's built-in AI step, or a business account with your AI provider, connected with a key from its settings. Its terms must also say your data isn't used for training.</li>
+<li>A no-code automation tool account that has a spending limit and error alerts. It connects to your apps when you sign in to each one from inside it. It sees your data too, so check its terms with P11.</li>
+<li>An AI account the automation can use, with its own spending cap. That is the tool's built-in AI step, or a business account with your AI provider. To connect that account, copy its API key, a password-like code, from its settings into the automation tool. Keep the key private. Its terms must also say your data isn't used for training.</li>
 <li>Your workflow map from P04, and your test set.</li>
 <li>One person to approve each output, and one to get error alerts.</li>
 </ul>
