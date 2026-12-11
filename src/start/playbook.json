@@ -288,7 +288,7 @@
     ]
    },
    "diagrams": ["G8"],
-   "prompts": ["p12", "p13", "p14"],
+   "prompts": ["p12", "p13", "p14", "p19"],
    "mistakes": [
     "Counting logins and prompts instead of results.",
     "Choosing only enthusiasts for the pilot.",

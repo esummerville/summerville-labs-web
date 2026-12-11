@@ -1,5 +1,5 @@
 {
- "about": "The playbook's 16 prompts, as the brief gives them. Line breaks were restored where the pasted brief had run lines together (at each tag, each context field, each numbered step and each bullet); no word differs. Pages, print view, PDF and the prompt pack render from this file (tools/build_start.py).",
+ "about": "The playbook's prompts: P01 to P16 as the F4 brief gives them, P17 to P19 as the F5 brief does. Line breaks were restored where the pasted brief had run lines together (at each tag, each context field, each numbered step and each bullet); no word differs. Pages, print view, PDF and the prompt pack render from this file (tools/build_start.py).",
  "prompts": [
   {
    "id": "p01",
@@ -197,6 +197,42 @@
    "when": "when you set targets, and when you report progress.",
    "get": "a scorecard with definitions, owners, and thresholds.",
    "prompt": "You are helping me build a scorecard that shows early and honestly whether an AI use case is working.\n<context>\nUse case brief: [paste it, including the main measure and target]\nWho reads the scorecard: [for example, the sponsor, monthly]\n</context>\n<task>\nBuild a scorecard with two parts:\n- Early signals: use in the real workflow, quality against the test set, escalation rate, cost per task, and milestones.\n- Results: the main business measure against its baseline, the measures that must not get worse, and any effect on cost or revenue.\nFor each measure, give a definition, data source, owner, baseline, target, how often it's reviewed, and green, amber, and red thresholds. Then flag any vanity measures (logins, prompt counts, licenses bought, training hours) and replace them.\n</task>\n<rules>\n- Budget spent so far doesn't show progress.\n</rules>"
+  },
+  {
+   "id": "p17",
+   "number": 17,
+   "title": "Write your assistant's instructions",
+   "phase_label": "Build",
+   "phases": [
+    "build"
+   ],
+   "when": "when you set up a project in your AI assistant, a team prompt, or an automation's AI step.",
+   "get": "instructions under 400 words: a scope line, refusal rules, an unsure rule, and three examples.",
+   "prompt": "You are helping me write instructions for an AI assistant that will do one job for my team.\n<context>\nThe job: [for example, draft follow-up emails from discovery-call notes]\nWho will use it: [roles]\nWhere it will live: [a project in our AI assistant, a saved team prompt, or an automation's AI step]\n</context>\n<task>\nFirst, interview me. Ask up to six questions, one at a time. Cover the job, the audience, allowed sources, tone, what to refuse, when to hand off to a person, and the output format.\nThen draft the instructions:\n1. A scope line: what it does, and what it doesn't.\n2. The sources it may use, and a rule to use nothing else.\n3. Refusal rules: what to refuse, and what to say instead.\n4. A rule to say when it's unsure, and to ask rather than guess.\n5. When to hand off to a person, and to whom.\n6. The output format: length, tone, and layout.\n7. Three example inputs, each with the output you'd expect.\n</task>\n<rules>\n- Ask before assuming. Up to six questions.\n- Keep the instructions, examples included, under 400 words.\n- Plain words. No jargon.\n- Use made-up names and details in the examples, never real customer data.\n</rules>"
+  },
+  {
+   "id": "p18",
+   "number": 18,
+   "title": "Design your automation before you build it",
+   "phase_label": "Build",
+   "phases": [
+    "build"
+   ],
+   "when": "before you open a no-code automation tool, with your workflow map from P04.",
+   "get": "a one-page spec with the approval step, the spending cap, the off switch, and ten test cases.",
+   "prompt": "You are an operations analyst helping me design a small automation with one AI step, before anyone builds it.\n<context>\nWorkflow map: [paste the map from P04]\nThe step AI will do: [for example, draft the follow-up email]\nRisk tier: [Low, Medium, High, or Critical, from P10]\nTools we already have: [for example, email, a spreadsheet, a CRM, an AI assistant, an automation tool]\nWho approves the output: [name or role]\n</context>\n<task>\nWrite a one-page spec with these parts:\n1. Trigger: what starts it.\n2. Inputs: what it reads, and from where.\n3. The AI step: what it does, and the instructions it follows.\n4. The approval step: who approves, how fast, and what happens if nobody answers.\n5. Actions: what happens after approval.\n6. Logging: what is recorded, and where.\n7. Errors: what happens when a step fails, and who gets the alert.\n8. Spending cap: a monthly limit on the AI account and on the automation account.\n9. Off switch: how to pause it in one step, and who may do it.\n10. Ten test cases: everyday ones, odd ones, and two it should refuse or hand to a person.\n</task>\n<rules>\n- Ask me up to five questions first if anything is unclear. List your assumptions.\n- Label \"Get help before building this\" on any step that writes to a system of record: a CRM, health records, billing, or accounting.\n- Label regulated data steps the same way: health, card, or customer financial data.\n- Keep the approval step before anything sends, writes, or spends. Leave it out only if the risk tier is Low and I confirm.\n</rules>"
+  },
+  {
+   "id": "p19",
+   "number": 19,
+   "title": "Fix a bad answer",
+   "phase_label": "Phase 3",
+   "phases": [
+    "prove-it-small"
+   ],
+   "when": "when it gives a wrong or weak answer in testing or the pilot.",
+   "get": "the likely cause, one change to make, and a test that shows whether it worked.",
+   "prompt": "You are helping me fix an AI assistant that gave a bad answer, one change at a time.\n<context>\nThe instructions: [paste them]\nThe input: [what it was given]\nThe bad output: [what it gave]\nThe output I expected: [what a good answer looks like]\n</context>\n<task>\n1. Decide where the problem most likely is: the instructions, the source material, or the input. Explain why in two or three sentences.\n2. Propose ONE change, the cheapest that could fix it: instructions first, then source material, then the input.\n3. Write a test: the input to run again, and what the answer must contain to pass. Add two cases from my test set that must still pass after the change.\n</task>\n<rules>\n- Ask me up to three questions first if something is missing.\n- One change at a time.\n- If the model itself seems unable to do the job, say so, and say what to try before changing tools.\n</rules>"
   }
  ]
 }
