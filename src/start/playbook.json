@@ -30,6 +30,25 @@
    "Every step has a prompt you can paste into Claude or another AI assistant.",
    "Low-risk projects can clear the gates in days. Anything that touches customers, money, or decisions about people needs every step."
   ],
+  "quick_start": {
+   "title": "Short on time? Start here this week",
+   "steps": [
+    {
+     "text": "Check your AI tool's data settings and draft a use policy with P03.",
+     "link": "P03",
+     "href": "/start/get-ready/#p03"
+    },
+    {
+     "text": "Map one painful workflow with P04.",
+     "link": "P04",
+     "href": "/start/pick-the-problem/#p04"
+    },
+    {
+     "text": "Book 30 minutes with your team to pick one."
+    }
+   ],
+   "line": "The rest of the playbook takes that workflow to a running solution."
+  },
   "small_team": {
    "title": "Running this with a small team",
    "head": ["Role", "Stand-in"],
@@ -303,6 +322,10 @@
      "p": "Test set: Example: 30 past call notes, each with the follow-up a strong rep sent. Pass mark: Example: 7 in 10 drafts need only light edits."
     }
    ],
+   "diy": {
+    "line": "If your use case touches health, card, or customer financial data, or makes decisions about people, get an assessment before you build. Patient data is never a do-it-yourself project.",
+    "plan": "readiness-risk-assessment"
+   },
    "do": [
     "Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?",
     "Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.",
@@ -489,6 +512,10 @@
      ]
     }
    ],
+   "diy": {
+    "line": "Rolling it out across several teams, or running more than one use case, needs someone who owns the roadmap, the vendors, and the rules.",
+    "plan": "fractional-ai-ops"
+   },
    "do": [
     "Roll out in waves. Keep the old process available until each wave meets its targets.",
     "Name a run owner who receives alerts. Monitor input changes, answer quality, results by group, escalations, and spending.",
