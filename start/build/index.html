@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your first version | The AI Launch Playbook</title>
+<meta name="description" content="Set up the smallest working version yourself, without writing code.">
+<meta name="author" content="Evan Summerville">
+<meta name="theme-color" content="#0a111e">
+<link rel="canonical" href="https://summervillelabs.com/start/build/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Summerville Labs">
+<meta property="og:title" content="Build your first version | The AI Launch Playbook">
+<meta property="og:description" content="Set up the smallest working version yourself, without writing code.">
+<meta property="og:url" content="https://summervillelabs.com/start/build/">
+<meta property="og:image" content="https://summervillelabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build your first version | The AI Launch Playbook">
+<meta name="twitter:description" content="Set up the smallest working version yourself, without writing code.">
+<meta name="twitter:image" content="https://summervillelabs.com/og.png">
+<meta name="twitter:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
+<link rel="stylesheet" href="/style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b8c263b6-3905-41fb-ad2a-570bc6dd49e2" data-domains="summervillelabs.com"></script>
+</head>
+<body class="landing fw start">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+<div class="wrap">
+<a class="wordmark" href="/">SUMMERVILLE LABS</a>
+<nav class="nav-desktop" aria-label="Sections">
+<ul>
+<li><a href="/start/" aria-current="true" data-umami-event="cta_click" data-umami-event-location="nav" data-umami-event-target="start">Start here</a></li>
+<li><a href="/#problems">Solutions</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/frameworks/">Frameworks</a></li>
+<li><a href="/about/" data-umami-event="cta_click" data-umami-event-location="nav" data-umami-event-target="about">About</a></li>
+<li><a href="/#faq">FAQ</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+</nav>
+<a class="btn btn-primary btn-small header-cta" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="nav" data-umami-event-page="/start/build/">Start a conversation<span class="sr-only"> (opens in a new tab)</span></a>
+<details class="nav-mobile">
+<summary>Menu</summary>
+<nav class="panel" aria-label="Sections">
+<ul>
+<li><a href="/start/" aria-current="true" data-umami-event="cta_click" data-umami-event-location="nav" data-umami-event-target="start">Start here</a></li>
+<li><a href="/#problems">Solutions</a></li>
+<li><a href="/#services">Services</a></li>
+<li><a href="/frameworks/">Frameworks</a></li>
+<li><a href="/about/" data-umami-event="cta_click" data-umami-event-location="nav" data-umami-event-target="about">About</a></li>
+<li><a href="/#faq">FAQ</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<a class="btn btn-primary btn-small" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="book_click" data-umami-event-location="nav" data-umami-event-page="/start/build/">Start a conversation<span class="sr-only"> (opens in a new tab)</span></a>
+</nav>
+</details>
+</div>
+</header>
+
+<main id="main">
+<nav class="stepper" aria-label="Playbook sections">
+<div class="wrap">
+<ol>
+<li><a href="/start/">Overview</a></li>
+<li><a href="/start/get-ready/"><span class="step-n">0</span> Get ready</a></li>
+<li><a href="/start/pick-the-problem/"><span class="step-n">1</span> Pick the problem</a></li>
+<li><a href="/start/make-it-safe/"><span class="step-n">2</span> Make it safe</a></li>
+<li><a href="/start/build/" aria-current="page">Build</a></li>
+<li><a href="/start/prove-it-small/"><span class="step-n">3</span> Prove it small</a></li>
+<li><a href="/start/launch-and-decide/"><span class="step-n">4</span> Launch and decide</a></li>
+<li><a href="/start/prompts/">Prompts</a></li>
+<li><a href="/start/toolkit/">Toolkit</a></li>
+</ol>
+</div>
+</nav>
+<div class="wrap fw-wrap">
+<div class="fw-head start-head" id="top">
+<p class="eyebrow">PHASE 3 · FIRST STEP</p>
+<h1>Build your first version</h1>
+<p class="lede">Set up the smallest working version yourself, without writing code.</p>
+<p class="start-updated">Last updated: December 2026</p>
+<figure class="dg-fig dg-start dg-flow dg-g1 dg-g1-compact" data-diagram="g1">
+<svg class="dg dg-wide" viewBox="0 0 1000 196" width="100%" role="img" aria-labelledby="g1w-t g1w-d" focusable="false">
+<title id="g1w-t">The 90-day path</title>
+<desc id="g1w-d">Five phases from left to right, each ending in a gate: 0 Get ready, Days 0 to 10, gate: Permission to explore; 1 Pick the problem, Days 10 to 30, gate: Worth doing; 2 Make it safe, Days 30 to 45, gate: Safe to build; 3 Prove it small, Days 45 to 75, gate: Proven in pilot; 4 Launch and decide, Days 75 to 90, gate: Ready to run.</desc>
+<rect class="dg-box" x="10" y="10" width="178" height="86" rx="2"/>
+<text class="dg-num" x="26" y="36" font-size="14">0</text>
+<text class="dg-label dg-strong" x="26" y="62" font-size="15">Get ready</text>
+<text class="dg-sub" x="26" y="84" font-size="12">Days 0 to 10</text>
+<path class="dg-line" d="M 99 98 V 114"/>
+<path class="dg-gate" d="M 99 115 L 110 126 L 99 137 L 88 126 Z"/>
+<text class="dg-num" x="99" y="158" font-size="11" text-anchor="middle">Gate</text>
+<text class="dg-label" x="99" y="178" font-size="12" text-anchor="middle">Permission to explore</text>
+<path class="dg-line" d="M 191 53 L 205 53"/>
+<path class="dg-line" d="M 199.1 56.7 L 205 53 L 199.1 49.3"/>
+<rect class="dg-box" x="208" y="10" width="178" height="86" rx="2"/>
+<text class="dg-num" x="224" y="36" font-size="14">1</text>
+<text class="dg-label dg-strong" x="224" y="62" font-size="15">Pick the problem</text>
+<text class="dg-sub" x="224" y="84" font-size="12">Days 10 to 30</text>
+<path class="dg-line" d="M 297 98 V 114"/>
+<path class="dg-gate" d="M 297 115 L 308 126 L 297 137 L 286 126 Z"/>
+<text class="dg-num" x="297" y="158" font-size="11" text-anchor="middle">Gate</text>
+<text class="dg-label" x="297" y="178" font-size="12" text-anchor="middle">Worth doing</text>
+<path class="dg-line" d="M 389 53 L 403 53"/>
+<path class="dg-line" d="M 397.1 56.7 L 403 53 L 397.1 49.3"/>
+<rect class="dg-box" x="406" y="10" width="178" height="86" rx="2"/>
+<text class="dg-num" x="422" y="36" font-size="14">2</text>
+<text class="dg-label dg-strong" x="422" y="62" font-size="15">Make it safe</text>
+<text class="dg-sub" x="422" y="84" font-size="12">Days 30 to 45</text>
+<path class="dg-line" d="M 495 98 V 114"/>
+<path class="dg-gate" d="M 495 115 L 506 126 L 495 137 L 484 126 Z"/>
+<text class="dg-num" x="495" y="158" font-size="11" text-anchor="middle">Gate</text>
+<text class="dg-label" x="495" y="178" font-size="12" text-anchor="middle">Safe to build</text>
+<path class="dg-line" d="M 587 53 L 601 53"/>
+<path class="dg-line" d="M 595.1 56.7 L 601 53 L 595.1 49.3"/>
+<rect class="dg-box dg-acc" x="604" y="10" width="178" height="86" rx="2"/>
+<text class="dg-num dg-acc-t" x="620" y="36" font-size="14">3</text>
+<text class="dg-label dg-strong" x="620" y="62" font-size="15">Prove it small</text>
+<text class="dg-sub" x="620" y="84" font-size="12">Days 45 to 75</text>
+<path class="dg-line" d="M 693 98 V 114"/>
+<path class="dg-gate" d="M 693 115 L 704 126 L 693 137 L 682 126 Z"/>
+<text class="dg-num" x="693" y="158" font-size="11" text-anchor="middle">Gate</text>
+<text class="dg-label" x="693" y="178" font-size="12" text-anchor="middle">Proven in pilot</text>
+<path class="dg-line" d="M 785 53 L 799 53"/>
+<path class="dg-line" d="M 793.1 56.7 L 799 53 L 793.1 49.3"/>
+<rect class="dg-box" x="802" y="10" width="178" height="86" rx="2"/>
+<text class="dg-num" x="818" y="36" font-size="14">4</text>
+<text class="dg-label dg-strong" x="818" y="62" font-size="15">Launch and decide</text>
+<text class="dg-sub" x="818" y="84" font-size="12">Days 75 to 90</text>
+<path class="dg-line" d="M 891 98 V 114"/>
+<path class="dg-gate" d="M 891 115 L 902 126 L 891 137 L 880 126 Z"/>
+<text class="dg-num" x="891" y="158" font-size="11" text-anchor="middle">Gate</text>
+<text class="dg-label" x="891" y="178" font-size="12" text-anchor="middle">Ready to run</text>
+</svg>
+<svg class="dg dg-narrow" viewBox="0 0 400 470" width="100%" role="img" aria-labelledby="g1n-t g1n-d" focusable="false">
+<title id="g1n-t">The 90-day path</title>
+<desc id="g1n-d">Five phases from left to right, each ending in a gate: 0 Get ready, Days 0 to 10, gate: Permission to explore; 1 Pick the problem, Days 10 to 30, gate: Worth doing; 2 Make it safe, Days 30 to 45, gate: Safe to build; 3 Prove it small, Days 45 to 75, gate: Proven in pilot; 4 Launch and decide, Days 75 to 90, gate: Ready to run.</desc>
+<rect class="dg-box" x="10" y="10" width="180" height="70" rx="2"/>
+<text class="dg-label dg-strong" x="24" y="34" font-size="14">0  Get ready</text>
+<text class="dg-sub" x="24" y="60" font-size="12">Days 0 to 10</text>
+<path class="dg-line" d="M 192 45 H 204"/>
+<path class="dg-gate" d="M 216 35 L 226 45 L 216 55 L 206 45 Z"/>
+<text class="dg-num" x="234" y="40" font-size="11">Gate</text>
+<text class="dg-label" x="234" y="58" font-size="12">Permission to explore</text>
+<path class="dg-line" d="M 100 83 L 100 99"/>
+<path class="dg-line" d="M 96.3 93.1 L 100 99 L 103.7 93.1"/>
+<rect class="dg-box" x="10" y="102" width="180" height="70" rx="2"/>
+<text class="dg-label dg-strong" x="24" y="126" font-size="14">1  Pick the problem</text>
+<text class="dg-sub" x="24" y="152" font-size="12">Days 10 to 30</text>
+<path class="dg-line" d="M 192 137 H 204"/>
+<path class="dg-gate" d="M 216 127 L 226 137 L 216 147 L 206 137 Z"/>
+<text class="dg-num" x="234" y="132" font-size="11">Gate</text>
+<text class="dg-label" x="234" y="150" font-size="12">Worth doing</text>
+<path class="dg-line" d="M 100 175 L 100 191"/>
+<path class="dg-line" d="M 96.3 185.1 L 100 191 L 103.7 185.1"/>
+<rect class="dg-box" x="10" y="194" width="180" height="70" rx="2"/>
+<text class="dg-label dg-strong" x="24" y="218" font-size="14">2  Make it safe</text>
+<text class="dg-sub" x="24" y="244" font-size="12">Days 30 to 45</text>
+<path class="dg-line" d="M 192 229 H 204"/>
+<path class="dg-gate" d="M 216 219 L 226 229 L 216 239 L 206 229 Z"/>
+<text class="dg-num" x="234" y="224" font-size="11">Gate</text>
+<text class="dg-label" x="234" y="242" font-size="12">Safe to build</text>
+<path class="dg-line" d="M 100 267 L 100 283"/>
+<path class="dg-line" d="M 96.3 277.1 L 100 283 L 103.7 277.1"/>
+<rect class="dg-box dg-acc" x="10" y="286" width="180" height="70" rx="2"/>
+<text class="dg-label dg-strong" x="24" y="310" font-size="14">3  Prove it small</text>
+<text class="dg-sub" x="24" y="336" font-size="12">Days 45 to 75</text>
+<path class="dg-line" d="M 192 321 H 204"/>
+<path class="dg-gate" d="M 216 311 L 226 321 L 216 331 L 206 321 Z"/>
+<text class="dg-num" x="234" y="316" font-size="11">Gate</text>
+<text class="dg-label" x="234" y="334" font-size="12">Proven in pilot</text>
+<path class="dg-line" d="M 100 359 L 100 375"/>
+<path class="dg-line" d="M 96.3 369.1 L 100 375 L 103.7 369.1"/>
+<rect class="dg-box" x="10" y="378" width="180" height="70" rx="2"/>
+<text class="dg-label dg-strong" x="24" y="402" font-size="14">4  Launch and decide</text>
+<text class="dg-sub" x="24" y="428" font-size="12">Days 75 to 90</text>
+<path class="dg-line" d="M 192 413 H 204"/>
+<path class="dg-gate" d="M 216 403 L 226 413 L 216 423 L 206 413 Z"/>
+<text class="dg-num" x="234" y="408" font-size="11">Gate</text>
+<text class="dg-label" x="234" y="426" font-size="12">Ready to run</text>
+</svg>
+<ul class="sr-only">
+<li>0 Get ready · Days 0 to 10 · Gate: Permission to explore</li>
+<li>1 Pick the problem · Days 10 to 30 · Gate: Worth doing</li>
+<li>2 Make it safe · Days 30 to 45 · Gate: Safe to build</li>
+<li>3 Prove it small · Days 45 to 75 · Gate: Proven in pilot</li>
+<li>4 Launch and decide · Days 75 to 90 · Gate: Ready to run</li>
+</ul>
+</figure>
+</div>
+
+<section class="fw-block start-block" id="before" aria-labelledby="before-title">
+<h2 id="before-title">Before you start</h2>
+<ul class="grid cols-2 start-one">
+<li class="card">
+<h3>Who's involved</h3>
+<p>The owner, the person closest to the work, and your IT contact for sign-in and data settings.</p>
+<p class="start-small"><strong>Small team:</strong> you, or the person closest to the work, set it up. Your IT provider can check the sign-in and data settings.</p>
+</li>
+<li class="card">
+<h3>Have these from Phase 2</h3>
+<ul>
+<li>Your risk tier.</li>
+<li>Your data rule: what may go in, and what stays out.</li>
+<li>Your test set, with pass marks.</li>
+<li>A named owner.</li>
+</ul>
+</li>
+</ul>
+</section>
+
+<section class="start-block start-example" id="example" aria-label="Worked example">
+<details class="start-deeper">
+<summary>Example: Quillfield Health Services</summary>
+<div class="start-deeper-body">
+<p>Quillfield Health Services chose path c, an automation with an AI step.</p>
+<ol>
+<li>Trigger: the rep fills in a short form with the call notes and the prospect's name.</li>
+<li>Read the input: the automation reads the form, nothing else.</li>
+<li>AI drafts: the AI step writes the email, following instructions written with P17.</li>
+<li>Person approves: the draft goes to the rep, who edits it, then approves or rejects it.</li>
+<li>Action: an approved email lands in the rep's drafts. The rep presses Send.</li>
+<li>Log: each run adds a row to a spreadsheet: date, rep, approved or not.</li>
+</ol>
+<ul>
+<li>Spending caps: Example: $40 a month on the AI account and $30 a month on the automation account.</li>
+<li>Error alerts go to the VP of Sales, who can pause the automation in one step.</li>
+<li>Ten test cases ran end to end before the pilot started. Example: 9 of 10 passed on the first run, and one instruction fix got the tenth.</li>
+</ul>
+</div>
+</details>
+</section>
+
+<section class="fw-block start-block" id="paths" aria-labelledby="paths-title">
+<h2 id="paths-title">Pick your path</h2>
+<p>Pick your path from the <a href="/start/make-it-safe/#four-ways">Four ways to deliver it</a> diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order.</p>
+<ul class="start-paths">
+<li><a href="#path-a"><span class="path-letter">a.</span> AI in tools you already use</a></li>
+<li><a href="#path-b"><span class="path-letter">b.</span> Assistant that answers from your documents</a></li>
+<li><a href="#path-c"><span class="path-letter">c.</span> Automation with an AI step</a></li>
+<li><a href="#path-d"><span class="path-letter">d.</span> Agent with approval steps</a></li>
+</ul>
+</section>
+
+<section class="start-block start-path" id="path-a" aria-labelledby="path-a-title">
+<h2 id="path-a-title"><span class="path-letter">a.</span> AI in tools you already use</h2>
+<p class="path-best"><strong>Best for:</strong> A task one person does at a time, with the AI assistant or AI features your team already has.</p>
+<h3>What you need</h3>
+<ul class="path-need">
+<li>A business or team plan where an admin controls the data settings and who can sign in.</li>
+<li>Your data rule and your test set from Phase 2.</li>
+<li>Two or three pilot users.</li>
+</ul>
+<h3>Steps</h3>
+<ol class="fw-steps">
+<li>Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. If you can't find these settings, ask your IT provider or the tool's support.</li>
+<li>Set who can use it: the pilot group only, signed in with their work accounts.</li>
+<li>Write one team prompt for the task with P17. Share it with the other prompts your team will use from the <a href="/start/prompts/">prompt library</a>, in one shared document.</li>
+<li>Try it on five real examples. Take out card and account numbers first; nothing goes in that your data rule keeps out.</li>
+<li>Record each result against your test set: pass or fail, and what you had to fix.</li>
+</ol>
+<h3>The prompt</h3>
+<p class="path-prompt"><a href="#p17">P17 · Write your assistant's instructions</a>. Use it to write the team prompt for your task. Save the result in your shared prompt list.</p>
+<h3>Done when</h3>
+<ul class="start-done">
+<li>Training on your data is off, and you know how long data is kept.</li>
+<li>Only the pilot group can use it.</li>
+<li>The team prompt is saved where the pilot group can find it.</li>
+<li>Five real examples are recorded against the test set.</li>
+</ul>
+<h3>Watch out for</h3>
+<ul class="fw-rules">
+<li>Personal accounts. Use the business or team plan, where an admin controls the settings.</li>
+<li>A test that breaks your data rule. A slip in testing is still a slip.</li>
+<li>Judging by one good answer. Check all five against the pass marks.</li>
+</ul>
+<aside class="start-diy" aria-labelledby="path-a-diy-title">
+<h3 id="path-a-diy-title" class="start-diy-title">Where do-it-yourself stops</h3>
+<p class="start-diy-line">If it needs to write into your CRM, billing, or records system, or to use regulated data, get help before you go further.</p>
+<div class="plan-grid plan-grid-compact">
+<article class="card plan plan-compact">
+<div class="plan-band band-2">
+<h4 class="plan-name">Workflow Automation Sprint</h4>
+<p class="plan-fee">From $7,500, fixed fee</p>
+<p class="plan-unit">2 to 4 weeks</p>
+</div>
+<p class="plan-outcome">Build one workflow with approvals and monitoring, then take it live and hand it over.</p>
+<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="diy_stop_click" data-umami-event-page="/start/build/" data-umami-event-plan="automation-sprint">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</article>
+</div>
+</aside>
+</section>
+
+<section class="start-block start-path" id="path-b" aria-labelledby="path-b-title">
+<h2 id="path-b-title"><span class="path-letter">b.</span> Assistant that answers from your documents</h2>
+<p class="path-best"><strong>Best for:</strong> Questions people ask again and again, answered from your own policies, guides, or price lists.</p>
+<h3>What you need</h3>
+<ul class="path-need">
+<li>A business or team plan of your AI assistant with a project or workspace feature, where you add files and instructions.</li>
+<li>The current version of each document it should use.</li>
+<li>Your test set, including questions it should refuse.</li>
+<li>A change log: one shared document or spreadsheet.</li>
+</ul>
+<h3>Steps</h3>
+<ol class="fw-steps">
+<li>Create a project or workspace in your assistant for this one job.</li>
+<li>Write its instructions with P17, and paste them into the project's instructions.</li>
+<li>Add only documents everyone who will use it may see. Remove outdated versions, so it can't quote an old policy.</li>
+<li>Test it with your test set, including questions it should refuse or hand to a person.</li>
+<li>Share it with the pilot group only.</li>
+<li>Keep a change log of instruction edits: the date, what changed, why, and the test result after.</li>
+</ol>
+<h3>The prompt</h3>
+<p class="path-prompt"><a href="#p17">P17 · Write your assistant's instructions</a>. Use it to write the project's instructions, including what to refuse and when to hand off to a person.</p>
+<h3>Done when</h3>
+<ul class="start-done">
+<li>It holds only current documents that everyone using it may see.</li>
+<li>It meets your pass marks on the test set.</li>
+<li>It refuses, or hands to a person, the questions it should.</li>
+<li>The pilot group has access, and no one else.</li>
+<li>The change log has its first entry.</li>
+</ul>
+<h3>Watch out for</h3>
+<ul class="fw-rules">
+<li>A document some users shouldn't see. Assume anyone who can use it can get answers from every file in it.</li>
+<li>Old versions left in. It may quote the wrong policy.</li>
+<li>Changing the instructions without testing again. Rerun the test set after every change.</li>
+</ul>
+<aside class="start-diy" aria-labelledby="path-b-diy-title">
+<h3 id="path-b-diy-title" class="start-diy-title">Where do-it-yourself stops</h3>
+<p class="start-diy-line">If people should see only some of the documents, or the documents hold regulated data, do-it-yourself stops here.</p>
+<div class="plan-grid plan-grid-compact">
+<article class="card plan plan-compact">
+<div class="plan-band band-2">
+<h4 class="plan-name">Workflow Automation Sprint</h4>
+<p class="plan-fee">From $7,500, fixed fee</p>
+<p class="plan-unit">2 to 4 weeks</p>
+</div>
+<p class="plan-outcome">Build one workflow with approvals and monitoring, then take it live and hand it over.</p>
+<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="diy_stop_click" data-umami-event-page="/start/build/" data-umami-event-plan="automation-sprint">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</article>
+</div>
+</aside>
+</section>
+
+<section class="start-block start-path" id="path-c" aria-labelledby="path-c-title">
+<h2 id="path-c-title"><span class="path-letter">c.</span> Automation with an AI step</h2>
+<p class="path-best"><strong>Best for:</strong> A repeated task that starts the same way each time, where AI drafts and a person approves before anything goes out.</p>
+<h3>What you need</h3>
+<ul class="path-need">
+<li>A no-code automation tool account that has a spending limit and error alerts.</li>
+<li>An AI account the automation can use, with its own spending cap.</li>
+<li>Your workflow map from P04, and your test set.</li>
+<li>One person to approve each output, and one to get error alerts.</li>
+</ul>
+<h3>Steps</h3>
+<ol class="fw-steps">
+<li>Draw the flow on paper first with P18. Show the trigger, the input it reads, the AI step, the person who approves, the action, and where it is logged.</li>
+<li>Write the AI step's instructions with P17.</li>
+<li>Build it in a no-code automation tool: connect the email, form, or spreadsheet it reads, add the AI step, then the approval. Put the approval before anything sends, writes, or spends.</li>
+<li>For the approval, use the tool's approval or wait-for-a-person step. If it has none, send the draft to the approver, who sends it themselves.</li>
+<li>Set a monthly spending cap on both the AI account and the automation account.</li>
+<li>Run ten test cases end to end before turning it on.</li>
+<li>Add an off switch: one step that pauses it, and who may use it. Name who gets error alerts.</li>
+</ol>
+<figure class="dg-fig dg-start dg-flow" data-diagram="g10">
+<svg class="dg dg-wide" viewBox="0 0 980 300" width="100%" role="img" aria-labelledby="g10w-t g10w-d" focusable="false">
+<title id="g10w-t">Your first automation</title>
+<desc id="g10w-d">Left to right: Trigger, Read the input, AI drafts, then a question: Person approves? Yes: Action, then Log. No: Edit or handle by hand. A bar under all paths: Spending cap and error alert on every account.</desc>
+<rect class="dg-box" x="10" y="55" width="130" height="50" rx="2"/>
+<text class="dg-label dg-strong" x="75" y="85" font-size="14" text-anchor="middle">Trigger</text>
+<path class="dg-line" d="M 142 80 L 168 80"/>
+<path class="dg-line" d="M 162.1 83.7 L 168 80 L 162.1 76.3"/>
+<rect class="dg-box" x="170" y="55" width="150" height="50" rx="2"/>
+<text class="dg-label dg-strong" x="245" y="85" font-size="14" text-anchor="middle">Read the input</text>
+<path class="dg-line" d="M 322 80 L 348 80"/>
+<path class="dg-line" d="M 342.1 83.7 L 348 80 L 342.1 76.3"/>
+<rect class="dg-box" x="350" y="55" width="130" height="50" rx="2"/>
+<text class="dg-label dg-strong" x="415" y="85" font-size="14" text-anchor="middle">AI drafts</text>
+<path class="dg-line" d="M 482 80 L 515 80"/>
+<path class="dg-line" d="M 509.1 83.7 L 515 80 L 509.1 76.3"/>
+<path class="dg-box dg-acc" d="M 575 24 L 631 80 L 575 136 L 519 80 Z"/>
+<text class="dg-label dg-strong" x="575" y="76" font-size="13" text-anchor="middle">Person</text>
+<text class="dg-label dg-strong" x="575" y="94" font-size="13" text-anchor="middle">approves?</text>
+<path class="dg-line" d="M 633 80 L 698 80"/>
+<path class="dg-line" d="M 692.1 83.7 L 698 80 L 692.1 76.3"/>
+<text class="dg-num" x="665" y="70" font-size="12" text-anchor="middle">Yes</text>
+<rect class="dg-box" x="700" y="55" width="120" height="50" rx="2"/>
+<text class="dg-label dg-strong" x="760" y="85" font-size="14" text-anchor="middle">Action</text>
+<path class="dg-line" d="M 822 80 L 848 80"/>
+<path class="dg-line" d="M 842.1 83.7 L 848 80 L 842.1 76.3"/>
+<rect class="dg-box" x="850" y="55" width="120" height="50" rx="2"/>
+<text class="dg-label dg-strong" x="910" y="85" font-size="14" text-anchor="middle">Log</text>
+<path class="dg-line" d="M 575 138 L 575 186"/>
+<path class="dg-line" d="M 571.3 180.1 L 575 186 L 578.7 180.1"/>
+<text class="dg-num" x="585" y="166" font-size="12">No</text>
+<rect class="dg-box" x="465" y="188" width="220" height="42" rx="2"/>
+<text class="dg-label" x="575" y="214" font-size="14" text-anchor="middle">Edit or handle by hand</text>
+<rect class="dg-box dg-bar" x="10" y="252" width="960" height="40" rx="2"/>
+<text class="dg-label dg-strong" x="490" y="277" font-size="14" text-anchor="middle">Spending cap and error alert on every account</text>
+</svg>
+<svg class="dg dg-narrow" viewBox="0 0 360 518" width="100%" role="img" aria-labelledby="g10n-t g10n-d" focusable="false">
+<title id="g10n-t">Your first automation</title>
+<desc id="g10n-d">Left to right: Trigger, Read the input, AI drafts, then a question: Person approves? Yes: Action, then Log. No: Edit or handle by hand. A bar under all paths: Spending cap and error alert on every account.</desc>
+<rect class="dg-box" x="20" y="10" width="180" height="40" rx="2"/>
+<text class="dg-label dg-strong" x="110" y="35" font-size="13" text-anchor="middle">Trigger</text>
+<path class="dg-line" d="M 110 52 L 110 74"/>
+<path class="dg-line" d="M 106.3 68.1 L 110 74 L 113.7 68.1"/>
+<rect class="dg-box" x="20" y="76" width="180" height="40" rx="2"/>
+<text class="dg-label dg-strong" x="110" y="101" font-size="13" text-anchor="middle">Read the input</text>
+<path class="dg-line" d="M 110 118 L 110 140"/>
+<path class="dg-line" d="M 106.3 134.1 L 110 140 L 113.7 134.1"/>
+<rect class="dg-box" x="20" y="142" width="180" height="40" rx="2"/>
+<text class="dg-label dg-strong" x="110" y="167" font-size="13" text-anchor="middle">AI drafts</text>
+<path class="dg-line" d="M 110 184 L 110 206"/>
+<path class="dg-line" d="M 106.3 200.1 L 110 206 L 113.7 200.1"/>
+<path class="dg-box dg-acc" d="M 110 210 L 156 256 L 110 302 L 64 256 Z"/>
+<text class="dg-label dg-strong" x="110" y="252" font-size="12" text-anchor="middle">Person</text>
+<text class="dg-label dg-strong" x="110" y="268" font-size="12" text-anchor="middle">approves?</text>
+<path class="dg-line" d="M 158 256 L 198 256"/>
+<path class="dg-line" d="M 192.1 259.7 L 198 256 L 192.1 252.3"/>
+<text class="dg-num" x="178" y="248" font-size="11" text-anchor="middle">No</text>
+<rect class="dg-box" x="200" y="232" width="150" height="48" rx="2"/>
+<text class="dg-label" x="275" y="252" font-size="12" text-anchor="middle">Edit or handle</text>
+<text class="dg-label" x="275" y="268" font-size="12" text-anchor="middle">by hand</text>
+<path class="dg-line" d="M 110 304 L 110 328"/>
+<path class="dg-line" d="M 106.3 322.1 L 110 328 L 113.7 322.1"/>
+<text class="dg-num" x="120" y="320" font-size="11">Yes</text>
+<rect class="dg-box" x="20" y="330" width="180" height="40" rx="2"/>
+<text class="dg-label dg-strong" x="110" y="355" font-size="13" text-anchor="middle">Action</text>
+<path class="dg-line" d="M 110 372 L 110 394"/>
+<path class="dg-line" d="M 106.3 388.1 L 110 394 L 113.7 388.1"/>
+<rect class="dg-box" x="20" y="396" width="180" height="40" rx="2"/>
+<text class="dg-label dg-strong" x="110" y="421" font-size="13" text-anchor="middle">Log</text>
+<rect class="dg-box dg-bar" x="10" y="454" width="340" height="56" rx="2"/>
+<text class="dg-label dg-strong" x="180" y="477" font-size="13" text-anchor="middle">Spending cap and error alert</text>
+<text class="dg-label dg-strong" x="180" y="496" font-size="13" text-anchor="middle">on every account</text>
+</svg>
+<ul class="sr-only">
+<li>1. Trigger.</li>
+<li>2. Read the input.</li>
+<li>3. AI drafts.</li>
+<li>4. Person approves? Yes: Action, then Log. No: Edit or handle by hand.</li>
+<li>Under every path: Spending cap and error alert on every account.</li>
+</ul>
+</figure>
+<h3>The prompt</h3>
+<p class="path-prompt"><a href="#p18">P18 · Design your automation before you build it</a>. Use it before you open the automation tool. Then use P17 for the AI step's instructions.</p>
+<h3>Done when</h3>
+<ul class="start-done">
+<li>The flow is on paper, with the approval before anything sends, writes, or spends.</li>
+<li>Both accounts have a monthly spending cap.</li>
+<li>Ten test cases ran end to end and met the pass marks.</li>
+<li>It pauses in one step, and a named person gets error alerts.</li>
+<li>Every run is logged.</li>
+</ul>
+<h3>Watch out for</h3>
+<ul class="fw-rules">
+<li>A flow that sends before a person approves.</li>
+<li>No spending cap. A loop can run up a bill overnight.</li>
+<li>Connecting it to a system of record. That is past do-it-yourself.</li>
+</ul>
+<aside class="start-diy" aria-labelledby="path-c-diy-title">
+<h3 id="path-c-diy-title" class="start-diy-title">Where do-it-yourself stops</h3>
+<p class="start-diy-line">If it writes to a system of record, such as your CRM, health records, billing, or accounting system, do-it-yourself stops here. So do regulated data and custom code.</p>
+<div class="plan-grid plan-grid-compact">
+<article class="card plan plan-compact">
+<div class="plan-band band-2">
+<h4 class="plan-name">Workflow Automation Sprint</h4>
+<p class="plan-fee">From $7,500, fixed fee</p>
+<p class="plan-unit">2 to 4 weeks</p>
+</div>
+<p class="plan-outcome">Build one workflow with approvals and monitoring, then take it live and hand it over.</p>
+<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="diy_stop_click" data-umami-event-page="/start/build/" data-umami-event-plan="automation-sprint">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</article>
+</div>
+</aside>
+</section>
+
+<section class="start-block start-path" id="path-d" aria-labelledby="path-d-title">
+<h2 id="path-d-title"><span class="path-letter">d.</span> Agent with approval steps</h2>
+<aside class="start-diy" aria-labelledby="path-d-diy-title">
+<h3 id="path-d-diy-title" class="start-diy-title">Where do-it-yourself stops</h3>
+<p class="start-diy-line">An agent takes actions in your other systems. Setting its limits, approval steps, and monitoring is expert work, so do-it-yourself stops here.</p>
+<div class="plan-grid plan-grid-compact">
+<article class="card plan plan-compact">
+<div class="plan-band band-2">
+<h4 class="plan-name">Workflow Automation Sprint</h4>
+<p class="plan-fee">From $7,500, fixed fee</p>
+<p class="plan-unit">2 to 4 weeks</p>
+</div>
+<p class="plan-outcome">Build one workflow with approvals and monitoring, then take it live and hand it over.</p>
+<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="diy_stop_click" data-umami-event-page="/start/build/" data-umami-event-plan="automation-sprint">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</article>
+</div>
+</aside>
+</section>
+
+<section class="fw-block start-block" id="prompts" aria-labelledby="prompts-title">
+<h2 id="prompts-title">Prompts for this step</h2>
+<div class="prompt-cards">
+<article class="card prompt-card" id="p17" data-prompt="p17" data-phase="build">
+<h3 class="prompt-title"><span class="prompt-num">P17</span> Write your assistant's instructions</h3>
+<p class="prompt-phase">Build</p>
+<p class="prompt-when"><strong>When to use it:</strong> when you set up a project in your AI assistant, a team prompt, or an automation's AI step.</p>
+<pre class="fw-prompt prompt-text">You are helping me write instructions for an AI assistant that will do one job for my team.
+&lt;context&gt;
+The job: [for example, draft follow-up emails from discovery-call notes]
+Who will use it: [roles]
+Where it will live: [a project in our AI assistant, a saved team prompt, or an automation's AI step]
+&lt;/context&gt;
+&lt;task&gt;
+First, interview me. Ask up to six questions, one at a time. Cover the job, the audience, allowed sources, tone, what to refuse, when to hand off to a person, and the output format.
+Then draft the instructions:
+1. A scope line: what it does, and what it doesn't.
+2. The sources it may use, and a rule to use nothing else.
+3. Refusal rules: what to refuse, and what to say instead.
+4. A rule to say when it's unsure, and to ask rather than guess.
+5. When to hand off to a person, and to whom.
+6. The output format: length, tone, and layout.
+7. Three example inputs, each with the output you'd expect.
+&lt;/task&gt;
+&lt;rules&gt;
+- Ask before assuming. Up to six questions.
+- Keep the instructions, examples included, under 400 words.
+- Plain words. No jargon.
+- Use made-up names and details in the examples, never real customer data.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> instructions under 400 words: a scope line, refusal rules, an unsure rule, and three examples.</p>
+</article>
+<article class="card prompt-card" id="p18" data-prompt="p18" data-phase="build">
+<h3 class="prompt-title"><span class="prompt-num">P18</span> Design your automation before you build it</h3>
+<p class="prompt-phase">Build</p>
+<p class="prompt-when"><strong>When to use it:</strong> before you open a no-code automation tool, with your workflow map from P04.</p>
+<pre class="fw-prompt prompt-text">You are an operations analyst helping me design a small automation with one AI step, before anyone builds it.
+&lt;context&gt;
+Workflow map: [paste the map from P04]
+The step AI will do: [for example, draft the follow-up email]
+Risk tier: [Low, Medium, High, or Critical, from P10]
+Tools we already have: [for example, email, a spreadsheet, a CRM, an AI assistant, an automation tool]
+Who approves the output: [name or role]
+&lt;/context&gt;
+&lt;task&gt;
+Write a one-page spec with these parts:
+1. Trigger: what starts it.
+2. Inputs: what it reads, and from where.
+3. The AI step: what it does, and the instructions it follows.
+4. The approval step: who approves, how fast, and what happens if nobody answers.
+5. Actions: what happens after approval.
+6. Logging: what is recorded, and where.
+7. Errors: what happens when a step fails, and who gets the alert.
+8. Spending cap: a monthly limit on the AI account and on the automation account.
+9. Off switch: how to pause it in one step, and who may do it.
+10. Ten test cases: everyday ones, odd ones, and two it should refuse or hand to a person.
+&lt;/task&gt;
+&lt;rules&gt;
+- Ask me up to five questions first if anything is unclear. List your assumptions.
+- Label "Get help before building this" on any step that writes to a system of record: a CRM, health records, billing, or accounting.
+- Label regulated data steps the same way: health, card, or customer financial data.
+- Keep the approval step before anything sends, writes, or spends. Leave it out only if the risk tier is Low and I confirm.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a one-page spec with the approval step, the spending cap, the off switch, and ten test cases.</p>
+</article>
+</div>
+</section>
+
+<section class="start-download" id="download" aria-labelledby="download-title">
+<h2 id="download-title">Take the whole playbook with you</h2>
+<p>The PDF, all 19 prompts in one file, and every framework download. Free with one short form.</p>
+<p class="actions"><a class="btn btn-primary" href="https://tally.so/r/Gedyjk?intent=download&amp;item=ai-launch-playbook&amp;problem_area=ai-readiness&amp;page=%2Fstart%2Fbuild%2F" target="_blank" rel="noopener" data-umami-event="download_request" data-umami-event-framework="ai-launch-playbook" data-umami-event-problem="ai-readiness" data-umami-event-page="/start/build/">Get the PDF and prompt pack<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</section>
+
+<nav class="prev-next" aria-label="Previous and next">
+<a class="pn-prev" href="/start/make-it-safe/"><span class="pn-dir"><span class="arrow" aria-hidden="true">&larr;</span> Previous</span><span class="pn-label">Phase 2: Make it safe</span></a>
+<a class="pn-next" href="/start/prove-it-small/"><span class="pn-dir">Next <span class="arrow" aria-hidden="true">&rarr;</span></span><span class="pn-label">Phase 3: Prove it small</span></a>
+</nav>
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<p>&copy; 2026 Summerville Labs · <a href="/privacy" data-umami-event="cta_click" data-umami-event-location="footer" data-umami-event-target="privacy">Privacy</a> · <a href="/assistant/" data-umami-event="cta_click" data-umami-event-location="footer" data-umami-event-target="assistant">Assistant</a> · Built and operated by Evan Summerville.</p>
+</div>
+</footer>
+<script>
+/* Adds a Copy prompt button under each prompt, and after the first copy on this page a line
+   offering the free pack under that prompt. Without this script nothing is added: each prompt
+   stays on the page to select and copy. Nothing is stored. */
+(function () {
+  var cards = document.querySelectorAll(".prompt-card[data-prompt]");
+  if (!cards.length || !window.getSelection || !document.createRange) { return; }
+  var shown = false;
+  var N = {"text": "Want all 19 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fbuild%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
+  function nudge(card) {
+    if (shown) { return; }
+    shown = true;
+    var p = document.createElement("p");
+    p.className = "start-nudge";
+    p.appendChild(document.createTextNode(N.text + " "));
+    var link = document.createElement("a");
+    link.href = N.href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    for (var i = 0; i < N.attrs.length; i++) { link.setAttribute(N.attrs[i][0], N.attrs[i][1]); }
+    link.appendChild(document.createTextNode(N.link));
+    var note = document.createElement("span");
+    note.className = "sr-only";
+    note.textContent = " (opens in a new tab)";
+    link.appendChild(note);
+    p.appendChild(link);
+    card.appendChild(p);
+  }
+  Array.prototype.forEach.call(cards, function (card) {
+    var pre = card.querySelector("pre");
+    var attrs = {"p17":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p17"],["data-umami-event-phase","build"]],"p18":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p18"],["data-umami-event-phase","build"]]}[card.id];
+    if (!pre || !attrs) { return; }
+    var bar = document.createElement("p");
+    bar.className = "fw-tools";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-small";
+    b.textContent = "Copy prompt";
+    for (var i = 0; i < attrs.length; i++) { b.setAttribute(attrs[i][0], attrs[i][1]); }
+    var status = document.createElement("span");
+    status.className = "fw-status";
+    status.setAttribute("role", "status");
+    function said(ok) {
+      status.textContent = ok ? "Prompt copied." : "Copy did not work here. The prompt is selected: press Ctrl+C or Cmd+C.";
+      nudge(card);
+    }
+    function select() {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    b.addEventListener("click", function () {
+      var text = pre.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { said(true); }, function () { select(); said(false); });
+        return;
+      }
+      select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      said(ok);
+    });
+    bar.appendChild(b);
+    bar.appendChild(status);
+    pre.parentNode.insertBefore(bar, pre.nextSibling);
+  });
+})();
+</script>
+</body>
+</html>

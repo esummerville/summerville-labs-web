@@ -70,6 +70,7 @@
 <li><a href="/start/get-ready/" aria-current="page"><span class="step-n">0</span> Get ready</a></li>
 <li><a href="/start/pick-the-problem/"><span class="step-n">1</span> Pick the problem</a></li>
 <li><a href="/start/make-it-safe/"><span class="step-n">2</span> Make it safe</a></li>
+<li><a href="/start/build/">Build</a></li>
 <li><a href="/start/prove-it-small/"><span class="step-n">3</span> Prove it small</a></li>
 <li><a href="/start/launch-and-decide/"><span class="step-n">4</span> Launch and decide</a></li>
 <li><a href="/start/prompts/">Prompts</a></li>
@@ -199,6 +200,7 @@
 <li class="card">
 <h3>Who's involved</h3>
 <p>Your executive sponsor, the person who will own the solution, an IT or security contact, and one person from each team that will use it.</p>
+<p class="start-small"><strong>Small team:</strong> you are the sponsor and the owner. Your IT provider, or the tool's admin settings, stands in for IT.</p>
 </li>
 <li class="card">
 <h3>What you do</h3>
@@ -227,6 +229,37 @@
 </ul>
 </li>
 </ul>
+</section>
+
+<section class="start-block start-example" id="example" aria-label="Worked example">
+<details class="start-deeper">
+<summary>Example: Quillfield Health Services</summary>
+<div class="start-deeper-body">
+<p>Quillfield Health Services is an invented 60-person healthcare services company. Its sales team wants AI to draft follow-up emails from discovery-call notes. The rep edits and sends every email.</p>
+<p class="ex-h"><strong>The charter, in five lines</strong></p>
+<ol>
+<li>Goal: send better follow-ups, sooner, after every discovery call.</li>
+<li>Sponsor: the CEO. Owner: the VP of Sales.</li>
+<li>Scope: one use case, the sales team only, for 90 days.</li>
+<li>Data: call notes only, in the company's approved AI assistant.</li>
+<li>Rule: a rep reviews and sends every email. Nothing goes out on its own.</li>
+</ol>
+<p class="ex-h"><strong>Readiness scores (Example)</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Area table">
+<table class="start-table">
+<thead><tr><th scope="col">Area</th><th scope="col">Score (Example)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Leadership</th><td>Example: 4</td></tr>
+<tr><th scope="row">Data</th><td>Example: 3</td></tr>
+<tr><th scope="row">Culture</th><td>Example: 3</td></tr>
+<tr><th scope="row">Technology</th><td>Example: 3</td></tr>
+<tr><th scope="row">Governance</th><td>Example: 2</td></tr>
+</tbody>
+</table>
+</div>
+<p>Overall readiness: Example: 2, the Governance score. Next step: the VP of Sales publishes the use policy this week, with the outside IT provider.</p>
+</div>
+</details>
 </section>
 
 <section class="start-block start-diagrams" id="diagrams" aria-label="Diagrams">
@@ -316,6 +349,7 @@ Step 2: When I paste the results, build a table with these columns: Tool, Status
 &lt;rules&gt;
 - Do Step 1 now. Wait for my results before Step 2.
 - Flag any tool whose data handling you're unsure of, and tell me what to check.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a short survey, then a tool list and request process.</p>
 </article>
@@ -337,6 +371,7 @@ Draft a one-page policy with these sections: why we use AI; what's encouraged; d
 - Plain language, under 450 words.
 - Encourage safe use instead of listing threats.
 - Mark it at the top as a draft for review, not legal advice.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a plain-language policy and a list of points for legal review.</p>
 </article>
@@ -345,7 +380,7 @@ Draft a one-page policy with these sections: why we use AI; what's encouraged; d
 
 <section class="start-download" id="download" aria-labelledby="download-title">
 <h2 id="download-title">Take the whole playbook with you</h2>
-<p>The PDF, all 16 prompts in one file, and every framework download. Free with one short form.</p>
+<p>The PDF, all 19 prompts in one file, and every framework download. Free with one short form.</p>
 <p class="actions"><a class="btn btn-primary" href="https://tally.so/r/Gedyjk?intent=download&amp;item=ai-launch-playbook&amp;problem_area=ai-readiness&amp;page=%2Fstart%2Fget-ready%2F" target="_blank" rel="noopener" data-umami-event="download_request" data-umami-event-framework="ai-launch-playbook" data-umami-event-problem="ai-readiness" data-umami-event-page="/start/get-ready/">Get the PDF and prompt pack<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </section>
 
@@ -377,8 +412,8 @@ Draft a one-page policy with these sections: why we use AI; what's encouraged; d
 <ul>
 <li>Public: already published. Any approved tool.</li>
 <li>Internal: everyday business information. Approved tools only.</li>
-<li>Confidential: customer lists, contracts, pricing, plans, employee records. Only tools approved for confidential data and covered by a business agreement.</li>
-<li>Regulated: health records, card data, customer financial data, export-controlled data. Only tools approved for that specific data.</li>
+<li>Confidential: customer lists, contracts, pricing, plans, employee records. Only tools approved for confidential data and covered by a business agreement. That means a business or team plan whose terms say your data isn't used to train the AI.</li>
+<li>Regulated: health records, card data, customer financial data, export-controlled data. Only tools approved for that specific data. For health records, that means a signed business associate agreement. Treat notes that mention a patient as regulated. Regulated data is past do-it-yourself: see Phase 2.</li>
 </ul>
 <p>When in doubt, leave it out.</p>
 </div>
@@ -410,7 +445,7 @@ Draft a one-page policy with these sections: why we use AI; what's encouraged; d
 <details class="start-deeper">
 <summary>The charter</summary>
 <div class="start-deeper-body">
-<p>Purpose, sponsor, owner, budget range for the 90 days, who approves each gate, where decisions are recorded, and the date of the Day 90 review.</p>
+<p>Purpose, sponsor, owner, budget range for the 90 days, who approves each gate, where decisions are recorded, and the date of the Day 90 review. The budget can stay rough until Gate 2.</p>
 </div>
 </details>
 </section>
@@ -460,7 +495,7 @@ Draft a one-page policy with these sections: why we use AI; what's encouraged; d
   var cards = document.querySelectorAll(".prompt-card[data-prompt]");
   if (!cards.length || !window.getSelection || !document.createRange) { return; }
   var shown = false;
-  var N = {"text": "Want all 16 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fget-ready%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
+  var N = {"text": "Want all 19 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fget-ready%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
   function nudge(card) {
     if (shown) { return; }
     shown = true;

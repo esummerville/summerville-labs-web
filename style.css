@@ -3337,6 +3337,118 @@ details.start-deeper > summary:focus-visible {
   color: var(--soft);
 }
 
+/* F5: small-team lines, the worked example, Where do-it-yourself stops, and the Build page's paths */
+
+.start-one .card .start-small,
+.start-small-line {
+  margin-top: 0.75rem;
+  color: var(--soft);
+}
+
+.start-roles {
+  max-width: 44rem;
+}
+
+.start-example .ex-h {
+  margin: 1rem 0 0.4rem;
+  color: var(--text);
+}
+
+.start-example .start-deeper-body ol {
+  padding-left: 1.4rem;
+}
+
+.start-example .table-scroll {
+  margin: 0.5rem 0 1rem;
+}
+
+.start-diy {
+  max-width: 52rem;
+  margin: 1.5rem 0 0;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--amber);
+  border-radius: 0.5rem;
+  background: var(--ink-raised);
+}
+
+.start-diy .start-diy-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.start-diy-line {
+  margin: 0 0 1rem;
+  color: var(--soft);
+}
+
+.start-diy .plan-grid-compact {
+  margin: 0;
+}
+
+.start-path {
+  max-width: 52rem;
+}
+
+.start-path h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.path-letter {
+  color: var(--amber);
+}
+
+.path-best,
+.path-prompt {
+  color: var(--soft);
+}
+
+.path-need,
+.start-paths {
+  padding-left: 1.2rem;
+}
+
+.path-need li,
+.start-paths li {
+  margin-bottom: 0.4rem;
+}
+
+.start-done {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.start-done li {
+  position: relative;
+  margin-bottom: 0.45rem;
+  padding-left: 1.75rem;
+  color: var(--soft);
+}
+
+.start-done li::before {
+  content: "";
+  position: absolute;
+  top: 0.25em;
+  left: 0;
+  width: 1em;
+  height: 1em;
+  border: 2px solid var(--line-strong);
+  border-radius: 0.2em;
+}
+
+.start-path .dg-fig {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.pp-diy {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--amber);
+  break-inside: avoid;
+}
+
 .prev-next {
   display: grid;
   grid-template-columns: 1fr;

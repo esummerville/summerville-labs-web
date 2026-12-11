@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prompt library | The AI Launch Playbook</title>
-<meta name="description" content="All 16 prompts of the free AI Launch Playbook, grouped by phase, ready to paste into Claude or another AI assistant.">
+<meta name="description" content="All 19 prompts of the free AI Launch Playbook, grouped by phase, ready to paste into Claude or another AI assistant.">
 <meta name="author" content="Evan Summerville">
 <meta name="theme-color" content="#0a111e">
 <link rel="canonical" href="https://summervillelabs.com/start/prompts/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Summerville Labs">
 <meta property="og:title" content="Prompt library | The AI Launch Playbook">
-<meta property="og:description" content="All 16 prompts of the free AI Launch Playbook, grouped by phase, ready to paste into Claude or another AI assistant.">
+<meta property="og:description" content="All 19 prompts of the free AI Launch Playbook, grouped by phase, ready to paste into Claude or another AI assistant.">
 <meta property="og:url" content="https://summervillelabs.com/start/prompts/">
 <meta property="og:image" content="https://summervillelabs.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prompt library | The AI Launch Playbook">
-<meta name="twitter:description" content="All 16 prompts of the free AI Launch Playbook, grouped by phase, ready to paste into Claude or another AI assistant.">
+<meta name="twitter:description" content="All 19 prompts of the free AI Launch Playbook, grouped by phase, ready to paste into Claude or another AI assistant.">
 <meta name="twitter:image" content="https://summervillelabs.com/og.png">
 <meta name="twitter:image:alt" content="Summerville Labs. Operations and delivery, built with AI.">
 <link rel="stylesheet" href="/style.css">
@@ -70,6 +70,7 @@
 <li><a href="/start/get-ready/"><span class="step-n">0</span> Get ready</a></li>
 <li><a href="/start/pick-the-problem/"><span class="step-n">1</span> Pick the problem</a></li>
 <li><a href="/start/make-it-safe/"><span class="step-n">2</span> Make it safe</a></li>
+<li><a href="/start/build/">Build</a></li>
 <li><a href="/start/prove-it-small/"><span class="step-n">3</span> Prove it small</a></li>
 <li><a href="/start/launch-and-decide/"><span class="step-n">4</span> Launch and decide</a></li>
 <li><a href="/start/prompts/" aria-current="page">Prompts</a></li>
@@ -136,6 +137,7 @@ Step 2: When I paste the results, build a table with these columns: Tool, Status
 &lt;rules&gt;
 - Do Step 1 now. Wait for my results before Step 2.
 - Flag any tool whose data handling you're unsure of, and tell me what to check.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a short survey, then a tool list and request process.</p>
 </article>
@@ -157,6 +159,7 @@ Draft a one-page policy with these sections: why we use AI; what's encouraged; d
 - Plain language, under 450 words.
 - Encourage safe use instead of listing threats.
 - Mark it at the top as a draft for review, not legal advice.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a plain-language policy and a list of points for legal review.</p>
 </article>
@@ -183,7 +186,7 @@ Break the workflow into five to ten steps. For each step, list who does it, roug
 - Human: needs empathy, judgment on a single case, or a relationship.
 - Shared: AI drafts or flags, a person decides.
 - AI candidate: high volume, repeatable, or pattern-based.
-Show it as a table. Then name the top three AI candidate steps and why.
+Show it as a table. Then name up to three AI candidate steps and why. If fewer qualify, say so.
 &lt;/task&gt;
 &lt;rules&gt;
 - Ask me up to five questions first if the workflow is unclear.
@@ -211,6 +214,7 @@ Give a table: Step, Solution type, Why, Data needed, What would change your answ
 &lt;rules&gt;
 - When it's close, choose the simpler option.
 - Say so plainly if a step doesn't need AI.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> the simplest tool for each step, with the reason.</p>
 </article>
@@ -263,6 +267,7 @@ Explain each score in one line, list the assumptions I should check, rank the ca
 &lt;/task&gt;
 &lt;rules&gt;
 - If two candidates are close, say so instead of forcing a winner.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a ranked list with honest reasons.</p>
 </article>
@@ -285,6 +290,7 @@ Start by saying where the advantage comes from: our own data or process, or a co
 &lt;rules&gt;
 - If we lack the skills, recommend buying or partnering instead of waiting to hire.
 - For a first project, favor buying or configuring unless the advantage is clearly ours.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a recommendation with the trade-offs.</p>
 </article>
@@ -315,6 +321,7 @@ Give a table, the fixes in order, who should own each fix, and whether to go ahe
 &lt;/task&gt;
 &lt;rules&gt;
 - Don't assume the data is fine. "Nobody knows" counts as Needs work.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a rating for each area, with fixes in order.</p>
 </article>
@@ -353,12 +360,15 @@ Vendor and product: [name]
 What we'll use it for: [use case]
 Data it will touch: [data classes]
 Industry rules that apply: [for example, health information, or "none known"]
+Where we are: [not signed yet, or already paying: which plan]
 &lt;/context&gt;
 &lt;task&gt;
 Write up to 20 questions covering: how long they keep our data; whether they train on it, by default and by contract; security certifications (for example SOC 2 Type II or ISO/IEC 42001); where data is stored and processed; subprocessors; single sign-on and admin controls; audit logs; whether the product respects each user's existing permissions; what drives the price and whether we can cap it; how we leave and get our data deleted; protection if the output infringes someone's rights; and, if health information is involved, whether they'll sign a business associate agreement. For each question, say what a good answer and a red flag look like. When I paste their answers, score them and list the gaps.
 &lt;/task&gt;
 &lt;rules&gt;
 - Marketing pages don't count as answers. Ask for contract terms or documentation.
+- If we already pay for it or bought it self-serve, check its published terms, data processing agreement, and admin settings instead. Say which one answers each question.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a questionnaire and a scoring sheet.</p>
 </article>
@@ -370,7 +380,7 @@ Write up to 20 questions covering: how long they keep our data; whether they tra
 &lt;context&gt;
 Use case brief: [paste it]
 Possible pilot users: [teams and roles]
-Real examples: [paste five to ten, with private details removed]
+Real examples: [paste five to ten, with names and private details removed; never regulated data such as health, card, or customer financial data]
 &lt;/context&gt;
 &lt;task&gt;
 1. Draft the pilot plan: scope; a group of 5 to 20 people who represent real users, not only enthusiasts; a four-week timeline; training by role; weekly measures with pass marks; an issue log format; and exit criteria.
@@ -401,8 +411,77 @@ Build a monthly model with hours saved, review hours, rework hours, and running 
 &lt;rules&gt;
 - Include running costs as well as setup.
 - List every assumption.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a monthly model with the math shown.</p>
+</article>
+</div>
+</section>
+
+<section class="fw-block start-block" id="build" aria-labelledby="build-title">
+<h2 id="build-title">Build · Phase 3, first step</h2>
+<div class="prompt-cards">
+<article class="card prompt-card" id="p17" data-prompt="p17" data-phase="build">
+<h3 class="prompt-title"><span class="prompt-num">P17</span> Write your assistant's instructions</h3>
+<p class="prompt-phase">Build</p>
+<p class="prompt-when"><strong>When to use it:</strong> when you set up a project in your AI assistant, a team prompt, or an automation's AI step.</p>
+<pre class="fw-prompt prompt-text">You are helping me write instructions for an AI assistant that will do one job for my team.
+&lt;context&gt;
+The job: [for example, draft follow-up emails from discovery-call notes]
+Who will use it: [roles]
+Where it will live: [a project in our AI assistant, a saved team prompt, or an automation's AI step]
+&lt;/context&gt;
+&lt;task&gt;
+First, interview me. Ask up to six questions, one at a time. Cover the job, the audience, allowed sources, tone, what to refuse, when to hand off to a person, and the output format.
+Then draft the instructions:
+1. A scope line: what it does, and what it doesn't.
+2. The sources it may use, and a rule to use nothing else.
+3. Refusal rules: what to refuse, and what to say instead.
+4. A rule to say when it's unsure, and to ask rather than guess.
+5. When to hand off to a person, and to whom.
+6. The output format: length, tone, and layout.
+7. Three example inputs, each with the output you'd expect.
+&lt;/task&gt;
+&lt;rules&gt;
+- Ask before assuming. Up to six questions.
+- Keep the instructions, examples included, under 400 words.
+- Plain words. No jargon.
+- Use made-up names and details in the examples, never real customer data.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> instructions under 400 words: a scope line, refusal rules, an unsure rule, and three examples.</p>
+</article>
+<article class="card prompt-card" id="p18" data-prompt="p18" data-phase="build">
+<h3 class="prompt-title"><span class="prompt-num">P18</span> Design your automation before you build it</h3>
+<p class="prompt-phase">Build</p>
+<p class="prompt-when"><strong>When to use it:</strong> before you open a no-code automation tool, with your workflow map from P04.</p>
+<pre class="fw-prompt prompt-text">You are an operations analyst helping me design a small automation with one AI step, before anyone builds it.
+&lt;context&gt;
+Workflow map: [paste the map from P04]
+The step AI will do: [for example, draft the follow-up email]
+Risk tier: [Low, Medium, High, or Critical, from P10]
+Tools we already have: [for example, email, a spreadsheet, a CRM, an AI assistant, an automation tool]
+Who approves the output: [name or role]
+&lt;/context&gt;
+&lt;task&gt;
+Write a one-page spec with these parts:
+1. Trigger: what starts it.
+2. Inputs: what it reads, and from where.
+3. The AI step: what it does, and the instructions it follows.
+4. The approval step: who approves, how fast, and what happens if nobody answers.
+5. Actions: what happens after approval.
+6. Logging: what is recorded, and where.
+7. Errors: what happens when a step fails, and who gets the alert.
+8. Spending cap: a monthly limit on the AI account and on the automation account.
+9. Off switch: how to pause it in one step, and who may do it.
+10. Ten test cases: everyday ones, odd ones, and two it should refuse or hand to a person.
+&lt;/task&gt;
+&lt;rules&gt;
+- Ask me up to five questions first if anything is unclear. List your assumptions.
+- Label "Get help before building this" on any step that writes to a system of record: a CRM, health records, billing, or accounting.
+- Label regulated data steps the same way: health, card, or customer financial data.
+- Keep the approval step before anything sends, writes, or spends. Leave it out only if the risk tier is Low and I confirm.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> a one-page spec with the approval step, the spending cap, the off switch, and ten test cases.</p>
 </article>
 </div>
 </section>
@@ -432,8 +511,32 @@ Draft:
 - Plain and specific. No hype.
 - If something isn't decided, say so and give the date it will be.
 - Don't promise results we can't stand behind.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> an announcement, an honest FAQ, and a brief for champions.</p>
+</article>
+<article class="card prompt-card" id="p19" data-prompt="p19" data-phase="prove-it-small">
+<h3 class="prompt-title"><span class="prompt-num">P19</span> Fix a bad answer</h3>
+<p class="prompt-phase">Phase 3</p>
+<p class="prompt-when"><strong>When to use it:</strong> when it gives a wrong or weak answer in testing or the pilot.</p>
+<pre class="fw-prompt prompt-text">You are helping me fix an AI assistant that gave a bad answer, one change at a time.
+&lt;context&gt;
+The instructions: [paste them]
+The input: [what it was given]
+The bad output: [what it gave]
+The output I expected: [what a good answer looks like]
+&lt;/context&gt;
+&lt;task&gt;
+1. Decide where the problem most likely is: the instructions, the source material, or the input. Explain why in two or three sentences.
+2. Propose ONE change, the cheapest that could fix it: instructions first, then source material, then the input.
+3. Write a test: the input to run again, and what the answer must contain to pass. Add two cases from my test set that must still pass after the change.
+&lt;/task&gt;
+&lt;rules&gt;
+- Ask me up to three questions first if something is missing.
+- One change at a time.
+- If the model itself seems unable to do the job, say so, and say what to try before changing tools.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> the likely cause, one change to make, and a test that shows whether it worked.</p>
 </article>
 </div>
 </section>
@@ -483,6 +586,7 @@ For each measure, give a definition, data source, owner, baseline, target, how o
 &lt;/task&gt;
 &lt;rules&gt;
 - Budget spent so far doesn't show progress.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a scorecard with definitions, owners, and thresholds.</p>
 </article>
@@ -491,7 +595,7 @@ For each measure, give a definition, data source, owner, baseline, target, how o
 
 <section class="start-download" id="download" aria-labelledby="download-title">
 <h2 id="download-title">Take the whole playbook with you</h2>
-<p>The PDF, all 16 prompts in one file, and every framework download. Free with one short form.</p>
+<p>The PDF, all 19 prompts in one file, and every framework download. Free with one short form.</p>
 <p class="actions"><a class="btn btn-primary" href="https://tally.so/r/Gedyjk?intent=download&amp;item=ai-launch-playbook&amp;problem_area=ai-readiness&amp;page=%2Fstart%2Fprompts%2F" target="_blank" rel="noopener" data-umami-event="download_request" data-umami-event-framework="ai-launch-playbook" data-umami-event-problem="ai-readiness" data-umami-event-page="/start/prompts/">Get the PDF and prompt pack<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </section>
 
@@ -515,7 +619,7 @@ For each measure, give a definition, data source, owner, baseline, target, how o
   var cards = document.querySelectorAll(".prompt-card[data-prompt]");
   if (!cards.length || !window.getSelection || !document.createRange) { return; }
   var shown = false;
-  var N = {"text": "Want all 16 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fprompts%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
+  var N = {"text": "Want all 19 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fprompts%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
   function nudge(card) {
     if (shown) { return; }
     shown = true;
@@ -537,7 +641,7 @@ For each measure, give a definition, data source, owner, baseline, target, how o
   }
   Array.prototype.forEach.call(cards, function (card) {
     var pre = card.querySelector("pre");
-    var attrs = {"p01":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p01"],["data-umami-event-phase","get-ready"]],"p02":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p02"],["data-umami-event-phase","get-ready"]],"p03":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p03"],["data-umami-event-phase","get-ready"]],"p04":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p04"],["data-umami-event-phase","pick-the-problem"]],"p05":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p05"],["data-umami-event-phase","pick-the-problem"]],"p06":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p06"],["data-umami-event-phase","pick-the-problem"]],"p07":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p07"],["data-umami-event-phase","pick-the-problem"]],"p08":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p08"],["data-umami-event-phase","pick-the-problem"]],"p09":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p09"],["data-umami-event-phase","make-it-safe"]],"p10":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p10"],["data-umami-event-phase","make-it-safe"]],"p11":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p11"],["data-umami-event-phase","make-it-safe"]],"p12":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p12"],["data-umami-event-phase","make-it-safe"]],"p13":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p13"],["data-umami-event-phase","make-it-safe"]],"p14":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p14"],["data-umami-event-phase","prove-it-small"]],"p15":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p15"]],"p16":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p16"]]}[card.id];
+    var attrs = {"p01":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p01"],["data-umami-event-phase","get-ready"]],"p02":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p02"],["data-umami-event-phase","get-ready"]],"p03":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p03"],["data-umami-event-phase","get-ready"]],"p04":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p04"],["data-umami-event-phase","pick-the-problem"]],"p05":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p05"],["data-umami-event-phase","pick-the-problem"]],"p06":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p06"],["data-umami-event-phase","pick-the-problem"]],"p07":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p07"],["data-umami-event-phase","pick-the-problem"]],"p08":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p08"],["data-umami-event-phase","pick-the-problem"]],"p09":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p09"],["data-umami-event-phase","make-it-safe"]],"p10":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p10"],["data-umami-event-phase","make-it-safe"]],"p11":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p11"],["data-umami-event-phase","make-it-safe"]],"p12":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p12"],["data-umami-event-phase","make-it-safe"]],"p13":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p13"],["data-umami-event-phase","make-it-safe"]],"p17":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p17"],["data-umami-event-phase","build"]],"p18":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p18"],["data-umami-event-phase","build"]],"p14":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p14"],["data-umami-event-phase","prove-it-small"]],"p19":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p19"],["data-umami-event-phase","prove-it-small"]],"p15":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p15"]],"p16":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p16"]]}[card.id];
     if (!pre || !attrs) { return; }
     var bar = document.createElement("p");
     bar.className = "fw-tools";

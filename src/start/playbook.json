@@ -8,9 +8,9 @@
  "nav_label": "Start here",
  "download": {
   "heading": "Take the whole playbook with you",
-  "line": "The PDF, all 16 prompts in one file, and every framework download. Free with one short form.",
+  "line": "The PDF, all {prompts} prompts in one file, and every framework download. Free with one short form.",
   "button": "Get the PDF and prompt pack",
-  "nudge": "Want all 16 prompts and the PDF in one place?",
+  "nudge": "Want all {prompts} prompts and the PDF in one place?",
   "nudge_link": "Get the free pack."
  },
  "overview": {

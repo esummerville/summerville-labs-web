@@ -7,7 +7,8 @@ templates (tools/build_frameworks.py: head, shell, header and footer). Outputs:
 
     start/index.html                  the overview
     start/<phase>/index.html          the five phases
-    start/prompts/index.html          all 16 prompts
+    start/build/index.html            Build your first version (Phase 3's first step)
+    start/prompts/index.html          every prompt (the count comes from prompts.json)
     start/toolkit/index.html          scorecards, templates, glossary, rules
     start/print/index.html            the whole playbook on one page (noindex; the PDF's source)
     downloads/ai-launch-prompts.md    the prompt pack
@@ -52,41 +53,76 @@ PACK_FILE = "downloads/ai-launch-prompts.md"
 PRINT_FILE = "start/print/index.html"
 ARROW_R, ARROW_L = bf.ARROW_R, bf.ARROW_L
 t, a = bf.t, bf.a
-LOCATIONS = {"overview": "start", "phase": "phase_page", "prompts": "start_prompts", "toolkit": "start_toolkit"}
+LOCATIONS = {"overview": "start", "phase": "phase_page", "build": "build_page", "prompts": "start_prompts",
+             "toolkit": "start_toolkit"}
+DIY_TITLE = "Where do-it-yourself stops"
+DIY_MAX = 4  # the Build page: one box for each of its four paths
 
 
 def load() -> tuple[dict, list[dict]]:
     book = json.loads((SRC / "playbook.json").read_text(encoding="utf-8"))
     prompts = json.loads((SRC / "prompts.json").read_text(encoding="utf-8"))["prompts"]
     ids = [p["id"] for p in prompts]
-    if ids != [f"p{i:02d}" for i in range(1, 17)]:
-        raise SystemExit(f"src/start/prompts.json: p01 to p16 in order, found {ids}")
+    if not prompts or ids != [f"p{i:02d}" for i in range(1, len(prompts) + 1)]:
+        raise SystemExit(f"src/start/prompts.json: p01 onward, in order, none missing; found {ids}")
+    if [p["number"] for p in prompts] != list(range(1, len(prompts) + 1)):
+        raise SystemExit("src/start/prompts.json: each prompt's number must match its id")
     slugs = [ph["slug"] for ph in book["phases"]]
     if slugs != ["get-ready", "pick-the-problem", "make-it-safe", "prove-it-small", "launch-and-decide"]:
         raise SystemExit(f"src/start/playbook.json: five phases in order, found {slugs}")
+    build = book["build"]
+    if build["slug"] != "build":
+        raise SystemExit("src/start/playbook.json: the Build page's slug is build")
+    steps = [*book["phases"], build]  # every page with its own prompts: the five phases and Build
     for p in prompts:
-        if not set(p["phases"]) <= set(slugs):
+        if not set(p["phases"]) <= {s["slug"] for s in steps}:
             raise SystemExit(f"{p['id']}: unknown phase")
-    for ph in book["phases"]:
+    for ph in steps:
         for pid in ph["prompts"]:
             if ph["slug"] not in prompts[int(pid[1:]) - 1]["phases"]:
                 raise SystemExit(f"{ph['slug']}: lists {pid}, whose phases do not include it")
-    shown = {pid for ph in book["phases"] for pid in ph["prompts"]} | {"p16"}
+        if not ph["small_team"].startswith("Small team: "):
+            raise SystemExit(f"{ph['slug']}: the small-team line must start with 'Small team: '")
+        if not ph.get("example"):
+            raise SystemExit(f"{ph['slug']}: no worked example")
+    toolkit = {p["id"] for p in prompts if p["phase_label"] == "Toolkit"}
+    shown = {pid for ph in steps for pid in ph["prompts"]} | toolkit
     if shown != set(ids):
-        raise SystemExit(f"prompts never shown on a phase page or the toolkit: {sorted(set(ids) - shown)}")
+        raise SystemExit(f"prompts never shown on a phase page, Build, or the toolkit: {sorted(set(ids) - shown)}")
+    letters = [p["letter"] for p in build["paths"]]
+    if letters != ["a", "b", "c", "d"]:
+        raise SystemExit(f"Build: paths a to d in order, found {letters}")
+    for path in build["paths"][:3]:
+        if not 5 <= len(path["steps"]) <= 7:
+            raise SystemExit(f"Build path {path['letter']}: five to seven steps")
+        if path["prompt"]["id"] not in ids:
+            raise SystemExit(f"Build path {path['letter']}: unknown prompt")
+    if set(build["paths"][3]) != {"letter", "title", "diy"}:
+        raise SystemExit("Build path d: a Where do-it-yourself stops box only")
+    # The prompt count is never written down: every page, the PDF, the pack and llms.txt take it from prompts.json.
+    count = str(len(prompts))
+    book["download"] = {k: v.replace("{prompts}", count) for k, v in book["download"].items()}
     return book, prompts
 
 
 # ---------- Pages and their order ----------
 
-def pages(book: dict) -> list[dict]:
-    """The stepper's items, in order: path, label, the stepper's short label, and the kind of page."""
-    out = [{"key": "overview", "path": "/start/", "label": "Overview", "kind": "overview"}]
+def all_prompts(n: int) -> str:
+    return f"All {n} prompts"
+
+
+def pages(book: dict, n: int) -> list[dict]:
+    """The stepper's items, in order: path, label, the stepper's short label, the kind of page, and the label
+    Previous and Next use. Build sits between Phase 2 and Phase 3: it is Phase 3's first step."""
+    out = [{"key": "overview", "path": "/start/", "label": "Overview", "kind": "overview", "long": "Overview"}]
     for ph in book["phases"]:
+        if ph["slug"] == "prove-it-small":
+            b = book["build"]
+            out.append({"key": "build", "path": "/start/build/", "label": b["name"], "kind": "build", "long": b["title"]})
         out.append({"key": ph["slug"], "path": f"/start/{ph['slug']}/", "label": ph["name"],
-                    "num": str(ph["n"]), "kind": "phase", "phase": ph})
-    out.append({"key": "prompts", "path": "/start/prompts/", "label": "Prompts", "kind": "prompts"})
-    out.append({"key": "toolkit", "path": "/start/toolkit/", "label": "Toolkit", "kind": "toolkit"})
+                    "num": str(ph["n"]), "kind": "phase", "phase": ph, "long": f"Phase {ph['n']}: {ph['name']}"})
+    out.append({"key": "prompts", "path": "/start/prompts/", "label": "Prompts", "kind": "prompts", "long": all_prompts(n)})
+    out.append({"key": "toolkit", "path": "/start/toolkit/", "label": "Toolkit", "kind": "toolkit", "long": "Toolkit"})
     return out
 
 
@@ -119,9 +155,7 @@ def prev_next(items: list[dict], current: str) -> str:
 
 
 def _long(it: dict) -> str:
-    if it["kind"] == "phase":
-        return f"Phase {it['num']}: {it['label']}"
-    return {"overview": "Overview", "prompts": "All 16 prompts", "toolkit": "Toolkit"}[it["kind"]]
+    return it["long"]
 
 
 # ---------- Shared blocks ----------
@@ -201,6 +235,90 @@ def help_block(help_: dict, plans: dict, tax: Taxonomy, paths: dict[str, str], l
 
 def section(sid: str, title: str, inner: str, cls: str = "") -> str:
     return bf.block(sid, title, inner, ("start-block " + cls).strip())
+
+
+def linked(item: str | dict, print_view: bool = False) -> str:
+    """A line of copy, or {"text", "link", "href"}: the link's words, found in the text, become a link to an
+    internal page (none in the print view, which shows the words only)."""
+    if isinstance(item, str):
+        return t(item)
+    if "link" not in item:
+        return t(item["text"])
+    text, link = t(item["text"]), t(item["link"])
+    if link not in text:
+        raise SystemExit(f"link text {item['link']!r} is not in {item['text']!r}")
+    if print_view:
+        return text
+    if not item["href"].startswith("/start/"):
+        raise SystemExit(f"{item['href']}: copy links stay inside the playbook")
+    return text.replace(link, f'<a href="{a(item["href"])}">{link}</a>', 1)
+
+
+def plain(item: str | dict) -> str:
+    return item if isinstance(item, str) else item["text"]
+
+
+def small_team_line(ph: dict) -> str:
+    rest = ph["small_team"][len("Small team: "):]
+    return f'<p class="start-small"><strong>Small team:</strong> {t(rest)}</p>'
+
+
+def example_body(blocks: list[dict], print_view: bool = False) -> str:
+    """A worked example's blocks: p, h (a run-in heading), ol, ul, and table."""
+    out = []
+    for b in blocks:
+        if "p" in b:
+            out.append(f"<p>{t(b['p'])}</p>")
+        elif "h" in b:
+            out.append(f"<h4>{t(b['h'])}</h4>" if print_view else f'<p class="ex-h"><strong>{t(b["h"])}</strong></p>')
+        elif "ol" in b or "ul" in b:
+            tag = "ol" if "ol" in b else "ul"
+            out.append(f"<{tag}>\n" + "\n".join(f"<li>{t(x)}</li>" for x in b[tag]) + f"\n</{tag}>")
+        else:
+            tb = b["table"]
+            head = "".join(f'<th scope="col">{t(h)}</th>' for h in tb["head"])
+            rows = "\n".join("<tr>" + f'<th scope="row">{t(r[0])}</th>' + "".join(f"<td>{t(c)}</td>" for c in r[1:]) + "</tr>"
+                             for r in tb["rows"])
+            out.append(f'<div class="table-scroll" tabindex="0" role="region" aria-label="{a(tb["head"][0])} table">\n'
+                       f'<table class="start-table">\n<thead><tr>{head}</tr></thead>\n<tbody>\n{rows}\n</tbody>\n</table>\n</div>')
+    return "\n".join(out)
+
+
+def example_html(book: dict, ph: dict) -> str:
+    """One collapsed worked example: the invented company's artifact for this step."""
+    return ('<section class="start-block start-example" id="example" aria-label="Worked example">\n'
+            f'<details class="start-deeper">\n<summary>{t(book["example_name"])}</summary>\n'
+            f'<div class="start-deeper-body">\n{example_body(ph["example"])}\n</div>\n</details>\n</section>')
+
+
+def diy_box(diy: dict, plans: dict, tax: Taxonomy, path: str, level: int, sid: str) -> str:
+    """Where do-it-yourself stops: the heading, one line naming the limit, and one compact plan card whose
+    button is tracked as diy_stop_click (page and plan)."""
+    order = [p["slug"] for p in plans["plans"]]
+    if diy["plan"] not in order:
+        raise SystemExit(f"{path}: Where do-it-yourself stops names {diy['plan']!r}, not one of the plans")
+    i = order.index(diy["plan"])
+    p = plans["plans"][i]
+    attrs = tax.attrs("diy_stop_click", page=path, plan=p["slug"])
+    h = f"h{level}"
+    return (
+        f'<aside class="start-diy" aria-labelledby="{sid}-title">\n'
+        f'<{h} id="{sid}-title" class="start-diy-title">{DIY_TITLE}</{h}>\n'
+        f'<p class="start-diy-line">{t(diy["line"])}</p>\n'
+        '<div class="plan-grid plan-grid-compact">\n'
+        '<article class="card plan plan-compact">\n'
+        f"{services._band(p, services.BANDS[i], f'h{level + 1}')}\n"
+        f'<p class="plan-outcome">{t(p["outcome"])}</p>\n'
+        f'<p class="plan-cta"><a class="btn btn-primary" href="{a(tax.calcom)}"{NEW_TAB}{attrs}>Talk about this'
+        f"{NEW_TAB_NOTE}&nbsp;{ARROW_R}</a></p>\n"
+        "</article>\n</div>\n</aside>"
+    )
+
+
+def diy_print(diy: dict, plans: dict) -> str:
+    p = next(x for x in plans["plans"] if x["slug"] == diy["plan"])
+    return (f'<div class="pp-diy">\n<p class="pp-diy-title"><strong>{DIY_TITLE}</strong></p>\n<p>{t(diy["line"])}</p>\n'
+            f'<p>The plan for this: {t(p["name"])}, {t(p["fee"])}.</p>\n</div>')
 
 
 # ---------- The page script: Copy buttons and the copy nudge ----------
@@ -319,8 +437,10 @@ def overview_html(book, prompts, items, plans, tax, paths, header, footer_line) 
         head_block(o["eyebrow"], book["title"], book["subtitle"], book),
         f'<p class="start-intro">{t(o["intro"])}</p>',
         section("who", o["who_title"], f'<ul class="grid cols-3 start-who">\n{who}\n</ul>'),
+        quick_start(o),
         section("how", o["how_title"], f'<ol class="fw-steps">\n{how}\n</ol>'),
         start_diagrams.g1(book, current=None, links=True),
+        small_team(o),
         download_block(book, tax, path),
         section("rules", o["rules_title"], f'<ul class="fw-rules">\n{rules}\n</ul>'),
         help_block(o["help"], plans, tax, paths, LOCATIONS["overview"]),
@@ -332,15 +452,93 @@ def overview_html(book, prompts, items, plans, tax, paths, header, footer_line) 
                  path, header, footer_line, tax, "\n\n".join(parts))
 
 
+def quick_start(o: dict, print_view: bool = False) -> str:
+    q = o["quick_start"]
+    steps = "\n".join(f"<li>{linked(x, print_view)}</li>" for x in q["steps"])
+    if print_view:
+        return f'<h3>{t(q["title"])}</h3>\n<ol>\n{steps}\n</ol>\n<p>{t(q["line"])}</p>'
+    return section("quick-start", q["title"], f'<ol class="fw-steps">\n{steps}\n</ol>\n<p class="start-qs-line">{t(q["line"])}</p>',
+                   "start-quick")
+
+
+def small_team(o: dict, print_view: bool = False) -> str:
+    st = o["small_team"]
+    head = "".join(f'<th scope="col">{t(h)}</th>' for h in st["head"])
+    rows = "\n".join(f'<tr><th scope="row">{t(r)}</th><td>{t(v)}</td></tr>' for r, v in st["rows"])
+    table = (f'<div class="table-scroll" tabindex="0" role="region" aria-label="{a(st["title"])}">\n'
+             f'<table class="start-table start-roles">\n<thead><tr>{head}</tr></thead>\n<tbody>\n{rows}\n</tbody>\n</table>\n</div>\n'
+             f'<p class="start-small-line">{t(st["line"])}</p>')
+    if print_view:
+        return f'<h3>{t(st["title"])}</h3>\n{table}'
+    return section("small-team", st["title"], table)
+
+
+def build_path(pa: dict, book: dict, by_id: dict, plans: dict, tax: Taxonomy, path: str) -> str:
+    """One path of the Build page: Best for, What you need, Steps, The prompt, Done when, Watch out for, and
+    Where do-it-yourself stops. Path d is the box only."""
+    sid = f"path-{pa['letter']}"
+    head = f'<h2 id="{sid}-title"><span class="path-letter">{t(pa["letter"])}.</span> {t(pa["title"])}</h2>'
+    box = diy_box(pa["diy"], plans, tax, path, 3, f"{sid}-diy")
+    if "steps" not in pa:
+        return f'<section class="start-block start-path" id="{sid}" aria-labelledby="{sid}-title">\n{head}\n{box}\n</section>'
+    pr = by_id[pa["prompt"]["id"]]
+    need = "\n".join(f"<li>{t(x)}</li>" for x in pa["need"])
+    steps = "\n".join(f"<li>{linked(x)}</li>" for x in pa["steps"])
+    done = "\n".join(f"<li>{t(x)}</li>" for x in pa["done"])
+    watch = "\n".join(f"<li>{t(x)}</li>" for x in pa["watch"])
+    fig = ("\n" + start_diagrams.get(pa["diagram"])) if pa.get("diagram") else ""
+    return (
+        f'<section class="start-block start-path" id="{sid}" aria-labelledby="{sid}-title">\n{head}\n'
+        f'<p class="path-best"><strong>Best for:</strong> {t(pa["best"])}</p>\n'
+        f'<h3>What you need</h3>\n<ul class="path-need">\n{need}\n</ul>\n'
+        f'<h3>Steps</h3>\n<ol class="fw-steps">\n{steps}\n</ol>{fig}\n'
+        f'<h3>The prompt</h3>\n<p class="path-prompt"><a href="#{pr["id"]}">P{pr["number"]:02d} · {t(pr["title"])}</a>. '
+        f'{t(pa["prompt"]["line"])}</p>\n'
+        f'<h3>Done when</h3>\n<ul class="start-done">\n{done}\n</ul>\n'
+        f'<h3>Watch out for</h3>\n<ul class="fw-rules">\n{watch}\n</ul>\n'
+        f"{box}\n</section>"
+    )
+
+
+def build_html(book, prompts, items, plans, tax, paths, header, footer_line) -> str:
+    b = book["build"]
+    path = "/start/build/"
+    by_id = {p["id"]: p for p in prompts}
+    if sum(1 for pa in b["paths"] if pa.get("diy")) > DIY_MAX:
+        raise SystemExit(f"Build: at most {DIY_MAX} Where do-it-yourself stops boxes")
+    before = "\n".join(f"<li>{t(x)}</li>" for x in b["before"])
+    ready = (
+        '<ul class="grid cols-2 start-one">\n'
+        f'<li class="card">\n<h3>Who\'s involved</h3>\n<p>{t(b["who"])}</p>\n{small_team_line(b)}\n</li>\n'
+        f'<li class="card">\n<h3>{t(b["before_title"])}</h3>\n<ul>\n{before}\n</ul>\n</li>\n</ul>'
+    )
+    choose = "\n".join(f'<li><a href="#path-{pa["letter"]}"><span class="path-letter">{t(pa["letter"])}.</span> {t(pa["title"])}</a></li>'
+                       for pa in b["paths"])
+    cards = [prompt_card(by_id[pid], b["slug"]) for pid in b["prompts"]]
+    parts = [
+        head_block(b["eyebrow"], b["title"], b["purpose"], book, "\n" + start_diagrams.g1(book, current="prove-it-small")),
+        section("before", "Before you start", ready),
+        example_html(book, b),
+        section("paths", "Pick your path", f'<p>{linked(b["intro"])}</p>\n<ul class="start-paths">\n{choose}\n</ul>'),
+        *[build_path(pa, book, by_id, plans, tax, path) for pa in b["paths"]],
+        section("prompts", "Prompts for this step", '<div class="prompt-cards">\n' + "\n".join(cards) + "\n</div>"),
+        download_block(book, tax, path),
+        prev_next(items, "build"),
+    ]
+    script = start_script([(pid, b["slug"]) for pid in b["prompts"]], book, tax, path)
+    title = f"{b['title']} | {book['name']}"
+    return shell("build", items, title, b["purpose"], path, header, footer_line, tax, "\n\n".join(parts), script)
+
+
 def phase_html(ph, book, prompts, items, plans, tax, paths, header, footer_line) -> str:
     path = f"/start/{ph['slug']}/"
     loc = LOCATIONS["phase"]
     eyebrow = f"PHASE {ph['n']} · DAYS {ph['days'][0]} TO {ph['days'][1]}"
-    do = "\n".join(f"<li>{t(x)}</li>" for x in ph["do"])
+    do = "\n".join(f"<li>{linked(x)}</li>" for x in ph["do"])
     ev = "\n".join(f"<li>{t(x)}</li>" for x in ph["gate"]["evidence"])
     one = (
         '<ul class="grid cols-2 start-one">\n'
-        f'<li class="card">\n<h3>Who\'s involved</h3>\n<p>{t(ph["who"])}</p>\n</li>\n'
+        f'<li class="card">\n<h3>Who\'s involved</h3>\n<p>{t(ph["who"])}</p>\n{small_team_line(ph)}\n</li>\n'
         f'<li class="card">\n<h3>What you do</h3>\n<ol>\n{do}\n</ol>\n</li>\n'
         f'<li class="card">\n<h3>What you produce</h3>\n<p>{t(ph["produce"])}</p>\n</li>\n'
         f'<li class="card start-gate">\n<h3>The gate</h3>\n<p class="gate-name">{t(ph["gate_name"])}</p>\n'
@@ -357,9 +555,15 @@ def phase_html(ph, book, prompts, items, plans, tax, paths, header, footer_line)
         f"<li>{framework_link(tax, paths, r['framework'], r['label'], loc, r.get('fragment', ''))}</li>"
         for r in ph["related"]
     )
+    diy = []
+    if ph.get("diy"):
+        diy = ['<section class="start-block" id="diy" aria-label="' + DIY_TITLE + '">\n'
+               + diy_box(ph["diy"], plans, tax, path, 2, "diy") + "\n</section>"]
     parts = [
         head_block(eyebrow, ph["name"], ph["purpose"], book, "\n" + start_diagrams.g1(book, current=ph["slug"])),
         section("one-page", "On one page", one),
+        example_html(book, ph),
+        *diy,
         '<section class="start-block start-diagrams" id="diagrams" aria-label="Diagrams">\n'
         + "\n".join(start_diagrams.get(k) for k in ph["diagrams"]) + "\n</section>",
         section("prompts", "Prompts for this phase", '<div class="prompt-cards">\n' + "\n".join(cards) + "\n</div>"),
@@ -380,14 +584,18 @@ def prompts_html(book, prompts, items, tax, header, footer_line) -> str:
     pp = book["prompts_page"]
     tips = "\n".join(f"<li>{t(x)}</li>" for x in pp["tips"])
     groups, used = [], []
+    steps = []
     for ph in book["phases"]:
-        mine = [p for p in prompts if p["phases"] and p["phases"][0] == ph["slug"] and p["phase_label"] != "All phases"]
+        if ph["slug"] == "prove-it-small":
+            steps.append(("build", "build", f"{book['build']['name']} · Phase 3, first step"))
+        steps.append((ph["slug"], f"phase-{ph['n']}", f"Phase {ph['n']} · {ph['name']}"))
+    for slug, sid, title in steps:
+        mine = [p for p in prompts if p["phases"] and p["phases"][0] == slug and p["phase_label"] != "All phases"]
         if not mine:
             continue
-        cards = "\n".join(prompt_card(p, ph["slug"]) for p in mine)
-        used += [(p["id"], ph["slug"]) for p in mine]
-        groups.append(section(f"phase-{ph['n']}", f"Phase {ph['n']} · {ph['name']}",
-                              f'<div class="prompt-cards">\n{cards}\n</div>'))
+        cards = "\n".join(prompt_card(p, slug) for p in mine)
+        used += [(p["id"], slug) for p in mine]
+        groups.append(section(sid, title, f'<div class="prompt-cards">\n{cards}\n</div>'))
     rest = [p for p in prompts if p["id"] not in {u[0] for u in used}]
     for label in ("All phases", "Toolkit"):
         mine = [p for p in rest if p["phase_label"] == label]
@@ -404,7 +612,7 @@ def prompts_html(book, prompts, items, tax, header, footer_line) -> str:
     ]
     script = start_script(used, book, tax, path)
     return shell("prompts", items, f"Prompt library | {book['name']}",
-                 "All 16 prompts of the free AI Launch Playbook, grouped by phase, ready to paste into Claude or another AI assistant.",
+                 f"{all_prompts(len(prompts))} of the free AI Launch Playbook, grouped by phase, ready to paste into Claude or another AI assistant.",
                  path, header, footer_line, tax, "\n\n".join(parts), script)
 
 
@@ -431,7 +639,9 @@ def toolkit_inner(book: dict, prompts: list[dict], tax: Taxonomy | None, paths: 
                      f'<{hl} id="{sid}-title">{t(sc["title"])} <span class="tag-phase">{t(sc["phase"])}</span></{hl}>\n'
                      f'<p>{t(sc["text"])}</p>\n</section>')
     if not print_view:
-        parts.append(section("p16-card", "Prompt 16", prompt_card(prompts[15], None)))
+        for p in prompts:
+            if p["phase_label"] == "Toolkit":
+                parts.append(section(f"{p['id']}-card", f"Prompt {p['number']}", prompt_card(p, None)))
     dl = lambda pairs: '<dl class="start-dl">\n' + "\n".join(  # noqa: E731
         f"<div><dt>{t(x)}</dt><dd>{t(y)}</dd></div>" for x, y in pairs) + "\n</dl>"
     rules = []
@@ -469,7 +679,7 @@ def toolkit_html(book, prompts, items, tax, paths, header, footer_line) -> str:
         download_block(book, tax, path),
         prev_next(items, "toolkit"),
     ]
-    script = start_script([("p16", None)], book, tax, path)
+    script = start_script([(p["id"], None) for p in prompts if p["phase_label"] == "Toolkit"], book, tax, path)
     return shell("toolkit", items, f"Toolkit | {book['name']}",
                  "Scorecards, templates, a glossary, and the rules that may apply, to use with the free AI Launch Playbook.",
                  path, header, footer_line, tax, "\n\n".join(parts), script)
@@ -493,9 +703,14 @@ def plans_table(plans: dict) -> str:
 def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> str:
     path = "/start/print/"
     o = book["overview"]
+    b = book["build"]
     toc = [("pp-overview", book["title"])]
-    toc += [(f"pp-{ph['slug']}", f"Phase {ph['n']}: {ph['name']}") for ph in book["phases"]]
-    toc += [("pp-toolkit", "Toolkit"), ("pp-prompts", "All 16 prompts"), ("pp-help", o["help"]["heading"])]
+    for ph in book["phases"]:
+        if ph["slug"] == "prove-it-small":
+            toc.append(("pp-build", b["title"]))
+        toc.append((f"pp-{ph['slug']}", f"Phase {ph['n']}: {ph['name']}"))
+    toc += [("pp-toolkit", "Toolkit"), ("pp-prompts", all_prompts(len(prompts))), ("pp-example", EXAMPLE_TITLE),
+            ("pp-help", o["help"]["heading"])]
     toc_html = "\n".join(f'<li><a href="#{sid}"><span class="toc-label">{t(label)}</span>'
                          f'<span class="toc-page" data-for="{sid}"></span></a></li>' for sid, label in toc)
     parts = [
@@ -512,12 +727,15 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
         '<section class="pp-sec" id="pp-overview" aria-labelledby="pp-overview-title">\n'
         f'<p class="eyebrow">{t(o["eyebrow"])}</p>\n<h2 id="pp-overview-title">{t(book["title"])}</h2>\n'
         f'<p class="lede">{t(book["subtitle"])}</p>\n<p>{t(o["intro"])}</p>\n'
-        f'<h3>{t(o["who_title"])}</h3>\n<ul>\n{who}\n</ul>\n<h3>{t(o["how_title"])}</h3>\n<ol>\n{how}\n</ol>\n'
-        f'{start_diagrams.g1(book, current=None, links=False)}\n'
+        f'<h3>{t(o["who_title"])}</h3>\n<ul>\n{who}\n</ul>\n{quick_start(o, print_view=True)}\n'
+        f'<h3>{t(o["how_title"])}</h3>\n<ol>\n{how}\n</ol>\n'
+        f'{start_diagrams.g1(book, current=None, links=False)}\n{small_team(o, print_view=True)}\n'
         f'<h3>{t(o["rules_title"])}</h3>\n<ul>\n{rules}\n</ul>\n</section>'
     )
     for ph in book["phases"]:
-        do = "\n".join(f"<li>{t(x)}</li>" for x in ph["do"])
+        if ph["slug"] == "prove-it-small":
+            parts.append(build_print(b, prompts, plans))
+        do = "\n".join(f"<li>{linked(x, print_view=True)}</li>" for x in ph["do"])
         ev = "\n".join(f"<li>{t(x)}</li>" for x in ph["gate"]["evidence"])
         mistakes = "\n".join(f"<li>{t(x)}</li>" for x in ph["mistakes"])
         deeper = "\n".join(f'<div class="pp-deeper">\n<h4>{t(d["title"])}</h4>\n{deeper_body(d)}\n</div>' for d in ph["deeper"])
@@ -531,12 +749,13 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
             f'<p class="eyebrow">PHASE {ph["n"]} · DAYS {ph["days"][0]} TO {ph["days"][1]}</p>\n'
             f'<h2 id="{sid}-title">{t(ph["name"])}</h2>\n<p class="lede">{t(ph["purpose"])}</p>\n'
             '<div class="pp-one">\n'
-            f'<div class="pp-card">\n<h3>Who\'s involved</h3>\n<p>{t(ph["who"])}</p>\n</div>\n'
+            f'<div class="pp-card">\n<h3>Who\'s involved</h3>\n<p>{t(ph["who"])}</p>\n{small_team_line(ph)}\n</div>\n'
             f'<div class="pp-card">\n<h3>What you do</h3>\n<ol>\n{do}\n</ol>\n</div>\n'
             f'<div class="pp-card">\n<h3>What you produce</h3>\n<p>{t(ph["produce"])}</p>\n</div>\n'
             f'<div class="pp-card">\n<h3>The gate</h3>\n<p class="gate-name">{t(ph["gate_name"])}</p>\n'
             f'<p class="gate-q">{t(ph["gate"]["question"])}</p>\n<p class="gate-ev">Evidence:</p>\n<ul>\n{ev}\n</ul>\n</div>\n'
             "</div>\n"
+            + (diy_print(ph["diy"], plans) + "\n" if ph.get("diy") else "")
             + "\n".join(start_diagrams.get(k) for k in ph["diagrams"]) + "\n"
             f'<h3>Prompts for this phase</h3>\n<ul>\n{plist}\n</ul>\n'
             f'<h3>Common mistakes</h3>\n<ul>\n{mistakes}\n</ul>\n'
@@ -550,11 +769,12 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
     )
     parts.append(
         '<section class="pp-sec" id="pp-prompts" aria-labelledby="pp-prompts-title">\n'
-        f'<h2 id="pp-prompts-title">All 16 prompts</h2>\n<p class="lede">{t(book["prompts_page"]["intro"])}</p>\n'
+        f'<h2 id="pp-prompts-title">{all_prompts(len(prompts))}</h2>\n<p class="lede">{t(book["prompts_page"]["intro"])}</p>\n'
         f'<h3>{t(book["prompts_page"]["tips_title"])}</h3>\n<ol>\n'
         + "\n".join(f"<li>{t(x)}</li>" for x in book["prompts_page"]["tips"]) + "\n</ol>\n"
         + "\n".join(prompt_card(p, None, level=3, print_view=True) for p in prompts) + "\n</section>"
     )
+    parts.append(example_print(book))
     parts.append(
         '<section class="pp-sec pp-close" id="pp-help" aria-labelledby="pp-help-title">\n'
         f'<h2 id="pp-help-title">{t(o["help"]["heading"])}</h2>\n<p class="lede">{t(o["help"]["line"])}</p>\n'
@@ -569,10 +789,60 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
                  "\n\n".join(parts), noindex=True, body_class="start start-print")
 
 
+EXAMPLE_TITLE = "A worked example"
+
+
+def build_print(b: dict, prompts: list[dict], plans: dict) -> str:
+    """The Build page in the print view: the same parts, plain, with the plan named in each box."""
+    by_id = {p["id"]: p for p in prompts}
+    before = "\n".join(f"<li>{t(x)}</li>" for x in b["before"])
+    out = [
+        '<section class="pp-sec" id="pp-build" aria-labelledby="pp-build-title">\n'
+        f'<p class="eyebrow">{t(b["eyebrow"])}</p>\n<h2 id="pp-build-title">{t(b["title"])}</h2>\n'
+        f'<p class="lede">{t(b["purpose"])}</p>\n'
+        '<div class="pp-one">\n'
+        f'<div class="pp-card">\n<h3>Who\'s involved</h3>\n<p>{t(b["who"])}</p>\n{small_team_line(b)}\n</div>\n'
+        f'<div class="pp-card">\n<h3>{t(b["before_title"])}</h3>\n<ul>\n{before}\n</ul>\n</div>\n</div>\n'
+        f'<p>{linked(b["intro"], print_view=True)}</p>'
+    ]
+    for pa in b["paths"]:
+        out.append(f'<h3>{t(pa["letter"])}. {t(pa["title"])}</h3>')
+        if "steps" in pa:
+            pr = by_id[pa["prompt"]["id"]]
+            li = lambda xs: "\n".join(f"<li>{t(plain(x))}</li>" for x in xs)  # noqa: E731
+            out.append(
+                f'<p><strong>Best for:</strong> {t(pa["best"])}</p>\n'
+                f'<h4>What you need</h4>\n<ul>\n{li(pa["need"])}\n</ul>\n'
+                f'<h4>Steps</h4>\n<ol>\n{li(pa["steps"])}\n</ol>'
+                + ("\n" + start_diagrams.get(pa["diagram"]) if pa.get("diagram") else "") + "\n"
+                f'<h4>The prompt</h4>\n<p>P{pr["number"]:02d} · {t(pr["title"])}. {t(pa["prompt"]["line"])}</p>\n'
+                f'<h4>Done when</h4>\n<ul>\n{li(pa["done"])}\n</ul>\n'
+                f'<h4>Watch out for</h4>\n<ul>\n{li(pa["watch"])}\n</ul>'
+            )
+        out.append(diy_print(pa["diy"], plans))
+    plist = "\n".join(f"<li>P{by_id[pid]['number']:02d} · {t(by_id[pid]['title'])}</li>" for pid in b["prompts"])
+    out.append(f"<h3>Prompts for this step</h3>\n<ul>\n{plist}\n</ul>\n</section>")
+    return "\n".join(out)
+
+
+def example_print(book: dict) -> str:
+    """The appendix: the invented company's artifact for every step, in the playbook's order."""
+    steps = []
+    for ph in book["phases"]:
+        if ph["slug"] == "prove-it-small":
+            steps.append((f"Build: {book['build']['title']}", book["build"]["example"]))
+        steps.append((f"Phase {ph['n']}: {ph['name']}", ph["example"]))
+    body = "\n".join(f"<h3>{t(title)}</h3>\n{example_body(ex, print_view=True)}" for title, ex in steps)
+    return ('<section class="pp-sec" id="pp-example" aria-labelledby="pp-example-title">\n'
+            f'<p class="eyebrow">APPENDIX</p>\n<h2 id="pp-example-title">{EXAMPLE_TITLE}</h2>\n'
+            f'<p class="lede">{t(book["example_name"])}. Invented names; every number is labeled Example.</p>\n'
+            f"{body}\n</section>")
+
+
 # ---------- The prompt pack ----------
 
 def prompt_pack(book: dict, prompts: list[dict], tax: Taxonomy) -> str:
-    lines = [f"# {book['name']}: the 16 prompts", "", f"{book['subtitle']}", "",
+    lines = [f"# {book['name']}: the {len(prompts)} prompts", "", f"{book['subtitle']}", "",
              book["prompts_page"]["intro"], ""]
     for p in prompts:
         lines += [f"## P{p['number']:02d} · {p['title']}", "", p["phase_label"], "",
@@ -587,10 +857,11 @@ def prompt_pack(book: dict, prompts: list[dict], tax: Taxonomy) -> str:
 def build(header: str, footer_line: str, tax: Taxonomy, paths: dict[str, str], plans: dict) -> dict[str, str]:
     """Every HTML and Markdown output of the playbook (the PDF is rendered separately)."""
     book, prompts = load()
-    items = pages(book)
+    items = pages(book, len(prompts))
     out = {"start/index.html": overview_html(book, prompts, items, plans, tax, paths, header, footer_line)}
     for ph in book["phases"]:
         out[rel_of(f"/start/{ph['slug']}/")] = phase_html(ph, book, prompts, items, plans, tax, paths, header, footer_line)
+    out["start/build/index.html"] = build_html(book, prompts, items, plans, tax, paths, header, footer_line)
     out["start/prompts/index.html"] = prompts_html(book, prompts, items, tax, header, footer_line)
     out["start/toolkit/index.html"] = toolkit_html(book, prompts, items, tax, paths, header, footer_line)
     out[PRINT_FILE] = print_html(book, prompts, items, plans, tax, paths, header, footer_line)

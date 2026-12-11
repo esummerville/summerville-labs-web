@@ -70,6 +70,7 @@
 <li><a href="/start/get-ready/"><span class="step-n">0</span> Get ready</a></li>
 <li><a href="/start/pick-the-problem/" aria-current="page"><span class="step-n">1</span> Pick the problem</a></li>
 <li><a href="/start/make-it-safe/"><span class="step-n">2</span> Make it safe</a></li>
+<li><a href="/start/build/">Build</a></li>
 <li><a href="/start/prove-it-small/"><span class="step-n">3</span> Prove it small</a></li>
 <li><a href="/start/launch-and-decide/"><span class="step-n">4</span> Launch and decide</a></li>
 <li><a href="/start/prompts/">Prompts</a></li>
@@ -199,6 +200,7 @@
 <li class="card">
 <h3>Who's involved</h3>
 <p>The owner, the sponsor, three to six people who do the work every day, and your IT contact.</p>
+<p class="start-small"><strong>Small team:</strong> you and two or three people who do the work run the session. Your IT provider says what your tools can do.</p>
 </li>
 <li class="card">
 <h3>What you do</h3>
@@ -228,6 +230,30 @@
 </ul>
 </li>
 </ul>
+</section>
+
+<section class="start-block start-example" id="example" aria-label="Worked example">
+<details class="start-deeper">
+<summary>Example: Quillfield Health Services</summary>
+<div class="start-deeper-body">
+<p class="ex-h"><strong>The workflow map, tagged</strong></p>
+<ol>
+<li>The rep runs the discovery call and takes notes. Human.</li>
+<li>The rep tidies the notes and saves them in the CRM. Shared.</li>
+<li>The rep drafts the follow-up email from the notes. AI candidate.</li>
+<li>The rep checks the names, the offer, and the next step in the draft. Human.</li>
+<li>The rep sends the email and logs it in the CRM. Human.</li>
+<li>The sales manager spot-checks follow-ups each week. Shared.</li>
+</ol>
+<p>Outcome: "Send follow-ups within one business day instead of three."</p>
+<ul>
+<li>Baseline: Example: 3 business days, counted from call and email dates in the CRM for the last month.</li>
+<li>Target: Example: 1 business day, with no drop in quality.</li>
+<li>Stop criteria: Example: stop if fewer than 7 in 10 drafts are usable after four weeks.</li>
+<li>Decision: buy. Use the AI assistant the company already licenses, plus a no-code automation tool.</li>
+</ul>
+</div>
+</details>
 </section>
 
 <section class="start-block start-diagrams" id="diagrams" aria-label="Diagrams">
@@ -390,7 +416,7 @@ Break the workflow into five to ten steps. For each step, list who does it, roug
 - Human: needs empathy, judgment on a single case, or a relationship.
 - Shared: AI drafts or flags, a person decides.
 - AI candidate: high volume, repeatable, or pattern-based.
-Show it as a table. Then name the top three AI candidate steps and why.
+Show it as a table. Then name up to three AI candidate steps and why. If fewer qualify, say so.
 &lt;/task&gt;
 &lt;rules&gt;
 - Ask me up to five questions first if the workflow is unclear.
@@ -418,6 +444,7 @@ Give a table: Step, Solution type, Why, Data needed, What would change your answ
 &lt;rules&gt;
 - When it's close, choose the simpler option.
 - Say so plainly if a step doesn't need AI.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> the simplest tool for each step, with the reason.</p>
 </article>
@@ -470,6 +497,7 @@ Explain each score in one line, list the assumptions I should check, rank the ca
 &lt;/task&gt;
 &lt;rules&gt;
 - If two candidates are close, say so instead of forcing a winner.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a ranked list with honest reasons.</p>
 </article>
@@ -492,6 +520,7 @@ Start by saying where the advantage comes from: our own data or process, or a co
 &lt;rules&gt;
 - If we lack the skills, recommend buying or partnering instead of waiting to hire.
 - For a first project, favor buying or configuring unless the advantage is clearly ours.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a recommendation with the trade-offs.</p>
 </article>
@@ -500,7 +529,7 @@ Start by saying where the advantage comes from: our own data or process, or a co
 
 <section class="start-download" id="download" aria-labelledby="download-title">
 <h2 id="download-title">Take the whole playbook with you</h2>
-<p>The PDF, all 16 prompts in one file, and every framework download. Free with one short form.</p>
+<p>The PDF, all 19 prompts in one file, and every framework download. Free with one short form.</p>
 <p class="actions"><a class="btn btn-primary" href="https://tally.so/r/Gedyjk?intent=download&amp;item=ai-launch-playbook&amp;problem_area=ai-readiness&amp;page=%2Fstart%2Fpick-the-problem%2F" target="_blank" rel="noopener" data-umami-event="download_request" data-umami-event-framework="ai-launch-playbook" data-umami-event-problem="ai-readiness" data-umami-event-page="/start/pick-the-problem/">Get the PDF and prompt pack<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </section>
 
@@ -511,6 +540,7 @@ Start by saying where the advantage comes from: our own data or process, or a co
 <li>Picking a safe internal pilot nobody cares about.</li>
 <li>Paying for AI where a simple rule would do.</li>
 <li>Running more than one use case in the first 90 days.</li>
+<li>A first project that makes decisions about people, such as hiring, credit, insurance, or health care. Several US states regulate these uses.</li>
 </ul>
 </section>
 
@@ -593,7 +623,7 @@ Start by saying where the advantage comes from: our own data or process, or a co
   var cards = document.querySelectorAll(".prompt-card[data-prompt]");
   if (!cards.length || !window.getSelection || !document.createRange) { return; }
   var shown = false;
-  var N = {"text": "Want all 16 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fpick-the-problem%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
+  var N = {"text": "Want all 19 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fpick-the-problem%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
   function nudge(card) {
     if (shown) { return; }
     shown = true;

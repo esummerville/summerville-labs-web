@@ -61,6 +61,7 @@ class Taxonomy:
             "buyer": set(self.buyers),
             "prompt": set(tax["prompts"]),
             "phase": set(tax["phases"]),
+            "plan": set(self.services),  # diy_stop_click: the plan a Where do-it-yourself stops box offers
         }
         self.umami_src = ends["umami_script_src"]
         self.umami_id = ends["umami_website_id"]

@@ -70,6 +70,7 @@
 <li><a href="/start/get-ready/"><span class="step-n">0</span> Get ready</a></li>
 <li><a href="/start/pick-the-problem/"><span class="step-n">1</span> Pick the problem</a></li>
 <li><a href="/start/make-it-safe/"><span class="step-n">2</span> Make it safe</a></li>
+<li><a href="/start/build/">Build</a></li>
 <li><a href="/start/prove-it-small/"><span class="step-n">3</span> Prove it small</a></li>
 <li><a href="/start/launch-and-decide/" aria-current="page"><span class="step-n">4</span> Launch and decide</a></li>
 <li><a href="/start/prompts/">Prompts</a></li>
@@ -199,6 +200,7 @@
 <li class="card">
 <h3>Who's involved</h3>
 <p>The sponsor, the owner, the person who will run it, team leads, and whoever handles internal communication.</p>
+<p class="start-small"><strong>Small team:</strong> you are the run owner. A weekly check of ten outputs, logged in a shared sheet with a pass mark, is your monitoring. A short team meeting replaces the internal announcement.</p>
 </li>
 <li class="card">
 <h3>What you do</h3>
@@ -228,6 +230,41 @@
 </ul>
 </li>
 </ul>
+</section>
+
+<section class="start-block start-example" id="example" aria-label="Worked example">
+<details class="start-deeper">
+<summary>Example: Quillfield Health Services</summary>
+<div class="start-deeper-body">
+<p class="ex-h"><strong>Decision memo, Day 90</strong></p>
+<ul>
+<li>Decision: Scale to the whole sales team, in two waves.</li>
+<li>Why: Example: follow-ups went from 3 business days to 1 for six weeks running, with no data rule slips.</li>
+<li>Run owner: the sales operations lead, who gets the error alerts.</li>
+<li>Running cost: moved into the sales budget. Example: $70 a month.</li>
+<li>Way back: reps can write follow-ups by hand at any time, and the automation pauses in one step.</li>
+<li>Next review: Day 180.</li>
+</ul>
+</div>
+</details>
+</section>
+
+<section class="start-block" id="diy" aria-label="Where do-it-yourself stops">
+<aside class="start-diy" aria-labelledby="diy-title">
+<h2 id="diy-title" class="start-diy-title">Where do-it-yourself stops</h2>
+<p class="start-diy-line">Rolling it out across several teams, or running more than one use case, needs someone who owns the roadmap, the vendors, and the rules.</p>
+<div class="plan-grid plan-grid-compact">
+<article class="card plan plan-compact">
+<div class="plan-band band-3">
+<h3 class="plan-name">Fractional AI Ops Lead</h3>
+<p class="plan-fee">Scoped on our call</p>
+<p class="plan-unit">Monthly, 3-month minimum</p>
+</div>
+<p class="plan-outcome">A part-time owner for your AI roadmap, vendors, and governance.</p>
+<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="diy_stop_click" data-umami-event-page="/start/launch-and-decide/" data-umami-event-plan="fractional-ai-ops">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</article>
+</div>
+</aside>
 </section>
 
 <section class="start-block start-diagrams" id="diagrams" aria-label="Diagrams">
@@ -316,6 +353,7 @@ Draft:
 - Plain and specific. No hype.
 - If something isn't decided, say so and give the date it will be.
 - Don't promise results we can't stand behind.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> an announcement, an honest FAQ, and a brief for champions.</p>
 </article>
@@ -343,7 +381,7 @@ Mark each requirement Met (cite the evidence), Not met, or Unknown. Unknown coun
 
 <section class="start-download" id="download" aria-labelledby="download-title">
 <h2 id="download-title">Take the whole playbook with you</h2>
-<p>The PDF, all 16 prompts in one file, and every framework download. Free with one short form.</p>
+<p>The PDF, all 19 prompts in one file, and every framework download. Free with one short form.</p>
 <p class="actions"><a class="btn btn-primary" href="https://tally.so/r/Gedyjk?intent=download&amp;item=ai-launch-playbook&amp;problem_area=ai-readiness&amp;page=%2Fstart%2Flaunch-and-decide%2F" target="_blank" rel="noopener" data-umami-event="download_request" data-umami-event-framework="ai-launch-playbook" data-umami-event-problem="ai-readiness" data-umami-event-page="/start/launch-and-decide/">Get the PDF and prompt pack<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </section>
 
@@ -421,7 +459,7 @@ Mark each requirement Met (cite the evidence), Not met, or Unknown. Unknown coun
 
 <nav class="prev-next" aria-label="Previous and next">
 <a class="pn-prev" href="/start/prove-it-small/"><span class="pn-dir"><span class="arrow" aria-hidden="true">&larr;</span> Previous</span><span class="pn-label">Phase 3: Prove it small</span></a>
-<a class="pn-next" href="/start/prompts/"><span class="pn-dir">Next <span class="arrow" aria-hidden="true">&rarr;</span></span><span class="pn-label">All 16 prompts</span></a>
+<a class="pn-next" href="/start/prompts/"><span class="pn-dir">Next <span class="arrow" aria-hidden="true">&rarr;</span></span><span class="pn-label">All 19 prompts</span></a>
 </nav>
 </div>
 </main>
@@ -439,7 +477,7 @@ Mark each requirement Met (cite the evidence), Not met, or Unknown. Unknown coun
   var cards = document.querySelectorAll(".prompt-card[data-prompt]");
   if (!cards.length || !window.getSelection || !document.createRange) { return; }
   var shown = false;
-  var N = {"text": "Want all 16 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Flaunch-and-decide%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
+  var N = {"text": "Want all 19 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Flaunch-and-decide%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
   function nudge(card) {
     if (shown) { return; }
     shown = true;

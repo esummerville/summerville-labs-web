@@ -70,6 +70,7 @@
 <li><a href="/start/get-ready/"><span class="step-n">0</span> Get ready</a></li>
 <li><a href="/start/pick-the-problem/"><span class="step-n">1</span> Pick the problem</a></li>
 <li><a href="/start/make-it-safe/" aria-current="page"><span class="step-n">2</span> Make it safe</a></li>
+<li><a href="/start/build/">Build</a></li>
 <li><a href="/start/prove-it-small/"><span class="step-n">3</span> Prove it small</a></li>
 <li><a href="/start/launch-and-decide/"><span class="step-n">4</span> Launch and decide</a></li>
 <li><a href="/start/prompts/">Prompts</a></li>
@@ -199,6 +200,7 @@
 <li class="card">
 <h3>Who's involved</h3>
 <p>The owner, IT or security, the data owner, someone from legal or compliance (or an outside advisor), and the sponsor to sign off.</p>
+<p class="start-small"><strong>Small team:</strong> you set the risk tier. Your IT provider or the tool's admin settings cover security, and an outside advisor reviews your use policy once.</p>
 </li>
 <li class="card">
 <h3>What you do</h3>
@@ -206,8 +208,8 @@
 <li>Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?</li>
 <li>Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.</li>
 <li>Decide what data it may use, what it may do on its own, and how its results will be explained. Add human review wherever the stakes call for it.</li>
-<li>Choose how you'll deliver it, and get the vendor's answers in writing.</li>
-<li>Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task.</li>
+<li>Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers.</li>
+<li>Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task. For a task that runs weekly, use every past example you have, at least ten.</li>
 </ol>
 </li>
 <li class="card">
@@ -228,6 +230,45 @@
 </ul>
 </li>
 </ul>
+</section>
+
+<section class="start-block start-example" id="example" aria-label="Worked example">
+<details class="start-deeper">
+<summary>Example: Quillfield Health Services</summary>
+<div class="start-deeper-body">
+<p>Risk tier: Medium.</p>
+<ul>
+<li>A wrong email could misstate an offer or a next step. That harms a sale, not a person.</li>
+<li>A rep reads, edits, and sends every email, so a person acts on every output.</li>
+<li>No decisions about people, and no regulated data.</li>
+</ul>
+<p>Data rule: "Call notes only. No patient information."</p>
+<p class="ex-h"><strong>Two safeguards</strong></p>
+<ol>
+<li>Every draft waits for the rep. Measure: emails sent without a rep's edit. Threshold: zero. Owner: the VP of Sales.</li>
+<li>Notes are checked before they go in. Measure: notes found with anything the data rule keeps out. Threshold: zero, deleted the same day. Owner: the sales manager.</li>
+</ol>
+<p>Test set: Example: 30 past call notes, each with the follow-up a strong rep sent. Pass mark: Example: 7 in 10 drafts need only light edits.</p>
+</div>
+</details>
+</section>
+
+<section class="start-block" id="diy" aria-label="Where do-it-yourself stops">
+<aside class="start-diy" aria-labelledby="diy-title">
+<h2 id="diy-title" class="start-diy-title">Where do-it-yourself stops</h2>
+<p class="start-diy-line">If your use case touches health, card, or customer financial data, or makes decisions about people, get an assessment before you build. Patient data is never a do-it-yourself project.</p>
+<div class="plan-grid plan-grid-compact">
+<article class="card plan plan-compact">
+<div class="plan-band band-1">
+<h3 class="plan-name">AI Operations Readiness and Risk Assessment</h3>
+<p class="plan-fee">From $4,500, fixed fee</p>
+<p class="plan-unit">2 to 3 weeks</p>
+</div>
+<p class="plan-outcome">Find where AI pays off and what it risks, and leave with a 90-day roadmap.</p>
+<p class="plan-cta"><a class="btn btn-primary" href="https://cal.com/evan-summerville/30-minute-intro" target="_blank" rel="noopener" data-umami-event="diy_stop_click" data-umami-event-page="/start/make-it-safe/" data-umami-event-plan="readiness-risk-assessment">Talk about this<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</article>
+</div>
+</aside>
 </section>
 
 <section class="start-block start-diagrams" id="diagrams" aria-label="Diagrams">
@@ -335,7 +376,7 @@
 <li>Under every path: Every decision logged.</li>
 </ul>
 </figure>
-<figure class="dg-fig dg-start dg-flow" data-diagram="g7">
+<figure class="dg-fig dg-start dg-flow" id="four-ways" data-diagram="g7">
 <svg class="dg dg-wide" viewBox="0 0 880 280" width="100%" role="img" aria-labelledby="g7w-t g7w-d" focusable="false">
 <title id="g7w-t">Four ways to deliver it</title>
 <desc id="g7w-d">Four ways to deliver it, rising from left to right: AI in tools you already use, Automation with an AI step, Assistant that answers from your documents, Agent with approval steps. An arrow under them: More integration, cost, and risk.</desc>
@@ -414,6 +455,7 @@ Give a table, the fixes in order, who should own each fix, and whether to go ahe
 &lt;/task&gt;
 &lt;rules&gt;
 - Don't assume the data is fine. "Nobody knows" counts as Needs work.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a rating for each area, with fixes in order.</p>
 </article>
@@ -452,12 +494,15 @@ Vendor and product: [name]
 What we'll use it for: [use case]
 Data it will touch: [data classes]
 Industry rules that apply: [for example, health information, or "none known"]
+Where we are: [not signed yet, or already paying: which plan]
 &lt;/context&gt;
 &lt;task&gt;
 Write up to 20 questions covering: how long they keep our data; whether they train on it, by default and by contract; security certifications (for example SOC 2 Type II or ISO/IEC 42001); where data is stored and processed; subprocessors; single sign-on and admin controls; audit logs; whether the product respects each user's existing permissions; what drives the price and whether we can cap it; how we leave and get our data deleted; protection if the output infringes someone's rights; and, if health information is involved, whether they'll sign a business associate agreement. For each question, say what a good answer and a red flag look like. When I paste their answers, score them and list the gaps.
 &lt;/task&gt;
 &lt;rules&gt;
 - Marketing pages don't count as answers. Ask for contract terms or documentation.
+- If we already pay for it or bought it self-serve, check its published terms, data processing agreement, and admin settings instead. Say which one answers each question.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a questionnaire and a scoring sheet.</p>
 </article>
@@ -469,7 +514,7 @@ Write up to 20 questions covering: how long they keep our data; whether they tra
 &lt;context&gt;
 Use case brief: [paste it]
 Possible pilot users: [teams and roles]
-Real examples: [paste five to ten, with private details removed]
+Real examples: [paste five to ten, with names and private details removed; never regulated data such as health, card, or customer financial data]
 &lt;/context&gt;
 &lt;task&gt;
 1. Draft the pilot plan: scope; a group of 5 to 20 people who represent real users, not only enthusiasts; a four-week timeline; training by role; weekly measures with pass marks; an issue log format; and exit criteria.
@@ -500,6 +545,7 @@ Build a monthly model with hours saved, review hours, rework hours, and running 
 &lt;rules&gt;
 - Include running costs as well as setup.
 - List every assumption.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a monthly model with the math shown.</p>
 </article>
@@ -508,7 +554,7 @@ Build a monthly model with hours saved, review hours, rework hours, and running 
 
 <section class="start-download" id="download" aria-labelledby="download-title">
 <h2 id="download-title">Take the whole playbook with you</h2>
-<p>The PDF, all 16 prompts in one file, and every framework download. Free with one short form.</p>
+<p>The PDF, all 19 prompts in one file, and every framework download. Free with one short form.</p>
 <p class="actions"><a class="btn btn-primary" href="https://tally.so/r/Gedyjk?intent=download&amp;item=ai-launch-playbook&amp;problem_area=ai-readiness&amp;page=%2Fstart%2Fmake-it-safe%2F" target="_blank" rel="noopener" data-umami-event="download_request" data-umami-event-framework="ai-launch-playbook" data-umami-event-problem="ai-readiness" data-umami-event-page="/start/make-it-safe/">Get the PDF and prompt pack<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </section>
 
@@ -620,7 +666,7 @@ Build a monthly model with hours saved, review hours, rework hours, and running 
 
 <nav class="prev-next" aria-label="Previous and next">
 <a class="pn-prev" href="/start/pick-the-problem/"><span class="pn-dir"><span class="arrow" aria-hidden="true">&larr;</span> Previous</span><span class="pn-label">Phase 1: Pick the problem</span></a>
-<a class="pn-next" href="/start/prove-it-small/"><span class="pn-dir">Next <span class="arrow" aria-hidden="true">&rarr;</span></span><span class="pn-label">Phase 3: Prove it small</span></a>
+<a class="pn-next" href="/start/build/"><span class="pn-dir">Next <span class="arrow" aria-hidden="true">&rarr;</span></span><span class="pn-label">Build your first version</span></a>
 </nav>
 </div>
 </main>
@@ -638,7 +684,7 @@ Build a monthly model with hours saved, review hours, rework hours, and running 
   var cards = document.querySelectorAll(".prompt-card[data-prompt]");
   if (!cards.length || !window.getSelection || !document.createRange) { return; }
   var shown = false;
-  var N = {"text": "Want all 16 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fmake-it-safe%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
+  var N = {"text": "Want all 19 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fmake-it-safe%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
   function nudge(card) {
     if (shown) { return; }
     shown = true;

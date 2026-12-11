@@ -609,12 +609,13 @@ def downloads_html(frameworks: list[dict], hub: dict, header: str, footer_line: 
         )
     # The AI Launch Playbook: its PDF and its prompt pack (tools/build_start.py), first.
     pb = tax.attrs("download_file", framework="ai-launch-playbook")
+    count = len(json.loads((ROOT / "src" / "start" / "prompts.json").read_text(encoding="utf-8"))["prompts"])
     rows[:0] = [
         f'<li><a class="text-link" href="/{DOWNLOADS}/ai-launch-playbook.pdf" download target="_blank" rel="noopener"'
         f'{pb}>The AI Launch Playbook (PDF)</a><span class="fw-file-note">A free 90-day playbook for technical and '
         "non-technical leaders.</span></li>",
         f'<li><a class="text-link" href="/{DOWNLOADS}/ai-launch-prompts.md" download target="_blank" rel="noopener"'
-        f'{pb}>The AI Launch Playbook: all 16 prompts (Markdown)</a><span class="fw-file-note">Every prompt with its '
+        f'{pb}>The AI Launch Playbook: all {count} prompts (Markdown)</a><span class="fw-file-note">Every prompt with its '
         "phase and when to use it.</span></li>",
     ]
     d = hub["downloads"]
@@ -1059,6 +1060,7 @@ def build() -> dict[str, str]:
     import build_start
     outputs.update(build_start.build(header, footer_line, tax, paths, plans))
     check_prices(outputs, (ROOT / "llms.txt").read_text(encoding="utf-8"), plans)
+    check_prompt_count((ROOT / "llms.txt").read_text(encoding="utf-8"))
     if set(tax.frameworks) - tax.playbooks != {fw["slug"] for fw in frameworks}:
         raise SystemExit("src/analytics/taxonomy.json frameworks differ from src/frameworks")
     for rel in list(outputs):
@@ -1071,6 +1073,14 @@ def build() -> dict[str, str]:
         if rel.endswith(".html"):
             check_jsonld(rel, text)
     return outputs
+
+
+def check_prompt_count(llms: str) -> None:
+    """llms.txt is written by hand: every "N prompts" in it must be the count src/start/prompts.json gives."""
+    count = len(json.loads((ROOT / "src" / "start" / "prompts.json").read_text(encoding="utf-8"))["prompts"])
+    said = re.findall(r"\b(\d+) prompts\b", llms)
+    if not said or any(int(n) != count for n in said):
+        raise SystemExit(f"llms.txt: prompt counts {said}; src/start/prompts.json has {count}")
 
 
 def check_sitemap(outputs: dict[str, str]) -> None:

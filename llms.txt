@@ -48,11 +48,12 @@ A free 90-day playbook for technical and non-technical leaders: [Launch your fir
 - [Phase 0: Get ready](https://summervillelabs.com/start/get-ready/), days 0 to 10. Gate: Permission to explore.
 - [Phase 1: Pick the problem](https://summervillelabs.com/start/pick-the-problem/), days 10 to 30. Gate: Worth doing.
 - [Phase 2: Make it safe](https://summervillelabs.com/start/make-it-safe/), days 30 to 45. Gate: Safe to build.
+- [Build your first version](https://summervillelabs.com/start/build/), Phase 3's first step: set up the smallest working version without writing code, by one of three paths, and see where do-it-yourself stops.
 - [Phase 3: Prove it small](https://summervillelabs.com/start/prove-it-small/), days 45 to 75. Gate: Proven in pilot.
 - [Phase 4: Launch and decide](https://summervillelabs.com/start/launch-and-decide/), days 75 to 90. Gate: Ready to run.
-- [All 16 prompts](https://summervillelabs.com/start/prompts/) and the [toolkit](https://summervillelabs.com/start/toolkit/): scorecards, templates, a glossary, and the rules that may apply.
+- [All 19 prompts](https://summervillelabs.com/start/prompts/) and the [toolkit](https://summervillelabs.com/start/toolkit/): scorecards, templates, a glossary, and the rules that may apply.
 
-The PDF and all 16 prompts in one file are free after one short form.
+The PDF and all 19 prompts in one file are free after one short form.
 
 ## Free frameworks
 

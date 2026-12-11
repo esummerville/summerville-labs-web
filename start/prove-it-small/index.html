@@ -70,6 +70,7 @@
 <li><a href="/start/get-ready/"><span class="step-n">0</span> Get ready</a></li>
 <li><a href="/start/pick-the-problem/"><span class="step-n">1</span> Pick the problem</a></li>
 <li><a href="/start/make-it-safe/"><span class="step-n">2</span> Make it safe</a></li>
+<li><a href="/start/build/">Build</a></li>
 <li><a href="/start/prove-it-small/" aria-current="page"><span class="step-n">3</span> Prove it small</a></li>
 <li><a href="/start/launch-and-decide/"><span class="step-n">4</span> Launch and decide</a></li>
 <li><a href="/start/prompts/">Prompts</a></li>
@@ -199,11 +200,12 @@
 <li class="card">
 <h3>Who's involved</h3>
 <p>The owner, 5 to 20 pilot users, one champion per team, and whoever builds or configures it.</p>
+<p class="start-small"><strong>Small team:</strong> two or three people who do the work are your pilot users, and you keep the weekly scorecard. With one team, compare against your baseline weeks.</p>
 </li>
 <li class="card">
 <h3>What you do</h3>
 <ol>
-<li>Build or configure the smallest version that does the whole job.</li>
+<li>Build or configure the smallest version that does the whole job. <a href="/start/build/">The Build page</a> shows how, without code.</li>
 <li>Train pilot users by role: how to use it, how to check its work, and which data stays out.</li>
 <li>Decide which tasks stay with people, which become shared, and which move to AI.</li>
 <li>Each week, track real use, quality against the test set, escalations, cost per task, and user feedback.</li>
@@ -227,6 +229,28 @@
 </ul>
 </li>
 </ul>
+</section>
+
+<section class="start-block start-example" id="example" aria-label="Worked example">
+<details class="start-deeper">
+<summary>Example: Quillfield Health Services</summary>
+<div class="start-deeper-body">
+<p class="ex-h"><strong>Weekly scorecard, week 3 of the pilot</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Measure table">
+<table class="start-table">
+<thead><tr><th scope="col">Measure</th><th scope="col">This week</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><th scope="row">Follow-ups sent with a draft</th><td>Example: 42</td><td>All pilot calls</td></tr>
+<tr><th scope="row">Business days to follow-up</th><td>Example: 1</td><td>Example: 1 (baseline 3)</td></tr>
+<tr><th scope="row">Drafts usable with light edits</th><td>Example: 34 of 42</td><td>Example: 7 in 10</td></tr>
+<tr><th scope="row">Data rule slips</th><td>Example: 0</td><td>0</td></tr>
+<tr><th scope="row">Cost per draft</th><td>Example: 6 cents</td><td>Example: under 10 cents</td></tr>
+</tbody>
+</table>
+</div>
+<p>Feedback: drafts often missed the next-step date. Fix: one line added to the instructions, then the test set run again. All passed.</p>
+</div>
+</details>
 </section>
 
 <section class="start-block start-diagrams" id="diagrams" aria-label="Diagrams">
@@ -267,7 +291,7 @@
 &lt;context&gt;
 Use case brief: [paste it]
 Possible pilot users: [teams and roles]
-Real examples: [paste five to ten, with private details removed]
+Real examples: [paste five to ten, with names and private details removed; never regulated data such as health, card, or customer financial data]
 &lt;/context&gt;
 &lt;task&gt;
 1. Draft the pilot plan: scope; a group of 5 to 20 people who represent real users, not only enthusiasts; a four-week timeline; training by role; weekly measures with pass marks; an issue log format; and exit criteria.
@@ -298,6 +322,7 @@ Build a monthly model with hours saved, review hours, rework hours, and running 
 &lt;rules&gt;
 - Include running costs as well as setup.
 - List every assumption.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> a monthly model with the math shown.</p>
 </article>
@@ -323,15 +348,39 @@ Draft:
 - Plain and specific. No hype.
 - If something isn't decided, say so and give the date it will be.
 - Don't promise results we can't stand behind.
+- If something important is missing, ask me up to three questions first.
 &lt;/rules&gt;</pre>
 <p class="prompt-get"><strong>What you'll get:</strong> an announcement, an honest FAQ, and a brief for champions.</p>
+</article>
+<article class="card prompt-card" id="p19" data-prompt="p19" data-phase="prove-it-small">
+<h3 class="prompt-title"><span class="prompt-num">P19</span> Fix a bad answer</h3>
+<p class="prompt-phase">Phase 3</p>
+<p class="prompt-when"><strong>When to use it:</strong> when it gives a wrong or weak answer in testing or the pilot.</p>
+<pre class="fw-prompt prompt-text">You are helping me fix an AI assistant that gave a bad answer, one change at a time.
+&lt;context&gt;
+The instructions: [paste them]
+The input: [what it was given]
+The bad output: [what it gave]
+The output I expected: [what a good answer looks like]
+&lt;/context&gt;
+&lt;task&gt;
+1. Decide where the problem most likely is: the instructions, the source material, or the input. Explain why in two or three sentences.
+2. Propose ONE change, the cheapest that could fix it: instructions first, then source material, then the input.
+3. Write a test: the input to run again, and what the answer must contain to pass. Add two cases from my test set that must still pass after the change.
+&lt;/task&gt;
+&lt;rules&gt;
+- Ask me up to three questions first if something is missing.
+- One change at a time.
+- If the model itself seems unable to do the job, say so, and say what to try before changing tools.
+&lt;/rules&gt;</pre>
+<p class="prompt-get"><strong>What you'll get:</strong> the likely cause, one change to make, and a test that shows whether it worked.</p>
 </article>
 </div>
 </section>
 
 <section class="start-download" id="download" aria-labelledby="download-title">
 <h2 id="download-title">Take the whole playbook with you</h2>
-<p>The PDF, all 16 prompts in one file, and every framework download. Free with one short form.</p>
+<p>The PDF, all 19 prompts in one file, and every framework download. Free with one short form.</p>
 <p class="actions"><a class="btn btn-primary" href="https://tally.so/r/Gedyjk?intent=download&amp;item=ai-launch-playbook&amp;problem_area=ai-readiness&amp;page=%2Fstart%2Fprove-it-small%2F" target="_blank" rel="noopener" data-umami-event="download_request" data-umami-event-framework="ai-launch-playbook" data-umami-event-problem="ai-readiness" data-umami-event-page="/start/prove-it-small/">Get the PDF and prompt pack<span class="sr-only"> (opens in a new tab)</span>&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </section>
 
@@ -403,7 +452,7 @@ Draft:
 </section>
 
 <nav class="prev-next" aria-label="Previous and next">
-<a class="pn-prev" href="/start/make-it-safe/"><span class="pn-dir"><span class="arrow" aria-hidden="true">&larr;</span> Previous</span><span class="pn-label">Phase 2: Make it safe</span></a>
+<a class="pn-prev" href="/start/build/"><span class="pn-dir"><span class="arrow" aria-hidden="true">&larr;</span> Previous</span><span class="pn-label">Build your first version</span></a>
 <a class="pn-next" href="/start/launch-and-decide/"><span class="pn-dir">Next <span class="arrow" aria-hidden="true">&rarr;</span></span><span class="pn-label">Phase 4: Launch and decide</span></a>
 </nav>
 </div>
@@ -422,7 +471,7 @@ Draft:
   var cards = document.querySelectorAll(".prompt-card[data-prompt]");
   if (!cards.length || !window.getSelection || !document.createRange) { return; }
   var shown = false;
-  var N = {"text": "Want all 16 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fprove-it-small%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
+  var N = {"text": "Want all 19 prompts and the PDF in one place?", "link": "Get the free pack.", "href": "https://tally.so/r/Gedyjk?intent=download&item=ai-launch-playbook&problem_area=ai-readiness&page=%2Fstart%2Fprove-it-small%2F", "attrs": [["data-umami-event", "download_request"], ["data-umami-event-framework", "ai-launch-playbook"], ["data-umami-event-problem", "ai-readiness"]]};
   function nudge(card) {
     if (shown) { return; }
     shown = true;
@@ -444,7 +493,7 @@ Draft:
   }
   Array.prototype.forEach.call(cards, function (card) {
     var pre = card.querySelector("pre");
-    var attrs = {"p12":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p12"],["data-umami-event-phase","prove-it-small"]],"p13":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p13"],["data-umami-event-phase","prove-it-small"]],"p14":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p14"],["data-umami-event-phase","prove-it-small"]]}[card.id];
+    var attrs = {"p12":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p12"],["data-umami-event-phase","prove-it-small"]],"p13":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p13"],["data-umami-event-phase","prove-it-small"]],"p14":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p14"],["data-umami-event-phase","prove-it-small"]],"p19":[["data-umami-event","prompt_copy"],["data-umami-event-framework","ai-launch-playbook"],["data-umami-event-prompt","p19"],["data-umami-event-phase","prove-it-small"]]}[card.id];
     if (!pre || !attrs) { return; }
     var bar = document.createElement("p");
     bar.className = "fw-tools";

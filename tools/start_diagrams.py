@@ -1,4 +1,4 @@
-"""The playbook's diagrams (G1 to G9): inline SVG in the site's diagram language (tools/diagrams.py).
+"""The playbook's diagrams (G1 to G10): inline SVG in the site's diagram language (tools/diagrams.py).
 
 Same rules as D1 to D7: a viewBox and width 100%, role="img", a <title> and a <desc>, every word
 also on the page as text (a visually hidden list or, for G1 on the overview, a visible list of
@@ -54,12 +54,14 @@ def fits(svg: Svg) -> Svg:
     return svg
 
 
-def fig(key: str, svgs: list[Svg], items: list[str], caption: str = "", cls: str = "", visible: str = "") -> str:
+def fig(key: str, svgs: list[Svg], items: list[str], caption: str = "", cls: str = "", visible: str = "",
+        fid: str = "") -> str:
     body = "\n".join(fits(s).render() for s in svgs)
     text = visible or ('<ul class="sr-only">\n' + "\n".join(f"<li>{_t(i)}</li>" for i in items) + "\n</ul>")
     cap = f'\n<figcaption class="dg-cap">{_t(caption)}</figcaption>' if caption else ""
     c = "dg-fig dg-start" + (" " + cls if cls else "")
-    return f'<figure class="{c}" data-diagram="{key}">\n{body}\n{text}{cap}\n</figure>'
+    ident = f' id="{fid}"' if fid else ""
+    return f'<figure class="{c}"{ident} data-diagram="{key}">\n{body}\n{text}{cap}\n</figure>'
 
 
 # ---------- G1: the 90-day path ----------
@@ -337,7 +339,7 @@ def g7() -> str:
     arrow(narrow, 18, 10, 18, 336)
     narrow.text(10, 360, G7_ARROW, 13, "dg-label")
     items = [f"{i + 1}. {label}" for i, label in enumerate(G7_STEPS)] + [f"Arrow: {G7_ARROW}."]
-    return fig("g7", [wide, narrow], items, cls="dg-flow")
+    return fig("g7", [wide, narrow], items, cls="dg-flow", fid="four-ways")  # the Build page links here
 
 
 # ---------- G8: fix it cheapest first ----------
@@ -394,7 +396,79 @@ def g9() -> str:
     return fig("g9", [wide, narrow], items, cls="dg-flow")
 
 
-MAKERS = {"G2": g2, "G3": g3, "G4": g4, "G5": g5, "G6": g6, "G7": g7, "G8": g8, "G9": g9}
+# ---------- G10: your first automation ----------
+
+G10_TITLE = "Your first automation"
+G10_FLOW = ["Trigger", "Read the input", "AI drafts"]
+G10_ASK = "Person approves?"
+G10_YES = ["Action", "Log"]
+G10_NO = "Edit or handle by hand"
+G10_BAR = "Spending cap and error alert on every account"
+G10_DESC = ("Left to right: " + ", ".join(G10_FLOW) + f", then a question: {G10_ASK} Yes: {G10_YES[0]}, then "
+            f"{G10_YES[1]}. No: {G10_NO}. A bar under all paths: {G10_BAR}.")
+
+
+def g10() -> str:
+    wide = Svg("g10w", 980, 300, G10_TITLE, G10_DESC, "dg-wide")
+    xs = [(10, 130), (170, 150), (350, 130)]
+    for i, ((x, w), label) in enumerate(zip(xs, G10_FLOW)):
+        wide.rect(x, 55, w, 50, "dg-box", 2)
+        wide.text(x + w / 2, 85, label, 14, "dg-label dg-strong", "middle")
+        nxt = xs[i + 1][0] if i < 2 else 517
+        arrow(wide, x + w + 2, 80, nxt - 2, 80)
+    diamond(wide, 575, 80, 56, "dg-box dg-acc")
+    wide.text(575, 76, "Person", 13, "dg-label dg-strong", "middle")
+    wide.text(575, 94, "approves?", 13, "dg-label dg-strong", "middle")
+    arrow(wide, 633, 80, 698, 80)
+    wide.text(665, 70, "Yes", 12, "dg-num", "middle")
+    wide.rect(700, 55, 120, 50, "dg-box", 2)
+    wide.text(760, 85, G10_YES[0], 14, "dg-label dg-strong", "middle")
+    arrow(wide, 822, 80, 848, 80)
+    wide.rect(850, 55, 120, 50, "dg-box", 2)
+    wide.text(910, 85, G10_YES[1], 14, "dg-label dg-strong", "middle")
+    arrow(wide, 575, 138, 575, 186)
+    wide.text(585, 166, "No", 12, "dg-num")
+    wide.rect(465, 188, 220, 42, "dg-box", 2)
+    wide.text(575, 214, G10_NO, 14, "dg-label", "middle")
+    wide.rect(10, 252, 960, 40, "dg-box dg-bar", 2)
+    wide.text(490, 277, G10_BAR, 14, "dg-label dg-strong", "middle")
+    narrow = Svg("g10n", 360, 528, G10_TITLE, G10_DESC, "dg-narrow")
+    y = 10
+    for label in G10_FLOW:
+        narrow.rect(20, y, 180, 40, "dg-box", 2)
+        narrow.text(110, y + 25, label, 13, "dg-label dg-strong", "middle")
+        arrow(narrow, 110, y + 42, 110, y + 64)
+        y += 66
+    cy = y + 48
+    diamond(narrow, 110, cy, 46, "dg-box dg-acc")
+    narrow.text(110, cy - 4, "Person", 12, "dg-label dg-strong", "middle")
+    narrow.text(110, cy + 12, "approves?", 12, "dg-label dg-strong", "middle")
+    arrow(narrow, 158, cy, 198, cy)
+    narrow.text(178, cy - 8, "No", 11, "dg-num", "middle")
+    narrow.rect(200, cy - 24, 150, 48, "dg-box", 2)
+    narrow.text(275, cy - 4, "Edit or handle", 12, "dg-label", "middle")
+    narrow.text(275, cy + 12, "by hand", 12, "dg-label", "middle")
+    arrow(narrow, 110, cy + 48, 110, cy + 72)
+    narrow.text(120, cy + 64, "Yes", 11, "dg-num")
+    y = cy + 74
+    for i, label in enumerate(G10_YES):
+        narrow.rect(20, y, 180, 40, "dg-box", 2)
+        narrow.text(110, y + 25, label, 13, "dg-label dg-strong", "middle")
+        if i == 0:
+            arrow(narrow, 110, y + 42, 110, y + 64)
+        y += 66
+    y -= 8
+    narrow.rect(10, y, 340, 56, "dg-box dg-bar", 2)
+    narrow.text(180, y + 23, "Spending cap and error alert", 13, "dg-label dg-strong", "middle")
+    narrow.text(180, y + 42, "on every account", 13, "dg-label dg-strong", "middle")
+    narrow.h = int(y + 64)
+    items = [f"{i + 1}. {s}." for i, s in enumerate(G10_FLOW)] + [
+        f"4. {G10_ASK} Yes: {G10_YES[0]}, then {G10_YES[1]}. No: {G10_NO}.",
+        f"Under every path: {G10_BAR}."]
+    return fig("g10", [wide, narrow], items, cls="dg-flow")
+
+
+MAKERS = {"G2": g2, "G3": g3, "G4": g4, "G5": g5, "G6": g6, "G7": g7, "G8": g8, "G9": g9, "G10": g10}
 
 
 def get(key: str) -> str:

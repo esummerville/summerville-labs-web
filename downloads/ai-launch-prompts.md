@@ -1,4 +1,4 @@
-# The AI Launch Playbook: the 16 prompts
+# The AI Launch Playbook: the 19 prompts
 
 A free 90-day playbook for technical and non-technical leaders.
 
@@ -51,6 +51,7 @@ Step 2: When I paste the results, build a table with these columns: Tool, Status
 <rules>
 - Do Step 1 now. Wait for my results before Step 2.
 - Flag any tool whose data handling you're unsure of, and tell me what to check.
+- If something important is missing, ask me up to three questions first.
 </rules>
 ```
 
@@ -77,6 +78,7 @@ Draft a one-page policy with these sections: why we use AI; what's encouraged; d
 - Plain language, under 450 words.
 - Encourage safe use instead of listing threats.
 - Mark it at the top as a draft for review, not legal advice.
+- If something important is missing, ask me up to three questions first.
 </rules>
 ```
 
@@ -102,7 +104,7 @@ Break the workflow into five to ten steps. For each step, list who does it, roug
 - Human: needs empathy, judgment on a single case, or a relationship.
 - Shared: AI drafts or flags, a person decides.
 - AI candidate: high volume, repeatable, or pattern-based.
-Show it as a table. Then name the top three AI candidate steps and why.
+Show it as a table. Then name up to three AI candidate steps and why. If fewer qualify, say so.
 </task>
 <rules>
 - Ask me up to five questions first if the workflow is unclear.
@@ -135,6 +137,7 @@ Give a table: Step, Solution type, Why, Data needed, What would change your answ
 <rules>
 - When it's close, choose the simpler option.
 - Say so plainly if a step doesn't need AI.
+- If something important is missing, ask me up to three questions first.
 </rules>
 ```
 
@@ -197,6 +200,7 @@ Explain each score in one line, list the assumptions I should check, rank the ca
 </task>
 <rules>
 - If two candidates are close, say so instead of forcing a winner.
+- If something important is missing, ask me up to three questions first.
 </rules>
 ```
 
@@ -224,6 +228,7 @@ Start by saying where the advantage comes from: our own data or process, or a co
 <rules>
 - If we lack the skills, recommend buying or partnering instead of waiting to hire.
 - For a first project, favor buying or configuring unless the advantage is clearly ours.
+- If something important is missing, ask me up to three questions first.
 </rules>
 ```
 
@@ -253,6 +258,7 @@ Give a table, the fixes in order, who should own each fix, and whether to go ahe
 </task>
 <rules>
 - Don't assume the data is fine. "Nobody knows" counts as Needs work.
+- If something important is missing, ask me up to three questions first.
 </rules>
 ```
 
@@ -301,12 +307,15 @@ Vendor and product: [name]
 What we'll use it for: [use case]
 Data it will touch: [data classes]
 Industry rules that apply: [for example, health information, or "none known"]
+Where we are: [not signed yet, or already paying: which plan]
 </context>
 <task>
 Write up to 20 questions covering: how long they keep our data; whether they train on it, by default and by contract; security certifications (for example SOC 2 Type II or ISO/IEC 42001); where data is stored and processed; subprocessors; single sign-on and admin controls; audit logs; whether the product respects each user's existing permissions; what drives the price and whether we can cap it; how we leave and get our data deleted; protection if the output infringes someone's rights; and, if health information is involved, whether they'll sign a business associate agreement. For each question, say what a good answer and a red flag look like. When I paste their answers, score them and list the gaps.
 </task>
 <rules>
 - Marketing pages don't count as answers. Ask for contract terms or documentation.
+- If we already pay for it or bought it self-serve, check its published terms, data processing agreement, and admin settings instead. Say which one answers each question.
+- If something important is missing, ask me up to three questions first.
 </rules>
 ```
 
@@ -323,7 +332,7 @@ You are helping me plan a small AI pilot that gives honest results.
 <context>
 Use case brief: [paste it]
 Possible pilot users: [teams and roles]
-Real examples: [paste five to ten, with private details removed]
+Real examples: [paste five to ten, with names and private details removed; never regulated data such as health, card, or customer financial data]
 </context>
 <task>
 1. Draft the pilot plan: scope; a group of 5 to 20 people who represent real users, not only enthusiasts; a four-week timeline; training by role; weekly measures with pass marks; an issue log format; and exit criteria.
@@ -359,6 +368,7 @@ Build a monthly model with hours saved, review hours, rework hours, and running 
 <rules>
 - Include running costs as well as setup.
 - List every assumption.
+- If something important is missing, ask me up to three questions first.
 </rules>
 ```
 
@@ -389,6 +399,7 @@ Draft:
 - Plain and specific. No hype.
 - If something isn't decided, say so and give the date it will be.
 - Don't promise results we can't stand behind.
+- If something important is missing, ask me up to three questions first.
 </rules>
 ```
 
@@ -438,6 +449,107 @@ For each measure, give a definition, data source, owner, baseline, target, how o
 </task>
 <rules>
 - Budget spent so far doesn't show progress.
+- If something important is missing, ask me up to three questions first.
+</rules>
+```
+
+## P17 · Write your assistant's instructions
+
+Build
+
+When to use it: when you set up a project in your AI assistant, a team prompt, or an automation's AI step.
+
+What you'll get: instructions under 400 words: a scope line, refusal rules, an unsure rule, and three examples.
+
+```text
+You are helping me write instructions for an AI assistant that will do one job for my team.
+<context>
+The job: [for example, draft follow-up emails from discovery-call notes]
+Who will use it: [roles]
+Where it will live: [a project in our AI assistant, a saved team prompt, or an automation's AI step]
+</context>
+<task>
+First, interview me. Ask up to six questions, one at a time. Cover the job, the audience, allowed sources, tone, what to refuse, when to hand off to a person, and the output format.
+Then draft the instructions:
+1. A scope line: what it does, and what it doesn't.
+2. The sources it may use, and a rule to use nothing else.
+3. Refusal rules: what to refuse, and what to say instead.
+4. A rule to say when it's unsure, and to ask rather than guess.
+5. When to hand off to a person, and to whom.
+6. The output format: length, tone, and layout.
+7. Three example inputs, each with the output you'd expect.
+</task>
+<rules>
+- Ask before assuming. Up to six questions.
+- Keep the instructions, examples included, under 400 words.
+- Plain words. No jargon.
+- Use made-up names and details in the examples, never real customer data.
+</rules>
+```
+
+## P18 · Design your automation before you build it
+
+Build
+
+When to use it: before you open a no-code automation tool, with your workflow map from P04.
+
+What you'll get: a one-page spec with the approval step, the spending cap, the off switch, and ten test cases.
+
+```text
+You are an operations analyst helping me design a small automation with one AI step, before anyone builds it.
+<context>
+Workflow map: [paste the map from P04]
+The step AI will do: [for example, draft the follow-up email]
+Risk tier: [Low, Medium, High, or Critical, from P10]
+Tools we already have: [for example, email, a spreadsheet, a CRM, an AI assistant, an automation tool]
+Who approves the output: [name or role]
+</context>
+<task>
+Write a one-page spec with these parts:
+1. Trigger: what starts it.
+2. Inputs: what it reads, and from where.
+3. The AI step: what it does, and the instructions it follows.
+4. The approval step: who approves, how fast, and what happens if nobody answers.
+5. Actions: what happens after approval.
+6. Logging: what is recorded, and where.
+7. Errors: what happens when a step fails, and who gets the alert.
+8. Spending cap: a monthly limit on the AI account and on the automation account.
+9. Off switch: how to pause it in one step, and who may do it.
+10. Ten test cases: everyday ones, odd ones, and two it should refuse or hand to a person.
+</task>
+<rules>
+- Ask me up to five questions first if anything is unclear. List your assumptions.
+- Label "Get help before building this" on any step that writes to a system of record: a CRM, health records, billing, or accounting.
+- Label regulated data steps the same way: health, card, or customer financial data.
+- Keep the approval step before anything sends, writes, or spends. Leave it out only if the risk tier is Low and I confirm.
+</rules>
+```
+
+## P19 · Fix a bad answer
+
+Phase 3
+
+When to use it: when it gives a wrong or weak answer in testing or the pilot.
+
+What you'll get: the likely cause, one change to make, and a test that shows whether it worked.
+
+```text
+You are helping me fix an AI assistant that gave a bad answer, one change at a time.
+<context>
+The instructions: [paste them]
+The input: [what it was given]
+The bad output: [what it gave]
+The output I expected: [what a good answer looks like]
+</context>
+<task>
+1. Decide where the problem most likely is: the instructions, the source material, or the input. Explain why in two or three sentences.
+2. Propose ONE change, the cheapest that could fix it: instructions first, then source material, then the input.
+3. Write a test: the input to run again, and what the answer must contain to pass. Add two cases from my test set that must still pass after the change.
+</task>
+<rules>
+- Ask me up to three questions first if something is missing.
+- One change at a time.
+- If the model itself seems unable to do the job, say so, and say what to try before changing tools.
 </rules>
 ```
 
