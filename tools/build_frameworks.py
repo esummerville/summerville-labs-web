@@ -667,14 +667,13 @@ def service_formats(page: str, data: dict, tax: Taxonomy) -> dict[str, str]:
         name = html.unescape(re.search(r"<h3[^>]*>(.*?)</h3>", art, re.S).group(1))
         slug = tax.service_by_name.get(name, {}).get("slug")
         e = data["by_slug"].get(slug)
-        fee = re.search(r'<p class="plan-fee">(.*?)</p>', art, re.S)
-        unit = re.search(r'<p class="plan-unit">(.*?)</p>', art, re.S)
-        if not e or not fee or not unit:
-            raise SystemExit(f"index.html: service card {name!r} without a source entry, a fee or a format line")
-        shown = re.sub(r"<[^>]+>", "", html.unescape(fee.group(1)))
-        want = e["fee"]
-        if shown != want or html.unescape(unit.group(1)) != e["unit"]:
-            raise SystemExit(f"index.html: {name!r} shows {shown!r}, the source says {want!r}")
+        if not e:
+            raise SystemExit(f"index.html: service card {name!r} without a source entry")
+        shown = [tuple(html.unescape(x) for x in pair) for pair in re.findall(
+            r'<p class="plan-fee">([^<]*)</p>\s*<p class="plan-unit">([^<]*)</p>', art)]
+        want = [(x["fee"], x["format"]) for x in e["tiers"]] or [(e["fee"], e["unit"])]
+        if shown != want:
+            raise SystemExit(f"index.html: {name!r} shows {shown}, the source says {want}")
         seen.add(slug)
     if seen != set(data["by_slug"]):
         raise SystemExit(f"index.html: service cards {sorted(seen)} differ from src/services.json")
@@ -682,7 +681,7 @@ def service_formats(page: str, data: dict, tax: Taxonomy) -> dict[str, str]:
 
 
 # The automation card starts with the launch gate checklist: its automation checks are the gate before a workflow
-# runs on its own, and it is the Workflow Automation Sprint's own Start free link.
+# runs on its own, and it is the automation sprint's own Start free link.
 PROBLEM_FW_EXCEPTIONS = {("automation", "launch-gate-checklist")}
 
 
@@ -727,33 +726,28 @@ def check_problems(page: str, tax: Taxonomy, paths: dict[str, str]) -> None:
             raise SystemExit(f"index.html problems: {problem!r} has an unexpected link")
 
 
-COST_ANSWER = ("The AI Operations Readiness and Risk Assessment starts at $4,500 and the Workflow Automation Sprint at "
-               "$7,500, each a fixed fee. The Team AI Workshop starts at $2,000 per half day. Fractional and "
-               "post-acquisition work are scoped on our call. You'll know the full cost before any work starts.")
 # What a service price looks like. The site shows only the prices src/services.json gives (tools/services.py
-# fee_line), each where the services are shown; the framework content may still name amounts (a law's penalties,
+# shown_fees), each where the services are shown; the framework content may still name amounts (a law's penalties,
 # a worked example), which are not prices of a service and do not match these.
 FROM_PRICE = re.compile(r"[Ff]rom \$\s?[\d,]+[^<\n.]*")
 OTHER_PRICE = re.compile(r"[Ss]tarting at \$|\$[\d,]+\s?/\s?mo(?:nth)?\b|[Ff]ounding[- ]client"
                          r"|minPrice|priceSpecification|\"price\"\s*:|plan-price|svc-tab-price")
 
 
-def check_prices(outputs: dict[str, str], llms: str, data: dict) -> None:
-    """Only the prices src/services.json shows: the FAQ answers "What does it cost?" with COST_ANSWER, which names
-    each shown price's amount and no other; the JSON-LD makes no offers; every "From $..." in llms.txt and every
-    output is one of the shown fee lines; no monthly or founding-client price or price markup anywhere."""
-    shown = {e["fee"] for e in data["by_slug"].values() if e["fee"].startswith("From $")}
+def check_prices(outputs: dict[str, str], data: dict) -> None:
+    """Only the prices src/services.json shows: every amount on the homepage belongs to a shown fee line; the
+    JSON-LD makes no offers; every "From $..." in every output is one of the shown fee lines; no monthly or
+    founding-client price or price markup anywhere."""
+    shown = services.shown_fees(data)
     page = outputs["index.html"]
-    if f"<summary>What does it cost?</summary>\n<p>{t(COST_ANSWER)}</p>\n</details>" not in page:
-        raise SystemExit("index.html FAQ: What does it cost? must be answered with COST_ANSWER")
-    money = re.compile(r"\$\d{1,3}(?:,\d{3})*")
-    amounts = set(money.findall(COST_ANSWER))
-    if amounts != {money.search(p).group(0) for p in shown}:
-        raise SystemExit(f"COST_ANSWER names {sorted(amounts)}; the services show {sorted(shown)}")
+    amounts = {services.AMOUNT.search(p).group(0) for p in shown}
+    strange = set(services.AMOUNT.findall(page)) - amounts
+    if strange:
+        raise SystemExit(f"index.html: {sorted(strange)} is not an amount of the shown prices {sorted(shown)}")
     for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
         if '"makesOffer"' in raw or '"offers"' in raw:
             raise SystemExit("index.html JSON-LD: no offers")
-    for rel, text in [("llms.txt", llms), *outputs.items()]:
+    for rel, text in outputs.items():
         if not rel.endswith((".html", ".md", ".txt")):
             continue
         m = OTHER_PRICE.search(text)
@@ -762,9 +756,6 @@ def check_prices(outputs: dict[str, str], llms: str, data: dict) -> None:
         for m in FROM_PRICE.finditer(text):
             if not any(m.group(0).lower().startswith(p.lower()) for p in shown):
                 raise SystemExit(f"{rel}: {m.group(0)!r} is not one of the shown prices {sorted(shown)}")
-    for e in data["by_slug"].values():
-        if e["fee"] not in llms:
-            raise SystemExit(f"llms.txt: {e['name']!r} should say {e['fee']!r}")
 
 
 ABOUT_FILE = "about/index.html"
@@ -1059,8 +1050,9 @@ def build() -> dict[str, str]:
     outputs.update(art.outputs())
     import build_start
     outputs.update(build_start.build(header, footer_line, tax, paths, plans))
-    check_prices(outputs, (ROOT / "llms.txt").read_text(encoding="utf-8"), plans)
-    check_prompt_count((ROOT / "llms.txt").read_text(encoding="utf-8"))
+    outputs["llms.txt"] = services.fill_llms((ROOT / "src" / "llms.txt.in").read_text(encoding="utf-8"), plans)
+    check_prices(outputs, plans)
+    check_prompt_count(outputs["llms.txt"])
     if set(tax.frameworks) - tax.playbooks != {fw["slug"] for fw in frameworks}:
         raise SystemExit("src/analytics/taxonomy.json frameworks differ from src/frameworks")
     for rel in list(outputs):
@@ -1076,7 +1068,7 @@ def build() -> dict[str, str]:
 
 
 def check_prompt_count(llms: str) -> None:
-    """llms.txt is written by hand: every "N prompts" in it must be the count src/start/prompts.json gives."""
+    """The text of llms.txt is written by hand (src/llms.txt.in): every "N prompts" in it must be the count src/start/prompts.json gives."""
     count = len(json.loads((ROOT / "src" / "start" / "prompts.json").read_text(encoding="utf-8"))["prompts"])
     said = re.findall(r"\b(\d+) prompts\b", llms)
     if not said or any(int(n) != count for n in said):

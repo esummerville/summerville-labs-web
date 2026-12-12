@@ -17,23 +17,28 @@ Certifications: PMP, PMI-ACP, AWS Cloud Practitioner, PSM I, ITIL v3 Foundations
 
 ## Problems I solve
 
-- The same manual work eats hours every week: the Workflow Automation Sprint.
-- Everyone is trying AI, and nobody has decided where it fits: the AI Operations Readiness and Risk Assessment.
-- People use AI tools at work, and nobody has written down what is allowed: the AI Operations Readiness and Risk Assessment, with a one-page AI use policy and risk notes on Texas's AI law, TRAIGA (not legal advice).
-- Status lives in five places, and decisions stall between meetings: the Fractional AI Ops Lead.
-- AI tools and projects cost money, and nobody can tell which ones are worth it: the Fractional AI Ops Lead.
-- New systems, migrations, and automations go live before anyone checks they are ready: the Fractional AI Ops Lead.
-- An acquisition closed, and the two companies still run on separate systems: the Post-Acquisition AI and Systems Integration.
+- The same manual work eats hours every week: the Workflow Sprint.
+- Everyone is trying AI, and nobody has decided where it fits: the Operations and AI Readiness Assessment.
+- People use AI tools at work, and nobody has written down what is allowed: the Operations and AI Readiness Assessment, with a one-page AI use policy and risk notes on Texas's AI law, TRAIGA (not legal advice).
+- Status lives in five places, and decisions stall between meetings: the Fractional Operations Lead.
+- AI tools and projects cost money, and nobody can tell which ones are worth it: the Fractional Operations Lead.
+- New systems, migrations, and automations go live before anyone checks they are ready: the Fractional Operations Lead.
+- An acquisition closed, and the two companies still run on separate systems: the Post-Acquisition Systems Integration.
 
 ## Services (booking now)
 
 Each engagement is a fixed fee, agreed after a free 30-minute intro call, and you know the full cost before any work starts. In order, the assessment first:
 
-- AI Operations Readiness and Risk Assessment: know which workflows to automate first, and what your AI use has to control. 2 to 3 weeks. From $4,500, fixed fee. The fee is credited toward a Workflow Automation Sprint booked within 60 days.
-- Workflow Automation Sprint: one workflow, built and handed over, with a person approving anything that writes, sends, or spends. 2 to 4 weeks. From $7,500, fixed fee. The assessment fee is credited if the sprint is booked within 60 days.
-- Fractional AI Ops Lead: a part-time owner for your AI roadmap, launch gates, vendors, and operating cadence. 12 to 16 hours a month, 3-month minimum. Scoped on our call.
-- Post-Acquisition AI and Systems Integration: a 2 to 3 week assessment of both companies' systems and a sequenced integration plan; delivery support is scoped after. Scoped on our call.
-- Team AI Workshop: a hands-on half day built around your team's real workflows, and an AI use policy they leave with. On site in Texas, or remote. From $2,000 per half day.
+- Operations and AI Readiness Assessment, in two sizes:
+  - Operations Check-up: A 2-hour working session on where your time and money leak, then a one-page written plan: your top three fixes, what each is worth, and the simplest way to do each. 1 week. $1,500 fixed. Credited in full toward a Full Assessment or Workflow Sprint booked within 60 days.
+  - Full Assessment: Find where time, money, and risk sit in your operations, decide where AI fits and where it doesn't, and leave with a 90-day roadmap. 2 to 3 weeks. From $4,500 fixed, quoted by size. Half the fee credited toward a Workflow Sprint booked within 60 days.
+- Workflow Sprint: Fix one workflow end to end. Depending on the problem, that's a clearer process, rules in tools you already use, automation, or AI. A person approves anything that sends, spends, or changes records. 2 to 4 weeks. From $7,500 fixed. Booked within 60 days, your Check-up fee is credited in full, or half of your Full Assessment fee.
+- Fractional Operations Lead: A part-time operations lead who owns your improvement roadmap, vendor decisions, and a steady rhythm of check-ins and reporting. 3-month minimum · 12 to 16 hours a month. Scoped on our call.
+- Post-Acquisition Systems Integration: Bought or merged with a business? Combine systems, data, and day-to-day operations in a planned order, with checkpoints from Day 1 to Day 100. 2 to 3 week assessment. Scoped on our call.
+- Team AI Workshop: A hands-on session that shows your team where AI helps in their real work, what never goes into it, and the policy they'll follow. Onsite in Texas or remote. From $2,000 per half day.
+- Need a few hours instead? Advisory hours are $225 an hour, prepaid in blocks of 5, for questions, vendor reviews, small fixes, and support after a project.
+
+Credits don't stack: each engagement takes at most one credit.
 
 ## Who I work with
 

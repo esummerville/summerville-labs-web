@@ -2590,6 +2590,10 @@ details.more > :last-child {
     grid-template-columns: 19rem 1fr;
   }
 
+  .svc-pane .card.svc-tiered {
+    grid-template-columns: 1fr;
+  }
+
   .svc-how {
     grid-column: 1 / -1;
   }
@@ -2688,6 +2692,68 @@ details.more > :last-child {
   color: #05080f;
   font-weight: 700;
   text-decoration: underline;
+}
+
+/* A service sold in tiers: its band runs the panel's full width and holds the tiers, side by side from 700px,
+   one under another below. Each tier lines up its rows with the other's, so the buttons sit level. */
+.svc-tiers {
+  display: grid;
+  gap: 1rem;
+}
+
+.svc-head > .svc-tiers {
+  margin: 0 0 1.1rem;
+}
+
+.svc-tier {
+  display: grid;
+  align-content: start;
+  padding: 1.25rem;
+  border: 1px solid rgba(5, 8, 15, 0.45);
+  border-radius: var(--radius);
+}
+
+.card .svc-tier .svc-tier-name {
+  margin-bottom: 0.5rem;
+  color: #05080f;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.card .svc-tier .plan-unit {
+  margin-top: 0.35rem;
+}
+
+.card .svc-tier .svc-tier-outcome {
+  margin: 0.9rem 0 0;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.card .svc-tier .svc-tier-credit {
+  margin: 0.9rem 0 0;
+  font-size: 0.93rem;
+}
+
+.card .svc-tier .plan-cta {
+  margin: 1.1rem 0 0;
+}
+
+@media (min-width: 43.75rem) {
+  .svc-tiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svc-tier {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card .svc-tier .plan-cta {
+    margin-top: auto;
+    padding-top: 1.1rem;
+  }
 }
 
 .svc-body {
@@ -2967,6 +3033,19 @@ details.more > :last-child {
   .svc-key .svc-step-t {
     color: var(--text);
   }
+}
+
+/* Under the panels, wherever they render: advisory hours, and how credits work */
+.svc-hours,
+.svc-credits {
+  max-width: 46rem;
+  margin: 0 0 0.6rem;
+  color: var(--soft);
+}
+
+.svc-credits {
+  color: var(--muted);
+  font-size: 0.93rem;
 }
 
 .services-help {

@@ -49,15 +49,22 @@ class Taxonomy:
         self.frameworks = {f["slug"]: f["problem"] for f in tax["frameworks"]}
         # The AI Launch Playbook is a framework for analytics; its source is src/start, not src/frameworks.
         self.playbooks = {f["slug"] for f in tax["frameworks"] if f.get("kind") == "playbook"}
-        self.services = {s["slug"]: s for s in tax["services"]}
-        self.service_by_name = {s["name"]: s for s in tax["services"]}
+        # The names come from src/services.json, the one source of the services; the slugs and problems from here.
+        src = json.loads((ROOT / "src" / "services.json").read_text(encoding="utf-8"))
+        names = {e["slug"]: e["name"] for e in [*src["plans"], src["specialized"], src["advisory"]]}
+        self.need(set(names) == {s["slug"] for s in tax["services"]}, "services differ from src/services.json")
+        listed = [{**s, "name": names[s["slug"]]} for s in tax["services"]]
+        self.services = {s["slug"]: s for s in listed if s.get("kind") != "hours"}
+        self.hours = next(s for s in listed if s.get("kind") == "hours")  # advisory hours: a line, not a tab
+        self.service_by_name = {s["name"]: s for s in self.services.values()}
         self.buyers = list(tax["buyers"])
         self.allowed = {
             "problem": set(self.problems),
             "framework": set(self.frameworks),
             "location": set(tax["locations"]),
             "action": set(tax["actions"]),
-            "service": set(self.services),
+            "service": set(self.services) | {self.hours["slug"]},
+            "tier": set(tax["tiers"]),
             "buyer": set(self.buyers),
             "prompt": set(tax["prompts"]),
             "phase": set(tax["phases"]),
@@ -68,7 +75,7 @@ class Taxonomy:
         self.umami_domains = ends["umami_domains"]
         self.tally = ends["tally_form_url"]
         self.calcom = ends["calcom_url"]
-        for s in self.services.values():
+        for s in listed:
             self.need(s["problem"] in self.allowed["problem"], f"service {s['slug']}: unknown problem")
         for f, p in self.frameworks.items():
             self.need(p in self.allowed["problem"], f"framework {f}: unknown problem")
@@ -264,7 +271,12 @@ def _classify(href, cls, where, location, page, start, tax, framework_paths):
         problem = m.group(1)
     if href == tax.calcom:
         if service:
-            return "service_interest", {"service": service["slug"], "problem": service["problem"], "action": "book"}, ""
+            # A tier of its own (the Check-up) names itself; the service's other button reports as it always has.
+            tier = re.search(r'<div class="svc-tier" data-tier="([a-z-]+)">(?:(?!<div class="svc-tier").)*$', page[art:start], re.S)
+            extra = {"tier": tier.group(1)} if tier and tier.group(1) in tax.allowed["tier"] else {}
+            return "service_interest", {"service": service["slug"], "problem": service["problem"], "action": "book", **extra}, ""
+        if where == "services" and "svc-hours-link" in cls.split():
+            return "service_interest", {"service": tax.hours["slug"], "problem": tax.hours["problem"], "action": "book"}, ""
         if problem:
             return "book_click", {"location": location, "problem": problem}, ""
         if not location:

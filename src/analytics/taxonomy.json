@@ -1,5 +1,5 @@
 {
- "about": "The one source for analytics labels. tools/build_frameworks.py reads it to write every data-umami-event attribute on the site, and refuses any event, property or value not listed here. Property values are lowercase slugs, except page: the path of the page the click happened on (for example /for/partners/), which the build adds to every conversion click (booking, email, form and download links).",
+ "about": "The one source for analytics labels. tools/build_frameworks.py reads it to write every data-umami-event attribute on the site, and refuses any event, property or value not listed here. The services' names are in src/services.json; their slugs are here. Property values are lowercase slugs, except page: the path of the page the click happened on (for example /for/partners/), which the build adds to every conversion click (booking, email, form and download links).",
  "problems": [
   {"slug": "launches", "label": "Launching releases, migrations, or automations safely"},
   {"slug": "ai-readiness", "label": "Deciding where AI fits and how much it may do"},
@@ -16,7 +16,7 @@
   "download_file": {"required": ["framework"], "optional": ["page"]},
   "prompt_copy": {"required": ["framework"], "optional": ["prompt", "phase"]},
   "print": {"required": ["framework"], "optional": []},
-  "service_interest": {"required": ["service", "problem", "action"], "optional": ["page"]},
+  "service_interest": {"required": ["service", "problem", "action"], "optional": ["tier", "page"]},
   "service_tab": {"required": ["service", "location"], "optional": []},
   "book_click": {"required": ["location"], "optional": ["problem", "buyer", "page"]},
   "email_click": {"required": ["location"], "optional": ["page"]},
@@ -28,6 +28,7 @@
  },
  "locations": ["hero", "nav", "frameworks", "services", "method", "faq", "contact", "footer", "hub", "framework_page", "downloads", "who", "buyer_page", "problems", "about", "start", "phase_page", "build_page", "start_prompts", "start_toolkit"],
  "actions": ["framework", "book"],
+ "tiers": ["check-up"],
  "outbound_targets": ["linkedin", "reference"],
  "cta_targets": ["hub", "work", "privacy", "assistant", "for-partners", "problems", "about", "start", "services"],
  "buyers": ["partners"],
@@ -44,10 +45,11 @@
  "prompts": ["p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p11", "p12", "p13", "p14", "p15", "p16", "p17", "p18", "p19"],
  "phases": ["get-ready", "pick-the-problem", "make-it-safe", "build", "prove-it-small", "launch-and-decide"],
  "services": [
-  {"slug": "readiness-risk-assessment", "name": "AI Operations Readiness and Risk Assessment", "problem": "ai-readiness"},
-  {"slug": "automation-sprint", "name": "Workflow Automation Sprint", "problem": "automation"},
-  {"slug": "fractional-ai-ops", "name": "Fractional AI Ops Lead", "problem": "operating-cadence"},
-  {"slug": "post-acquisition-integration", "name": "Post-Acquisition AI and Systems Integration", "problem": "ma-integration"},
-  {"slug": "team-ai-workshop", "name": "Team AI Workshop", "problem": "ai-readiness"}
+  {"slug": "readiness-risk-assessment", "problem": "ai-readiness"},
+  {"slug": "automation-sprint", "problem": "automation"},
+  {"slug": "fractional-ai-ops", "problem": "operating-cadence"},
+  {"slug": "post-acquisition-integration", "problem": "ma-integration"},
+  {"slug": "team-ai-workshop", "problem": "ai-readiness"},
+  {"slug": "advisory-hours", "problem": "other", "kind": "hours"}
  ]
 }

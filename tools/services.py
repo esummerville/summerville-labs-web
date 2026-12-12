@@ -7,13 +7,15 @@ Two views:
            and every panel shows, one under another; with it (TABS_JS) one panel shows at a time: a row of
            tabs from BREAK up, and below BREAK a header per service that opens it in place. The playbook
            overview's help block uses the same pane with no page script: every panel shows, under the
-           list of links;
+           list of links. A service sold in tiers shows them side by side in its panel. Under the panels:
+           the advisory hours line and the line on credits;
   compact  one or two named plans for the playbook's help blocks: the header band, the
            outcome, the button and "See all plans".
 
-Each service shows one fee line, set by price_display in src/services.json: its price ("From $4,500,
-fixed fee"), or "Scoped on our call" for a service that shows none, or the one fee line "Fixed fee, scoped
-on our call" for all. tools/build_frameworks.py refuses any other service price anywhere it writes.
+Each service and tier shows one fee line, set by price_display in src/services.json: its price ("From $7,500
+fixed"), or "Scoped on our call" for a service that shows none, or the one fee line "Fixed fee, scoped on our
+call" for all. The same source fills the homepage's How I help links and cost answers (fill_home) and llms.txt
+(fill_llms). tools/build_frameworks.py refuses any other service price anywhere it writes.
 
 Python 3 standard library only.
 """
@@ -46,6 +48,10 @@ REPEAT = ('<svg class="svc-rep" viewBox="0 0 16 16" width="14" height="14" aria-
           'stroke-linecap="round" stroke-linejoin="round"/></svg>')
 # Words of 'included' that its list form may leave out (the list replaces them).
 LIST_DROPS = {"with", "get", "includes"}
+# Short forms a tab may use that its full name spells out.
+TAB_SHORT = {"ops"}
+# A step's label may name what the copy says as a verb.
+STEP_FORMS = {"approvals": "approving"}
 CHECK = ('<svg class="mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">'
          '<path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>')
 
@@ -63,11 +69,13 @@ def words(text: str) -> set[str]:
 
 
 DISPLAYS = ("recommended", "all", "none")
-PRICE = re.compile(r"^From \$\d{1,3}(?:,\d{3})*(?:, fixed fee| per half day| a month| for the [a-z ]+)$")
+PRICE = re.compile(r"^(?:From )?\$\d{1,3}(?:,\d{3})*(?: fixed(?:, quoted by size)?| per half day| a month| for the [a-z ]+)$")
+HOURS_PRICE = re.compile(r"^\$\d{1,3} an hour$")
+AMOUNT = re.compile(r"\$\d{1,3}(?:,\d{3})*")
 
 
 def fee_line(data: dict, e: dict) -> str:
-    """The one line of what a service costs, as price_display says."""
+    """The one line of what a service or a tier costs, as price_display says."""
     mode = data["price_display"]
     if mode == "none":
         return data["fee"]
@@ -79,7 +87,8 @@ def fee_line(data: dict, e: dict) -> str:
 def load(tax: Taxonomy) -> dict:
     """src/services.json, checked against the taxonomy: every service once, the four plans and the
     specialized one, a badge on one plan only, each list the scope's own words and none of them left out,
-    each tab a few words of its name, each step label made of the service's own words."""
+    each tab a few words of its name, each step label made of the service's own words, each tier with its
+    own fee, outcome and credit line."""
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     entries = data["plans"] + [data["specialized"]]
     slugs = [e["slug"] for e in entries]
@@ -89,8 +98,11 @@ def load(tax: Taxonomy) -> dict:
         raise SystemExit("src/services.json: four plans")
     if sum(1 for p in data["plans"] if p.get("badge")) != 1 or data["badge"] != "Recommended first step":
         raise SystemExit("src/services.json: one plan carries the one allowed badge")
+    if data["price_display"] not in DISPLAYS:
+        raise SystemExit(f"src/services.json: price_display must be one of {DISPLAYS}")
     for e in entries:
-        e["name"] = tax.services[e["slug"]]["name"]
+        if not e.get("name"):
+            raise SystemExit(f"src/services.json: {e['slug']} has no name")
         e["problem"] = tax.services[e["slug"]]["problem"]
         if e["start_free"] not in tax.frameworks:
             raise SystemExit(f"src/services.json: {e['slug']} starts free with an unknown framework")
@@ -99,11 +111,14 @@ def load(tax: Taxonomy) -> dict:
         if "price_suffix" in e or re.search(r"\$\s?\d", e["outcome"] + e["format"]):
             raise SystemExit(f"src/services.json: {e['slug']} carries a price outside 'price'")
         if "price" in e and not PRICE.match(e["price"]):
-            raise SystemExit(f"src/services.json: {e['slug']} price {e['price']!r} is not 'From $N, fixed fee' or alike")
+            raise SystemExit(f"src/services.json: {e['slug']} price {e['price']!r} is not 'From $N fixed' or alike")
         if "founding" in json.dumps(e).lower():
             raise SystemExit(f"src/services.json: {e['slug']} mentions a founding-client price; the site shows none")
         e["fee"] = fee_line(data, e)
+        load_tiers(data, e)
         e["pill"] = f"{e['format']} · {e['fee']}"
+        if e["tiers"]:
+            e["pill"] = "; ".join(f"{x['name']}, {x['format']} · {x['fee']}" for x in e["tiers"])
         e["unit"] = e["format"]
         if e.get("credit_note") and e["credit_note"] not in e["included"]:
             raise SystemExit(f"src/services.json: {e['slug']} credit note is not in its What's included copy")
@@ -116,7 +131,7 @@ def load(tax: Taxonomy) -> dict:
             raise SystemExit(f"src/services.json: {e['slug']} list differs from its scope: "
                              f"added {sorted(extra)}, left out {sorted(missing)}")
         tab = e.get("tab", "")
-        if not tab or len(tab) > 28 or words(tab) - words(e["name"]):
+        if not tab or len(tab) > 28 or words(tab) - words(e["name"]) - TAB_SHORT:
             raise SystemExit(f"src/services.json: {e['slug']} tab {tab!r} must be a few words of its name "
                              f"{e['name']!r} (28 characters at most)")
         own = words(" ".join([e["name"], e["outcome"], e["format"], e["included"]]))
@@ -129,21 +144,71 @@ def load(tax: Taxonomy) -> dict:
             if not ok or not isinstance(label, str) or not label or len(label) > 40:
                 raise SystemExit(f"src/services.json: {e['slug']} step {s!r} must be a label of 40 characters "
                                  "at most, {\"gate\": label} or {\"step\": label, \"repeat\": true}")
-            if words(label) - own:
-                raise SystemExit(f"src/services.json: {e['slug']} step {label!r} uses "
-                                 f"{sorted(words(label) - own)}, not in its copy")
+            strange = {w for w in words(label) if STEP_FORMS.get(w, w) not in own}
+            if strange:
+                raise SystemExit(f"src/services.json: {e['slug']} step {label!r} uses {sorted(strange)}, not in its copy")
         if not 0 <= how["accent"] < len(how["steps"]):
             raise SystemExit(f"src/services.json: {e['slug']} steps accent out of range")
-    if data["price_display"] not in DISPLAYS:
-        raise SystemExit(f"src/services.json: price_display must be one of {DISPLAYS}")
     if sorted(data["order"]) != sorted(slugs) or data["order"][0] != next(p["slug"] for p in data["plans"] if p.get("badge")):
         raise SystemExit("src/services.json: order lists every service once, the recommended first step first")
     data["by_slug"] = {e["slug"]: e for e in entries}
+    load_hours(data, tax)
     return data
 
 
+def load_tiers(data: dict, e: dict) -> None:
+    """The ways to buy one service: two, each with a name, a format, an outcome, a fee and a credit line. The
+    full one carries the service's own price, format and outcome, which the compact cards show."""
+    e["tiers"] = e.get("tiers", [])
+    for x in e["tiers"]:
+        if not all(x.get(k) for k in ("id", "name", "format", "outcome", "credit_note")):
+            raise SystemExit(f"src/services.json: {e['slug']} tier {x.get('id')!r} needs a name, format, outcome and credit_note")
+        if "price" in x and not PRICE.match(x["price"]):
+            raise SystemExit(f"src/services.json: {e['slug']} tier price {x['price']!r} is not '$N fixed' or alike")
+        if AMOUNT.search(x["outcome"] + x["format"] + x["credit_note"]):
+            raise SystemExit(f"src/services.json: {e['slug']} tier {x['id']} carries a price outside 'price'")
+        x["fee"] = fee_line(data, {**x, "slug": f"{e['slug']} tier {x['id']}"})
+    full = [x for x in e["tiers"] if x.get("full")]
+    if e["tiers"] and (len(e["tiers"]) != 2 or len(full) != 1
+                       or any(full[0].get(k) != e.get(k) for k in ("price", "format", "outcome"))):
+        raise SystemExit(f"src/services.json: {e['slug']} has two tiers, one of them full with the service's own "
+                         "price, format and outcome")
+
+
+def load_hours(data: dict, tax: Taxonomy) -> None:
+    """Advisory hours (a line under the panels, not a tab) and the FAQ answers that name a price, filled in."""
+    h, none = data["advisory"], data["price_display"] == "none"
+    if h["slug"] != tax.hours["slug"] or not HOURS_PRICE.match(h["price"]):
+        raise SystemExit("src/services.json: advisory needs the taxonomy's slug and a price like '$N an hour'")
+    if any(AMOUNT.search(x) for x in [h["line"], h["line_none"], data["credits_line"],
+                                      *(v for f in data["faq"] for v in f.values())]):
+        raise SystemExit("src/services.json: an amount written into the advisory line, the credits line or an FAQ "
+                         "answer; use {hours} or {check-up}")
+    check_up = next(x for e in data["by_slug"].values() for x in e["tiers"] if x["id"] == "check-up")
+    fills = {"{hours}": data["hours_fee"] if none else h["price"],
+             "{check-up}": "" if none else AMOUNT.search(check_up["price"]).group(0)}
+
+    def fill(text: str) -> str:
+        for k, v in fills.items():
+            text = text.replace(k, v)
+        return text
+
+    h["fee"] = fills["{hours}"]
+    h["text"] = fill(h["line_none"] if none else h["line"])
+    if h["name"] not in h["text"]:
+        raise SystemExit(f"src/services.json: the advisory line must hold {h['name']!r}, its link's words")
+    data["answers"] = {f["q"]: fill(f["none"] if none else f["a"]) for f in data["faq"]}
+
+
+def shown_fees(data: dict) -> set[str]:
+    """Every fee line the site shows that is a price."""
+    fees = {e["fee"] for e in data["by_slug"].values()} | {x["fee"] for e in data["by_slug"].values() for x in e["tiers"]}
+    return {x for x in fees | {data["advisory"]["fee"]} if "$" in x}
+
+
 def formats(data: dict) -> dict[str, str]:
-    """Each service's format and fee as one line ("2 to 3 weeks · From $4,500, fixed fee"), by slug."""
+    """Each service's format and fee as one line ("2 to 4 weeks · From $7,500 fixed"), by slug; a service sold
+    in tiers names each."""
     return {slug: e["pill"] for slug, e in data["by_slug"].items()}
 
 
@@ -161,9 +226,12 @@ def _band(e: dict, band: str, heading: str) -> str:
     )
 
 
-def _talk(e: dict, tax: Taxonomy, cls: str = "btn btn-primary") -> str:
-    attrs = tax.attrs("service_interest", service=e["slug"], problem=e["problem"], action="book")
-    return (f'<a class="{cls}" href="{a(tax.calcom)}"{NEW_TAB}{attrs}>Talk about this{NEW_TAB_NOTE}'
+def _talk(e: dict, tax: Taxonomy, cls: str = "btn btn-primary", tier: dict | None = None) -> str:
+    # The full tier's button is the service's own: it reports as it did before there were tiers.
+    extra = {"tier": tier["id"]} if tier and not tier.get("full") else {}
+    what = f'<span class="sr-only">: {t(tier["name"])}</span>' if tier else ""
+    attrs = tax.attrs("service_interest", service=e["slug"], problem=e["problem"], action="book", **extra)
+    return (f'<a class="{cls}" href="{a(tax.calcom)}"{NEW_TAB}{attrs}>Talk about this{what}{NEW_TAB_NOTE}'
             f"&nbsp;{ARROW_R}</a>")
 
 
@@ -175,7 +243,7 @@ def _free(e: dict, tax: Taxonomy, paths: dict[str, str]) -> str:
 
 def steps(e: dict) -> str:
     """How it works: the service's steps as a numbered list. Each step has a mark (its number, or a diamond
-    for a gate) and its label; the step the service ends on is filled and bold; a recurring step carries a
+    for a checkpoint) and its label; the step the service ends on is filled and bold; a recurring step carries a
     small return arrow. style.css lays the list out in a row when there is room, else in a column."""
     how = e["how"]
     items, n = [], 0
@@ -186,7 +254,7 @@ def steps(e: dict) -> str:
         if isinstance(s, dict) and "gate" in s:
             cls.append("svc-gate")
             mark = '<span class="svc-mark" aria-hidden="true"></span>'
-            label = f'{t(s["gate"])} gate'
+            label = f'{t(s["gate"])} checkpoint'
         else:
             n += 1
             mark = f'<span class="svc-mark">{n:02d}</span>'
@@ -201,9 +269,25 @@ def steps(e: dict) -> str:
     return '<ol class="svc-steps" role="list">\n' + "\n".join(items) + "\n</ol>"
 
 
+def _tiers(e: dict, tax: Taxonomy) -> str:
+    """The ways to buy a service, side by side (one under another on a narrow screen): name, fee, format,
+    outcome, credit line and button each."""
+    out = []
+    for x in e["tiers"]:
+        out.append(f'<div class="svc-tier" data-tier="{a(x["id"])}">\n'
+                   f'<h4 class="svc-tier-name">{t(x["name"])}</h4>\n'
+                   f"{_fee(x)}\n"
+                   f'<p class="plan-unit">{t(x["format"])}</p>\n'
+                   f'<p class="svc-tier-outcome">{t(x["outcome"])}</p>\n'
+                   f'<p class="svc-tier-credit">{t(x["credit_note"])}</p>\n'
+                   f'<p class="plan-cta">{_talk(e, tax, tier=x)}</p>\n</div>')
+    return '<div class="svc-tiers">\n' + "\n".join(out) + "\n</div>"
+
+
 def _panel(data: dict, e: dict, tax: Taxonomy, paths: dict[str, str]) -> str:
     """One service's panel: the band (badge or kind, name, fee, format, buttons), the outcome, what's
-    included, and How it works."""
+    included, and How it works. A service sold in tiers has them in its band, which then runs the panel's
+    full width; its scope and steps are the full tier's, and say so."""
     flag = ""
     if e.get("badge"):
         flag = f'<p class="svc-flag"><span class="badge">{t(data["badge"])}</span></p>\n'
@@ -213,26 +297,35 @@ def _panel(data: dict, e: dict, tax: Taxonomy, paths: dict[str, str]) -> str:
     items = "\n".join(f"<li>{CHECK}{t(x)}</li>" for x in e["scope"])
     note = f'<p class="svc-note">{t(e["note"])}</p>\n' if e["note"] else ""
     credit = f'<p class="svc-credit">{t(e["credit_note"])}</p>\n' if e.get("credit_note") else ""
+    if e["tiers"]:
+        full = next(x for x in e["tiers"] if x.get("full"))
+        cls, outcome = " svc-tiered", ""
+        fees = f'{_tiers(e, tax)}\n{_free(e, tax, paths)}\n'
+        included, how = f"What's included in the {full['name']}", f"How the {full['name']} works"
+    else:
+        cls, outcome = "", f'<p class="svc-outcome">{t(e["outcome"])}</p>\n'
+        fees = (f"{_fee(e)}\n"
+                f'<p class="plan-unit">{t(e["unit"])}</p>\n'
+                '<div class="svc-actions">\n'
+                f'<p class="plan-cta">{_talk(e, tax)}</p>\n'
+                f"{_free(e, tax, paths)}\n"
+                "</div>\n")
+        included, how = "What's included", "How it works"
     return (
-        f'<article class="card svc-panel {color(data, e)}" id="svc-{e["slug"]}">\n'
+        f'<article class="card svc-panel {color(data, e)}{cls}" id="svc-{e["slug"]}">\n'
         '<div class="svc-head">\n'
         f"{flag}"
         f'<h3 class="plan-name">{t(e["name"])}</h3>\n'
-        f"{_fee(e)}\n"
-        f'<p class="plan-unit">{t(e["unit"])}</p>\n'
-        '<div class="svc-actions">\n'
-        f'<p class="plan-cta">{_talk(e, tax)}</p>\n'
-        f"{_free(e, tax, paths)}\n"
-        "</div>\n"
+        f"{fees}"
         "</div>\n"
         '<div class="svc-body">\n'
-        f'<p class="svc-outcome">{t(e["outcome"])}</p>\n'
-        '<h4 class="svc-sub">What\'s included</h4>\n'
+        f"{outcome}"
+        f'<h4 class="svc-sub">{t(included)}</h4>\n'
         f'{lead}<ul class="svc-list">\n{items}\n</ul>\n'
         f"{note}{credit}"
         "</div>\n"
         '<div class="svc-how">\n'
-        '<h4 class="svc-sub">How it works</h4>\n'
+        f'<h4 class="svc-sub">{t(how)}</h4>\n'
         f"{steps(e)}\n"
         "</div>\n"
         "</article>"
@@ -261,16 +354,26 @@ def pane(data: dict, tax: Taxonomy, paths: dict[str, str], location: str, specia
     for e in order(data, special):
         flag = f'<span class="svc-tab-flag">{t(data["badge"])}</span> ' if e.get("badge") else ""
         attrs = tax.attrs("service_tab", service=e["slug"], location=location)
+        size = ", or ".join(x["format"] for x in e["tiers"]) or e["format"]
         # spaces between the parts, so the link reads "Readiness Assessment 2 to 3 weeks", not "Assessment2"
         tabs.append(f'<a class="svc-tab {color(data, e)}" href="#svc-{e["slug"]}"{attrs}>{flag}'
                     f'<span class="svc-tab-name">{t(e["tab"])}</span> '
-                    f'<span class="svc-tab-format">{t(e["format"])}</span></a>')
+                    f'<span class="svc-tab-format">{t(size)}</span></a>')
         panels.append(_panel(data, e, tax, paths))
     return (
         '<div class="svc-pane">\n'
         '<div class="svc-tabs" data-label="Services">\n' + "\n".join(tabs) + "\n</div>\n"
-        + "\n".join(panels) + "\n</div>"
+        + "\n".join(panels) + "\n</div>\n" + under(data, tax)
     )
+
+
+def under(data: dict, tax: Taxonomy) -> str:
+    """Under the panels, wherever they render: advisory hours (its name is a booking link) and the credits line."""
+    h = data["advisory"]
+    attrs = tax.attrs("service_interest", service=tax.hours["slug"], problem=tax.hours["problem"], action="book")
+    link = f'<a class="text-link svc-hours-link" href="{a(tax.calcom)}"{NEW_TAB}{attrs}>{t(h["name"])}{NEW_TAB_NOTE}</a>'
+    return (f'<p class="svc-hours">{t(h["text"]).replace(t(h["name"]), link, 1)}</p>\n'
+            f'<p class="svc-credits">{t(data["credits_line"])}</p>')
 
 
 def compact(data: dict, slugs: list[str], tax: Taxonomy, location: str) -> str:
@@ -296,9 +399,49 @@ def compact(data: dict, slugs: list[str], tax: Taxonomy, location: str) -> str:
     )
 
 
+def fill_faq(page: str, data: dict) -> str:
+    """The FAQ answers that name a price, written from the source under their questions."""
+    for q, answer in data["answers"].items():
+        page, n = re.subn(rf"(<summary>{re.escape(t(q))}</summary>\n<p>).*?(</p>\n</details>)",
+                          lambda m: m.group(1) + t(answer) + m.group(2), page, flags=re.S)
+        if n != 1:
+            raise SystemExit(f"index.html FAQ: one {q!r} expected, found {n}")
+    return page
+
+
+def fill_names(page: str, data: dict) -> str:
+    """The problem cards' How I help links, each with its service's name from the source."""
+    def name(m: re.Match) -> str:
+        if m.group(2) not in data["by_slug"]:
+            raise SystemExit(f"index.html: How I help names {m.group(2)!r}, not a service")
+        return m.group(1) + t(data["by_slug"][m.group(2)]["name"]) + "</a>"
+    return re.sub(r'(<p class="how">How I help: <a href="#svc-([a-z0-9-]+)"[^>]*>)[^<]*</a>', name, page)
+
+
+def fill_llms(text: str, data: dict) -> str:
+    """llms.txt from src/llms.txt.in: {{name:<slug>}} is a service's name, {{services}} the list of services
+    with their outcomes, formats, fees and credit lines, then advisory hours and the credits line."""
+    rows = []
+    for e in order(data):
+        if e["tiers"]:
+            rows.append(f"- {e['name']}, in two sizes:")
+            rows += [f"  - {x['name']}: {x['outcome']} {x['format']}. {x['fee']}. {x['credit_note']}" for x in e["tiers"]]
+        else:
+            credit = f" {e['credit_note']}" if e.get("credit_note") else ""
+            rows.append(f"- {e['name']}: {e['outcome']} {e['format']}. {e['fee']}.{credit}")
+    rows.append(f"- {data['advisory']['text']}")
+    text = text.replace("{{services}}", "\n".join(rows) + f"\n\n{data['credits_line']}")
+    text = re.sub(r"\{\{name:([a-z0-9-]+)\}\}", lambda m: data["by_slug"][m.group(1)]["name"], text)
+    if "{{" in text:
+        raise SystemExit("src/llms.txt.in: a placeholder nothing fills")
+    return text
+
+
 def fill_home(page: str, data: dict, tax: Taxonomy, paths: dict[str, str]) -> str:
-    """index.html with the services pane written between its markers and the tabs script in the page script.
-    style.css must switch the pane at the script's breakpoint."""
+    """index.html with the services pane written between its markers, the tabs script in the page script, the
+    How I help links' names and the FAQ's cost answers. style.css must switch the pane at the script's
+    breakpoint."""
+    page = fill_faq(fill_names(page, data), data)
     css = (ROOT / "style.css").read_text(encoding="utf-8")
     block = css[css.find("/* ---------- Services: one pane"):css.find("/* ---------- Compact plans")]
     if f"@media (min-width: {BREAK})" not in block or f"(min-width: {BREAK})" not in TABS_JS:

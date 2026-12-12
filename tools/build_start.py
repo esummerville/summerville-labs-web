@@ -690,9 +690,12 @@ def toolkit_html(book, prompts, items, tax, paths, header, footer_line) -> str:
 def plans_table(plans: dict) -> str:
     rows = []
     for p in plans["plans"]:
-        # the fee column is each plan's fee line, as the homepage shows it (tools/services.py fee_line)
-        rows.append(f'<tr><th scope="row">{t(p["name"])}</th><td>{t(p["format"])}</td>'
-                    f'<td>{t(p["fee"])}</td><td>{t(p["outcome"])}</td></tr>')
+        # the fee column is each plan's fee line, as the homepage shows it (tools/services.py fee_line); a plan
+        # sold in tiers has a row for each
+        for x in p["tiers"] or [p]:
+            name = p["name"] if x is p else f'{p["name"]}: {x["name"]}'
+            rows.append(f'<tr><th scope="row">{t(name)}</th><td>{t(x["format"])}</td>'
+                        f'<td>{t(x["fee"])}</td><td>{t(x["outcome"])}</td></tr>')
     # wrapped like the toolkit's table: on a narrow screen the table scrolls inside itself, not the page
     return ('<div class="table-scroll" tabindex="0" role="region" aria-label="Plans">\n'
             '<table class="start-table pp-plans">\n<thead><tr><th scope="col">Plan</th><th scope="col">Format</th>'
