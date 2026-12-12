@@ -25,7 +25,7 @@
   "how_title": "How it works",
   "how": [
    "Five phases over about 90 days. Most of the time goes into picking the problem and setting rules; the build is the shortest part.",
-   "Each phase ends with a gate: a short list of evidence you need before moving on.",
+   "Each phase ends with a gate, a checkpoint with a short list of evidence you need before moving on.",
    "Each phase fits on one page. Open \"Go deeper\" when you want more.",
    "Every step has a prompt you can paste into Claude or another AI assistant.",
    "Low-risk projects can clear the gates in days. Anything that touches customers, money, or decisions about people needs every step."
@@ -381,7 +381,7 @@
     {"title": "Cost", "body": [{"p": "Pay-per-use AI charges for the text going in and out of every task, so sending long documents with each request adds up. Estimate the cost per task now and set a cap."}]}
    ],
    "related": [
-    {"framework": "launch-gate-checklist", "label": "Launch gate checklist (AI and automation section)", "fragment": "#lens-ai-and-automation-add-on"},
+    {"framework": "launch-gate-checklist", "label": "Launch readiness checklist (AI and automation section)", "fragment": "#lens-ai-and-automation-add-on"},
     {"framework": "ai-readiness-scorecard", "label": "AI workflow readiness scorecard"},
     {"framework": "texas-traiga-checklist", "label": "Texas TRAIGA readiness checklist"}
    ],
@@ -481,7 +481,7 @@
     {"title": "Champions", "body": [{"p": "Pick one respected person per team to use it, help peers, and report problems. Give them time for it, information they're allowed to share, and a direct way to raise issues."}]}
    ],
    "related": [
-    {"framework": "launch-gate-checklist", "label": "Launch gate checklist"}
+    {"framework": "launch-gate-checklist", "label": "Launch readiness checklist"}
    ],
    "help": {
     "heading": "Want help building and testing it?",
@@ -550,7 +550,7 @@
     {"title": "After Day 90", "body": [{"p": "Pick the next use case and reuse what worked: the owner model, monitoring, the way back, and the prompts. Review on a regular schedule. If several teams start building, a small group that shares patterns and answers questions helps; keep it advisory so teams don't have to wait on it."}]}
    ],
    "related": [
-    {"framework": "launch-gate-checklist", "label": "Launch gate checklist"},
+    {"framework": "launch-gate-checklist", "label": "Launch readiness checklist"},
     {"framework": "operating-cadence", "label": "Operating cadence blueprint"}
    ],
    "help": {

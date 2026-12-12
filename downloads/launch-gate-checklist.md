@@ -1,4 +1,4 @@
-# The launch gate checklist
+# The launch readiness checklist
 
 Decide go or no-go before any release, migration, or automation goes live, on evidence instead of confidence.
 
@@ -120,7 +120,7 @@ Unknown counts as no.
 
 ## Where this comes from
 
-Built from the release gates I have set up and run across fintech and SaaS delivery portfolios, extended for AI agents and automation.
+Built from the release gates I have set up and run across fintech and software delivery portfolios, extended for AI agents and automation.
 
 ## Further reading
 

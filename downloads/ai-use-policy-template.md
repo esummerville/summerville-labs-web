@@ -1,6 +1,6 @@
 # Small-business AI use policy template
 
-A one-page AI use policy that a company of 10 to 250 people can adopt in an afternoon.
+A one-page AI use policy that a small business can adopt in an afternoon.
 
 **General information, not legal advice. For decisions about your obligations, talk to a Texas attorney.**
 

@@ -1,6 +1,6 @@
 # AI workflow readiness scorecard
 
-Decide whether a workflow should get an AI agent, and how much that agent should be allowed to do.
+Decide whether a workflow is ready for AI, and how much the AI should be allowed to do on its own.
 
 - Source: https://summervillelabs.com/frameworks/ai-readiness-scorecard
 - License: Free to use and adapt under CC BY 4.0. Please keep this credit: Summerville Labs, summervillelabs.com. License deed: https://creativecommons.org/licenses/by/4.0/

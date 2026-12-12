@@ -1,41 +1,41 @@
 # Summerville Labs
 
-> Operations and delivery, built with AI. Summerville Labs is built and operated by Evan Summerville, based in Dallas-Fort Worth and working remotely across the US.
+> Operations consulting for small and mid-sized organizations, technical or not: cut busywork, get numbers you trust, and decide faster, using AI only where it pays off. Summerville Labs is built and operated by Evan Summerville, based in Dallas-Fort Worth and working remotely across the US.
 
 ## Who Evan is
 
-Evan Summerville has run technical programs, IT, and M&A technical integration for over 12 years, for companies from startups to FAANG, most recently leading technical program management at Twilio. He has delivered at Twilio, Alkami, Copart, Jumio, and Google. He now builds agentic systems with the same discipline: clear outcomes, real gates, and humans in the loop where it matters. He designs, directs, and reviews AI-built systems. More on the [About page](https://summervillelabs.com/about/).
+Evan Summerville has run technical programs, IT, and M&A technical integration for over 12 years, for companies from startups to FAANG, most recently leading technical program management at Twilio. He has delivered at Twilio, Alkami, Copart, Jumio, and Google. He founded Summerville Labs to help small and mid-sized organizations fix how work gets done, with the same discipline: agreed success criteria, clear checkpoints, and a person approving anything that sends, spends, or changes records. More on the [About page](https://summervillelabs.com/about/).
 
 Certifications: PMP, PMI-ACP, AWS Cloud Practitioner, PSM I, ITIL v3 Foundations, Six Sigma White Belt. Education: B.B.A., Finance and Business Management, Mercer University. He has delivered programs in environments governed by PCI DSS, SOC 2, SOX, and ITAR.
 
 ## Method
 
-1. Define value: write down what success is worth before anything is built.
-2. Set the gates: go/no-go gates agreed in advance.
-3. Build the agents: deterministic code where the answer is known, AI where judgment helps, and a human approval on anything that writes, sends, or spends.
-4. Measure and decide: net value, not gross. Workflows that do not pay back get retired.
+1. Define what success looks like: agree on the problem, what fixing it is worth, and how we'll know it worked.
+2. Set clear checkpoints: milestones, the criteria for each, and when we check in.
+3. Build the right solution: a clearer process, a simple rule, automation, or AI, whichever the requirements call for. A person approves anything that sends, spends, or changes records.
+4. Measure and decide: time saved, errors avoided, and money spent, minus any rework. Keep what pays off and retire the rest.
 
 ## Problems I solve
 
 - The same manual work eats hours every week: the {{name:automation-sprint}}.
-- Everyone is trying AI, and nobody has decided where it fits: the {{name:readiness-risk-assessment}}.
+- You know you should be using AI, and you're not sure where to start: the {{name:readiness-risk-assessment}}.
 - People use AI tools at work, and nobody has written down what is allowed: the {{name:readiness-risk-assessment}}, with a one-page AI use policy and risk notes on Texas's AI law, TRAIGA (not legal advice).
-- Status lives in five places, and decisions stall between meetings: the {{name:fractional-ai-ops}}.
-- AI tools and projects cost money, and nobody can tell which ones are worth it: the {{name:fractional-ai-ops}}.
-- New systems, migrations, and automations go live before anyone checks they are ready: the {{name:fractional-ai-ops}}.
-- An acquisition closed, and the two companies still run on separate systems: the {{name:post-acquisition-integration}}.
+- Information lives in five places, and decisions wait until someone pulls it together: the {{name:fractional-ai-ops}}.
+- You pay for software and services, and nobody can say which ones are worth it: the {{name:fractional-ai-ops}}.
+- Changes go live before anyone checks they're ready, and customers find the problems first: the {{name:fractional-ai-ops}}.
+- You bought or merged with a business, and it still runs on separate systems: the {{name:post-acquisition-integration}}.
 
 ## Services (booking now)
 
-Each engagement is a fixed fee, agreed after a free 30-minute intro call, and you know the full cost before any work starts. In order, the assessment first:
+Each project is a fixed fee, agreed after a free 30-minute intro call, and you know the full cost before any work starts. In order, the assessment first:
 
 {{services}}
 
 ## Who I work with
 
-20 to 250 person tech-enabled, SaaS, and fintech companies. Evan also partners with MSPs and advisors whose clients ask about AI, and helps PE and search-fund buyers bring systems together after an acquisition. He is based in Dallas-Fort Worth and works remotely across the US.
+Owners and leaders of small and mid-sized organizations, technical or not: for example a clinic, a home services company, a winery, or a software team. Also leaders asked to figure out AI, and IT providers, fractional CFOs, and M&A advisors whose clients need operations or AI help. Evan is based in Dallas-Fort Worth and works remotely across the US.
 
-- [MSPs and advisors](https://summervillelabs.com/for/partners/): partners whose clients are asking about AI. Assessments and builds delivered alongside the partner or under its name.
+- [Advisors and IT providers](https://summervillelabs.com/for/partners/): assessments and builds delivered alongside the partner or under its name.
 
 ## Start here: The AI Launch Playbook
 
@@ -56,10 +56,10 @@ The PDF and all 19 prompts in one file are free after one short form.
 Free to read on the site and to use and adapt under CC BY 4.0. Each one is also a Markdown download, with a prompt that runs it, after one short form.
 
 - [All frameworks](https://summervillelabs.com/frameworks/)
-- [The launch gate checklist](https://summervillelabs.com/frameworks/launch-gate-checklist/): go or no-go on evidence before any release, migration, or automation.
+- [The launch readiness checklist](https://summervillelabs.com/frameworks/launch-gate-checklist/): go or no-go on evidence before any release, migration, or automation.
 - [Texas TRAIGA readiness checklist](https://summervillelabs.com/frameworks/texas-traiga-checklist): where Texas's AI law, TRAIGA (H.B. 149, in effect since January 1, 2026), may touch a business's use of AI, where the text is unclear, and the records that help. General information, not legal advice.
-- [Small-business AI use policy template](https://summervillelabs.com/frameworks/ai-use-policy-template): a one-page AI use policy a company of 10 to 250 people can adopt in an afternoon.
-- [AI workflow readiness scorecard](https://summervillelabs.com/frameworks/ai-readiness-scorecard): whether a workflow should get an agent, and how much it may do.
+- [Small-business AI use policy template](https://summervillelabs.com/frameworks/ai-use-policy-template): a one-page AI use policy a small business can adopt in an afternoon.
+- [AI workflow readiness scorecard](https://summervillelabs.com/frameworks/ai-readiness-scorecard): whether a workflow is ready for AI, and how much it may do on its own.
 - [M&A technical integration checklist](https://summervillelabs.com/frameworks/ma-integration-checklist): diligence, Day 1, and Day 100 for technical integration.
 - [Operating cadence blueprint](https://summervillelabs.com/frameworks/operating-cadence): forums, decisions, and status that hold as you grow.
 - [Value and kill criteria worksheet](https://summervillelabs.com/frameworks/value-and-kill-criteria): what success is worth, and when to stop, decided before you build.
