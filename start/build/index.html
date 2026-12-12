@@ -238,7 +238,7 @@
 
 <section class="fw-block start-block" id="paths" aria-labelledby="paths-title">
 <h2 id="paths-title">Pick your path</h2>
-<p>Pick your path from the <a href="/start/make-it-safe/#four-ways">Four ways to deliver it</a> diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order. The paths run from least to most setup, so the letters don't follow the diagram's numbers. If a person starts the task each time, even weekly, path a is enough. Choose c when it should run without anyone starting it.</p>
+<p>Pick your path from the <a href="/start/make-it-safe/#four-ways">Four ways to deliver it</a> diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order. The paths run from least to most setup, so the letters don't follow the diagram's numbers. If a person starts the task each time, even weekly, and gives it everything it needs, path a is enough. If it must look answers up in your policies, guides, or price lists, choose b. Choose c when it should run without anyone starting it. If your use case needs regulated data, start with the Phase 2 assessment, not a build.</p>
 <ul class="start-paths">
 <li><a href="#path-a"><span class="path-letter">a.</span> AI in tools you already use</a></li>
 <li><a href="#path-b"><span class="path-letter">b.</span> Assistant that answers from your documents</a></li>
@@ -254,14 +254,14 @@
 <ul class="path-need">
 <li>A business or team plan where an admin controls the data settings and who can sign in. Seats for the pilot users are enough to start; add the rest at rollout.</li>
 <li>Your data rule and your test set from Phase 2.</li>
-<li>Two or three pilot users.</li>
+<li>Your pilot users: 5 to 20, or two or three who do the work in a team under 25.</li>
 </ul>
 <h3>Steps</h3>
 <ol class="fw-steps">
-<li>Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. If you can't find these settings, ask your IT provider or the tool's support.</li>
+<li>Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. Keep them long enough for your weekly review, for example 30 days, and no longer. If your P11 answers don't say how long a deleted chat is kept, ask the vendor's support. If you can't find these settings, ask your IT provider or the tool's support.</li>
 <li>Set who can use it: the pilot group only, signed in with their work accounts. If others already use the tool, share the team prompt with the pilot group only.</li>
 <li>Write one team prompt for the task with P17. Share it with the other prompts your team will use from the <a href="/start/prompts/">prompt library</a>, in one shared document.</li>
-<li>Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure.</li>
+<li>Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure. This step is for testing. In live use, your data rule decides whether names go in. A customer's card or account numbers always stay out.</li>
 <li>Record each result: pass or fail, and what you had to fix. Then run your whole test set before pilot users start.</li>
 </ol>
 <h3>The prompt</h3>
@@ -301,19 +301,19 @@
 <p class="path-best"><strong>Best for:</strong> Questions people ask again and again, answered from your own policies, guides, or price lists.</p>
 <h3>What you need</h3>
 <ul class="path-need">
-<li>A business or team plan of your AI assistant with a project or workspace feature, where you add files and instructions. No plan yet? Check two or three plans' feature lists for projects, run P11 on each, and pick the one with the fewest gaps. Start with seats for the pilot users, if the plan allows.</li>
+<li>A business or team plan of your AI assistant with a project or workspace feature, where you add files and instructions. No plan yet? See Phase 2, step 4.</li>
 <li>The current version of each document it should use.</li>
 <li>Your test set, including questions it should refuse.</li>
 <li>A change log: one shared document or spreadsheet.</li>
 </ul>
 <h3>Steps</h3>
 <ol class="fw-steps">
-<li>Create a project or workspace in your assistant for this one job.</li>
+<li>First, check your plan's data settings as in path a, step 1. Then create a project or workspace in your assistant for this one job.</li>
 <li>Write its instructions with P17, and paste them into the project's instructions.</li>
 <li>Add only documents everyone who will use it may see. Remove outdated versions, so it can't quote an old policy.</li>
 <li>Test it with your test set, including questions it should refuse or hand to a person.</li>
 <li>Share it with the pilot group only.</li>
-<li>Whoever uses it checks every answer before a customer sees it. Log each answer in a shared sheet: used as is, edited, or not used.</li>
+<li>Whoever uses it checks every answer before a customer sees it. Log each answer in a shared sheet: used as is, edited, or not used. Before pasting a customer's message, take out any card, account, or payment details, and anything else your data rule keeps out.</li>
 <li>Keep a change log of instruction edits: the date, what changed, why, and the test result after.</li>
 </ol>
 <h3>The prompt</h3>

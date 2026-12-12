@@ -34,7 +34,7 @@
    "title": "Short on time? Start here this week",
    "steps": [
     {
-     "text": "Check the data settings of the AI tool your team uses most. Turn off training on your data, and use a business or team plan. Then draft a use policy with P03.",
+     "text": "If your team already pays for an AI tool, turn off training on your data in its settings. If people use free personal accounts, keep company data out of them; you choose a plan in Phase 2. Until then, describe work in general terms, with no names. Then survey use with P02 and draft a use policy with P03.",
      "link": "P03",
      "href": "/start/get-ready/#p03"
     },
@@ -147,13 +147,13 @@
      }
     },
     {
-     "p": "Overall readiness: Example: 2, the Governance score. Next step: the VP of Sales publishes the use policy this week, with the outside IT provider. The chart below shows a different example company."
+     "p": "Overall readiness: Example: 2, the Governance score. Next step: the VP of Sales drafts the use policy this week, with the outside IT provider. The compliance lead reviews it, and the CEO approves it for the whole company. The chart below shows a different example company."
     }
    ],
    "do": [
     "Name one sponsor and one owner. The sponsor funds and defends the work; the owner runs it day to day.",
     "Survey which AI tools people already use, what for, and with what data. Keep it anonymous and blame-free.",
-    "Publish a one-page use policy and a list of approved, blocked, and under-review tools, with a way to request new ones.",
+    "Publish a one-page use policy and a list of approved, blocked, and under-review tools, with a way to request new ones. If the policy covers people outside your team, someone with authority over all of them approves it, such as the CEO. For the policy's section on AI drafts, a cautious default: tell customers that replies may be drafted with AI and checked by a person. Add it to your list for legal review.",
     "Hold a 60-minute session on what AI can and can't do.",
     "Score your readiness in five areas. Your overall readiness equals your lowest score."
    ],
@@ -185,7 +185,7 @@
      "Public: already published. Any approved tool.",
      "Internal: everyday business information. Approved tools only.",
      "Confidential: customer lists, contracts, pricing, plans, employee records. Only tools approved for confidential data and covered by a business agreement. That means a business or team plan whose terms say your data isn't used to train the AI.",
-     "Regulated: health records, card data, customer financial data, export-controlled data. Only tools approved for that specific data. For health records, that means a signed business associate agreement. Treat notes that mention a patient as regulated. Regulated data is past do-it-yourself: see Phase 2."
+     "Regulated: health records, card data, customer financial data, export-controlled data. Only tools approved for that specific data. For health records, that means a signed business associate agreement. Treat notes that mention a patient as regulated. Regulated data is past do-it-yourself. If your first use case needs it, choose another one, or book an assessment before you go further: see Phase 2."
     ]}, {"p": "When in doubt, leave it out."}]},
     {"title": "The tool list", "body": [{"p": "One row per tool: tool, status, data allowed, conditions, reason, and review date. Post it where people work and name who answers requests, or people will stop asking."}]},
     {"title": "Learn from unapproved AI use", "body": [{"p": "People use unapproved tools when nobody answers \"can I use this?\". The survey shows where people already find AI useful, which is a good place to look for your first use case."}]},
@@ -268,7 +268,7 @@
     "Picking a safe internal pilot nobody cares about.",
     "Paying for AI where a simple rule would do.",
     "Running more than one use case in the first 90 days.",
-    "A first project that makes decisions about people, such as hiring, credit, insurance, or health care. Several US states regulate these uses."
+    "A first project that makes decisions about people, such as hiring, credit, insurance, or health care. Several US states regulate these uses. In this playbook, that means AI that ranks, screens, or decides what a named person gets, such as a job or coverage. Totals with no names are reporting."
    ],
    "deeper": [
     {"title": "Where good first use cases come from", "body": [{"p": "Repetitive, high-volume work such as routing requests or matching invoices. Work that means reading a lot before deciding, such as reviewing applications. Work where waiting costs money, such as quotes and refunds."}]},
@@ -308,7 +308,7 @@
      ]
     },
     {
-     "p": "Data rule: \"Call notes only. No patient information.\""
+     "p": "Data rule: \"Call notes only. No patient information.\" Call notes include the prospect's name and company. Those may go in; the email needs them."
     },
     {
      "h": "Two safeguards"
@@ -324,14 +324,14 @@
     }
    ],
    "diy": {
-    "line": "If your use case touches health, card, or customer financial data, or makes decisions about people, get an assessment before you build. Reporting totals, such as hiring counts by stage, is not a decision about people. Ranking or screening named people is. Patient data is never a do-it-yourself project. Customer financial data means a customer's own account, card, or payment details. Keep those out; questions about your policies are fine.",
+    "line": "If your use case touches health, card, or customer financial data, or makes decisions about people, get an assessment before you build. If it can't work without that data, skip the rest of this phase and bring what you have to the assessment. Or pick work that keeps it out. Removing names, birth dates, and member IDs doesn't make health records safe. AI features in a system that holds health records are past do-it-yourself too, even with a business associate agreement. Reporting totals, such as hiring counts by stage, is not a decision about people. Ranking or screening named people is. Patient data is never a do-it-yourself project. Customer financial data means a customer's own account, card, or payment details. Keep those out; questions about your policies are fine. For regulated data, start with the assessment; it decides whether a build follows.",
     "plan": "readiness-risk-assessment"
    },
    "do": [
     "Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?",
     "Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.",
     "Decide what data it may use, what it may do on its own, and how its results will be explained. Add human review wherever the stakes call for it.",
-    {"text": "Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers. The Build page lists what each way needs.", "link": "The Build page", "href": "/start/build/"},
+    {"text": "Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers. A data processing agreement is the vendor's contract for how it handles your data. Look for it with the plan's terms. No plan yet? Compare two or three plans that have what your path needs, using P11 on their published terms and data processing agreements. Buy the one with the fewest gaps for the pilot users, and check its admin settings before the gate. The Build page lists what each way needs.", "link": "The Build page", "href": "/start/build/"},
     "Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task. For a task that runs weekly, use every past week you have, with what you actually sent as the known answer."
    ],
    "produce": "A data check, a risk tier, safeguards with owners, written vendor answers, a test set with pass marks, and a cost estimate.",
@@ -497,7 +497,7 @@
    "gate_name": "Ready to run",
    "purpose": "Roll out in stages with a way back, hand it to someone who runs it, and decide what happens next.",
    "who": "The sponsor, the owner, the person who will run it, team leads, and whoever handles internal communication.",
-   "small_team": "Small team: you are the run owner. A weekly check of ten outputs, or all of them if there are fewer, is your monitoring. Log it in a shared sheet with a pass mark. A short team meeting replaces the internal announcement.",
+   "small_team": "Small team: you are the run owner. A weekly check of ten outputs, or all of them if there are fewer, is your monitoring. Log it in a shared sheet with a pass mark. A short team meeting replaces the internal announcement. A wave is the next group of people who start using it. If the pilot already covered everyone who makes or uses the output, skip the waves. Keep the old way ready until the new one meets its targets.",
    "example": [
     {
      "h": "Decision memo, Day 90"
@@ -568,7 +568,7 @@
   "title": "Build your first version",
   "purpose": "Set up the smallest working version yourself, without writing code.",
   "intro": {
-   "text": "Pick your path from the Four ways to deliver it diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order. The paths run from least to most setup, so the letters don't follow the diagram's numbers. If a person starts the task each time, even weekly, path a is enough. Choose c when it should run without anyone starting it.",
+   "text": "Pick your path from the Four ways to deliver it diagram in Phase 2. Start with the simplest path that does the whole job, then follow its steps in order. The paths run from least to most setup, so the letters don't follow the diagram's numbers. If a person starts the task each time, even weekly, and gives it everything it needs, path a is enough. If it must look answers up in your policies, guides, or price lists, choose b. Choose c when it should run without anyone starting it. If your use case needs regulated data, start with the Phase 2 assessment, not a build.",
    "link": "Four ways to deliver it",
    "href": "/start/make-it-safe/#four-ways"
   },
@@ -589,17 +589,17 @@
     "need": [
      "A business or team plan where an admin controls the data settings and who can sign in. Seats for the pilot users are enough to start; add the rest at rollout.",
      "Your data rule and your test set from Phase 2.",
-     "Two or three pilot users."
+     "Your pilot users: 5 to 20, or two or three who do the work in a team under 25."
     ],
     "steps": [
-     "Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. If you can't find these settings, ask your IT provider or the tool's support.",
+     "Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. Keep them long enough for your weekly review, for example 30 days, and no longer. If your P11 answers don't say how long a deleted chat is kept, ask the vendor's support. If you can't find these settings, ask your IT provider or the tool's support.",
      "Set who can use it: the pilot group only, signed in with their work accounts. If others already use the tool, share the team prompt with the pilot group only.",
      {
       "text": "Write one team prompt for the task with P17. Share it with the other prompts your team will use from the prompt library, in one shared document.",
       "link": "prompt library",
       "href": "/start/prompts/"
      },
-     "Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure.",
+     "Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure. This step is for testing. In live use, your data rule decides whether names go in. A customer's card or account numbers always stay out.",
      "Record each result: pass or fail, and what you had to fix. Then run your whole test set before pilot users start."
     ],
     "prompt": {
@@ -627,18 +627,18 @@
     "title": "Assistant that answers from your documents",
     "best": "Questions people ask again and again, answered from your own policies, guides, or price lists.",
     "need": [
-     "A business or team plan of your AI assistant with a project or workspace feature, where you add files and instructions. No plan yet? Check two or three plans' feature lists for projects, run P11 on each, and pick the one with the fewest gaps. Start with seats for the pilot users, if the plan allows.",
+     "A business or team plan of your AI assistant with a project or workspace feature, where you add files and instructions. No plan yet? See Phase 2, step 4.",
      "The current version of each document it should use.",
      "Your test set, including questions it should refuse.",
      "A change log: one shared document or spreadsheet."
     ],
     "steps": [
-     "Create a project or workspace in your assistant for this one job.",
+     "First, check your plan's data settings as in path a, step 1. Then create a project or workspace in your assistant for this one job.",
      "Write its instructions with P17, and paste them into the project's instructions.",
      "Add only documents everyone who will use it may see. Remove outdated versions, so it can't quote an old policy.",
      "Test it with your test set, including questions it should refuse or hand to a person.",
      "Share it with the pilot group only.",
-     "Whoever uses it checks every answer before a customer sees it. Log each answer in a shared sheet: used as is, edited, or not used.",
+     "Whoever uses it checks every answer before a customer sees it. Log each answer in a shared sheet: used as is, edited, or not used. Before pasting a customer's message, take out any card, account, or payment details, and anything else your data rule keeps out.",
      "Keep a change log of instruction edits: the date, what changed, why, and the test result after."
     ],
     "prompt": {
@@ -778,6 +778,7 @@
   "glossary": [
    ["Agent", "AI that takes actions in other systems on its own."],
    ["Baseline", "today's performance, measured the same way you'll measure the new process."],
+   ["Data processing agreement", "the vendor's contract for how it stores, uses, and deletes your data."],
    ["Escalation rule", "a written condition that hands a case to a person."],
    ["Generative assistant", "AI that reads, writes, or summarizes text."],
    ["Grounding", "giving an assistant your own documents to answer from."],
@@ -793,7 +794,7 @@
   "rules_asof": "as of December 2026",
   "rules": [
    {"text": "Keep your first project away from decisions about people, such as hiring, promotion, credit, housing, insurance, health care, and education. Several US states and the EU regulate these uses, and the rules change often."},
-   {"text": "Use health information only in AI tools covered by a business associate agreement."},
+   {"text": "Use health information only in AI tools covered by a business associate agreement. Even then, it is past do-it-yourself: see Phase 2."},
    {"text": "Existing privacy and security rules still apply when AI handles payment card data or customer financial information."},
    {"text": "Texas businesses: see the free Texas TRAIGA readiness checklist.", "link": "Texas TRAIGA readiness checklist", "framework": "texas-traiga-checklist"},
    {"text": "For governance, the NIST AI Risk Management Framework is a free, voluntary starting point built around four functions: Govern, Map, Measure, and Manage.", "link": "NIST AI Risk Management Framework", "href": "https://www.nist.gov/itl/ai-risk-management-framework"},
