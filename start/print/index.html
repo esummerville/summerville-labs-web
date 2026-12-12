@@ -277,7 +277,7 @@
 <ol>
 <li>Name one sponsor and one owner. The sponsor funds and defends the work; the owner runs it day to day.</li>
 <li>Survey which AI tools people already use, what for, and with what data. Keep it anonymous and blame-free.</li>
-<li>Publish a one-page use policy and a list of approved, blocked, and under-review tools, with a way to request new ones. If the policy covers people outside your team, someone with authority over all of them approves it, such as the CEO. For the policy's section on AI drafts, a cautious default: tell customers that replies may be drafted with AI and checked by a person. Add it to your list for legal review.</li>
+<li>Publish a one-page use policy and a list of approved, blocked, and under-review tools, with a way to request new ones. If the policy covers people outside your team, someone with authority over all of them approves it, such as the CEO. For the policy's section on AI drafts, a cautious default is one line in your email signature. Say that replies may be drafted with AI and checked by a person. Add it now, and list it for legal review.</li>
 <li>Hold a 60-minute session on what AI can and can't do.</li>
 <li>Score your readiness in five areas. Your overall readiness equals your lowest score.</li>
 </ol>
@@ -371,7 +371,7 @@
 <li>Public: already published. Any approved tool.</li>
 <li>Internal: everyday business information. Approved tools only.</li>
 <li>Confidential: customer lists, contracts, pricing, plans, employee records. Only tools approved for confidential data and covered by a business agreement. That means a business or team plan whose terms say your data isn't used to train the AI.</li>
-<li>Regulated: health records, card data, customer financial data, export-controlled data. Only tools approved for that specific data. For health records, that means a signed business associate agreement. Treat notes that mention a patient as regulated. Regulated data is past do-it-yourself. If your first use case needs it, choose another one, or book an assessment before you go further: see Phase 2.</li>
+<li>Regulated: health records, card data, customer financial data, export-controlled data. Only tools approved for that specific data. For health records, that means a signed business associate agreement. Treat notes that mention a patient as regulated. Keep the whole note out, and handle that one by hand. Regulated data is past do-it-yourself. If your first use case needs it, choose another one, or finish Phase 1 and take that work to an assessment: see Phase 2.</li>
 </ul>
 <p>When in doubt, leave it out.</p>
 </div>
@@ -593,7 +593,7 @@
 <li>Picking a safe internal pilot nobody cares about.</li>
 <li>Paying for AI where a simple rule would do.</li>
 <li>Running more than one use case in the first 90 days.</li>
-<li>A first project that makes decisions about people, such as hiring, credit, insurance, or health care. Several US states regulate these uses. In this playbook, that means AI that ranks, screens, or decides what a named person gets, such as a job or coverage. Totals with no names are reporting.</li>
+<li>A first project that makes decisions about people, such as hiring, credit, insurance, or health care. Several US states regulate these uses. In this playbook, that means AI that ranks, screens, or decides what a named person gets, such as a job, a loan, or insurance coverage. Totals with no names are reporting. Answers from your own written policies, such as a product warranty, don't count.</li>
 </ul>
 <h3>Go deeper</h3>
 <div class="pp-deeper">
@@ -639,7 +639,7 @@
 <li>Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?</li>
 <li>Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.</li>
 <li>Decide what data it may use, what it may do on its own, and how its results will be explained. Add human review wherever the stakes call for it.</li>
-<li>Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers. A data processing agreement is the vendor's contract for how it handles your data. Look for it with the plan's terms. No plan yet? Compare two or three plans that have what your path needs, using P11 on their published terms and data processing agreements. Buy the one with the fewest gaps for the pilot users, and check its admin settings before the gate. The Build page lists what each way needs.</li>
+<li>Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers. A data processing agreement is the vendor's contract for how it handles your data. Look for it with the plan's terms. No plan yet? Compare two or three plans that have what your path needs, using P11 on their published terms and data processing agreements. Buy the one with the fewest gaps, with seats for the people who will use the tool, and check its admin settings before the gate. The Build page lists what each way needs.</li>
 <li>Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task. For a task that runs weekly, use every past week you have, with what you actually sent as the known answer.</li>
 </ol>
 </div>
@@ -922,16 +922,16 @@
 <p><strong>Best for:</strong> A task one person starts each time, by giving the input to the AI assistant or AI features your team already has.</p>
 <h4>What you need</h4>
 <ul>
-<li>A business or team plan where an admin controls the data settings and who can sign in. Seats for the pilot users are enough to start; add the rest at rollout.</li>
+<li>A business or team plan where an admin controls the data settings and who can sign in. Seats for the people who will use the tool are enough to start; add the rest at rollout.</li>
 <li>Your data rule and your test set from Phase 2.</li>
 <li>Your pilot users: 5 to 20, or two or three who do the work in a team under 25.</li>
 </ul>
 <h4>Steps</h4>
 <ol>
-<li>Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. Keep them long enough for your weekly review, for example 30 days, and no longer. If your P11 answers don't say how long a deleted chat is kept, ask the vendor's support. If you can't find these settings, ask your IT provider or the tool's support.</li>
+<li>Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. Keep chats long enough for your weekly review, for example 30 days, and no longer. This limit is for chats; don't delete a project's current documents. If your P11 answers don't say how long a deleted chat is kept, ask the vendor's support. If you can't find these settings, ask your IT provider or the tool's support.</li>
 <li>Set who can use it: the pilot group only, signed in with their work accounts. If others already use the tool, share the team prompt with the pilot group only.</li>
 <li>Write one team prompt for the task with P17. Share it with the other prompts your team will use from the prompt library, in one shared document.</li>
-<li>Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure. This step is for testing. In live use, your data rule decides whether names go in. A customer's card or account numbers always stay out.</li>
+<li>Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure. This step is for testing. Where the output needs a name, put in a made-up one, here and in your whole test set. In live use, your data rule decides whether names go in. A customer's card or account numbers always stay out.</li>
 <li>Record each result: pass or fail, and what you had to fix. Then run your whole test set before pilot users start.</li>
 </ol>
 <h4>The prompt</h4>
@@ -1215,7 +1215,7 @@
 </div>
 <div class="pp-deeper">
 <h4>Showing the AI caused it</h4>
-<p>From strongest to weakest: a comparison group without the tool, a staggered start by team, before and after compared with a similar team, and before and after alone. Label the last one as weak evidence.</p>
+<p>From strongest to weakest: a comparison group without the tool, a staggered start by team, before and after compared with a similar team, and before and after alone. Label the last one as weak evidence. If formulas or other fixes go in too, measure the baseline again after them and before the AI step.</p>
 </div>
 <div class="pp-deeper">
 <h4>Redesign the work</h4>
@@ -1725,7 +1725,7 @@ Possible pilot users: [teams and roles]
 Real examples: [paste five to ten, with names and private details removed; never regulated data such as health, card, or customer financial data]
 &lt;/context&gt;
 &lt;task&gt;
-1. Draft the pilot plan. Include the scope and a group of 5 to 20 people who represent real users, not only enthusiasts. In a team under 25, use the two or three who do the work. Add a four-week timeline, training by role, weekly measures with pass marks, an issue log format, and exit criteria.
+1. Draft the pilot plan. Include the scope and a group of 5 to 20 people who represent real users, not only enthusiasts. In a team under 25, use the two or three who do the work. If one person makes the output, its readers are the pilot users. Add a four-week timeline, training by role, weekly measures with pass marks, an issue log format, and exit criteria.
 2. From my examples, draft 20 starter test cases: Input, Expected answer, What counts as wrong, Difficulty. I'll swap in real cases.
 &lt;/task&gt;
 &lt;rules&gt;
@@ -1840,7 +1840,7 @@ First, interview me. Ask up to six questions, one at a time. Cover the job, the 
 Then draft the instructions:
 1. A scope line: what it does, and what it doesn't.
 2. The sources it may use, and a rule to use nothing else.
-3. Refusal rules: what to refuse, and what to say instead, including input that breaks the data rule: ask for it again without that part.
+3. Refusal rules: what to refuse, and what to say instead, including input that breaks the data rule: ask for it again without that part. If it holds regulated data, stop.
 4. A rule to say when it's unsure, and to ask rather than guess.
 5. When to hand off to a person, and to whom.
 6. The output format: length, tone, and layout.

@@ -252,16 +252,16 @@
 <p class="path-best"><strong>Best for:</strong> A task one person starts each time, by giving the input to the AI assistant or AI features your team already has.</p>
 <h3>What you need</h3>
 <ul class="path-need">
-<li>A business or team plan where an admin controls the data settings and who can sign in. Seats for the pilot users are enough to start; add the rest at rollout.</li>
+<li>A business or team plan where an admin controls the data settings and who can sign in. Seats for the people who will use the tool are enough to start; add the rest at rollout.</li>
 <li>Your data rule and your test set from Phase 2.</li>
 <li>Your pilot users: 5 to 20, or two or three who do the work in a team under 25.</li>
 </ul>
 <h3>Steps</h3>
 <ol class="fw-steps">
-<li>Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. Keep them long enough for your weekly review, for example 30 days, and no longer. If your P11 answers don't say how long a deleted chat is kept, ask the vendor's support. If you can't find these settings, ask your IT provider or the tool's support.</li>
+<li>Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. Keep chats long enough for your weekly review, for example 30 days, and no longer. This limit is for chats; don't delete a project's current documents. If your P11 answers don't say how long a deleted chat is kept, ask the vendor's support. If you can't find these settings, ask your IT provider or the tool's support.</li>
 <li>Set who can use it: the pilot group only, signed in with their work accounts. If others already use the tool, share the team prompt with the pilot group only.</li>
 <li>Write one team prompt for the task with P17. Share it with the other prompts your team will use from the <a href="/start/prompts/">prompt library</a>, in one shared document.</li>
-<li>Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure. This step is for testing. In live use, your data rule decides whether names go in. A customer's card or account numbers always stay out.</li>
+<li>Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure. This step is for testing. Where the output needs a name, put in a made-up one, here and in your whole test set. In live use, your data rule decides whether names go in. A customer's card or account numbers always stay out.</li>
 <li>Record each result: pass or fail, and what you had to fix. Then run your whole test set before pilot users start.</li>
 </ol>
 <h3>The prompt</h3>
@@ -522,7 +522,7 @@ First, interview me. Ask up to six questions, one at a time. Cover the job, the 
 Then draft the instructions:
 1. A scope line: what it does, and what it doesn't.
 2. The sources it may use, and a rule to use nothing else.
-3. Refusal rules: what to refuse, and what to say instead, including input that breaks the data rule: ask for it again without that part.
+3. Refusal rules: what to refuse, and what to say instead, including input that breaks the data rule: ask for it again without that part. If it holds regulated data, stop.
 4. A rule to say when it's unsure, and to ask rather than guess.
 5. When to hand off to a person, and to whom.
 6. The output format: length, tone, and layout.

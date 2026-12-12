@@ -153,7 +153,7 @@
    "do": [
     "Name one sponsor and one owner. The sponsor funds and defends the work; the owner runs it day to day.",
     "Survey which AI tools people already use, what for, and with what data. Keep it anonymous and blame-free.",
-    "Publish a one-page use policy and a list of approved, blocked, and under-review tools, with a way to request new ones. If the policy covers people outside your team, someone with authority over all of them approves it, such as the CEO. For the policy's section on AI drafts, a cautious default: tell customers that replies may be drafted with AI and checked by a person. Add it to your list for legal review.",
+    "Publish a one-page use policy and a list of approved, blocked, and under-review tools, with a way to request new ones. If the policy covers people outside your team, someone with authority over all of them approves it, such as the CEO. For the policy's section on AI drafts, a cautious default is one line in your email signature. Say that replies may be drafted with AI and checked by a person. Add it now, and list it for legal review.",
     "Hold a 60-minute session on what AI can and can't do.",
     "Score your readiness in five areas. Your overall readiness equals your lowest score."
    ],
@@ -185,7 +185,7 @@
      "Public: already published. Any approved tool.",
      "Internal: everyday business information. Approved tools only.",
      "Confidential: customer lists, contracts, pricing, plans, employee records. Only tools approved for confidential data and covered by a business agreement. That means a business or team plan whose terms say your data isn't used to train the AI.",
-     "Regulated: health records, card data, customer financial data, export-controlled data. Only tools approved for that specific data. For health records, that means a signed business associate agreement. Treat notes that mention a patient as regulated. Regulated data is past do-it-yourself. If your first use case needs it, choose another one, or book an assessment before you go further: see Phase 2."
+     "Regulated: health records, card data, customer financial data, export-controlled data. Only tools approved for that specific data. For health records, that means a signed business associate agreement. Treat notes that mention a patient as regulated. Keep the whole note out, and handle that one by hand. Regulated data is past do-it-yourself. If your first use case needs it, choose another one, or finish Phase 1 and take that work to an assessment: see Phase 2."
     ]}, {"p": "When in doubt, leave it out."}]},
     {"title": "The tool list", "body": [{"p": "One row per tool: tool, status, data allowed, conditions, reason, and review date. Post it where people work and name who answers requests, or people will stop asking."}]},
     {"title": "Learn from unapproved AI use", "body": [{"p": "People use unapproved tools when nobody answers \"can I use this?\". The survey shows where people already find AI useful, which is a good place to look for your first use case."}]},
@@ -268,7 +268,7 @@
     "Picking a safe internal pilot nobody cares about.",
     "Paying for AI where a simple rule would do.",
     "Running more than one use case in the first 90 days.",
-    "A first project that makes decisions about people, such as hiring, credit, insurance, or health care. Several US states regulate these uses. In this playbook, that means AI that ranks, screens, or decides what a named person gets, such as a job or coverage. Totals with no names are reporting."
+    "A first project that makes decisions about people, such as hiring, credit, insurance, or health care. Several US states regulate these uses. In this playbook, that means AI that ranks, screens, or decides what a named person gets, such as a job, a loan, or insurance coverage. Totals with no names are reporting. Answers from your own written policies, such as a product warranty, don't count."
    ],
    "deeper": [
     {"title": "Where good first use cases come from", "body": [{"p": "Repetitive, high-volume work such as routing requests or matching invoices. Work that means reading a lot before deciding, such as reviewing applications. Work where waiting costs money, such as quotes and refunds."}]},
@@ -331,7 +331,7 @@
     "Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?",
     "Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.",
     "Decide what data it may use, what it may do on its own, and how its results will be explained. Add human review wherever the stakes call for it.",
-    {"text": "Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers. A data processing agreement is the vendor's contract for how it handles your data. Look for it with the plan's terms. No plan yet? Compare two or three plans that have what your path needs, using P11 on their published terms and data processing agreements. Buy the one with the fewest gaps for the pilot users, and check its admin settings before the gate. The Build page lists what each way needs.", "link": "The Build page", "href": "/start/build/"},
+    {"text": "Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers. A data processing agreement is the vendor's contract for how it handles your data. Look for it with the plan's terms. No plan yet? Compare two or three plans that have what your path needs, using P11 on their published terms and data processing agreements. Buy the one with the fewest gaps, with seats for the people who will use the tool, and check its admin settings before the gate. The Build page lists what each way needs.", "link": "The Build page", "href": "/start/build/"},
     "Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task. For a task that runs weekly, use every past week you have, with what you actually sent as the known answer."
    ],
    "produce": "A data check, a risk tier, safeguards with owners, written vendor answers, a test set with pass marks, and a cost estimate.",
@@ -476,7 +476,7 @@
      "A slow decline over weeks: the work or the data changed. Refresh the source material.",
      "Worse results for one group of people: measure results by group as well as overall."
     ]}]},
-    {"title": "Showing the AI caused it", "body": [{"p": "From strongest to weakest: a comparison group without the tool, a staggered start by team, before and after compared with a similar team, and before and after alone. Label the last one as weak evidence."}]},
+    {"title": "Showing the AI caused it", "body": [{"p": "From strongest to weakest: a comparison group without the tool, a staggered start by team, before and after compared with a similar team, and before and after alone. Label the last one as weak evidence. If formulas or other fixes go in too, measure the baseline again after them and before the AI step."}]},
     {"title": "Redesign the work", "body": [{"p": "List the tasks in each affected role. Keep empathy, judgment calls, and relationships with people. On shared tasks, AI drafts and a person decides. Move repetitive, high-volume tasks to AI. Tell people which of their tasks change."}]},
     {"title": "Champions", "body": [{"p": "Pick one respected person per team to use it, help peers, and report problems. Give them time for it, information they're allowed to share, and a direct way to raise issues."}]}
    ],
@@ -587,19 +587,19 @@
     "title": "AI in tools you already use",
     "best": "A task one person starts each time, by giving the input to the AI assistant or AI features your team already has.",
     "need": [
-     "A business or team plan where an admin controls the data settings and who can sign in. Seats for the pilot users are enough to start; add the rest at rollout.",
+     "A business or team plan where an admin controls the data settings and who can sign in. Seats for the people who will use the tool are enough to start; add the rest at rollout.",
      "Your data rule and your test set from Phase 2.",
      "Your pilot users: 5 to 20, or two or three who do the work in a team under 25."
     ],
     "steps": [
-     "Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. Keep them long enough for your weekly review, for example 30 days, and no longer. If your P11 answers don't say how long a deleted chat is kept, ask the vendor's support. If you can't find these settings, ask your IT provider or the tool's support.",
+     "Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. Keep chats long enough for your weekly review, for example 30 days, and no longer. This limit is for chats; don't delete a project's current documents. If your P11 answers don't say how long a deleted chat is kept, ask the vendor's support. If you can't find these settings, ask your IT provider or the tool's support.",
      "Set who can use it: the pilot group only, signed in with their work accounts. If others already use the tool, share the team prompt with the pilot group only.",
      {
       "text": "Write one team prompt for the task with P17. Share it with the other prompts your team will use from the prompt library, in one shared document.",
       "link": "prompt library",
       "href": "/start/prompts/"
      },
-     "Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure. This step is for testing. In live use, your data rule decides whether names go in. A customer's card or account numbers always stay out.",
+     "Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure. This step is for testing. Where the output needs a name, put in a made-up one, here and in your whole test set. In live use, your data rule decides whether names go in. A customer's card or account numbers always stay out.",
      "Record each result: pass or fail, and what you had to fix. Then run your whole test set before pilot users start."
     ],
     "prompt": {
