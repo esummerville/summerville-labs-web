@@ -2429,7 +2429,6 @@ details.more > :last-child {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.82rem;
-  white-space: nowrap;
 }
 
 /* Narrow, with the script: a header above each panel opens it (the row of tabs is not shown). The
@@ -3076,6 +3075,10 @@ details.more > :last-child {
   max-width: 46rem;
   margin: 0 0 0.6rem;
   color: var(--soft);
+}
+
+.svc-hours {
+  margin-top: 1.25rem;
 }
 
 .svc-credits {
