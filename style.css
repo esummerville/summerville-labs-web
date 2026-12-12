@@ -1748,6 +1748,41 @@ details.more[open] > summary {
   margin-bottom: 0.5rem;
 }
 
+#compliance .tags {
+  margin: 0.75rem 0 1rem;
+}
+
+/* About: the tools and practices, for technical readers, closed until asked for */
+.tech-details {
+  margin: 0 0 1.5rem;
+}
+
+.tech-details > summary {
+  width: fit-content;
+  padding: 0.5rem 0.25rem 0.5rem 0;
+  color: var(--link);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tech-details > summary::marker {
+  color: var(--teal);
+}
+
+.tech-details > summary:hover {
+  color: #ffffff;
+}
+
+.tech-details > summary:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.tech-details[open] > summary {
+  margin-bottom: 1rem;
+}
+
 details.more p {
   margin: 0 0 0.6rem;
   color: var(--soft);

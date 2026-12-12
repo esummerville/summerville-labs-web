@@ -761,7 +761,7 @@ def check_prices(outputs: dict[str, str], data: dict) -> None:
 ABOUT_FILE = "about/index.html"
 ABOUT_TITLE = "About | Summerville Labs"
 ABOUT_DESCRIPTION = ("Evan Summerville founded Summerville Labs after 12+ years leading delivery, IT, and M&A technical "
-                     "integration. The mission, the method, how he builds, selected builds, his track record, "
+                     "integration. The mission, the method, how he builds, systems he has built, his track record, "
                      "certifications and education.")
 
 
