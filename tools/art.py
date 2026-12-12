@@ -260,6 +260,7 @@ ART = {
     "problem-ma-integration": lambda: merge("problem-ma-integration"),
     "problem-other": lambda: waves("problem-other"),
     "buyer-companies": lambda: ledger("buyer-companies"),
+    "buyer-leaders": lambda: lattice("buyer-leaders"),
     "buyer-partners": lambda: clusters("buyer-partners"),
     "hero": lambda: waves("hero", 1200, 800, lines=44, bleed=True),
     "about-hero": lambda: waves("about-hero", 1200, 800, lines=44, bleed=True),
