@@ -6,8 +6,8 @@ Two views:
            list, and How it works as numbered steps. Without the page script the tabs are a list of links
            and every panel shows, one under another; with it (TABS_JS) one panel shows at a time: a row of
            tabs from BREAK up, and below BREAK a header per service that opens it in place. The playbook
-           overview's help block uses the same pane with no page script: every panel shows, under the
-           list of links. A service sold in tiers shows them side by side in its panel. Under the panels:
+           overview's help block uses the same pane and the same script, without the specialized service.
+           A service sold in tiers shows them side by side in its panel. Under the panels:
            the advisory hours line and the line on credits;
   compact  one or two named plans for the playbook's help blocks: the header band, the
            outcome, the button and "See all plans".
@@ -346,9 +346,9 @@ def color(data: dict, e: dict) -> str:
 
 
 def pane(data: dict, tax: Taxonomy, paths: dict[str, str], location: str, special: bool = True) -> str:
-    """The services as one pane: a list of links to the panels (on the homepage the page script makes them
-    tabs, or a header above each panel on narrow screens), then one panel a service. location is the links' analytics location
-    (services on the homepage). Each link holds the short name, the format and, for the recommended first
+    """The services as one pane: a list of links to the panels (the page script makes them tabs, or a header
+    above each panel on narrow screens), then one panel a service. location is the links' analytics location
+    (services on the homepage, start on the playbook overview). Each link holds the short name, the format and, for the recommended first
     step, the badge's words; the tabs show the name only."""
     tabs, panels = [], []
     for e in order(data, special):

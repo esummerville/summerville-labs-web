@@ -446,10 +446,10 @@ def overview_html(book, prompts, items, plans, tax, paths, header, footer_line) 
         help_block(o["help"], plans, tax, paths, LOCATIONS["overview"]),
         prev_next(items, "overview"),
     ]
-    # No page script here (only the Umami tag, as on every page): the overview had no inline script, and the
-    # site adds none. Its services pane is the no-script form, a list of links over every panel.
+    # The one page script here is the homepage's own for the services pane (services.TABS_JS): tabs on a wide
+    # screen, a header a service on a narrow one. Without it the pane is a list of links over every panel.
     return shell("overview", items, f"{book['title']} | Summerville Labs", book["subtitle"] + " " + o["intro"].split(". ")[0] + ".",
-                 path, header, footer_line, tax, "\n\n".join(parts))
+                 path, header, footer_line, tax, "\n\n".join(parts), script=services.TABS_JS)
 
 
 def quick_start(o: dict, print_view: bool = False) -> str:
