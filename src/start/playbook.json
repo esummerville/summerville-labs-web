@@ -485,7 +485,7 @@
    ],
    "help": {
     "heading": "Want help building and testing it?",
-    "line": "The sprint builds one or two workflows with approvals, monitoring, and a go-live review.",
+    "line": "The sprint builds one workflow with approvals, monitoring, and a go-live review.",
     "plans": ["automation-sprint"]
    }
   },
