@@ -1473,6 +1473,18 @@ section {
   font-size: 1.1rem;
 }
 
+/* Homepage: Is this a fit? Two short lists side by side, and the promise under both */
+
+.fit-no .svc-list .mark {
+  color: var(--amber);
+}
+
+.fit-line {
+  margin: 1.5rem 0 0;
+  color: var(--text);
+  font-weight: 650;
+}
+
 /* Homepage: the problems section, in the buyer's words */
 
 .problem-cards .card h3 {
@@ -3148,9 +3160,10 @@ details.more > :last-child {
   }
 }
 
-/* Under the panels, wherever they render: advisory hours, and how credits work */
+/* Under the panels, wherever they render: advisory hours, how credits work, and the handover */
 .svc-hours,
-.svc-credits {
+.svc-credits,
+.svc-handover {
   max-width: 46rem;
   margin: 0 0 0.6rem;
   color: var(--soft);

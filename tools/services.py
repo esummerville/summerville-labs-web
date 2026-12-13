@@ -8,7 +8,7 @@ Two views:
            tabs from BREAK up, and below BREAK a header per service that opens it in place. The playbook
            overview's help block uses the same pane and the same script, without the specialized service.
            A service sold in tiers shows them side by side in its panel. Under the panels:
-           the advisory hours line and the line on credits;
+           the advisory hours line, the line on credits and the handover line;
   compact  one or two named plans for the playbook's help blocks: the header band, the
            outcome, the button and "See all plans".
 
@@ -180,7 +180,7 @@ def load_hours(data: dict, tax: Taxonomy) -> None:
     h, none = data["advisory"], data["price_display"] == "none"
     if h["slug"] != tax.hours["slug"] or not HOURS_PRICE.match(h["price"]):
         raise SystemExit("src/services.json: advisory needs the taxonomy's slug and a price like '$N an hour'")
-    if any(AMOUNT.search(x) for x in [h["line"], h["line_none"], data["credits_line"],
+    if any(AMOUNT.search(x) for x in [h["line"], h["line_none"], data["credits_line"], data["handover_line"],
                                       data["start_line"], data["start_line_none"], data["ways_label"],
                                       *(v for f in data["faq"] for v in f.values())]):
         raise SystemExit("src/services.json: an amount written into the advisory line, the credits line, the start "
@@ -372,12 +372,14 @@ def pane(data: dict, tax: Taxonomy, paths: dict[str, str], location: str, specia
 
 
 def under(data: dict, tax: Taxonomy) -> str:
-    """Under the panels, wherever they render: advisory hours (its name is a booking link) and the credits line."""
+    """Under the panels, wherever they render: advisory hours (its name is a booking link), the credits line
+    and the handover line."""
     h = data["advisory"]
     attrs = tax.attrs("service_interest", service=tax.hours["slug"], problem=tax.hours["problem"], action="book")
     link = f'<a class="text-link svc-hours-link" href="{a(tax.calcom)}"{NEW_TAB}{attrs}>{t(h["name"])}{NEW_TAB_NOTE}</a>'
     return (f'<p class="svc-hours">{t(h["text"]).replace(t(h["name"]), link, 1)}</p>\n'
-            f'<p class="svc-credits">{t(data["credits_line"])}</p>')
+            f'<p class="svc-credits">{t(data["credits_line"])}</p>\n'
+            f'<p class="svc-handover">{t(data["handover_line"])}</p>')
 
 
 def compact(data: dict, slugs: list[str], tax: Taxonomy, location: str) -> str:
