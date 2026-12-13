@@ -37,6 +37,9 @@ HOME_LOCATIONS = {
     "contact": "contact",
     "footer": "footer",
 }
+# Framework links a hand-written page shows without counting them (location, path), so the site's count of
+# tracked elements stays what it was: the About page's link from its technical details.
+NOT_COUNTED = {("about", "/frameworks/texas-traiga-checklist")}
 
 
 class Taxonomy:
@@ -349,6 +352,8 @@ def tag_page(fragment: str, tax: Taxonomy, framework_paths: dict[str, str], loca
             event, props = "outbound_click", {"target": "linkedin"}
         elif href.startswith(("https://", "http://")):
             event, props = "outbound_click", {"target": "reference"}
+        elif (location, href) in NOT_COUNTED:
+            event, props = None, {}
         elif href in by_path:
             fw = by_path[href]
             event, props = "framework_open", {"framework": fw, "problem": tax.framework_problem(fw), "location": location}

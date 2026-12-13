@@ -1783,6 +1783,10 @@ details.more[open] > summary {
   margin-bottom: 1rem;
 }
 
+.tech-details > .tags + p {
+  margin: 1rem 0 0;
+}
+
 details.more p {
   margin: 0 0 0.6rem;
   color: var(--soft);

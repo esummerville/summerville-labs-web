@@ -61,12 +61,12 @@
    ],
    "start_free": "ai-readiness-scorecard",
    "start_free_label": "AI workflow readiness scorecard",
-   "included": "An inventory of the AI tools and data your team already uses; the top three workflows worth automating, each with an ROI estimate; a one-page AI use policy; risk notes aligned to the NIST AI Risk Management Framework and Texas TRAIGA (not legal advice); and a 90-day roadmap with checkpoints.",
+   "included": "An inventory of the AI tools and data your team already uses; the top three workflows worth automating, each with an ROI estimate; a one-page AI use policy; risk notes (not legal advice); and a 90-day roadmap with checkpoints. I use recognized AI risk frameworks and Texas's AI rules, so your controls hold up if a customer or regulator asks.",
    "scope": [
     "An inventory of the AI tools and data your team already uses",
     "The top three workflows worth automating, each with an ROI estimate",
     "A one-page AI use policy",
-    "Risk notes aligned to the NIST AI Risk Management Framework and Texas TRAIGA (not legal advice)",
+    "Risk notes (not legal advice). I use recognized AI risk frameworks and Texas's AI rules, so your controls hold up if a customer or regulator asks.",
     "A 90-day roadmap with checkpoints"
    ],
    "how": {

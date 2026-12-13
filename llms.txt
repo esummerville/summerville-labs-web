@@ -19,7 +19,7 @@ Certifications: PMP, PMI-ACP, AWS Cloud Practitioner, PSM I, ITIL v3 Foundations
 
 - The same manual work eats hours every week: the Workflow Sprint.
 - You know you should be using AI, and you're not sure where to start: the Operations and AI Readiness Assessment.
-- People use AI tools at work, and nobody has written down what is allowed: the Operations and AI Readiness Assessment, with a one-page AI use policy and risk notes on Texas's AI law, TRAIGA (not legal advice).
+- People use AI tools at work, and nobody has written down what is allowed: the Operations and AI Readiness Assessment, with a one-page AI use policy and risk notes (not legal advice). I use recognized AI risk frameworks and Texas's AI rules, so your controls hold up if a customer or regulator asks.
 - Information lives in five places, and decisions wait until someone pulls it together: the Fractional Operations Lead.
 - You pay for software and services, and nobody can say which ones are worth it: the Fractional Operations Lead.
 - Changes go live before anyone checks they're ready, and customers find the problems first: the Fractional Operations Lead.

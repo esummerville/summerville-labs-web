@@ -139,6 +139,13 @@
 </details>
 </li>
 </ol>
+
+<h3 class="subhead" id="ai-risk-title">AI risk frameworks</h3>
+<ul class="tags tags-row" aria-labelledby="ai-risk-title">
+<li>NIST AI Risk Management Framework</li>
+<li>Texas TRAIGA</li>
+</ul>
+<p><a class="text-link" href="/frameworks/texas-traiga-checklist">Texas TRAIGA readiness checklist&nbsp;<span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 </details>
 
 <article class="card card-wide reveal" id="compliance" aria-labelledby="compliance-title">
