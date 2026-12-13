@@ -211,7 +211,7 @@ def d2_lenses(compact: bool = False, used: tuple[str, ...] = LENSES) -> str:
 # ---------- D3: launch gate tiers ----------
 
 TIERS = ("Tier 1 · Contained", "Tier 2 · Customer-facing", "Tier 3 · High stakes")
-TIERS_CAPTION = "Size the gate to the risk."
+TIERS_CAPTION = "Size the checks to the risk."
 
 
 def tier_counts(fw: dict) -> list[tuple[int, int]]:
@@ -229,7 +229,7 @@ def d3_tiers(fw: dict) -> str:
     counts = tier_counts(fw)
     top = max(t for _, t in counts)
     lines = [f"{name}: {c} core checks, {t} with AI" for name, (c, t) in zip(TIERS, counts)]
-    s = Svg("d3", 360, 272, "Launch gate tiers", " ".join(line + "." for line in lines))
+    s = Svg("d3", 360, 272, "Launch readiness tiers", " ".join(line + "." for line in lines))
     for i, (name, (core, total)) in enumerate(zip(TIERS, counts)):
         y0 = 16 + 78 * i
         s.text(10, y0 + 12, name, 15)

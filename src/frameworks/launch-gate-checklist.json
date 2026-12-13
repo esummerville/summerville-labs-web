@@ -11,7 +11,7 @@
  "when_to_use": "Before anything ships that users, customers, data, or money depend on.",
  "who": "Business owner, launch owner, the builder, a reviewer who is not the builder, and the support lead. For Tier 3, add security, compliance, and the data owner.",
  "format": "34 core checks plus 9 for AI and automation, sized by tier.",
- "cta_subject": "Launch gate review",
+ "cta_subject": "Launch readiness review",
  "how_to_use": [
   "Pick the tier. Use the highest tier that any one condition triggers.",
   "Work through every item at or below your tier. Skip the rest.",
@@ -40,6 +40,9 @@
   }
  ],
  "stage_label": "Tier",
+ "item_columns": {
+  "gate": "Type"
+ },
  "lenses": [
   {
    "name": "Value",
@@ -442,8 +445,8 @@
    "Unknown counts as no."
   ]
  },
- "prompt": "Run a launch gate review using the attached checklist. Here is what we are launching: [describe the change, who it affects, and what data it touches]. Decide the tier and say why. For every item at or below that tier, mark PASS only where I have given evidence; otherwise mark UNKNOWN. Unknown counts as not passed. Then give me: the blockers, the advisories with a suggested owner role, your call (GO, GO WITH CONDITIONS, or NO-GO), and the specific evidence I need to clear each blocker. Do not assume evidence I have not given you.",
- "comes_from": "Built from the release gates I have set up and run across fintech and software delivery portfolios, extended for AI agents and automation.",
+ "prompt": "Run a launch readiness review using the attached checklist. Here is what we are launching: [describe the change, who it affects, and what data it touches]. Decide the tier and say why. For every item at or below that tier, mark PASS only where I have given evidence; otherwise mark UNKNOWN. Unknown counts as not passed. Then give me: the blockers, the advisories with a suggested owner role, your call (GO, GO WITH CONDITIONS, or NO-GO), and the specific evidence I need to clear each blocker. Do not assume evidence I have not given you.",
+ "comes_from": "Built from the release checkpoints I have set up and run across fintech and software delivery portfolios, extended for AI agents and automation.",
  "further_reading": [
   {
    "label": "AWS Operational Readiness Reviews",

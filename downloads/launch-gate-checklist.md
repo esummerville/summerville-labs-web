@@ -12,7 +12,7 @@ Decide go or no-go before any release, migration, or automation goes live, on ev
 
 Attach this file, then send the prompt below with the brackets filled in.
 
-> Run a launch gate review using the attached checklist. Here is what we are launching: [describe the change, who it affects, and what data it touches]. Decide the tier and say why. For every item at or below that tier, mark PASS only where I have given evidence; otherwise mark UNKNOWN. Unknown counts as not passed. Then give me: the blockers, the advisories with a suggested owner role, your call (GO, GO WITH CONDITIONS, or NO-GO), and the specific evidence I need to clear each blocker. Do not assume evidence I have not given you.
+> Run a launch readiness review using the attached checklist. Here is what we are launching: [describe the change, who it affects, and what data it touches]. Decide the tier and say why. For every item at or below that tier, mark PASS only where I have given evidence; otherwise mark UNKNOWN. Unknown counts as not passed. Then give me: the blockers, the advisories with a suggested owner role, your call (GO, GO WITH CONDITIONS, or NO-GO), and the specific evidence I need to clear each blocker. Do not assume evidence I have not given you.
 
 ## How to use it
 
@@ -32,7 +32,7 @@ Attach this file, then send the prompt below with the brackets filled in.
 
 ### Value
 
-| ID | Check | Evidence | Owner | Gate | Tier or Phase | Status | Evidence link |
+| ID | Check | Evidence | Owner | Type | Tier or Phase | Status | Evidence link |
 |---|---|---|---|---|---|---|---|
 | VA1 | Outcome and acceptance criteria are written and agreed before build | A short brief with measurable acceptance criteria, approved | Business owner | Blocker | T1 | | |
 | VA2 | Scope is signed off by the people who own the outcome | Named approvers and a date on the scope | Business owner | Blocker | T1 | | |
@@ -40,7 +40,7 @@ Attach this file, then send the prompt below with the brackets filled in.
 
 ### People
 
-| ID | Check | Evidence | Owner | Gate | Tier or Phase | Status | Evidence link |
+| ID | Check | Evidence | Owner | Type | Tier or Phase | Status | Evidence link |
 |---|---|---|---|---|---|---|---|
 | PE1 | A named launch owner is reachable for the whole launch window, with a deputy who can make the call | Names and contact paths in the runbook | Launch owner | Blocker | T1 | | |
 | PE2 | Support knows it is coming and can handle the first questions | Walkthrough held; known issues and the escalation path published where support works | Support lead | Blocker | T2 | | |
@@ -51,7 +51,7 @@ Attach this file, then send the prompt below with the brackets filled in.
 
 ### Process
 
-| ID | Check | Evidence | Owner | Gate | Tier or Phase | Status | Evidence link |
+| ID | Check | Evidence | Owner | Type | Tier or Phase | Status | Evidence link |
 |---|---|---|---|---|---|---|---|
 | PR1 | A written runbook covers deploy, verify, and rollback, and someone other than its author has followed it | Runbook link and the name of who tested it | Builder | Blocker | T1 | | |
 | PR2 | Rollback is tested in practice, with a defined trigger and a named person who can call it | Dry-run date, measured time to roll back, and the trigger metric | Launch owner | Blocker | T1 | | |
@@ -63,7 +63,7 @@ Attach this file, then send the prompt below with the brackets filled in.
 
 ### Data
 
-| ID | Check | Evidence | Owner | Gate | Tier or Phase | Status | Evidence link |
+| ID | Check | Evidence | Owner | Type | Tier or Phase | Status | Evidence link |
 |---|---|---|---|---|---|---|---|
 | DA1 | You know what data it reads, writes, stores, and sends, and how sensitive each item is | Data flow table with a classification for each item | Data owner | Blocker | T1 | | |
 | DA2 | A backup exists and a restore has been tested before the change | Restore test timestamp | Builder | Blocker | T2 | | |
@@ -74,7 +74,7 @@ Attach this file, then send the prompt below with the brackets filled in.
 
 ### Architecture
 
-| ID | Check | Evidence | Owner | Gate | Tier or Phase | Status | Evidence link |
+| ID | Check | Evidence | Owner | Type | Tier or Phase | Status | Evidence link |
 |---|---|---|---|---|---|---|---|
 | AR1 | Security and data review is done by someone other than the builder | Review sign-off with each finding fixed or formally accepted | Security reviewer | Blocker | T1 | | |
 | AR2 | Dependencies are mapped, each with an owner and a known failure behavior | Dependency list stating what happens when each one is down | Builder | Blocker | T2 | | |
@@ -85,7 +85,7 @@ Attach this file, then send the prompt below with the brackets filled in.
 
 ### Technology
 
-| ID | Check | Evidence | Owner | Gate | Tier or Phase | Status | Evidence link |
+| ID | Check | Evidence | Owner | Type | Tier or Phase | Status | Evidence link |
 |---|---|---|---|---|---|---|---|
 | TE1 | Monitoring and alerts are live before launch and reach the person on call | A test alert fired and was received | Operations lead | Blocker | T1 | | |
 | TE2 | Spend is capped or alerted | Budget alert or usage cap configured | Launch owner | Advisory | T1 | | |
@@ -98,7 +98,7 @@ Attach this file, then send the prompt below with the brackets filled in.
 
 Apply when the release includes an AI agent or an automation; tiers still apply.
 
-| ID | Check | Evidence | Owner | Gate | Tier or Phase | Status | Evidence link |
+| ID | Check | Evidence | Owner | Type | Tier or Phase | Status | Evidence link |
 |---|---|---|---|---|---|---|---|
 | AI1 | The action ladder is defined: what it may read, draft, write, send, or spend | Permissions table, with a person approving every write, send, and spend until the agent earns more | Business owner | Blocker | T1 | | |
 | AI2 | It is tested on real examples against a pass mark agreed before testing | Evaluation set, results, and the threshold | Builder | Blocker | T1 | | |
@@ -120,7 +120,7 @@ Unknown counts as no.
 
 ## Where this comes from
 
-Built from the release gates I have set up and run across fintech and software delivery portfolios, extended for AI agents and automation.
+Built from the release checkpoints I have set up and run across fintech and software delivery portfolios, extended for AI agents and automation.
 
 ## Further reading
 
