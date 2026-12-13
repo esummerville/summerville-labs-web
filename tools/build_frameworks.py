@@ -62,7 +62,10 @@ GET_NOTE = (
     "ready for Claude or your tracker."
 )
 LENS_ORDER = ("Value", "People", "Process", "Data", "Architecture", "Technology")
-OG_ALT = "Summerville Labs. Operations and delivery, built with AI."
+OG_ALT = "Summerville Labs: Fix what slows your business down."
+# /assistant/ is the home page of a Google OAuth app and stays as it is, its image description included
+ASSISTANT_OG_ALT = "Summerville Labs. Operations and delivery, built with AI."
+PLAYBOOK_CARD = ("The AI Launch Playbook", "A free 90-day playbook for technical and non-technical leaders")
 BUYER_EYEBROW = "Who I work with"
 BUYER_PROBLEMS_TITLE = "Where firms like yours start"
 BUYER_OFFERS_TITLE = "Offers that fit"
@@ -166,7 +169,7 @@ def homepage_parts(page: str) -> tuple[str, str, str]:
 # ---------- HTML ----------
 
 def head(title: str, description: str, canonical: str, tax: Taxonomy, noindex: bool = False,
-         extra: str = "") -> str:
+         extra: str = "", og_alt: str = OG_ALT) -> str:
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -187,12 +190,12 @@ def head(title: str, description: str, canonical: str, tax: Taxonomy, noindex: b
 <meta property="og:image" content="{SITE}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{OG_ALT}">
+<meta property="og:image:alt" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{a(title)}">
 <meta name="twitter:description" content="{a(description)}">
 <meta name="twitter:image" content="{SITE}/og.png">
-<meta name="twitter:image:alt" content="{OG_ALT}">
+<meta name="twitter:image:alt" content="{og_alt}">
 <link rel="stylesheet" href="/style.css">
 {extra}{tax.umami_tag()}
 </head>
@@ -559,8 +562,8 @@ def hub_html(frameworks: list[dict], hub: dict, header: str, email: str, footer_
     cards = [  # The AI Launch Playbook (tools/build_start.py) comes first, marked Start here.
         '<li class="card fw-card-start">\n'
         '<p class="card-badge"><span class="badge badge-teal">Start here</span></p>\n'
-        f'<h3><a href="/start/"{pb}>The AI Launch Playbook&nbsp;{ARROW_R}</a></h3>\n'
-        "<p>A free 90-day playbook for technical and non-technical leaders</p>\n"
+        f'<h3><a href="/start/"{pb}>{t(PLAYBOOK_CARD[0])}&nbsp;{ARROW_R}</a></h3>\n'
+        f"<p>{t(PLAYBOOK_CARD[1])}</p>\n"
         "</li>"
     ]
     for fw in frameworks:
@@ -726,6 +729,15 @@ def check_problems(page: str, tax: Taxonomy, paths: dict[str, str]) -> None:
             raise SystemExit(f"index.html problems: {problem!r} has an unexpected link")
 
 
+def check_cards(page: str, frameworks: list[dict]) -> None:
+    """The homepage's framework cards are written by hand: each one's title and line must be its source's."""
+    sec = re.search(r'<section id="frameworks".*?</section>', page, re.S)
+    cards = re.findall(r'<h3><a href="([^"]+)"[^>]*>(.*?)&nbsp;.*?</h3>\n<p>(.*?)</p>', sec.group(0) if sec else "", re.S)
+    want = {("/start/", *map(t, PLAYBOOK_CARD))} | {(fw["url_path"], t(fw["name"]), t(fw["card_purpose"])) for fw in frameworks}
+    if len(cards) != len(want) or set(cards) != want:
+        raise SystemExit(f"index.html framework cards: {sorted(set(cards) ^ want)} differ from src/frameworks")
+
+
 # What a service price looks like. The site shows only the prices src/services.json gives (tools/services.py
 # shown_fees), each where the services are shown; the framework content may still name amounts (a law's penalties,
 # a worked example), which are not prices of a service and do not match these.
@@ -827,7 +839,8 @@ def assistant_html(header: str, footer_line: str, tax: Taxonomy) -> str:
         "<h1>Summerville Labs Assistant</h1>\n</div>\n\n"
         f'<section class="fw-block assistant-note" aria-label="About the assistant">\n{ASSISTANT_NOTE}\n</section>'
     )
-    return head(ASSISTANT_TITLE, ASSISTANT_DESCRIPTION, url, tax, noindex=True) + page_shell(
+    return head(ASSISTANT_TITLE, ASSISTANT_DESCRIPTION, url, tax, noindex=True,
+                og_alt=ASSISTANT_OG_ALT) + page_shell(
         "fw-assistant", header, content, footer_line
     )
 
@@ -1033,6 +1046,7 @@ def build() -> dict[str, str]:
     outputs[DOWNLOADS_FILE] = downloads_html(frameworks, hub, header, footer_line, tax)
     formats = service_formats(outputs["index.html"], plans, tax)
     check_problems(outputs["index.html"], tax, paths)
+    check_cards(outputs["index.html"], frameworks)
     for b in load_buyers(tax):
         rel = tax.buyer_path(b["slug"]).strip("/") + "/index.html"
         outputs[rel] = buyer_html(b, frameworks, formats, header, footer_line, tax)
