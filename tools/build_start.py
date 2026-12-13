@@ -781,7 +781,7 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
     parts.append(
         '<section class="pp-sec pp-close" id="pp-help" aria-labelledby="pp-help-title">\n'
         f'<h2 id="pp-help-title">{t(o["help"]["heading"])}</h2>\n<p class="lede">{t(o["help"]["line"])}</p>\n'
-        f'<p class="pp-fee">Every plan is a fixed fee, agreed after a free 30-minute call.</p>\n'
+        f'<p class="pp-fee">Every project is a fixed fee, agreed after a free 30-minute call.</p>\n'
         f"{plans_table(plans)}\n"
         f'<p class="pp-book">Book a 30-minute call: <span class="pp-url">{t(tax.calcom)}</span></p>\n'
         f'<p class="fw-license">{bf.license_html(tax)}</p>\n'
