@@ -784,6 +784,21 @@ section {
   justify-content: center;
 }
 
+/* The About page's Ways to start line: each way on a line of its own where they do not fit on one */
+.contact .ways {
+  max-width: 60rem;
+  margin-bottom: 1.25rem;
+}
+
+.ways strong {
+  color: var(--text);
+}
+
+.ways span {
+  display: inline-block;
+  margin: 0 0.35rem;
+}
+
 /* The low-commitment path under the booking button: a plain line to the problem form */
 .contact .contact-alt,
 .fw-cta .contact-alt {
@@ -2198,6 +2213,66 @@ details.more > :last-child {
   height: 4px;
   margin-bottom: 1.25rem;
   background: var(--teal);
+}
+
+/* Under the hero buttons: the smallest way to start and its price (tools/services.py fill_start) */
+.hero-start {
+  margin: 1.25rem 0 0;
+  color: var(--text);
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+.hero-start a {
+  white-space: nowrap;
+}
+
+.hero-start + .hero-note {
+  margin-top: 0.75rem;
+}
+
+/* On a phone the first screen holds all of it: the headline, the answer, both buttons and the price */
+@media (max-width: 39.99rem) {
+  .hero {
+    padding: 1.5rem 0 2.5rem;
+  }
+
+  .hero-grid {
+    gap: 1rem;
+  }
+
+  .hero .eyebrow {
+    gap: 0.4rem 0.75rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-main h1 {
+    max-width: none;
+    font-size: clamp(1.9rem, 9.2vw, 2.4rem);
+    line-height: 1.05;
+  }
+
+  .hero-side::before {
+    display: none;
+  }
+
+  .hero-side .lede {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .hero-side .actions {
+    gap: 0.6rem;
+  }
+
+  .hero-start {
+    margin-top: 0.8rem;
+    font-size: 0.97rem;
+    line-height: 1.45;
+  }
 }
 
 /* Tiles: a picture, a small label, a headline; more on request */

@@ -1,11 +1,14 @@
 {
- "about": "The one source of the services: names, tiers, formats, scope, fee lines, credit lines, advisory hours and the FAQ answers that name a price. tools/services.py renders every copy of them: the services pane on the homepage and on /start/, the playbook's compact cards and print view, the partner page, the homepage's How I help links and cost answers, and llms.txt (from src/llms.txt.in). The slugs are the analytics labels in src/analytics/taxonomy.json and never change. 'price_display' says which services show a price: 'recommended' shows the 'price' of the services that carry one and 'scoped' for the rest; 'all' needs a 'price' on every service; 'none' shows 'fee' on every service and tier, and 'hours_fee' for advisory hours. A price that is not shown is not written here either: this file is served with the site. 'order' is the order of the pane, the recommended first step first. 'tab' is the service's short name, made of words of its full name ('Ops' stands for Operations). 'tiers' are the ways to buy one service, side by side in its panel, each with its own outcome, fee and credit line; the service's own 'price', 'format' and 'outcome' are the full tier's ('full': true), for the compact cards. 'included' is the scope as written; 'lead', 'scope' and 'note' (for the specialized service 'who', 'scope' and 'scope_note') are the same words set as a list, and the build refuses a word in them that is not in 'included' or a word of 'included' they leave out. 'how' is the steps: 3 to 5 short labels, each made of words of the service's own copy; a step is a label, {\"gate\": label} for a checkpoint, or {\"step\": label, \"repeat\": true} for one that recurs; 'accent' is the step the service ends on. In 'advisory' and 'faq', {hours} is the hourly fee and {check-up} the Check-up's amount.",
+ "about": "The one source of the services: names, tiers, formats, scope, fee lines, credit lines, advisory hours and the FAQ answers that name a price. tools/services.py renders every copy of them: the services pane on the homepage and on /start/, the playbook's compact cards and print view, the partner page, the homepage's start line, How I help links and cost answers, the About page's Ways to start line, and llms.txt (from src/llms.txt.in). The slugs are the analytics labels in src/analytics/taxonomy.json and never change. 'price_display' says which services show a price: 'recommended' shows the 'price' of the services that carry one and 'scoped' for the rest; 'all' needs a 'price' on every service; 'none' shows 'fee' on every service and tier, and 'hours_fee' for advisory hours. A price that is not shown is not written here either: this file is served with the site. 'order' is the order of the pane, the recommended first step first. 'tab' is the service's short name, made of words of its full name ('Ops' stands for Operations). 'tiers' are the ways to buy one service, side by side in its panel, each with its own outcome, fee and credit line; the service's own 'price', 'format' and 'outcome' are the full tier's ('full': true), for the compact cards. 'included' is the scope as written; 'lead', 'scope' and 'note' (for the specialized service 'who', 'scope' and 'scope_note') are the same words set as a list, and the build refuses a word in them that is not in 'included' or a word of 'included' they leave out. 'how' is the steps: 3 to 5 short labels, each made of words of the service's own copy; a step is a label, {\"gate\": label} for a checkpoint, or {\"step\": label, \"repeat\": true} for one that recurs; 'accent' is the step the service ends on. 'start_line' is the line under the homepage's hero buttons and 'ways_label' opens the About page's line of the Assessment's tiers. In 'advisory', 'faq' and 'start_line', {hours} is the hourly fee and {check-up} the Check-up's amount.",
  "badge": "Recommended first step",
- "price_display": "recommended",
+ "price_display": "all",
  "fee": "Fixed fee, scoped on our call",
  "scoped": "Scoped on our call",
  "hours_fee": "Hourly, prepaid in blocks, scoped on our call",
  "credits_line": "Credits don't stack: each engagement takes at most one credit.",
+ "start_line": "Start with a 2-hour Operations Check-up: {check-up}, fixed.",
+ "start_line_none": "Start with a 2-hour Operations Check-up.",
+ "ways_label": "Ways to start:",
  "advisory": {
   "slug": "advisory-hours",
   "name": "Advisory hours",
@@ -139,7 +142,8 @@
      }
     ],
     "accent": 3
-   }
+   },
+   "price": "From $3,500 a month"
   },
   {
    "slug": "team-ai-workshop",
@@ -200,6 +204,7 @@
     }
    ],
    "accent": 4
-  }
+  },
+  "price": "From $7,500 for the integration assessment"
  }
 }

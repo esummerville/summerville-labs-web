@@ -765,12 +765,12 @@ ABOUT_DESCRIPTION = ("Evan Summerville founded Summerville Labs after 12+ years 
                      "certifications and education.")
 
 
-def about_html(header: str, footer_line: str, tax: Taxonomy, paths: dict[str, str]) -> str:
+def about_html(header: str, footer_line: str, tax: Taxonomy, paths: dict[str, str], plans: dict) -> str:
     """The About page: src/about.html.in (hand-written sections) inside the site header and footer, with
     diagram D1 written between its markers and the content's links tagged with location about."""
     src = (ROOT / "src/about.html.in").read_text(encoding="utf-8")
     src = re.sub(r"\A<!--.*?-->\s*", "", src, flags=re.S)
-    content = tag_page(diagrams.fill_about(src), tax, paths, "about")
+    content = tag_page(services.fill_ways(diagrams.fill_about(src), plans), tax, paths, "about")
     # This page's own nav links say so to assistive technology
     here = '<a href="/about/" '
     if header.count(here) != 2:
@@ -1040,7 +1040,7 @@ def build() -> dict[str, str]:
         if old in outputs:
             raise SystemExit(f"{old}: a buyer page again; remove it from GONE")
         outputs[old] = moved_html(old, new, "This page")
-    outputs[ABOUT_FILE] = about_html(header, footer_line, tax, paths)
+    outputs[ABOUT_FILE] = about_html(header, footer_line, tax, paths, plans)
     outputs[ASSISTANT_FILE] = assistant_html(header, footer_line, tax)
     by_slug = {fw["slug"]: fw for fw in frameworks}
     for old, slug in MOVED.items():

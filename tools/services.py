@@ -14,8 +14,8 @@ Two views:
 
 Each service and tier shows one fee line, set by price_display in src/services.json: its price ("From $7,500
 fixed"), or "Scoped on our call" for a service that shows none, or the one fee line "Fixed fee, scoped on our
-call" for all. The same source fills the homepage's How I help links and cost answers (fill_home) and llms.txt
-(fill_llms). tools/build_frameworks.py refuses any other service price anywhere it writes.
+call" for all. The same source fills the homepage's start line, How I help links and cost answers (fill_home), the About
+page's Ways to start line (fill_ways) and llms.txt (fill_llms). tools/build_frameworks.py refuses any other service price anywhere it writes.
 
 Python 3 standard library only.
 """
@@ -181,9 +181,10 @@ def load_hours(data: dict, tax: Taxonomy) -> None:
     if h["slug"] != tax.hours["slug"] or not HOURS_PRICE.match(h["price"]):
         raise SystemExit("src/services.json: advisory needs the taxonomy's slug and a price like '$N an hour'")
     if any(AMOUNT.search(x) for x in [h["line"], h["line_none"], data["credits_line"],
+                                      data["start_line"], data["start_line_none"], data["ways_label"],
                                       *(v for f in data["faq"] for v in f.values())]):
-        raise SystemExit("src/services.json: an amount written into the advisory line, the credits line or an FAQ "
-                         "answer; use {hours} or {check-up}")
+        raise SystemExit("src/services.json: an amount written into the advisory line, the credits line, the start "
+                         "line or an FAQ answer; use {hours} or {check-up}")
     check_up = next(x for e in data["by_slug"].values() for x in e["tiers"] if x["id"] == "check-up")
     fills = {"{hours}": data["hours_fee"] if none else h["price"],
              "{check-up}": "" if none else AMOUNT.search(check_up["price"]).group(0)}
@@ -197,6 +198,9 @@ def load_hours(data: dict, tax: Taxonomy) -> None:
     h["text"] = fill(h["line_none"] if none else h["line"])
     if h["name"] not in h["text"]:
         raise SystemExit(f"src/services.json: the advisory line must hold {h['name']!r}, its link's words")
+    data["start"] = fill(data["start_line_none"] if none else data["start_line"])
+    if check_up["name"] not in data["start"]:
+        raise SystemExit(f"src/services.json: the start line must hold {check_up['name']!r}, its link's words")
     data["answers"] = {f["q"]: fill(f["none"] if none else f["a"]) for f in data["faq"]}
 
 
@@ -418,6 +422,34 @@ def fill_names(page: str, data: dict) -> str:
     return re.sub(r'(<p class="how">How I help: <a href="#svc-([a-z0-9-]+)"[^>]*>)[^<]*</a>', name, page)
 
 
+def _tiered(data: dict) -> dict:
+    """The service sold in tiers (the Check-up and the Full Assessment)."""
+    return next(e for e in data["by_slug"].values() if e["tiers"])
+
+
+def fill_start(page: str, data: dict) -> str:
+    """The homepage's start line, under the hero buttons: the smallest way to begin and what it costs. The
+    Check-up's name links to its panel in the services section."""
+    e = _tiered(data)
+    name = t(next(x["name"] for x in e["tiers"] if not x.get("full")))
+    link = f'<a href="#svc-{e["slug"]}">{name}</a>'
+    page, n = re.subn(r'(<p class="hero-start">).*?(</p>)',
+                      lambda m: m.group(1) + t(data["start"]).replace(name, link, 1) + m.group(2), page, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"index.html: one hero-start line expected, found {n}")
+    return page
+
+
+def fill_ways(page: str, data: dict) -> str:
+    """The About page's Ways to start line: each tier with its fee line, its name a link to the homepage panel."""
+    e, marker = _tiered(data), "<!-- ways to start -->"
+    if page.count(marker) != 1:
+        raise SystemExit("src/about.html.in: one ways to start marker expected")
+    ways = " ".join(f'<span><a class="text-link" href="/#svc-{e["slug"]}">{t(x["name"])}</a>: {t(x["fee"])}.</span>'
+                    for x in e["tiers"])
+    return page.replace(marker, f'<p class="ways"><strong>{t(data["ways_label"])}</strong> {ways}</p>')
+
+
 def fill_llms(text: str, data: dict) -> str:
     """llms.txt from src/llms.txt.in: {{name:<slug>}} is a service's name, {{services}} the list of services
     with their outcomes, formats, fees and credit lines, then advisory hours and the credits line."""
@@ -439,9 +471,9 @@ def fill_llms(text: str, data: dict) -> str:
 
 def fill_home(page: str, data: dict, tax: Taxonomy, paths: dict[str, str]) -> str:
     """index.html with the services pane written between its markers, the tabs script in the page script, the
-    How I help links' names and the FAQ's cost answers. style.css must switch the pane at the script's
-    breakpoint."""
-    page = fill_faq(fill_names(page, data), data)
+    start line, the How I help links' names and the FAQ's cost answers. style.css must switch the pane at the
+    script's breakpoint."""
+    page = fill_start(fill_faq(fill_names(page, data), data), data)
     css = (ROOT / "style.css").read_text(encoding="utf-8")
     block = css[css.find("/* ---------- Services: one pane"):css.find("/* ---------- Compact plans")]
     if f"@media (min-width: {BREAK})" not in block or f"(min-width: {BREAK})" not in TABS_JS:
