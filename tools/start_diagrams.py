@@ -471,6 +471,9 @@ def g10() -> str:
 MAKERS = {"G2": g2, "G3": g3, "G4": g4, "G5": g5, "G6": g6, "G7": g7, "G8": g8, "G9": g9, "G10": g10}
 
 
+NARROW = {"G3", "G4", "G5", "G6", "G8"}  # the drawings with one shape for every screen: half the page wide in the PDF
+
+
 def get(key: str) -> str:
     if key not in MAKERS:
         raise SystemExit(f"unknown playbook diagram {key!r}")

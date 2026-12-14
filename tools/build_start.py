@@ -316,7 +316,7 @@ def diy_box(diy: dict, plans: dict, tax: Taxonomy, path: str, level: int, sid: s
 
 def diy_print(diy: dict, plans: dict) -> str:
     p = next(x for x in plans["plans"] if x["slug"] == diy["plan"])
-    return (f'<div class="pp-diy">\n<p class="pp-diy-title"><strong>{DIY_TITLE}</strong></p>\n<p>{t(diy["line"])}</p>\n'
+    return (f'<div class="pp-diy">\n<p class="pp-diy-title">{icon("stop")}<strong>{DIY_TITLE}</strong></p>\n<p>{t(diy["line"])}</p>\n'
             f'<p>The plan for this: {t(p["name"])}, {t(p["fee"])}.</p>\n</div>')
 
 
@@ -880,39 +880,35 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
         f'<p class="lede">{t(book["subtitle"])}</p>\n</div>\n<p class="pp-intro">{t(o["intro"])}</p>\n'
         f'<h3>{t(o["who_title"])}</h3>\n<ul>\n{who}\n</ul>\n<div class="pp-quick">\n{quick_start(o, print_view=True)}\n</div>\n'
         f'<h3>{t(o["how_title"])}</h3>\n<ol>\n{how}\n</ol>\n'
-        f'{start_diagrams.g1(book, current=None, links=False)}\n{small_team(o, print_view=True)}\n'
-        f'<h3>{t(o["rules_title"])}</h3>\n<ul>\n{rules}\n</ul>\n</section>'
+        f'{start_diagrams.g1(book, current=None, links=False)}\n<div class="pp-keep">\n{small_team(o, print_view=True)}\n</div>\n'
+        f'<div class="pp-keep">\n<h3>{t(o["rules_title"])}</h3>\n<ul>\n{rules}\n</ul>\n</div>\n</section>'
     )
     for ph in book["phases"]:
         tone = f"ph-{ph['n']}"
         if ph["slug"] == "prove-it-small":
             parts.append(build_print(b, prompts, plans, book, tone))
         do = "\n".join(f"<li>{linked(x, print_view=True)}</li>" for x in ph["do"])
-        ev = "\n".join(f"<li>{t(x)}</li>" for x in ph["gate"]["evidence"])
         mistakes = "\n".join(f"<li>{t(x)}</li>" for x in ph["mistakes"])
         deeper = "\n".join(f'<div class="pp-deeper">\n<h4>{t(d["title"])}</h4>\n{deeper_body(d)}\n</div>' for d in ph["deeper"])
-        plist = "\n".join(f"<li>P{prompts[int(pid[1:]) - 1]['number']:02d} · {t(prompts[int(pid[1:]) - 1]['title'])}</li>"
-                          for pid in ph["prompts"])
-        related = "\n".join(f'<li>{t(r["label"])}: <span class="pp-url">{t(SITE + paths[r["framework"]] + r.get("fragment", ""))}</span></li>'
-                            for r in ph["related"])
+        related = "\n".join(
+            f'<li>{t(r["label"])}: <a class="pp-url" href="{a(pdf_link(paths[r["framework"]], r.get("fragment", "")))}">'
+            f'{t(SITE + paths[r["framework"]] + r.get("fragment", ""))}</a></li>' for r in ph["related"])
         sid = f"pp-{ph['slug']}"
         parts.append(
             f'<section class="pp-sec {tone}" id="{sid}" aria-labelledby="{sid}-title">\n'
             f'<div class="pp-open">\n<p class="eyebrow">PHASE {ph["n"]} · DAYS {ph["days"][0]} TO {ph["days"][1]}</p>\n'
             f'<h2 id="{sid}-title">{t(ph["name"])}</h2>\n<p class="lede">{t(ph["purpose"])}</p>\n</div>\n'
-            '<div class="pp-one">\n'
-            f'<div class="pp-card">\n<h3>Who\'s involved</h3>\n<p>{t(ph["who"])}</p>\n{small_team_line(ph)}\n</div>\n'
-            f'<div class="pp-card">\n<h3>What you do</h3>\n<ol>\n{do}\n</ol>\n</div>\n'
-            f'<div class="pp-card">\n<h3>What you produce</h3>\n<p>{t(ph["produce"])}</p>\n</div>\n'
-            f'<div class="pp-card">\n<h3>The gate</h3>\n<p class="gate-name">{t(ph["gate_name"])}</p>\n'
-            f'<p class="gate-q">{t(ph["gate"]["question"])}</p>\n<p class="gate-ev">Evidence:</p>\n<ul>\n{ev}\n</ul>\n</div>\n'
-            "</div>\n"
+            f'<div class="pp-one" style="--who: {who_width(ph)}%">\n'
+            f'<div class="pp-card pp-who">\n<h3>{icon("people")}Who\'s involved</h3>\n<p>{t(ph["who"])}</p>\n{small_team_line(ph)}\n</div>\n'
+            f'<div class="pp-card pp-do">\n<h3>{icon("do")}What you do</h3>\n<ol>\n{do}\n</ol>\n</div>\n'
+            f'<div class="pp-card pp-make">\n<h3>{icon("page")}What you produce</h3>\n<p>{t(ph["produce"])}</p>\n</div>\n'
+            f"{gate_print(ph)}\n</div>\n"
             + (diy_print(ph["diy"], plans) + "\n" if ph.get("diy") else "")
-            + "\n".join(start_diagrams.get(k) for k in ph["diagrams"]) + "\n"
-            f'<h3>Prompts for this phase</h3>\n<ul>\n{plist}\n</ul>\n'
-            f'<h3>Common mistakes</h3>\n<ul>\n{mistakes}\n</ul>\n'
-            f'<h3>Go deeper</h3>\n{deeper}\n'
-            f'<h3>Related free frameworks</h3>\n<ul>\n{related}\n</ul>\n</section>'
+            + figures_print(ph, tone) +
+            f'<div class="pp-prompts">\n<h3>{icon("prompt")}Prompts for this phase</h3>\n{prompt_list(ph["prompts"], prompts)}\n</div>\n'
+            f'<div class="pp-mistakes">\n<h3>{icon("cross")}Common mistakes</h3>\n<ul>\n{mistakes}\n</ul>\n</div>\n</div>\n'
+            f'<h3>Go deeper</h3>\n<div class="pp-deep">\n{deeper}\n</div>\n'
+            f'<div class="pp-related">\n<h3>Related free frameworks</h3>\n<ul>\n{related}\n</ul>\n</div>\n</section>'
         )
     parts.append(
         '<section class="pp-sec ph-n" id="pp-toolkit" aria-labelledby="pp-toolkit-title">\n'
@@ -945,6 +941,31 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
     return page.replace(sheet, f"{sheet}<style>\n{css}\n</style>\n", 1)
 
 
+def who_width(ph: dict) -> int:
+    """How wide the left column of a phase's cards is (a percentage), so that Who's involved and What you produce
+    together come out about as tall as What you do beside them, and no card has a large empty box."""
+    left = len(ph["who"]) + len(ph["small_team"]) + len(ph["produce"]) + 300  # 300: the headings and the paddings
+    right = sum(len(plain(x)) for x in ph["do"]) + 150
+    return max(31, min(58, round(100 * left / (left + right))))
+
+
+def figures_print(ph: dict, tone: str) -> str:
+    """A phase's diagrams, then the opening of the block its prompts and mistakes sit in. A narrow diagram with no
+    other narrow one to share its row sits in that block, beside them."""
+    keys = list(ph["diagrams"])
+    narrow = [k for k in keys if k in start_diagrams.NARROW]
+    beside = [keys.pop()] if len(narrow) % 2 and keys[-1] in start_diagrams.NARROW else []
+    draw = lambda ks: "".join(start_diagrams.get(k) + "\n" for k in ks)  # noqa: E731
+    out = f'<div class="pp-figs">\n{draw(keys)}</div>\n' if keys else ""
+    return out + f'<div class="pp-pair{" pp-trio" if beside else ""}">\n{draw(beside)}'
+
+
+def gate_print(ph: dict) -> str:
+    """The gate: its name and question, then the evidence as a checklist (the boxes are drawn by the stylesheet)."""
+    ev = "\n".join(f"<li>{t(x)}</li>" for x in ph["gate"]["evidence"])
+    return (f'<div class="pp-card pp-gate">\n<h3>{icon("gate")}The gate</h3>\n<p class="gate-name">{t(ph["gate_name"])}</p>\n'
+            f'<p class="gate-q">{t(ph["gate"]["question"])}</p>\n<p class="gate-ev">Evidence:</p>\n<ul class="pp-check">\n{ev}\n</ul>\n</div>')
+
 
 EXAMPLE_TITLE = "A worked example"
 
@@ -957,28 +978,28 @@ def build_print(b: dict, prompts: list[dict], plans: dict, book: dict, tone: str
         f'<section class="pp-sec {tone}" id="pp-build" aria-labelledby="pp-build-title">\n'
         f'<div class="pp-open">\n<p class="eyebrow">{t(b["eyebrow"])}</p>\n<h2 id="pp-build-title">{t(b["title"])}</h2>\n'
         f'<p class="lede">{t(b["purpose"])}</p>\n</div>\n'
-        '<div class="pp-one">\n'
-        f'<div class="pp-card">\n<h3>Who\'s involved</h3>\n<p>{t(b["who"])}</p>\n{small_team_line(b)}\n</div>\n'
-        f'<div class="pp-card">\n<h3>{t(b["before_title"])}</h3>\n<ul>\n{before}\n</ul>\n</div>\n</div>\n'
+        '<div class="pp-one pp-two">\n'
+        f'<div class="pp-card pp-who">\n<h3>{icon("people")}Who\'s involved</h3>\n<p>{t(b["who"])}</p>\n{small_team_line(b)}\n</div>\n'
+        f'<div class="pp-card pp-have">\n<h3>{icon("do")}{t(b["before_title"])}</h3>\n<ul class="pp-check">\n{before}\n</ul>\n</div>\n</div>\n'
         f'<p>{linked(b["intro"], print_view=True)}</p>'
     ]
     for pa in b["paths"]:
-        out.append(f'<h3>{t(pa["letter"])}. {t(pa["title"])}</h3>')
+        out.append(f'<div class="pp-path">\n<h3 class="pp-path-title">{t(pa["letter"])}. {t(pa["title"])}</h3>')
         if "steps" in pa:
             pr = by_id[pa["prompt"]["id"]]
             li = lambda xs: "\n".join(f"<li>{t(plain(x))}</li>" for x in xs)  # noqa: E731
             out.append(
-                f'<p><strong>Best for:</strong> {t(pa["best"])}</p>\n'
-                f'<h4>What you need</h4>\n<ul>\n{li(pa["need"])}\n</ul>\n'
-                f'<h4>Steps</h4>\n<ol>\n{li(pa["steps"])}\n</ol>'
+                f'<p class="pp-best"><strong>Best for:</strong> {t(pa["best"])}</p>\n'
+                f'<div class="pp-need">\n<h4>What you need</h4>\n<ul>\n{li(pa["need"])}\n</ul>\n</div>\n'
+                f'<h4>Steps</h4>\n<ol class="pp-steps">\n{li(pa["steps"])}\n</ol>'
                 + ("\n" + start_diagrams.get(pa["diagram"]) if pa.get("diagram") else "") + "\n"
-                f'<h4>The prompt</h4>\n<p>P{pr["number"]:02d} · {t(pr["title"])}. {t(pa["prompt"]["line"])}</p>\n'
-                f'<h4>Done when</h4>\n<ul>\n{li(pa["done"])}\n</ul>\n'
-                f'<h4>Watch out for</h4>\n<ul>\n{li(pa["watch"])}\n</ul>'
+                f'<div class="pp-use">\n<h4>{icon("prompt")}The prompt</h4>\n<p><a href="#{pr["id"]}"><span class="prompt-num">P{pr["number"]:02d}</span>'
+                f' · {t(pr["title"])}</a>. {t(pa["prompt"]["line"])}</p>\n</div>\n'
+                f'<div class="pp-pair">\n<div class="pp-done">\n<h4>Done when</h4>\n<ul class="pp-check">\n{li(pa["done"])}\n</ul>\n</div>\n'
+                f'<div class="pp-mistakes">\n<h4>{icon("cross")}Watch out for</h4>\n<ul>\n{li(pa["watch"])}\n</ul>\n</div>\n</div>'
             )
-        out.append(diy_print(pa["diy"], plans))
-    plist = "\n".join(f"<li>P{by_id[pid]['number']:02d} · {t(by_id[pid]['title'])}</li>" for pid in b["prompts"])
-    out.append(f"<h3>Prompts for this step</h3>\n<ul>\n{plist}\n</ul>\n</section>")
+        out.append(diy_print(pa["diy"], plans) + "\n</div>")
+    out.append(f'<div class="pp-prompts">\n<h3>{icon("prompt")}Prompts for this step</h3>\n{prompt_list(b["prompts"], prompts)}\n</div>\n</section>')
     return "\n".join(out)
 
 

@@ -4364,6 +4364,504 @@ details.start-deeper > summary:focus-visible {
     color: var(--navy);
   }
 
+  /* --- Page breaks: nothing that belongs together is cut, and no heading ends a page --- */
+  .prompt-card,
+  .pp-card,
+  .pp-diy,
+  .pp-quick,
+  .pp-keep,
+  .pp-prompts,
+  .pp-mistakes,
+  .pp-done,
+  .pp-need,
+  .pp-use,
+  .pp-related,
+  .start-table tr,
+  .start-dl > div,
+  .dg-fig,
+  .card {
+    break-inside: avoid;
+  }
+
+  .pp-deeper {
+    break-inside: avoid-page;
+  }
+
+  .pp-best {
+    break-inside: avoid;
+  }
+
+  .pp-sec h2,
+  .pp-sec h3,
+  .pp-sec h4,
+  .pp-best {
+    break-after: avoid;
+  }
+
+  .pp-sec p,
+  .pp-sec li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* --- Running text --- */
+  .start-print .pp-sec h3 {
+    margin: 5mm 0 2mm;
+    color: var(--navy);
+    font-size: 14pt;
+    line-height: 1.2;
+  }
+
+  .start-print .pp-sec h4 {
+    margin: 4mm 0 1.2mm;
+    color: var(--navy);
+    font-size: 11pt;
+    line-height: 1.3;
+  }
+
+  .pp-sec p,
+  .pp-sec ul,
+  .pp-sec ol {
+    margin: 0 0 2.4mm;
+  }
+
+  .pp-sec li {
+    margin-bottom: 0.9mm;
+  }
+
+  .pp-sec li::marker {
+    color: var(--pd);
+    font-weight: 700;
+  }
+
+  .pp-intro {
+    font-size: 11.5pt;
+  }
+
+  /* --- Callouts: one look for each repeated block --- */
+  .pp-one {
+    grid-template-columns: var(--who, 40%) 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 3mm;
+    align-items: start;
+    margin: 0 0 4mm;
+  }
+
+  .pp-one.pp-two {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .pp-card,
+  .pp-quick,
+  .pp-prompts,
+  .pp-mistakes,
+  .pp-need,
+  .pp-done,
+  .pp-use {
+    padding: 3mm 4.5mm;
+    border: 0;
+    border-left: 1.4mm solid var(--pc);
+    background: var(--pw);
+  }
+
+  .pp-do {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .pp-gate {
+    grid-column: 1 / -1;
+  }
+
+  .start-print .pp-card h3,
+  .start-print .pp-quick h3,
+  .start-print .pp-prompts h3,
+  .start-print .pp-mistakes h3,
+  .start-print .pp-need h4,
+  .start-print .pp-done h4,
+  .start-print .pp-use h4,
+  .start-print .pp-mistakes h4 {
+    display: flex;
+    align-items: center;
+    margin: 0 0 2mm;
+    color: var(--pd);
+    font-size: 11.5pt;
+  }
+
+  .pp-card ol,
+  .pp-card ul {
+    padding-left: 5mm;
+  }
+
+  .pp-one p,
+  .pp-one li,
+  .pp-quick li,
+  .pp-quick p,
+  .pp-pair li,
+  .pp-need li,
+  .pp-diy p {
+    font-size: 9.9pt;
+    line-height: 1.36;
+  }
+
+  .pp-quick ol,
+  .pp-need ul {
+    padding-left: 5mm;
+  }
+
+  .pp-quick {
+    margin: 4mm 0;
+  }
+
+  .pp-card > :last-child,
+  .pp-quick > :last-child,
+  .pp-prompts > :last-child,
+  .pp-mistakes > :last-child,
+  .pp-need > :last-child,
+  .pp-done > :last-child,
+  .pp-use > :last-child,
+  .pp-deeper > :last-child,
+  .pp-diy > :last-child,
+  .pp-card li:last-child {
+    margin-bottom: 0;
+  }
+
+  .pp-sec .start-small {
+    margin-top: 3mm;
+    padding: 2.5mm 3mm;
+    border: 0.3mm solid var(--pm);
+    background: #ffffff;
+    font-size: 9.6pt;
+  }
+
+  .start-small strong {
+    color: var(--pd);
+  }
+
+  /* The gate: the name and question on the left, the evidence as a checklist on the right */
+  .pp-gate {
+    display: grid;
+    grid-template-columns: 62mm 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 6mm;
+    border: 0.5mm solid var(--pc);
+    border-left-width: 1.4mm;
+    background: #ffffff;
+  }
+
+  .pp-gate > * {
+    grid-column: 1;
+  }
+
+  .pp-gate .gate-ev,
+  .pp-gate .pp-check {
+    grid-column: 2;
+  }
+
+  .pp-gate .gate-ev {
+    grid-row: 1;
+    font-weight: 700;
+  }
+
+  .pp-gate .pp-check {
+    grid-row: 2 / span 3;
+  }
+
+  .pp-gate h3 .pp-ic {
+    fill: #f2a31b;
+    stroke: var(--navy);
+  }
+
+  .pp-gate .gate-name {
+    margin: 0 0 1mm;
+    color: var(--navy);
+    font-size: 15pt;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .pp-sec .pp-check {
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .pp-check li {
+    position: relative;
+    padding-left: 6.5mm;
+  }
+
+  .pp-check li::before {
+    content: "";
+    position: absolute;
+    top: 0.65mm;
+    left: 0;
+    width: 3.4mm;
+    height: 3.4mm;
+    border: 0.4mm solid var(--pd);
+    background: #ffffff;
+  }
+
+  /* Where do-it-yourself stops: the strongest block on the page */
+  .pp-diy {
+    margin: 4mm 0;
+    padding: 0 5mm 4mm;
+    border: 0.7mm solid #f2a31b;
+    background: #fdf1dd;
+    color: var(--navy);
+  }
+
+  .pp-diy .pp-diy-title {
+    display: flex;
+    align-items: center;
+    margin: 0 -5mm 3mm;
+    padding: 2.2mm 5mm;
+    background: #f2a31b;
+    color: var(--navy);
+    font-size: 12.5pt;
+  }
+
+  .pp-diy > p:last-child {
+    font-weight: 700;
+  }
+
+  /* Diagrams: a wide one takes the page's width, two narrow ones share it, and a narrow one alone sits beside
+     the prompts and the mistakes */
+  .start-print .dg-fig {
+    margin: 4mm 0;
+  }
+
+  .pp-figs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 3.5mm;
+    align-items: start;
+  }
+
+  .pp-figs .dg-flow {
+    grid-column: 1 / -1;
+  }
+
+  .pp-pair:has(.pp-done) {
+    grid-template-columns: 54fr 46fr;
+  }
+
+  .pp-pair.pp-trio {
+    grid-template-columns: 48fr 52fr;
+    grid-template-rows: auto 1fr;
+    break-inside: avoid;
+  }
+
+  .pp-trio .dg-fig {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  .pp-trio .pp-prompts,
+  .pp-trio .pp-mistakes {
+    grid-column: 2;
+  }
+
+  .start-print .dg-cap {
+    margin-top: 2mm;
+    color: var(--text);
+    font-size: 9pt;
+  }
+
+  /* Prompts for this phase, and Common mistakes, side by side */
+  .pp-pair {
+    display: grid;
+    grid-template-columns: 44fr 56fr;
+    gap: 3mm;
+    align-items: start;
+    margin: 4mm 0;
+  }
+
+  .pp-sec .pp-plist {
+    padding: 0;
+    list-style: none;
+  }
+
+  .pp-plist li {
+    padding-left: 12mm;
+    text-indent: -12mm;
+  }
+
+  .pp-plist a,
+  .pp-use a {
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .start-print .prompt-num {
+    display: inline-block;
+    padding: 0.2mm 1.6mm;
+    background: var(--pc);
+    color: var(--navy);
+    font-size: 0.92em;
+    font-weight: 700;
+    text-indent: 0;
+  }
+
+  .pp-mistakes {
+    border-left-color: var(--navy-2);
+    background: var(--mist);
+  }
+
+  .start-print .pp-mistakes h3,
+  .start-print .pp-mistakes h4 {
+    color: var(--navy-2);
+  }
+
+  .pp-sec .pp-mistakes ul {
+    padding-left: 5mm;
+  }
+
+  .pp-mistakes li::marker {
+    color: var(--navy-2);
+  }
+
+  .pp-deep {
+    columns: 2;
+    column-gap: 7mm;
+  }
+
+  .pp-deeper {
+    margin: 0 0 2.4mm;
+    padding-top: 1.3mm;
+    border-top: 0.4mm solid var(--pc);
+  }
+
+  .start-print .pp-deeper h4 {
+    margin-top: 0;
+  }
+
+  .pp-sec .pp-deeper p,
+  .pp-sec .pp-deeper li {
+    font-size: 9.2pt;
+    line-height: 1.38;
+  }
+
+  .pp-sec .pp-deeper li,
+  .pp-sec .pp-pair li {
+    margin-bottom: 0.5mm;
+  }
+
+  /* a list may run on into the next column, whole points at a time and never one point alone */
+  .pp-deeper li,
+  .pp-deeper p {
+    break-inside: avoid;
+  }
+
+  .pp-deeper li:first-child,
+  .pp-deeper li:nth-last-child(2) {
+    break-after: avoid;
+  }
+
+  .pp-deeper p:not(:nth-child(2)) {
+    break-before: avoid;
+  }
+
+  .pp-sec > ul,
+  .pp-sec > ol,
+  .pp-keep > ul,
+  .pp-deeper ul,
+  .pp-related ul {
+    padding-left: 5mm;
+  }
+
+  /* --- The Build page's four paths --- */
+  .pp-path {
+    margin-top: 6mm;
+  }
+
+  .start-print .pp-sec .pp-path-title {
+    margin: 0 0 3mm;
+    padding: 2.5mm 5mm;
+    background: var(--pc);
+  }
+
+  .pp-steps {
+    padding-left: 5mm;
+  }
+
+  .pp-need,
+  .pp-use,
+  .pp-path .pp-pair,
+  .pp-path .pp-diy {
+    margin: 3mm 0;
+  }
+
+  /* --- Tables and lists in the toolkit --- */
+  .table-scroll {
+    margin: 0 0 3mm;
+    overflow: visible;
+  }
+
+  .start-table {
+    min-width: 0;
+    font-size: 9.6pt;
+  }
+
+  .start-print .start-table thead th {
+    background: var(--navy);
+    color: #ffffff;
+    font-size: 8.5pt;
+    letter-spacing: 0.06em;
+  }
+
+  .start-table thead {
+    display: table-header-group;
+  }
+
+  .start-table tbody tr:nth-child(even) {
+    background: var(--mist);
+  }
+
+  .start-roles {
+    max-width: none;
+  }
+
+  .start-roles tbody th {
+    width: 38mm;
+  }
+
+  .start-print .tag-phase {
+    border: 0;
+    background: var(--mist);
+    color: var(--navy);
+    font-size: 8.5pt;
+    letter-spacing: 0.04em;
+  }
+
+  .start-print .pp-sec .start-block {
+    padding: 0;
+  }
+
+  .start-print .start-block ul,
+  .start-print .start-block p {
+    max-width: none;
+  }
+
+  .start-print .start-dl {
+    display: block;
+    max-width: none;
+    columns: 2;
+    column-gap: 7mm;
+  }
+
+  .start-print .start-dl > div {
+    margin-bottom: 1.7mm;
+    padding: 0 0 1.7mm;
+    border-color: var(--rule);
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+
+  .start-print .start-dl {
+    margin: 0;
+  }
+
 }
 
 /* The playbook's diagrams (tools/start_diagrams.py) */
