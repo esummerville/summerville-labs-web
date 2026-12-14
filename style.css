@@ -14,6 +14,12 @@
   --amber: #f2a31b;
   --link: #6fe3d3;
   --grad: linear-gradient(90deg, var(--teal), var(--amber));
+  /* The playbook's phases 0 to 4: the gradient above at 0, 25, 50, 75 and 100 percent, for fills under --ink text */
+  --ph0: #34d1bd;
+  --ph1: #64c695;
+  --ph2: #93ba6c;
+  --ph3: #c3af44;
+  --ph4: #f2a31b;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --radius: 14px;
@@ -3792,7 +3798,17 @@ details.start-deeper > summary:focus-visible {
   list-style: none;
 }
 
-/* The print view (/start/print/): the PDF's source. On screen it reads as one long page. */
+/* The print view (/start/print/): the PDF's source. On screen it reads as one long page; in print it is a
+   designed book. Each section has its own page style (the colored strip with its name, and the footer), written
+   into the page by tools/build_start.py page_css. --pc is a section's color, --pd the same color dark enough
+   for text on white, --pw a pale tint of it. ph-n is navy, for the sections that belong to no phase. */
+
+.ph-0 { --pc: var(--ph0); --pd: #0f6f64; }
+.ph-1 { --pc: var(--ph1); --pd: #2e6a4b; }
+.ph-2 { --pc: var(--ph2); --pd: #4d6532; }
+.ph-3 { --pc: var(--ph3); --pd: #6b5f19; }
+.ph-4 { --pc: var(--ph4); --pd: #8a5a00; }
+.ph-n { --pc: #566b9c; --pd: #2f4470; }
 
 .pp-title {
   padding: 2rem 0 1rem;
@@ -3804,11 +3820,42 @@ details.start-deeper > summary:focus-visible {
   line-height: 1.05;
 }
 
+.pp-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.pp-brand img {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.pp-facts {
+  color: var(--text);
+  font-weight: 700;
+}
+
 .pp-credit {
   margin-top: 2rem;
   color: var(--soft);
-  font-family: var(--mono);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
+}
+
+.pp-ic {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.45em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.2em;
 }
 
 .pp-toc ol {
@@ -3821,9 +3868,41 @@ details.start-deeper > summary:focus-visible {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.5rem 0;
+  padding: 0.5rem 0 0.5rem 0.9rem;
   border-bottom: 1px dotted var(--line-strong);
+  border-left: 6px solid var(--pc);
   text-decoration: none;
+}
+
+.gl {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: separate;
+  border-spacing: 0 0.5rem;
+  text-align: left;
+}
+
+.gl th,
+.gl td {
+  padding: 0.75rem;
+  vertical-align: middle;
+}
+
+.gl tbody th,
+.gl tbody td {
+  background: var(--card);
+}
+
+.gl-part {
+  display: block;
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+.gl tbody .gl-days {
+  background: var(--pc);
+  color: #0a111e;
+  font-weight: 700;
 }
 
 .pp-sec {
@@ -3854,6 +3933,7 @@ details.start-deeper > summary:focus-visible {
 .pp-card {
   padding: 1rem 1.25rem;
   border: 1px solid var(--line);
+  border-left: 4px solid var(--pc);
 }
 
 .pp-card h3 {
@@ -3866,14 +3946,25 @@ details.start-deeper > summary:focus-visible {
   padding-left: 1.2rem;
 }
 
+.pp-diy {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--amber);
+}
+
 .pp-url {
   overflow-wrap: anywhere;
-  font-family: var(--mono);
   font-size: 0.9em;
 }
 
 .pp-sec .prompt-card {
   margin: 1rem 0;
+}
+
+@media screen {
+  .pp-art {
+    display: none;
+  }
 }
 
 @media print {
@@ -3890,75 +3981,321 @@ details.start-deeper > summary:focus-visible {
     display: none;
   }
 
-  .start-print .fw-wrap {
+  .start-print main .fw-wrap {
+    max-width: none;
+    margin: 0;
     padding: 0;
   }
 
-  /* The PDF: a smaller base size, the four "On one page" cards two by two */
+  /* A smaller base size than the screen's, and one family of type: only the prompts keep the monospace */
   :root:has(body.start-print) {
     font-size: 12.5px;
   }
 
-  .pp-one {
-    grid-template-columns: 1fr 1fr;
+  .start-print {
+    --navy: #0a111e;
+    --navy-2: #2f4470;
+    --mist: #f1f4f9;
+    --rule: #cfd7e4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
-  .pp-sec .prompt-card {
-    margin: 0 0 1rem;
-    padding: 1rem 1.25rem;
+  .start-print .eyebrow,
+  .start-print .tag-phase,
+  .start-print .start-table thead th,
+  .start-print .prompt-phase,
+  .start-print .prompt-num,
+  .start-print .dg-cap,
+  .start-print .pp-url,
+  .start-print .start-updated {
+    font-family: var(--sans);
   }
 
-  .pp-sec .prompt-card .fw-prompt {
-    font-size: 0.78rem;
+  .start-print .pp-url {
+    font-size: 8.5pt;
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  .start-print p,
+  .start-print li {
     line-height: 1.45;
   }
 
+  .ph-0, .ph-1, .ph-2, .ph-3, .ph-4, .ph-n {
+    --pw: color-mix(in srgb, var(--pc) 13%, #ffffff);
+    --pm: color-mix(in srgb, var(--pc) 38%, #ffffff);
+  }
+
+  /* --- The cover: the site's navy, its mark and its waves, edge to edge --- */
   .pp-title {
+    position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    min-height: 220mm;
-    padding: 0;
+    height: 11in;
+    padding: 22mm 20mm 18mm;
+    overflow: hidden;
     break-after: page;
+    background: var(--navy);
+    color: #e9eef6;
   }
 
-  .pp-toc {
-    break-after: page;
+  .pp-art {
+    position: absolute;
+    right: 0;
+    bottom: 30mm;
+    left: 0;
+    width: 100%;
+    height: 43%;
+    object-fit: cover;
   }
 
+  /* the waves fade in from the page's navy, so they never sit behind the title */
+  .pp-title::after {
+    content: "";
+    position: absolute;
+    inset: 42% 0 auto;
+    height: 18%;
+    background: linear-gradient(to bottom, #0a111e 12%, rgba(10, 17, 30, 0));
+  }
+
+  /* and out again above the lines at the foot of the cover and of the closing page */
+  .pp-title::before,
+  .pp-close::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 28mm;
+    left: 0;
+    z-index: 1;
+    height: 26mm;
+    background: linear-gradient(to top, #0a111e 14%, rgba(10, 17, 30, 0));
+  }
+
+  .pp-close::before {
+    bottom: 0;
+    height: 44mm;
+    background: linear-gradient(to top, #0a111e 45%, rgba(10, 17, 30, 0));
+  }
+
+  .pp-title > :not(.pp-art) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .pp-title .pp-brand {
+    gap: 4mm;
+    margin: 0 0 24mm;
+    color: #ffffff;
+    font-size: 15pt;
+  }
+
+  .pp-title .pp-brand img {
+    width: 13mm;
+    height: 13mm;
+  }
+
+  .pp-title .eyebrow {
+    margin: 0 0 6mm;
+    color: #34d1bd;
+    font-size: 10pt;
+    letter-spacing: 0.08em;
+  }
+
+  /* a wrapped heading keeps the space at its line break, so the PDF's bookmark reads right */
+  .start-print h1,
+  .start-print h2 {
+    white-space: pre-wrap;
+  }
+
+  .pp-title h1 {
+    max-width: 13ch;
+    margin: 0 0 7mm;
+    color: #ffffff;
+    font-size: 54pt;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+
+  .pp-title .lede {
+    max-width: 108mm;
+    margin: 0 0 9mm;
+    color: #e9eef6;
+    font-size: 15pt;
+    line-height: 1.4;
+  }
+
+  .pp-title .pp-facts {
+    display: inline-block;
+    margin: 0;
+    padding: 4mm 0 0;
+    border-top: 1mm solid;
+    border-image: linear-gradient(90deg, #34d1bd, #f2a31b) 1;
+    color: #ffffff;
+    font-size: 13pt;
+  }
+
+  .pp-cover-foot {
+    margin-top: auto;
+  }
+
+  .pp-cover-foot p {
+    margin: 0;
+    color: #e9eef6;
+    font-size: 10pt;
+  }
+
+  /* --- Contents, and the 90 days on one page --- */
+  .pp-toc,
+  .pp-glance,
   .pp-sec {
-    padding-top: 0;
+    margin: 0;
+    padding: 8mm 16mm 0;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     break-before: page;
   }
 
-  .prompt-card,
-  .pp-card,
-  .pp-deeper,
-  .start-table,
-  .start-dl > div,
-  .dg-fig,
-  .card {
-    break-inside: avoid;
+  .start-print .pp-toc h2,
+  .start-print .pp-glance h2 {
+    margin: 2mm 0 6mm;
+    padding: 0;
+    font-size: 26pt;
+    letter-spacing: -0.02em;
   }
 
-  .pp-sec h2,
-  .pp-sec h3,
-  .pp-sec h4 {
-    break-after: avoid;
+  .pp-toc ol {
+    max-width: none;
+    margin: 0;
   }
 
-  .fw-prompt {
-    white-space: pre-wrap;
-    font-size: 0.8rem;
+  .pp-toc li {
+    margin: 0 0 2.2mm;
   }
 
-  .start-table {
+  .pp-toc a {
+    align-items: center;
+    min-height: 14.5mm;
+    padding: 2mm 5mm;
+    border: 0;
+    border-left: 5mm solid var(--pc);
+    background: var(--pw);
+    color: var(--navy);
+    font-size: 13pt;
+    font-weight: 700;
+  }
+
+  .pp-toc .ph-n a {
+    border-left-color: var(--navy);
+    background: var(--mist);
+  }
+
+  .pp-toc .toc-page {
+    min-width: 12mm;
+    text-align: right;
+  }
+
+  .start-print .gl {
     min-width: 0;
+    border-spacing: 0 2.4mm;
   }
 
-  .table-scroll {
-    overflow: visible;
+  .gl thead th {
+    padding: 0 3mm;
+    color: var(--muted);
+    font-size: 9.5pt;
   }
+
+  .gl tbody th,
+  .gl tbody td {
+    height: 28mm;
+    padding: 2.5mm 3mm;
+    background: var(--pw);
+    color: var(--navy);
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  /* Build and Phase 3 are one phase: no gap between their rows, only a line */
+  .gl-first th,
+  .gl-first .gl-out,
+  .gl-first .gl-page {
+    position: relative;
+  }
+
+  .gl-first th::after,
+  .gl-first .gl-out::after,
+  .gl-first .gl-page::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -2.5mm;
+    left: 0;
+    height: 2.6mm;
+    border-top: 0.3mm solid var(--pc);
+    background: var(--pw);
+  }
+
+  .gl-part {
+    display: block;
+    margin-bottom: 0.8mm;
+    font-size: 9pt;
+    font-weight: 400;
+  }
+
+  .gl tbody .gl-days {
+    width: 24mm;
+    background: var(--pc);
+    font-size: 11pt;
+    line-height: 1.3;
+  }
+
+  .gl tbody th,
+  .gl tbody .gl-days {
+    text-wrap: balance;
+  }
+
+  .gl tbody th {
+    width: 38mm;
+    font-size: 13pt;
+    line-height: 1.25;
+  }
+
+  .gl tbody a {
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .gl tbody .gl-gate {
+    width: 34mm;
+    border-left: 0.5mm dashed var(--pc);
+    font-weight: 700;
+  }
+
+  .gl-gate .pp-ic {
+    display: block;
+    width: 8mm;
+    height: 8mm;
+    margin: 0 0 1.5mm;
+    fill: #f2a31b;
+    stroke: var(--navy);
+    stroke-width: 1.6;
+  }
+
+  .gl tbody .gl-page {
+    width: 16mm;
+    text-align: center;
+    font-size: 15pt;
+    font-weight: 700;
+  }
+
+  .gl tbody .gl-page a {
+    text-decoration: underline;
+    text-underline-offset: 1mm;
+  }
+
 }
 
 /* The playbook's diagrams (tools/start_diagrams.py) */

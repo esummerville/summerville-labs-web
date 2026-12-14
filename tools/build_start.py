@@ -28,7 +28,6 @@ Everything else is the Python 3 standard library.
 
 from __future__ import annotations
 
-import html
 import json
 import re
 import subprocess
@@ -687,6 +686,104 @@ def toolkit_html(book, prompts, items, tax, paths, header, footer_line) -> str:
 
 # ---------- The print view (the PDF's source) ----------
 
+# Each section of the PDF has its own page style (CSS named pages): a colored strip with the section's name at
+# the top and the footer below, drawn by the browser on every page the section takes. The phase colors are
+# style.css tokens, read from there so they are written once.
+PDF_UTM = "?utm_source=playbook-pdf"  # on every summervillelabs.com link in the PDF, so Umami can tell PDF visits apart
+GLANCE_ID, GLANCE_TITLE = "pp-glance", "{days} days at a glance"
+BOOK_BUTTON = "Book a 30-minute call"
+
+
+def token(name: str) -> str:
+    """A color from style.css's first :root block."""
+    css = (ROOT / "style.css").read_text(encoding="utf-8")
+    m = re.search(rf"^  {re.escape(name)}: (#[0-9a-f]{{6}});$", css, re.M)
+    if not m:
+        raise SystemExit(f"style.css: no {name} token")
+    return m.group(1)
+
+
+def pdf_link(path: str, fragment: str = "") -> str:
+    """The address of one of the site's own pages, as a link in the PDF carries it."""
+    return SITE + path + PDF_UTM + fragment
+
+
+def days_of(book: dict) -> int:
+    return book["phases"][-1]["days"][1]
+
+
+def tone_of(slugs: list[str], book: dict) -> str:
+    """The color class of a prompt: its first phase's color (Build uses Phase 3's), or navy for one that belongs
+    to every phase or to none."""
+    if not slugs or len(slugs) == len(book["phases"]):
+        return "ph-n"
+    by = {ph["slug"]: ph["n"] for ph in book["phases"]}
+    by["build"] = by["prove-it-small"]
+    return f"ph-{by[slugs[0]]}"
+
+
+# Small line icons, drawn here; decoration only (the label beside each says what it is).
+ICONS = {
+    "people": '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-4 2.6-6.3 6-6.3s6 2.3 6 6.3"/><path d="M15.2 5.2a3 3 0 0 1 0 5.7M17.4 14.3c2.2.8 3.6 2.8 3.6 5.7"/>',
+    "do": '<path d="M9.5 6H21M9.5 12H21M9.5 18H21"/><path d="M3 6l1.4 1.4L7 4.6M3 12l1.4 1.4L7 10.6M3 18l1.4 1.4L7 16.6"/>',
+    "page": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    "gate": '<path d="M12 2.8 21.2 12 12 21.2 2.8 12z"/><path d="M8.4 12.2l2.5 2.5 4.8-5"/>',
+    "stop": '<path d="M8 2.8h8L21.2 8v8L16 21.2H8L2.8 16V8z"/><path d="M12 7.4v5.8M12 16.4v.2"/>',
+    "cross": '<circle cx="12" cy="12" r="9.2"/><path d="M8.7 8.7l6.6 6.6M15.3 8.7l-6.6 6.6"/>',
+    "prompt": '<path d="M3 4.5h18v12.2H11l-4.6 3.8v-3.8H3z"/><path d="M7.5 9h9M7.5 12.4h5.6"/>',
+}
+
+
+def icon_defs() -> str:
+    return ('<svg class="pp-defs" width="0" height="0" aria-hidden="true" focusable="false">\n' + "\n".join(
+        f'<symbol id="ic-{k}" viewBox="0 0 24 24">{v}</symbol>' for k, v in ICONS.items()) + "\n</svg>")
+
+
+def icon(name: str) -> str:
+    if name not in ICONS:
+        raise SystemExit(f"no icon {name!r}")
+    return f'<svg class="pp-ic" aria-hidden="true" focusable="false"><use href="#ic-{name}"/></svg>'
+
+
+def prompt_list(pids: list[str], prompts: list[dict]) -> str:
+    """The prompts a phase uses, each a link to its card in the Prompts section."""
+    out = []
+    for pid in pids:
+        p = prompts[int(pid[1:]) - 1]
+        out.append(f'<li><a href="#{p["id"]}"><span class="prompt-num">P{p["number"]:02d}</span> · {t(p["title"])}</a></li>')
+    return "<ul class=\"pp-plist\">\n" + "\n".join(out) + "\n</ul>"
+
+
+def glance(book: dict) -> str:
+    """The whole journey on one page: the five phases and the Build step, each with its days, what it produces,
+    its gate and its page, all from the playbook's own words. Build is Phase 3's first step, so the two share
+    Phase 3's days and gate, and their rows are joined."""
+    b = book["build"]
+    page = lambda sid: f'<a href="#{sid}"><span class="toc-page" data-for="{sid}"></span></a>'  # noqa: E731
+    rows = []
+    for ph in book["phases"]:
+        sid = f"pp-{ph['slug']}"
+        build = ph["slug"] == "prove-it-small"
+        span = ' rowspan="2"' if build else ""
+        days = f'<td class="gl-days"{span}>Days {ph["days"][0]} to {ph["days"][1]}</td>'
+        gate = f'<td class="gl-gate"{span}>{icon("gate")}<span>{t(ph["gate_name"])}</span></td>'
+        if build:
+            rows.append(
+                f'<tr class="ph-{ph["n"]} gl-first">{days}<th scope="row"><span class="gl-part">{t(b["eyebrow"].capitalize())}</span>'
+                f'<a href="#pp-build">{t(b["title"])}</a></th><td class="gl-out">{t(b["purpose"])}</td>'
+                f'{gate}<td class="gl-page">{page("pp-build")}</td></tr>')
+            days = gate = ""
+        rows.append(
+            f'<tr class="ph-{ph["n"]}">{days}<th scope="row"><a href="#{sid}">Phase {ph["n"]}: {t(ph["name"])}</a></th>'
+            f'<td class="gl-out">{t(ph["produce"])}</td>{gate}<td class="gl-page">{page(sid)}</td></tr>')
+    return (f'<section class="pp-glance" id="{GLANCE_ID}" aria-labelledby="{GLANCE_ID}-title">\n'
+            f'<h2 id="{GLANCE_ID}-title">{t(GLANCE_TITLE.format(days=days_of(book)))}</h2>\n'
+            '<div class="table-scroll" tabindex="0" role="region" aria-labelledby="' + GLANCE_ID + '-title">\n'
+            '<table class="gl">\n<thead><tr><th scope="col">Days</th><th scope="col">Phase</th><th scope="col">What you produce</th>'
+            '<th scope="col">Gate</th><th scope="col">Page</th></tr></thead>\n<tbody>\n' + "\n".join(rows)
+            + "\n</tbody>\n</table>\n</div>\n</section>")
+
+
 def plans_table(plans: dict) -> str:
     rows = []
     for p in plans["plans"]:
@@ -707,21 +804,31 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
     path = "/start/print/"
     o = book["overview"]
     b = book["build"]
-    toc = [("pp-overview", book["title"])]
+    # every section in order: its id, its name in the contents, its running label, its color
+    toc = [("pp-overview", book["title"], book["title"], "ph-n")]
     for ph in book["phases"]:
         if ph["slug"] == "prove-it-small":
-            toc.append(("pp-build", b["title"]))
-        toc.append((f"pp-{ph['slug']}", f"Phase {ph['n']}: {ph['name']}"))
-    toc += [("pp-toolkit", "Toolkit"), ("pp-prompts", all_prompts(len(prompts))), ("pp-example", EXAMPLE_TITLE),
-            ("pp-help", o["help"]["heading"])]
-    toc_html = "\n".join(f'<li><a href="#{sid}"><span class="toc-label">{t(label)}</span>'
-                         f'<span class="toc-page" data-for="{sid}"></span></a></li>' for sid, label in toc)
+            toc.append(("pp-build", b["title"], f"Phase {ph['n']} · {b['title']}", f"ph-{ph['n']}"))
+        toc.append((f"pp-{ph['slug']}", f"Phase {ph['n']}: {ph['name']}", f"Phase {ph['n']} · {ph['name']}", f"ph-{ph['n']}"))
+    company = book["example_name"].split(": ", 1)[1]
+    every = all_prompts(len(prompts))
+    toc += [("pp-toolkit", "Toolkit", "Toolkit", "ph-n"), ("pp-prompts", every, every, "ph-n"),
+            ("pp-example", EXAMPLE_TITLE, f"{EXAMPLE_TITLE} · {company}", "example"),
+            ("pp-help", o["help"]["heading"], o["help"]["heading"], "ph-n")]
+    toc_html = "\n".join(f'<li class="{tone if tone != "example" else "ph-n"}"><a href="#{sid}"><span class="toc-label">{t(label)}</span>'
+                         f'<span class="toc-page" data-for="{sid}"></span></a></li>' for sid, label, _, tone in toc)
+    facts = f"Free · {days_of(book)} days · {len(book['phases'])} phases · {len(prompts)} prompts"
     parts = [
         '<section class="pp-title" aria-labelledby="pp-h1">\n'
+        '<img class="pp-art" src="/img/art/hero.svg" alt="" width="1200" height="800">\n'
+        '<p class="pp-brand"><img src="/favicon.svg" alt="" width="64" height="64">Summerville Labs</p>\n'
+        '<div class="pp-cover">\n'
         f'<p class="eyebrow">{t(book["nav_label"])}</p>\n<h1 id="pp-h1">{t(book["name"])}</h1>\n'
-        f'<p class="lede">{t(book["subtitle"])}</p>\n<p class="pp-credit">{t(book["print_credit"])}</p>\n'
-        f'<p class="start-updated">{t(book["updated"])}</p>\n</section>',
-        f'<nav class="pp-toc" aria-labelledby="pp-toc-title">\n<h2 id="pp-toc-title">Contents</h2>\n<ol>\n{toc_html}\n</ol>\n</nav>',
+        f'<p class="lede">{t(book["subtitle"])}</p>\n<p class="pp-facts">{t(facts)}</p>\n</div>\n'
+        f'<div class="pp-cover-foot">\n<p class="pp-credit">{t(book["print_credit"])}</p>\n'
+        f'<p class="start-updated">{t(book["updated"])}</p>\n</div>\n{icon_defs()}\n</section>',
+        f'<nav class="pp-toc" id="pp-toc" aria-labelledby="pp-toc-title">\n<h2 id="pp-toc-title">Contents</h2>\n<ol>\n{toc_html}\n</ol>\n</nav>',
+        glance(book),
     ]
     who = "\n".join(f"<li>{t(w)}</li>" for w in o["who"])
     how = "\n".join(f"<li>{t(h)}</li>" for h in o["how"])
