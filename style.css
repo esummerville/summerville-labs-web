@@ -4862,6 +4862,217 @@ details.start-deeper > summary:focus-visible {
     margin: 0;
   }
 
+  /* --- Prompt cards --- */
+  .start-print .pp-sec .prompt-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    max-width: none;
+    margin: 0 0 4mm;
+    padding: 0;
+    border: 0.4mm solid var(--pm);
+    border-radius: 0;
+    background: #ffffff;
+    box-shadow: none;
+  }
+
+  .start-print .prompt-card > * {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0 4mm;
+  }
+
+  .start-print .pp-sec .prompt-card .prompt-title {
+    grid-column: 1;
+    margin: 0;
+    padding: 2.4mm 5mm 2.4mm 0;
+    background: var(--pw);
+    font-size: 12.5pt;
+  }
+
+  .start-print .prompt-title .prompt-num {
+    display: inline-block;
+    margin: -2.4mm 1.5mm -2.4mm 0;
+    padding: 2.4mm 3.5mm;
+    font-size: 12.5pt;
+  }
+
+  .start-print .prompt-card .prompt-phase {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    align-items: center;
+    background: var(--pw);
+    color: var(--navy);
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .start-print .ph-n.prompt-card .prompt-num {
+    background: var(--navy);
+    color: #ffffff;
+  }
+
+  .start-print .ph-n.prompt-card {
+    --pw: var(--mist);
+    border-color: var(--rule);
+  }
+
+  .start-print .prompt-card .prompt-when,
+  .start-print .prompt-card .prompt-get {
+    padding-top: 1.6mm;
+    padding-bottom: 1.6mm;
+    color: var(--text);
+    font-size: 9.6pt;
+  }
+
+  .start-print .prompt-card .prompt-text {
+    max-width: none;
+    margin: 0 4mm;
+    padding: 2mm 3mm;
+    border: 0;
+    border-radius: 0;
+    background: var(--mist);
+    color: var(--navy);
+    font-size: 7.7pt;
+    line-height: 1.33;
+    white-space: pre-wrap;
+  }
+
+  /* --- The worked example: its pages have a tinted band down the left side (page_css), so less padding --- */
+  #pp-example {
+    padding-left: 10mm;
+  }
+
+  #pp-example .pp-open {
+    margin-left: -10mm;
+    padding-left: 10mm;
+  }
+
+  /* --- The closing page, in the cover's style --- */
+  .pp-close {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: calc(11in - 26mm);
+    overflow: hidden;
+    padding-bottom: 4mm;
+    background: var(--navy);
+    color: #e9eef6;
+  }
+
+  .pp-close .pp-art {
+    bottom: 6mm;
+    height: 38%;
+    opacity: 0.6;
+  }
+
+  .pp-close > :not(.pp-art) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .start-print .pp-close h2 {
+    max-width: 150mm;
+    margin: 1mm 0 3mm;
+    text-wrap: balance;
+    color: #ffffff;
+    font-size: 28pt;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .pp-close .lede {
+    max-width: none;
+    margin: 0 0 3mm;
+    color: #e9eef6;
+    font-size: 11.5pt;
+  }
+
+  .pp-close .pp-fee {
+    margin: 0;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  /* each plan is a card: a row of the same table, with room around it */
+  .start-print .pp-plans {
+    border-collapse: separate;
+    border-spacing: 0 2mm;
+  }
+
+  .start-print .pp-plans thead th {
+    padding: 1mm 3mm 0;
+    border: 0;
+    background: none;
+    color: #ffffff;
+  }
+
+  .start-print .pp-plans tbody tr {
+    background: none;
+  }
+
+  .start-print .pp-plans tbody th,
+  .start-print .pp-plans tbody td {
+    padding: 2.1mm 3mm;
+    border: 0;
+    background: #14203a;
+    color: #ffffff;
+    font-size: 9.6pt;
+    line-height: 1.36;
+  }
+
+  .start-print .pp-plans tbody th {
+    width: 51mm;
+    border-left: 1.4mm solid #34d1bd;
+    color: #ffffff;
+    font-size: 10pt;
+  }
+
+  .start-print .pp-plans tbody td:nth-child(2) {
+    width: 29mm;
+  }
+
+  .start-print .pp-plans tbody td:nth-child(3) {
+    width: 33mm;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .pp-close .pp-cta {
+    margin: 5mm 0 2.5mm;
+  }
+
+  .pp-btn {
+    display: inline-block;
+    padding: 4mm 9mm;
+    background: #34d1bd;
+    color: var(--navy);
+    font-size: 14pt;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .start-print .pp-close .pp-url,
+  .pp-close .fw-license a {
+    color: #6fe3d3;
+  }
+
+  .pp-close .pp-book {
+    margin: 0;
+    color: #e9eef6;
+  }
+
+  .pp-close-foot {
+    margin-top: auto;
+  }
+
+  .pp-close-foot p {
+    margin: 1.5mm 0 0;
+    color: #ffffff;
+    font-size: 10pt;
+  }
 }
 
 /* The playbook's diagrams (tools/start_diagrams.py): filled nodes in the phase's color (--pc, from the ph-0 to

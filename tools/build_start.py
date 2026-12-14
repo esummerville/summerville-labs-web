@@ -185,16 +185,17 @@ def head_block(eyebrow: str, h1: str, lede: str, book: dict, extra: str = "") ->
     )
 
 
-def prompt_card(p: dict, phase: str | None, level: int = 3, print_view: bool = False) -> str:
+def prompt_card(p: dict, phase: str | None, level: int = 3, print_view: bool = False, tone: str = "") -> str:
     """One prompt: number, title, phase, when to use it, the prompt, what you'll get. The page script adds
-    the Copy button after the <pre>; data-phase is the phase the Copy event reports (none on the toolkit)."""
+    the Copy button after the <pre>; data-phase is the phase the Copy event reports (none on the toolkit).
+    tone is the print view's color class."""
     num = f"P{p['number']:02d}"
     data = f' data-prompt="{p["id"]}"' + (f' data-phase="{phase}"' if phase else "")
     if print_view:
         data = ""
     h = f"h{level}"
     return (
-        f'<article class="card prompt-card" id="{p["id"]}"{data}>\n'
+        f'<article class="card prompt-card{" " + tone if tone else ""}" id="{p["id"]}"{data}>\n'
         f'<{h} class="prompt-title"><span class="prompt-num">{num}</span> {t(p["title"])}</{h}>\n'
         f'<p class="prompt-phase">{t(p["phase_label"])}</p>\n'
         f'<p class="prompt-when"><strong>When to use it:</strong> {t(p["when"])}</p>\n'
@@ -921,17 +922,20 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
         f'<div class="pp-open">\n<h2 id="pp-prompts-title">{every}</h2>\n<p class="lede">{t(book["prompts_page"]["intro"])}</p>\n</div>\n'
         f'<div class="pp-quick">\n<h3>{t(book["prompts_page"]["tips_title"])}</h3>\n<ol>\n'
         + "\n".join(f"<li>{t(x)}</li>" for x in book["prompts_page"]["tips"]) + "\n</ol>\n</div>\n"
-        + "\n".join(prompt_card(p, None, level=3, print_view=True) for p in prompts) + "\n</section>"
+        + "\n".join(prompt_card(p, None, level=3, print_view=True, tone=tone_of(p["phases"], book)) for p in prompts) + "\n</section>"
     )
     parts.append(example_print(book))
+    book_attrs = tax.attrs("book_click", location=LOCATIONS["overview"])
     parts.append(
         '<section class="pp-sec pp-close" id="pp-help" aria-labelledby="pp-help-title">\n'
+        '<img class="pp-art" src="/img/art/hero.svg" alt="" width="1200" height="800">\n'
         f'<h2 id="pp-help-title">{t(o["help"]["heading"])}</h2>\n<p class="lede">{t(o["help"]["line"])}</p>\n'
         f'<p class="pp-fee">Every project is a fixed fee, agreed after a free 30-minute call.</p>\n'
         f"{plans_table(plans)}\n"
-        f'<p class="pp-book">Book a 30-minute call: <span class="pp-url">{t(tax.calcom)}</span></p>\n'
-        f'<p class="fw-license">{bf.license_html(tax)}</p>\n'
-        f'<p class="pp-source">The playbook online: <span class="pp-url">{t(SITE)}/start/</span></p>\n</section>'
+        f'<p class="pp-cta"><a class="pp-btn" href="{a(tax.calcom)}"{book_attrs}>{BOOK_BUTTON}</a></p>\n'
+        f'<p class="pp-book">Book a 30-minute call: <a class="pp-url" href="{a(tax.calcom)}"{book_attrs}>{t(tax.calcom)}</a></p>\n'
+        f'<div class="pp-close-foot">\n<p class="fw-license">{bf.license_html(tax)}</p>\n'
+        f'<p class="pp-source">The playbook online: <a class="pp-url" href="{a(pdf_link("/start/"))}">{t(SITE)}/start/</a></p>\n</div>\n</section>'
     )
     page = shell("print", items, f"{book['name']} (print view) | Summerville Labs",
                  f"{book['name']} on one page, for printing and the PDF.", path, header, footer_line, tax,
@@ -1011,10 +1015,10 @@ def example_print(book: dict) -> str:
         if ph["slug"] == "prove-it-small":
             steps.append((f"Build: {book['build']['title']}", book["build"]["example"]))
         steps.append((f"Phase {ph['n']}: {ph['name']}", ph["example"]))
-    body = "\n".join(f"<h3>{t(title)}</h3>\n{example_body(ex, print_view=True)}" for title, ex in steps)
-    return ('<section class="pp-sec" id="pp-example" aria-labelledby="pp-example-title">\n'
-            f'<p class="eyebrow">APPENDIX</p>\n<h2 id="pp-example-title">{EXAMPLE_TITLE}</h2>\n'
-            f'<p class="lede">{t(book["example_name"])}. Invented names; every number is labeled Example.</p>\n'
+    body = "\n".join(f'<div class="pp-ex">\n<h3>{t(title)}</h3>\n{example_body(ex, print_view=True)}\n</div>' for title, ex in steps)
+    return ('<section class="pp-sec ph-n" id="pp-example" aria-labelledby="pp-example-title">\n'
+            f'<div class="pp-open">\n<p class="eyebrow">APPENDIX</p>\n<h2 id="pp-example-title">{EXAMPLE_TITLE}</h2>\n'
+            f'<p class="lede">{t(book["example_name"])}. Invented names; every number is labeled Example.</p>\n</div>\n'
             f"{body}\n</section>")
 
 
