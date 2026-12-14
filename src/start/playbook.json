@@ -155,7 +155,7 @@
     "Survey which AI tools people already use, what for, and with what data. Keep it anonymous and blame-free.",
     "Publish a one-page use policy and a list of approved, blocked, and under-review tools, with a way to request new ones. If the policy covers people outside your team, someone with authority over all of them approves it, such as the CEO. For the policy's section on AI drafts, a cautious default is one line in your email signature. Say that replies may be drafted with AI and checked by a person. Add it now, and list it for legal review.",
     "Hold a 60-minute session on what AI can and can't do.",
-    "Score your readiness in five areas. Your overall readiness equals your lowest score."
+    {"text": "Score five areas with the Readiness check in the Toolkit. Your overall readiness equals your lowest score.", "link": "Readiness check in the Toolkit", "href": "/start/toolkit/#readiness"}
    ],
    "produce": "A one-page charter, the tool list, the use policy, and your readiness scores.",
    "gate": {
@@ -331,7 +331,7 @@
     "Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?",
     "Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.",
     "Decide what data it may use, what it may do on its own, and how its results will be explained. Add human review wherever the stakes call for it.",
-    {"text": "Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers. A data processing agreement is the vendor's contract for how it handles your data. Look for it with the plan's terms. No plan yet? Compare two or three plans that have what your path needs, using P11 on their published terms and data processing agreements. Buy the one with the fewest gaps, with seats for the people who will use the tool, and check its admin settings before the gate. The Build page lists what each way needs.", "link": "The Build page", "href": "/start/build/"},
+    {"text": "Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers. A data processing agreement is the vendor's contract for how it handles your data. Look for it with the plan's terms. No plan yet? Compare two or three plans that have what your path needs, using P11 on their published terms and data processing agreements. Buy the one with the fewest gaps, with seats for the people who will use the tool, and check its admin settings before the gate. \"Build your first version\" lists what each way needs.", "link": "Build your first version", "href": "/start/build/"},
     "Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task. For a task that runs weekly, use every past week you have, with what you actually sent as the known answer."
    ],
    "produce": "A data check, a risk tier, safeguards with owners, written vendor answers, a test set with pass marks, and a cost estimate.",
@@ -445,7 +445,7 @@
     }
    ],
    "do": [
-    {"text": "Build or configure the smallest version that does the whole job. The Build page shows how, without code.", "link": "The Build page", "href": "/start/build/"},
+    {"text": "Build or configure the smallest version that does the whole job. \"Build your first version\" shows how, without code.", "link": "Build your first version", "href": "/start/build/"},
     "Train pilot users by role: how to use it, how to check its work, and which data stays out.",
     "Decide which tasks stay with people, which become shared, and which move to AI.",
     "Each week, track real use, quality against the test set, escalations, cost per task, and user feedback.",
@@ -595,8 +595,8 @@
      "Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. Keep chats long enough for your weekly review, for example 30 days, and no longer. This limit is for chats; don't delete a project's current documents. If your P11 answers don't say how long a deleted chat is kept, ask the vendor's support. If you can't find these settings, ask your IT provider or the tool's support.",
      "Set who can use it: the pilot group only, signed in with their work accounts. If others already use the tool, share the team prompt with the pilot group only.",
      {
-      "text": "Write one team prompt for the task with P17. Share it with the other prompts your team will use from the prompt library, in one shared document.",
-      "link": "prompt library",
+      "text": "Write one team prompt for the task with P17. Keep it in one shared document, with the other prompts from this playbook that your team will use.",
+      "link": "prompts from this playbook",
       "href": "/start/prompts/"
      },
      "Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure. This step is for testing. Where the output needs a name, put in a made-up one, here and in your whole test set. In live use, your data rule decides whether names go in. A customer's card or account numbers always stay out.",

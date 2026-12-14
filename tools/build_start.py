@@ -58,6 +58,17 @@ DIY_TITLE = "Where do-it-yourself stops"
 DIY_MAX = 4  # the Build page: one box for each of its four paths
 
 
+def copy_links(node) -> list[dict]:
+    """Every {"text", "link", "href"} line in the playbook's copy that points inside the playbook."""
+    if isinstance(node, list):
+        return [x for n in node for x in copy_links(n)]
+    if not isinstance(node, dict):
+        return []
+    if "link" in node and str(node.get("href", "")).startswith("/start/"):
+        return [node]
+    return [x for n in node.values() for x in copy_links(n)]
+
+
 def load() -> tuple[dict, list[dict]]:
     book = json.loads((SRC / "playbook.json").read_text(encoding="utf-8"))
     prompts = json.loads((SRC / "prompts.json").read_text(encoding="utf-8"))["prompts"]
@@ -87,6 +98,13 @@ def load() -> tuple[dict, list[dict]]:
     scores = [(r[0], int(r[1].removeprefix("Example: "))) for x in book["phases"][0]["example"] if "table" in x for r in x["table"]["rows"]]
     if scores != start_diagrams.G4_BARS:  # one set of example scores: the chart beside Phase 0 and the worked example
         raise SystemExit(f"the readiness chart (G4_BARS) and the worked example's scores differ: {start_diagrams.G4_BARS} and {scores}")
+    # A part of the playbook is called by the name printed on it: the PDF has no "Build page" to click.
+    names = {"/start/build/": build["title"], "/start/make-it-safe/#four-ways": start_diagrams.G7_TITLE,
+             "/start/toolkit/#readiness": book["toolkit"]["readiness"]["title"]}
+    for item in copy_links(book):
+        name = names.get(item["href"], "")
+        if not item["link"].startswith(name):
+            raise SystemExit(f"src/start/playbook.json: a link to {item['href']} must use its printed name, {name!r}: {item['link']!r}")
     toolkit = {p["id"] for p in prompts if p["phase_label"] == "Toolkit"}
     shown = {pid for ph in steps for pid in ph["prompts"]} | toolkit
     if shown != set(ids):

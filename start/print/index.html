@@ -361,7 +361,7 @@
 <li>Survey which AI tools people already use, what for, and with what data. Keep it anonymous and blame-free.</li>
 <li>Publish a one-page use policy and a list of approved, blocked, and under-review tools, with a way to request new ones. If the policy covers people outside your team, someone with authority over all of them approves it, such as the CEO. For the policy's section on AI drafts, a cautious default is one line in your email signature. Say that replies may be drafted with AI and checked by a person. Add it now, and list it for legal review.</li>
 <li>Hold a 60-minute session on what AI can and can't do.</li>
-<li>Score your readiness in five areas. Your overall readiness equals your lowest score.</li>
+<li>Score five areas with the Readiness check in the Toolkit. Your overall readiness equals your lowest score.</li>
 </ol>
 </div>
 <div class="pp-card pp-make">
@@ -385,7 +385,7 @@
 <figure class="dg-fig dg-start ph-0 dg-g-narrow" data-diagram="g4">
 <svg class="dg dg-square" viewBox="0 0 400 252" width="100%" role="img" aria-labelledby="g4-t g4-d" focusable="false">
 <title id="g4-t">Readiness</title>
-<desc id="g4-d">Example readiness scores out of 5: Leadership 4, Data 3, Culture 3, Technology 3, Governance 2. A line at 2 is labeled Your readiness: the lowest score.</desc>
+<desc id="g4-d">Example readiness scores out of 5: Leadership 4, Data 3, Culture 3, Technology 3, Governance 2. A line at 2 is labeled Overall readiness: 2, the lowest score.</desc>
 <text class="dg-num" x="100" y="16" font-size="14.5" text-anchor="middle">0</text>
 <path class="dg-grid" d="M 100 22 V 213"/>
 <text class="dg-num" x="154" y="16" font-size="14.5" text-anchor="middle">1</text>
@@ -414,7 +414,7 @@
 <rect class="dg-low" x="100" y="181" width="108" height="25" rx="2"/>
 <text class="dg-num dg-on" x="198" y="199" font-size="14.5" text-anchor="end">2</text>
 <path class="dg-mark dg-dash" d="M 208 22 V 221"/>
-<text class="dg-label dg-strong" x="208" y="241" font-size="15" text-anchor="middle">Your readiness</text>
+<text class="dg-label dg-strong" x="208" y="241" font-size="15" text-anchor="middle">Overall readiness: 2</text>
 </svg>
 <ul class="sr-only">
 <li>Leadership: 4 out of 5</li>
@@ -422,7 +422,7 @@
 <li>Culture: 3 out of 5</li>
 <li>Technology: 3 out of 5</li>
 <li>Governance: 2 out of 5</li>
-<li>A line at 2: Your readiness.</li>
+<li>A line at 2: Overall readiness: 2.</li>
 </ul>
 <figcaption class="dg-cap">Example scores. Fix the lowest bar first.</figcaption>
 </figure>
@@ -747,7 +747,7 @@
 <li>Check the data. Is it complete, consistent, current, and representative of everyone it will serve? Can the system reach it? Who owns it?</li>
 <li>Set a risk tier: how bad a wrong answer would be, how often it could happen, and whether a person acts on the output or the system acts alone.</li>
 <li>Decide what data it may use, what it may do on its own, and how its results will be explained. Add human review wherever the stakes call for it.</li>
-<li>Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers. A data processing agreement is the vendor's contract for how it handles your data. Look for it with the plan's terms. No plan yet? Compare two or three plans that have what your path needs, using P11 on their published terms and data processing agreements. Buy the one with the fewest gaps, with seats for the people who will use the tool, and check its admin settings before the gate. The Build page lists what each way needs.</li>
+<li>Choose how you'll deliver it, and get the vendor's answers in writing. On a self-serve plan, the published terms, data processing agreement, and admin settings are the written answers. A data processing agreement is the vendor's contract for how it handles your data. Look for it with the plan's terms. No plan yet? Compare two or three plans that have what your path needs, using P11 on their published terms and data processing agreements. Buy the one with the fewest gaps, with seats for the people who will use the tool, and check its admin settings before the gate. "Build your first version" lists what each way needs.</li>
 <li>Build a test set of 30 to 100 real examples with known answers, set pass marks before testing, and estimate the cost per task. For a task that runs weekly, use every past week you have, with what you actually sent as the known answer.</li>
 </ol>
 </div>
@@ -931,6 +931,7 @@
 <li>4. Agent with approval steps</li>
 <li>Arrow: More integration, cost, and risk.</li>
 </ul>
+<figcaption class="dg-cap">Four ways to deliver it.</figcaption>
 </figure>
 </div>
 <div class="pp-pair">
@@ -1055,7 +1056,7 @@
 <ol class="pp-steps">
 <li>Check your plan's data settings. Turn off training on your data, and set how long chats and files are kept. Keep chats long enough for your weekly review, for example 30 days, and no longer. This limit is for chats; don't delete a project's current documents. If your P11 answers don't say how long a deleted chat is kept, ask the vendor's support. If you can't find these settings, ask your IT provider or the tool's support.</li>
 <li>Set who can use it: the pilot group only, signed in with their work accounts. If others already use the tool, share the team prompt with the pilot group only.</li>
-<li>Write one team prompt for the task with P17. Share it with the other prompts your team will use from the prompt library, in one shared document.</li>
+<li>Write one team prompt for the task with P17. Keep it in one shared document, with the other prompts from this playbook that your team will use.</li>
 <li>Try it on five real examples. Take out names, card numbers, and account numbers first; nothing goes in that your data rule keeps out. In a spreadsheet, delete those columns before you copy. Where free text holds them, use subject lines or categories instead. For numbers, give it totals from your spreadsheet and check each figure. This step is for testing. Where the output needs a name, put in a made-up one, here and in your whole test set. In live use, your data rule decides whether names go in. A customer's card or account numbers always stay out.</li>
 <li>Record each result: pass or fail, and what you had to fix. Then run your whole test set before pilot users start.</li>
 </ol>
@@ -1305,7 +1306,7 @@
 <div class="pp-card pp-do">
 <h3><svg class="pp-ic" aria-hidden="true" focusable="false"><use href="#ic-do"/></svg>What you do</h3>
 <ol>
-<li>Build or configure the smallest version that does the whole job. The Build page shows how, without code.</li>
+<li>Build or configure the smallest version that does the whole job. "Build your first version" shows how, without code.</li>
 <li>Train pilot users by role: how to use it, how to check its work, and which data stays out.</li>
 <li>Decide which tasks stay with people, which become shared, and which move to AI.</li>
 <li>Each week, track real use, quality against the test set, escalations, cost per task, and user feedback.</li>

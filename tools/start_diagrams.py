@@ -245,11 +245,11 @@ G4_CAPTION = "Example scores. Fix the lowest bar first."
 
 
 def g4() -> str:
+    low = min(v for _, v in G4_BARS)
     desc = ("Example readiness scores out of 5: " + ", ".join(f"{n} {v}" for n, v in G4_BARS)
-            + ". A line at 2 is labeled Your readiness: the lowest score.")
+            + f". A line at {low} is labeled Overall readiness: {low}, the lowest score.")
     s = Svg("g4", 400, 252, "Readiness", desc, "dg-square")
     x0, unit, top, step = 100, 54, 28, 37
-    low = min(v for _, v in G4_BARS)
     for i in range(6):
         x = x0 + i * unit
         s.text(x, 16, str(i), 14.5, "dg-num", "middle")
@@ -261,8 +261,8 @@ def g4() -> str:
         s.text(x0 + v * unit - 10, y + 23, str(v), 14.5, "dg-num dg-on", "end")
     xr = x0 + low * unit
     s.path(f"M {_n(xr)} 22 V {_n(top + 5 * step + 8)}", "dg-mark dg-dash")
-    s.text(xr, top + 5 * step + 28, "Your readiness", 15, "dg-label dg-strong", "middle")
-    items = [f"{n}: {v} out of 5" for n, v in G4_BARS] + ["A line at 2: Your readiness."]
+    s.text(xr, top + 5 * step + 28, f"Overall readiness: {low}", 15, "dg-label dg-strong", "middle")
+    items = [f"{n}: {v} out of 5" for n, v in G4_BARS] + [f"A line at {low}: Overall readiness: {low}."]
     return fig("g4", [s], items, G4_CAPTION, "dg-g-narrow")
 
 
@@ -359,13 +359,14 @@ def g6() -> str:
 G7_STEPS = ["AI in tools you already use", "Automation with an AI step",
             "Assistant that answers from your documents", "Agent with approval steps"]
 G7_ARROW = "More integration, cost, and risk"
+G7_TITLE = "Four ways to deliver it"  # the Build page sends readers to the diagram by this name, so it shows as the caption
 
 
 def g7() -> str:
-    desc = ("Four ways to deliver it, rising from left to right: " + ", ".join(G7_STEPS)
+    desc = (f"{G7_TITLE}, rising from left to right: " + ", ".join(G7_STEPS)
             + f". An arrow under them: {G7_ARROW}.")
     shade = ["dg-t1", "dg-t2", "dg-t3", "dg-fill"]  # deeper as the work grows
-    wide = Svg("g7w", 880, 234, "Four ways to deliver it", desc, "dg-wide")
+    wide = Svg("g7w", 880, 234, G7_TITLE, desc, "dg-wide")
     for i, label in enumerate(G7_STEPS):
         x, h = 4 + i * 219, 84 + i * 32
         y, ink = 184 - h, " dg-on" if i == 3 else ""
@@ -374,7 +375,7 @@ def g7() -> str:
         lines(wide, x + 14, y + 52, wrap(label, 15, 190, BOLD_EM), 15, 19, "dg-label dg-strong" + ink)
     arrow(wide, 4, 202, 876, 202)
     wide.text(440, 226, G7_ARROW, 15, "dg-label", "middle")
-    narrow = Svg("g7n", 360, 370, "Four ways to deliver it", desc, "dg-narrow")
+    narrow = Svg("g7n", 360, 370, G7_TITLE, desc, "dg-narrow")
     for i, label in enumerate(G7_STEPS):
         x, y, ink = 40 + i * 20, 4 + i * 82, " dg-on" if i == 3 else ""
         narrow.rect(x, y, 316 - i * 20, 74, shade[i], 3)
@@ -383,7 +384,7 @@ def g7() -> str:
     arrow(narrow, 18, 4, 18, 332)
     narrow.text(4, 358, G7_ARROW, 14.5, "dg-label")
     items = [f"{i + 1}. {label}" for i, label in enumerate(G7_STEPS)] + [f"Arrow: {G7_ARROW}."]
-    return fig("g7", [wide, narrow], items, cls="dg-flow", fid="four-ways")  # the Build page links here
+    return fig("g7", [wide, narrow], items, G7_TITLE + ".", "dg-flow", fid="four-ways")  # the Build page links here
 
 
 # ---------- G8: fix it cheapest first ----------
