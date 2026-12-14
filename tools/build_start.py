@@ -485,7 +485,8 @@ def build_path(pa: dict, book: dict, by_id: dict, plans: dict, tax: Taxonomy, pa
     steps = "\n".join(f"<li>{linked(x)}</li>" for x in pa["steps"])
     done = "\n".join(f"<li>{t(x)}</li>" for x in pa["done"])
     watch = "\n".join(f"<li>{t(x)}</li>" for x in pa["watch"])
-    fig = ("\n" + start_diagrams.get(pa["diagram"])) if pa.get("diagram") else ""
+    tone = next(f"ph-{ph['n']}" for ph in book["phases"] if ph["slug"] == "prove-it-small")  # Build is Phase 3's first step
+    fig = ("\n" + start_diagrams.get(pa["diagram"], tone)) if pa.get("diagram") else ""
     return (
         f'<section class="start-block start-path" id="{sid}" aria-labelledby="{sid}-title">\n{head}\n'
         f'<p class="path-best"><strong>Best for:</strong> {t(pa["best"])}</p>\n'
@@ -564,7 +565,7 @@ def phase_html(ph, book, prompts, items, plans, tax, paths, header, footer_line)
         example_html(book, ph),
         *diy,
         '<section class="start-block start-diagrams" id="diagrams" aria-label="Diagrams">\n'
-        + "\n".join(start_diagrams.get(k) for k in ph["diagrams"]) + "\n</section>",
+        + "\n".join(start_diagrams.get(k, f"ph-{ph['n']}") for k in ph["diagrams"]) + "\n</section>",
         section("prompts", "Prompts for this phase", '<div class="prompt-cards">\n' + "\n".join(cards) + "\n</div>"),
         download_block(book, tax, path),
         section("mistakes", "Common mistakes", f'<ul class="fw-rules">\n{mistakes}\n</ul>'),
@@ -955,7 +956,7 @@ def figures_print(ph: dict, tone: str) -> str:
     keys = list(ph["diagrams"])
     narrow = [k for k in keys if k in start_diagrams.NARROW]
     beside = [keys.pop()] if len(narrow) % 2 and keys[-1] in start_diagrams.NARROW else []
-    draw = lambda ks: "".join(start_diagrams.get(k) + "\n" for k in ks)  # noqa: E731
+    draw = lambda ks: "".join(start_diagrams.get(k, tone) + "\n" for k in ks)  # noqa: E731
     out = f'<div class="pp-figs">\n{draw(keys)}</div>\n' if keys else ""
     return out + f'<div class="pp-pair{" pp-trio" if beside else ""}">\n{draw(beside)}'
 
@@ -992,7 +993,7 @@ def build_print(b: dict, prompts: list[dict], plans: dict, book: dict, tone: str
                 f'<p class="pp-best"><strong>Best for:</strong> {t(pa["best"])}</p>\n'
                 f'<div class="pp-need">\n<h4>What you need</h4>\n<ul>\n{li(pa["need"])}\n</ul>\n</div>\n'
                 f'<h4>Steps</h4>\n<ol class="pp-steps">\n{li(pa["steps"])}\n</ol>'
-                + ("\n" + start_diagrams.get(pa["diagram"]) if pa.get("diagram") else "") + "\n"
+                + ("\n" + start_diagrams.get(pa["diagram"], tone) if pa.get("diagram") else "") + "\n"
                 f'<div class="pp-use">\n<h4>{icon("prompt")}The prompt</h4>\n<p><a href="#{pr["id"]}"><span class="prompt-num">P{pr["number"]:02d}</span>'
                 f' · {t(pr["title"])}</a>. {t(pa["prompt"]["line"])}</p>\n</div>\n'
                 f'<div class="pp-pair">\n<div class="pp-done">\n<h4>Done when</h4>\n<ul class="pp-check">\n{li(pa["done"])}\n</ul>\n</div>\n'

@@ -4864,33 +4864,101 @@ details.start-deeper > summary:focus-visible {
 
 }
 
-/* The playbook's diagrams (tools/start_diagrams.py) */
+/* The playbook's diagrams (tools/start_diagrams.py): filled nodes in the phase's color (--pc, from the ph-0 to
+   ph-4 class), sans-serif labels, solid arrowheads, amber gates and questions. The fills are the same on the
+   dark pages and on paper; a tint lets the page behind it through, so it is dark on one and pale on the other. */
 
 .dg-start {
   max-width: 62.5rem;
+  --wire: #8fa1c0;
 }
 
 .dg-g-narrow {
-  max-width: 32rem;
+  max-width: 29rem;
 }
 
 .dg-g1-compact {
   max-width: 50rem;
 }
 
-.dg-h1 { fill: var(--amber); fill-opacity: 0.06; }
-.dg-h2 { fill: var(--amber); fill-opacity: 0.18; }
-.dg-h3 { fill: var(--amber); fill-opacity: 0.34; }
-.dg-h4 { fill: var(--amber); fill-opacity: 0.55; }
+.dg-start .dg text {
+  font-family: var(--sans);
+}
 
-.dg-mark {
-  stroke: var(--amber);
+.dg-start .dg .dg-num {
+  fill: var(--text);
+  letter-spacing: 0;
+}
+
+.dg-start .dg .dg-sub {
+  fill: var(--text);
+}
+
+.dg-start .dg .dg-on {
+  fill: #0a111e;
+}
+
+.dg-start .dg-fill {
+  fill: var(--pc);
+}
+
+.dg-start .dg-low,
+.dg-start .dg-gate {
+  fill: #f2a31b;
+  stroke: none;
+}
+
+.dg-start .dg-box,
+.dg-start .dg-t1,
+.dg-start .dg-t2,
+.dg-start .dg-t3 {
+  fill: var(--pc);
+  fill-opacity: 0.16;
+  stroke: var(--pc);
+  stroke-width: 1.5;
+}
+
+.dg-start .dg-t2 {
+  fill-opacity: 0.3;
+}
+
+.dg-start .dg-t3 {
+  fill-opacity: 0.46;
+}
+
+.dg-start .dg-plain {
+  fill: none;
+  stroke: var(--text);
   stroke-width: 2;
 }
 
-.dg-box.dg-bar {
-  stroke: var(--teal);
-  stroke-width: 2;
+.dg-start .dg-line {
+  stroke: var(--wire);
+  stroke-width: 2.25;
+  stroke-linecap: butt;
+}
+
+.dg-start .dg-tip {
+  fill: var(--wire);
+}
+
+.dg-grid {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.dg-start .dg-mark {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.start-print .dg-cap,
+.dg-start .dg-cap {
+  font-family: var(--sans);
+  letter-spacing: 0;
 }
 
 .start-g1-list .g1-meta {
@@ -4902,7 +4970,47 @@ details.start-deeper > summary:focus-visible {
   font-weight: 700;
 }
 
+@media (forced-colors: active) {
+  .dg-start .dg .dg-on {
+    fill: CanvasText;
+  }
+
+  .dg-start .dg-fill,
+  .dg-start .dg-low,
+  .dg-start .dg-gate,
+  .dg-start .dg-box,
+  .dg-start .dg-t1,
+  .dg-start .dg-t2,
+  .dg-start .dg-t3 {
+    fill: Canvas;
+    fill-opacity: 1;
+    stroke: CanvasText;
+    stroke-width: 1.5;
+  }
+
+  .dg-start .dg-fill,
+  .dg-start .dg-low {
+    stroke-width: 4;
+  }
+
+  .dg-start .dg-line,
+  .dg-start .dg-mark,
+  .dg-start .dg-plain,
+  .dg-grid {
+    stroke: CanvasText;
+  }
+
+  .dg-start .dg-tip {
+    fill: CanvasText;
+  }
+}
+
 @media print {
+  .dg-start {
+    max-width: none;
+    --wire: #44546e;
+  }
+
   .dg-flow .dg-wide {
     display: block;
   }
