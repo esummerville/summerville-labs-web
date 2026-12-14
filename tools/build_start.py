@@ -84,6 +84,9 @@ def load() -> tuple[dict, list[dict]]:
             raise SystemExit(f"{ph['slug']}: the small-team line must start with 'Small team: '")
         if not ph.get("example"):
             raise SystemExit(f"{ph['slug']}: no worked example")
+    scores = [(r[0], int(r[1].removeprefix("Example: "))) for x in book["phases"][0]["example"] if "table" in x for r in x["table"]["rows"]]
+    if scores != start_diagrams.G4_BARS:  # one set of example scores: the chart beside Phase 0 and the worked example
+        raise SystemExit(f"the readiness chart (G4_BARS) and the worked example's scores differ: {start_diagrams.G4_BARS} and {scores}")
     toolkit = {p["id"] for p in prompts if p["phase_label"] == "Toolkit"}
     shown = {pid for ph in steps for pid in ph["prompts"]} | toolkit
     if shown != set(ids):

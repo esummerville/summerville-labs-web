@@ -26,7 +26,7 @@
   "how": [
    "Five phases over about 90 days. Most of the time goes into picking the problem and setting rules; the build is the shortest part.",
    "Each phase ends with a gate, a checkpoint with a short list of evidence you need before moving on.",
-   "Each phase fits on one page. Open \"Go deeper\" when you want more.",
+   "Each phase has the essentials on one page: who's involved, what to do, what to produce, and the gate. \"Go deeper\", later in the phase, has more detail.",
    "Every step has a prompt you can paste into Claude or another AI assistant.",
    "Low-risk projects can clear the gates in days. Anything that touches customers, money, or decisions about people needs every step."
   ],
@@ -147,7 +147,7 @@
      }
     },
     {
-     "p": "Overall readiness: Example: 2, the Governance score. Next step: the VP of Sales drafts the use policy this week, with the outside IT provider. The compliance lead reviews it, and the CEO approves it for the whole company. The chart below shows a different example company."
+     "p": "Overall readiness: Example: 2, the Governance score. Next step: the VP of Sales drafts the use policy this week, with the outside IT provider. The compliance lead reviews it, and the CEO approves it for the whole company."
     }
    ],
    "do": [

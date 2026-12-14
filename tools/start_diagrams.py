@@ -239,7 +239,8 @@ def g3() -> str:
 
 # ---------- G4: readiness ----------
 
-G4_BARS = [("Leadership", 4), ("Data", 2), ("Culture", 3), ("Technology", 4), ("Governance", 3)]
+# The worked example's scores (Phase 0 in playbook.json). build_start.py stops if the two differ.
+G4_BARS = [("Leadership", 4), ("Data", 3), ("Culture", 3), ("Technology", 3), ("Governance", 2)]
 G4_CAPTION = "Example scores. Fix the lowest bar first."
 
 
