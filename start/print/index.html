@@ -25,6 +25,45 @@
 <meta name="twitter:image" content="https://summervillelabs.com/og.png">
 <meta name="twitter:image:alt" content="Summerville Labs: Fix what slows your business down.">
 <link rel="stylesheet" href="/style.css">
+<style>
+@page {
+  size: Letter;
+  margin: 10mm 0 16mm;
+  @top-left { width: 100%; padding: 0 16mm; font: 700 8.5pt system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; text-align: left; vertical-align: middle; background: #0a111e; color: #ffffff; }
+  @bottom-left { content: "The AI Launch Playbook · summervillelabs.com/start/"; padding: 0 0 4mm 16mm; font: 8pt system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #0b5f56; vertical-align: middle; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); padding: 0 16mm 4mm 0; font: 8pt system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #4b5563; vertical-align: middle; }
+}
+@page cover { margin: 0; @top-left { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+@page book-toc { @top-left { content: "Contents"; } }
+@page book-glance { @top-left { content: "90 days at a glance"; } }
+@page book-overview { @top-left { content: "Launch your first AI solution"; } }
+@page book-get-ready { @top-left { content: "Phase 0 · Get ready"; background: #34d1bd; color: #0a111e; } }
+@page book-pick-the-problem { @top-left { content: "Phase 1 · Pick the problem"; background: #64c695; color: #0a111e; } }
+@page book-make-it-safe { @top-left { content: "Phase 2 · Make it safe"; background: #93ba6c; color: #0a111e; } }
+@page book-build { @top-left { content: "Phase 3 · Build your first version"; background: #c3af44; color: #0a111e; } }
+@page book-prove-it-small { @top-left { content: "Phase 3 · Prove it small"; background: #c3af44; color: #0a111e; } }
+@page book-launch-and-decide { @top-left { content: "Phase 4 · Launch and decide"; background: #f2a31b; color: #0a111e; } }
+@page book-toolkit { @top-left { content: "Toolkit"; } }
+@page book-prompts { @top-left { content: "All 19 prompts"; } }
+@page book-example { margin-left: 6mm; @top-left-corner { content: ""; background: #dbe3f0; } @left-top { content: ""; background: #dbe3f0; } @left-middle { content: ""; background: #dbe3f0; } @left-bottom { content: ""; background: #dbe3f0; } @bottom-left-corner { content: ""; background: #dbe3f0; } @bottom-left { padding-left: 10mm; } @top-left { content: "A worked example · Quillfield Health Services"; width: 70%; padding-left: 10mm; background: #dbe3f0; color: #0a111e; } @top-right { content: "Example"; width: 30%; padding: 0 16mm 0 0; font: 700 8.5pt system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; text-align: right; vertical-align: middle; background: #dbe3f0; color: #0a111e; } }
+@page book-help { @top-left { content: "Get help launching your first AI solution"; } background: #0a111e; @bottom-left { color: #ffffff; } @bottom-right { color: #ffffff; } }
+@media print {
+  .pp-title { page: cover; }
+  #pp-toc { page: book-toc; }
+  #pp-glance { page: book-glance; }
+  #pp-overview { page: book-overview; }
+  #pp-get-ready { page: book-get-ready; }
+  #pp-pick-the-problem { page: book-pick-the-problem; }
+  #pp-make-it-safe { page: book-make-it-safe; }
+  #pp-build { page: book-build; }
+  #pp-prove-it-small { page: book-prove-it-small; }
+  #pp-launch-and-decide { page: book-launch-and-decide; }
+  #pp-toolkit { page: book-toolkit; }
+  #pp-prompts { page: book-prompts; }
+  #pp-example { page: book-example; }
+  #pp-help { page: book-help; }
+}
+</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b8c263b6-3905-41fb-ad2a-570bc6dd49e2" data-domains="summervillelabs.com"></script>
 </head>
 <body class="landing fw start start-print">
@@ -138,17 +177,20 @@
 </div>
 </section>
 
-<section class="pp-sec" id="pp-overview" aria-labelledby="pp-overview-title">
+<section class="pp-sec ph-n" id="pp-overview" aria-labelledby="pp-overview-title">
+<div class="pp-open">
 <p class="eyebrow">START HERE</p>
 <h2 id="pp-overview-title">Launch your first AI solution</h2>
 <p class="lede">A free 90-day playbook for technical and non-technical leaders.</p>
-<p>If you can name a business problem worth solving, you can lead an AI project. This playbook takes you from idea to a running solution in five phases. Each phase ends with a short check that tells you whether you're ready to move on.</p>
+</div>
+<p class="pp-intro">If you can name a business problem worth solving, you can lead an AI project. This playbook takes you from idea to a running solution in five phases. Each phase ends with a short check that tells you whether you're ready to move on.</p>
 <h3>Who it's for</h3>
 <ul>
 <li>You lead a team in sales, operations, finance, or support, and you have AI ideas but no plan.</li>
 <li>You've been asked to figure out AI for the company.</li>
 <li>You run a small business and want one AI solution that pays for itself.</li>
 </ul>
+<div class="pp-quick">
 <h3>Short on time? Start here this week</h3>
 <ol>
 <li>If your team already pays for an AI tool, turn off training on your data in its settings. If people use free personal accounts, keep company data out of them; you choose a plan in Phase 2. Until then, describe work in general terms, with no names. Then survey use with P02 and draft a use policy with P03.</li>
@@ -156,6 +198,7 @@
 <li>Book 30 minutes with your team to pick one.</li>
 </ol>
 <p>The rest of the playbook takes that workflow to a running solution.</p>
+</div>
 <h3>How it works</h3>
 <ol>
 <li>Five phases over about 90 days. Most of the time goes into picking the problem and setting rules; the build is the shortest part.</li>
@@ -295,10 +338,12 @@
 </ul>
 </section>
 
-<section class="pp-sec" id="pp-get-ready" aria-labelledby="pp-get-ready-title">
+<section class="pp-sec ph-0" id="pp-get-ready" aria-labelledby="pp-get-ready-title">
+<div class="pp-open">
 <p class="eyebrow">PHASE 0 · DAYS 0 TO 10</p>
 <h2 id="pp-get-ready-title">Get ready</h2>
 <p class="lede">Name who's in charge and set basic rules before anyone builds anything.</p>
+</div>
 <div class="pp-one">
 <div class="pp-card">
 <h3>Who's involved</h3>
@@ -437,10 +482,12 @@
 </ul>
 </section>
 
-<section class="pp-sec" id="pp-pick-the-problem" aria-labelledby="pp-pick-the-problem-title">
+<section class="pp-sec ph-1" id="pp-pick-the-problem" aria-labelledby="pp-pick-the-problem-title">
+<div class="pp-open">
 <p class="eyebrow">PHASE 1 · DAYS 10 TO 30</p>
 <h2 id="pp-pick-the-problem-title">Pick the problem</h2>
 <p class="lede">Find problems worth solving, check whether AI is the right tool, and choose one.</p>
+</div>
 <div class="pp-one">
 <div class="pp-card">
 <h3>Who's involved</h3>
@@ -656,10 +703,12 @@
 </ul>
 </section>
 
-<section class="pp-sec" id="pp-make-it-safe" aria-labelledby="pp-make-it-safe-title">
+<section class="pp-sec ph-2" id="pp-make-it-safe" aria-labelledby="pp-make-it-safe-title">
+<div class="pp-open">
 <p class="eyebrow">PHASE 2 · DAYS 30 TO 45</p>
 <h2 id="pp-make-it-safe-title">Make it safe</h2>
 <p class="lede">Settle the data, risks, safeguards, vendor, and design before you build, while changes are still cheap.</p>
+</div>
 <div class="pp-one">
 <div class="pp-card">
 <h3>Who's involved</h3>
@@ -930,10 +979,12 @@
 </ul>
 </section>
 
-<section class="pp-sec" id="pp-build" aria-labelledby="pp-build-title">
+<section class="pp-sec ph-3" id="pp-build" aria-labelledby="pp-build-title">
+<div class="pp-open">
 <p class="eyebrow">PHASE 3 · FIRST STEP</p>
 <h2 id="pp-build-title">Build your first version</h2>
 <p class="lede">Set up the smallest working version yourself, without writing code.</p>
+</div>
 <div class="pp-one">
 <div class="pp-card">
 <h3>Who's involved</h3>
@@ -1161,10 +1212,12 @@
 </ul>
 </section>
 
-<section class="pp-sec" id="pp-prove-it-small" aria-labelledby="pp-prove-it-small-title">
+<section class="pp-sec ph-3" id="pp-prove-it-small" aria-labelledby="pp-prove-it-small-title">
+<div class="pp-open">
 <p class="eyebrow">PHASE 3 · DAYS 45 TO 75</p>
 <h2 id="pp-prove-it-small-title">Prove it small</h2>
 <p class="lede">Run the smallest working version with a small group that represents real users, and compare the results to your baseline.</p>
+</div>
 <div class="pp-one">
 <div class="pp-card">
 <h3>Who's involved</h3>
@@ -1264,10 +1317,12 @@
 </ul>
 </section>
 
-<section class="pp-sec" id="pp-launch-and-decide" aria-labelledby="pp-launch-and-decide-title">
+<section class="pp-sec ph-4" id="pp-launch-and-decide" aria-labelledby="pp-launch-and-decide-title">
+<div class="pp-open">
 <p class="eyebrow">PHASE 4 · DAYS 75 TO 90</p>
 <h2 id="pp-launch-and-decide-title">Launch and decide</h2>
 <p class="lede">Roll out in stages with a way back, hand it to someone who runs it, and decide what happens next.</p>
+</div>
 <div class="pp-one">
 <div class="pp-card">
 <h3>Who's involved</h3>
@@ -1401,9 +1456,11 @@
 </ul>
 </section>
 
-<section class="pp-sec" id="pp-toolkit" aria-labelledby="pp-toolkit-title">
+<section class="pp-sec ph-n" id="pp-toolkit" aria-labelledby="pp-toolkit-title">
+<div class="pp-open">
 <h2 id="pp-toolkit-title">Toolkit</h2>
 <p class="lede">Scorecards, templates, and definitions to use with the playbook. Prompt 16 tailors any scorecard to your use case.</p>
+</div>
 <section class="start-block start-score" id="readiness" aria-labelledby="readiness-title">
 <h3 id="readiness-title">Readiness check <span class="tag-phase">Phase 0</span></h3>
 <p>Score each area from 1 to 5. Your readiness is your lowest score; fix that area first.</p>
@@ -1466,16 +1523,19 @@
 <li>Keep your first project away from decisions about people, such as hiring, promotion, credit, housing, insurance, health care, and education. Several US states and the EU regulate these uses, and the rules change often.</li>
 <li>Use health information only in AI tools covered by a business associate agreement. Even then, it is past do-it-yourself: see Phase 2.</li>
 <li>Existing privacy and security rules still apply when AI handles payment card data or customer financial information.</li>
-<li>Texas businesses: see the free Texas TRAIGA readiness checklist. <span class="pp-url">https://summervillelabs.com/frameworks/texas-traiga-checklist</span></li>
-<li>For governance, the NIST AI Risk Management Framework is a free, voluntary starting point built around four functions: Govern, Map, Measure, and Manage. <span class="pp-url">https://www.nist.gov/itl/ai-risk-management-framework</span></li>
+<li>Texas businesses: see the free Texas TRAIGA readiness checklist. <a class="pp-url" href="https://summervillelabs.com/frameworks/texas-traiga-checklist?utm_source=playbook-pdf">https://summervillelabs.com/frameworks/texas-traiga-checklist</a></li>
+<li>For governance, the NIST AI Risk Management Framework is a free, voluntary starting point built around four functions: Govern, Map, Measure, and Manage. <a class="pp-url" href="https://www.nist.gov/itl/ai-risk-management-framework">https://www.nist.gov/itl/ai-risk-management-framework</a></li>
 <li>This is general information as of December 2026, not legal advice. Check with counsel about your situation.</li>
 </ul>
 </section>
 </section>
 
-<section class="pp-sec" id="pp-prompts" aria-labelledby="pp-prompts-title">
+<section class="pp-sec ph-n" id="pp-prompts" aria-labelledby="pp-prompts-title">
+<div class="pp-open">
 <h2 id="pp-prompts-title">All 19 prompts</h2>
 <p class="lede">Paste any prompt into Claude or another AI assistant and fill in the [brackets]. Each prompt asks the assistant to check with you before it assumes, so expect a few questions. Don't paste confidential data unless your company has approved the tool for it. Regulated data, such as health records or card data, needs more than approval and is past do-it-yourself: see Phase 2.</p>
+</div>
+<div class="pp-quick">
 <h3>Tips for better answers</h3>
 <ol>
 <li>Decide what a good answer looks like before you start.</li>
@@ -1484,6 +1544,7 @@
 <li>Break big jobs into steps and feed each answer into the next.</li>
 <li>When an answer is off, change one thing and try again.</li>
 </ol>
+</div>
 <article class="card prompt-card" id="p01">
 <h3 class="prompt-title"><span class="prompt-num">P01</span> Explain AI options to your team</h3>
 <p class="prompt-phase">Phase 0</p>

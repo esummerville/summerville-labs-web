@@ -4296,6 +4296,74 @@ details.start-deeper > summary:focus-visible {
     text-underline-offset: 1mm;
   }
 
+  /* --- Section openers: a full-width block in the section's color, joined to the strip above it --- */
+  .pp-open {
+    margin: -8mm -16mm 6mm;
+    padding: 6mm 16mm;
+    background: var(--pc);
+    color: var(--navy);
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .start-print .pp-open .eyebrow {
+    margin: 0 0 2.5mm;
+    color: var(--navy);
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .pp-open .eyebrow::before {
+    background: var(--navy);
+  }
+
+  .start-print .pp-open h2 {
+    margin: 0 0 2mm;
+    padding: 0;
+    color: var(--navy);
+    font-size: 30pt;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .pp-open .lede {
+    max-width: none;
+    margin: 0;
+    color: var(--navy);
+    font-size: 12pt;
+    line-height: 1.45;
+  }
+
+  .ph-n .pp-open {
+    background: var(--navy);
+    color: #ffffff;
+  }
+
+  .start-print .ph-n .pp-open h2,
+  .ph-n .pp-open .lede {
+    color: #ffffff;
+  }
+
+  .start-print .ph-n .pp-open .eyebrow {
+    color: #34d1bd;
+  }
+
+  .ph-n .pp-open .eyebrow::before {
+    background: linear-gradient(90deg, #34d1bd, #f2a31b);
+  }
+
+  #pp-example .pp-open {
+    background: #dbe3f0;
+  }
+
+  .start-print #pp-example .pp-open h2,
+  .start-print #pp-example .pp-open .eyebrow,
+  #pp-example .pp-open .lede {
+    color: var(--navy);
+  }
+
 }
 
 /* The playbook's diagrams (tools/start_diagrams.py) */

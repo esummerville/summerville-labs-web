@@ -657,7 +657,8 @@ def toolkit_inner(book: dict, prompts: list[dict], tax: Taxonomy | None, paths: 
             text = text.replace(t(rule["link"]), link, 1)
         elif rule.get("link"):
             url = SITE + paths[rule["framework"]] if rule.get("framework") else rule["href"]
-            text += f' <span class="pp-url">{t(url)}</span>'
+            href = pdf_link(paths[rule["framework"]]) if rule.get("framework") else url
+            text += f' <a class="pp-url" href="{a(href)}">{t(url)}</a>'
         rules.append(f"<li>{text}</li>")
     for sid, title, inner in (
         ("templates", k["templates_title"], dl(k["templates"])),
@@ -754,6 +755,43 @@ def prompt_list(pids: list[str], prompts: list[dict]) -> str:
     return "<ul class=\"pp-plist\">\n" + "\n".join(out) + "\n</ul>"
 
 
+def page_css(book: dict, sections: list[tuple[str, str, str]]) -> str:
+    """The PDF's page styles: one named page per section (id, running label, color class)."""
+    ink, muted, link = token("--ink"), "#4b5563", "#0b5f56"
+    sans = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+    q = lambda x: '"' + x.replace("\\", "\\\\").replace('"', '\\"') + '"'  # noqa: E731
+    foot = f"{BOOK_TITLE} · {SITE.split('//')[1]}/start/"
+    out = [
+        "@page {", "  size: Letter;", "  margin: 10mm 0 16mm;",
+        f"  @top-left {{ width: 100%; padding: 0 16mm; font: 700 8.5pt {sans}; text-align: left; vertical-align: middle;"
+        f" background: {ink}; color: #ffffff; }}",
+        f"  @bottom-left {{ content: {q(foot)}; padding: 0 0 4mm 16mm; font: 8pt {sans}; color: {link}; vertical-align: middle; }}",
+        f'  @bottom-right {{ content: "Page " counter(page) " of " counter(pages); padding: 0 16mm 4mm 0; font: 8pt {sans};'
+        f" color: {muted}; vertical-align: middle; }}",
+        "}",
+        "@page cover { margin: 0; @top-left { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }",
+    ]
+    rules = []
+    for sid, label, tone in sections:
+        name = sid.replace("pp-", "book-")
+        extra = ""
+        if tone == "example":  # the appendix: a tinted band on every page, so nobody reads it as their own plan
+            extra = f" background: #dbe3f0; color: {ink};"
+        elif tone != "ph-n":
+            extra = f" background: {token('--ph' + tone[-1])}; color: {ink};"
+        body = f"@top-left {{ content: {q(label)};{extra} }}"
+        if tone == "example":
+            side = '{ content: ""; background: #dbe3f0; }'
+            body = (f"margin-left: 6mm; @top-left-corner {side} @left-top {side} @left-middle {side} @left-bottom {side} @bottom-left-corner {side}"
+                    f" @bottom-left {{ padding-left: 10mm; }} @top-left {{ content: {q(label)}; width: 70%; padding-left: 10mm;{extra} }} @top-right {{ content: \"Example\"; width: 30%;"
+                    f" padding: 0 16mm 0 0; font: 700 8.5pt {sans}; text-align: right; vertical-align: middle;{extra} }}")
+        if sid == "pp-help":  # the closing page: the cover's navy, edge to edge
+            body += (f" background: {ink}; @bottom-left {{ color: #ffffff; }} @bottom-right {{ color: #ffffff; }}")
+        out.append(f"@page {name} {{ {body} }}")
+        rules.append(f"  #{sid} {{ page: {name}; }}")
+    return "\n".join(out) + "\n@media print {\n  .pp-title { page: cover; }\n" + "\n".join(rules) + "\n}"
+
+
 def glance(book: dict) -> str:
     """The whole journey on one page: the five phases and the Build step, each with its days, what it produces,
     its gate and its page, all from the playbook's own words. Build is Phase 3's first step, so the two share
@@ -817,6 +855,9 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
             ("pp-help", o["help"]["heading"], o["help"]["heading"], "ph-n")]
     toc_html = "\n".join(f'<li class="{tone if tone != "example" else "ph-n"}"><a href="#{sid}"><span class="toc-label">{t(label)}</span>'
                          f'<span class="toc-page" data-for="{sid}"></span></a></li>' for sid, label, _, tone in toc)
+    glance_title = GLANCE_TITLE.format(days=days_of(book))
+    css = page_css(book, [("pp-toc", "Contents", "ph-n"), (GLANCE_ID, glance_title, "ph-n"),
+                          *[(sid, running, tone) for sid, _, running, tone in toc]])
     facts = f"Free · {days_of(book)} days · {len(book['phases'])} phases · {len(prompts)} prompts"
     parts = [
         '<section class="pp-title" aria-labelledby="pp-h1">\n'
@@ -834,17 +875,18 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
     how = "\n".join(f"<li>{t(h)}</li>" for h in o["how"])
     rules = "\n".join(f"<li>{t(r)}</li>" for r in o["rules"])
     parts.append(
-        '<section class="pp-sec" id="pp-overview" aria-labelledby="pp-overview-title">\n'
-        f'<p class="eyebrow">{t(o["eyebrow"])}</p>\n<h2 id="pp-overview-title">{t(book["title"])}</h2>\n'
-        f'<p class="lede">{t(book["subtitle"])}</p>\n<p>{t(o["intro"])}</p>\n'
-        f'<h3>{t(o["who_title"])}</h3>\n<ul>\n{who}\n</ul>\n{quick_start(o, print_view=True)}\n'
+        '<section class="pp-sec ph-n" id="pp-overview" aria-labelledby="pp-overview-title">\n'
+        f'<div class="pp-open">\n<p class="eyebrow">{t(o["eyebrow"])}</p>\n<h2 id="pp-overview-title">{t(book["title"])}</h2>\n'
+        f'<p class="lede">{t(book["subtitle"])}</p>\n</div>\n<p class="pp-intro">{t(o["intro"])}</p>\n'
+        f'<h3>{t(o["who_title"])}</h3>\n<ul>\n{who}\n</ul>\n<div class="pp-quick">\n{quick_start(o, print_view=True)}\n</div>\n'
         f'<h3>{t(o["how_title"])}</h3>\n<ol>\n{how}\n</ol>\n'
         f'{start_diagrams.g1(book, current=None, links=False)}\n{small_team(o, print_view=True)}\n'
         f'<h3>{t(o["rules_title"])}</h3>\n<ul>\n{rules}\n</ul>\n</section>'
     )
     for ph in book["phases"]:
+        tone = f"ph-{ph['n']}"
         if ph["slug"] == "prove-it-small":
-            parts.append(build_print(b, prompts, plans))
+            parts.append(build_print(b, prompts, plans, book, tone))
         do = "\n".join(f"<li>{linked(x, print_view=True)}</li>" for x in ph["do"])
         ev = "\n".join(f"<li>{t(x)}</li>" for x in ph["gate"]["evidence"])
         mistakes = "\n".join(f"<li>{t(x)}</li>" for x in ph["mistakes"])
@@ -855,9 +897,9 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
                             for r in ph["related"])
         sid = f"pp-{ph['slug']}"
         parts.append(
-            f'<section class="pp-sec" id="{sid}" aria-labelledby="{sid}-title">\n'
-            f'<p class="eyebrow">PHASE {ph["n"]} · DAYS {ph["days"][0]} TO {ph["days"][1]}</p>\n'
-            f'<h2 id="{sid}-title">{t(ph["name"])}</h2>\n<p class="lede">{t(ph["purpose"])}</p>\n'
+            f'<section class="pp-sec {tone}" id="{sid}" aria-labelledby="{sid}-title">\n'
+            f'<div class="pp-open">\n<p class="eyebrow">PHASE {ph["n"]} · DAYS {ph["days"][0]} TO {ph["days"][1]}</p>\n'
+            f'<h2 id="{sid}-title">{t(ph["name"])}</h2>\n<p class="lede">{t(ph["purpose"])}</p>\n</div>\n'
             '<div class="pp-one">\n'
             f'<div class="pp-card">\n<h3>Who\'s involved</h3>\n<p>{t(ph["who"])}</p>\n{small_team_line(ph)}\n</div>\n'
             f'<div class="pp-card">\n<h3>What you do</h3>\n<ol>\n{do}\n</ol>\n</div>\n'
@@ -873,15 +915,15 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
             f'<h3>Related free frameworks</h3>\n<ul>\n{related}\n</ul>\n</section>'
         )
     parts.append(
-        '<section class="pp-sec" id="pp-toolkit" aria-labelledby="pp-toolkit-title">\n'
-        f'<h2 id="pp-toolkit-title">Toolkit</h2>\n<p class="lede">{t(book["toolkit"]["intro"])}</p>\n'
+        '<section class="pp-sec ph-n" id="pp-toolkit" aria-labelledby="pp-toolkit-title">\n'
+        f'<div class="pp-open">\n<h2 id="pp-toolkit-title">Toolkit</h2>\n<p class="lede">{t(book["toolkit"]["intro"])}</p>\n</div>\n'
         + "\n".join(toolkit_inner(book, prompts, None, paths, "", print_view=True)) + "\n</section>"
     )
     parts.append(
-        '<section class="pp-sec" id="pp-prompts" aria-labelledby="pp-prompts-title">\n'
-        f'<h2 id="pp-prompts-title">{all_prompts(len(prompts))}</h2>\n<p class="lede">{t(book["prompts_page"]["intro"])}</p>\n'
-        f'<h3>{t(book["prompts_page"]["tips_title"])}</h3>\n<ol>\n'
-        + "\n".join(f"<li>{t(x)}</li>" for x in book["prompts_page"]["tips"]) + "\n</ol>\n"
+        '<section class="pp-sec ph-n" id="pp-prompts" aria-labelledby="pp-prompts-title">\n'
+        f'<div class="pp-open">\n<h2 id="pp-prompts-title">{every}</h2>\n<p class="lede">{t(book["prompts_page"]["intro"])}</p>\n</div>\n'
+        f'<div class="pp-quick">\n<h3>{t(book["prompts_page"]["tips_title"])}</h3>\n<ol>\n'
+        + "\n".join(f"<li>{t(x)}</li>" for x in book["prompts_page"]["tips"]) + "\n</ol>\n</div>\n"
         + "\n".join(prompt_card(p, None, level=3, print_view=True) for p in prompts) + "\n</section>"
     )
     parts.append(example_print(book))
@@ -894,22 +936,27 @@ def print_html(book, prompts, items, plans, tax, paths, header, footer_line) -> 
         f'<p class="fw-license">{bf.license_html(tax)}</p>\n'
         f'<p class="pp-source">The playbook online: <span class="pp-url">{t(SITE)}/start/</span></p>\n</section>'
     )
-    return shell("print", items, f"{book['name']} (print view) | Summerville Labs",
+    page = shell("print", items, f"{book['name']} (print view) | Summerville Labs",
                  f"{book['name']} on one page, for printing and the PDF.", path, header, footer_line, tax,
                  "\n\n".join(parts), noindex=True, body_class="start start-print")
+    sheet = '<link rel="stylesheet" href="/style.css">\n'
+    if page.count(sheet) != 1:
+        raise SystemExit("print view: no stylesheet link to put the page styles after")
+    return page.replace(sheet, f"{sheet}<style>\n{css}\n</style>\n", 1)
+
 
 
 EXAMPLE_TITLE = "A worked example"
 
 
-def build_print(b: dict, prompts: list[dict], plans: dict) -> str:
+def build_print(b: dict, prompts: list[dict], plans: dict, book: dict, tone: str) -> str:
     """The Build page in the print view: the same parts, plain, with the plan named in each box."""
     by_id = {p["id"]: p for p in prompts}
     before = "\n".join(f"<li>{t(x)}</li>" for x in b["before"])
     out = [
-        '<section class="pp-sec" id="pp-build" aria-labelledby="pp-build-title">\n'
-        f'<p class="eyebrow">{t(b["eyebrow"])}</p>\n<h2 id="pp-build-title">{t(b["title"])}</h2>\n'
-        f'<p class="lede">{t(b["purpose"])}</p>\n'
+        f'<section class="pp-sec {tone}" id="pp-build" aria-labelledby="pp-build-title">\n'
+        f'<div class="pp-open">\n<p class="eyebrow">{t(b["eyebrow"])}</p>\n<h2 id="pp-build-title">{t(b["title"])}</h2>\n'
+        f'<p class="lede">{t(b["purpose"])}</p>\n</div>\n'
         '<div class="pp-one">\n'
         f'<div class="pp-card">\n<h3>Who\'s involved</h3>\n<p>{t(b["who"])}</p>\n{small_team_line(b)}\n</div>\n'
         f'<div class="pp-card">\n<h3>{t(b["before_title"])}</h3>\n<ul>\n{before}\n</ul>\n</div>\n</div>\n'
@@ -981,9 +1028,10 @@ def build(header: str, footer_line: str, tax: Taxonomy, paths: dict[str, str], p
 
 # ---------- The PDF ----------
 
-FOOTER = ('<div style="width:100%;font-family:Arial,sans-serif;font-size:8px;color:#4b5563;padding:0 16mm;'
-          'display:flex;justify-content:space-between;"><span>The AI Launch Playbook · summervillelabs.com/start/</span>'
-          '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>')
+# The running header and footer are the print view's own page styles (page_css). The browser's footer template is
+# used for one thing they cannot do: an empty link over the footer's text, so the address there can be clicked.
+FOOTER = (f'<div style="width:100%;height:11mm;padding:0 0 0 16mm;font-size:8px;"><a href="{SITE}/start/{PDF_UTM}" '
+          'style="display:block;width:76mm;height:6mm;"></a></div>')
 
 
 def render_pdf(site_root: Path, out_pdf: Path) -> None:
@@ -1004,9 +1052,8 @@ def render_pdf(site_root: Path, out_pdf: Path) -> None:
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{srv.server_address[1]}/start/print/"
     # tagged: headings, reading order and the language reach the PDF; outline: bookmarks from the headings
-    opts = dict(format="Letter", print_background=True, display_header_footer=True, tagged=True, outline=True,
-                header_template="<span></span>", footer_template=FOOTER,
-                margin={"top": "16mm", "bottom": "18mm", "left": "16mm", "right": "16mm"})
+    opts = dict(format="Letter", prefer_css_page_size=True, print_background=True, display_header_footer=True,
+                tagged=True, outline=True, header_template="<span></span>", footer_template=FOOTER)
     try:
         with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
             browser = p.chromium.launch()
@@ -1019,8 +1066,7 @@ def render_pdf(site_root: Path, out_pdf: Path) -> None:
             ids = page.eval_on_selector_all(".toc-page", "els => els.map(e => e.dataset.for)")
             first = Path(tmp) / "first.pdf"
             page.pdf(path=str(first), **opts)
-            numbers = section_pages(first, page.eval_on_selector_all(
-                ".pp-sec", "els => els.map(e => [e.id, e.querySelector('h2').textContent])"))
+            numbers = section_pages(first)
             page.evaluate("nums => document.querySelectorAll('.toc-page').forEach(e => { e.textContent = nums[e.dataset.for] || ''; })",
                           {k: str(v) for k, v in numbers.items()})
             missing = [i for i in ids if i not in numbers]
@@ -1041,18 +1087,10 @@ def pdf_text(pdf: Path) -> str:
     return subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
 
 
-def section_pages(pdf: Path, sections: list[list[str]]) -> dict[str, int]:
-    """The page each section starts on. Each section opens a new page, in order, after the title page and
-    the contents: the first later page whose first six lines hold the section's heading."""
-    pages_ = pdf_text(pdf).split("\f")
-    out, after = {}, 2
-    for sid, heading in sections:
-        for n in range(after + 1, len(pages_) + 1):
-            top = [x.strip() for x in pages_[n - 1].splitlines() if x.strip()][:6]
-            if heading.strip() in top:
-                out[sid] = after = n
-                break
-    return out
+def section_pages(pdf: Path) -> dict[str, int]:
+    """The page each linked section starts on, from the PDF's own link destinations."""
+    out = subprocess.run(["pdfinfo", "-dests", str(pdf)], capture_output=True, text=True, check=True).stdout
+    return {m.group(2): int(m.group(1)) for m in re.finditer(r'^\s*(\d+) \[.*\] "([^"]+)"$', out, re.M)}
 
 
 def check_pdf() -> list[str]:
